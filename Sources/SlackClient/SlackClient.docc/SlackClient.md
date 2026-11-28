@@ -18,7 +18,7 @@ For Socket Mode, signed HTTP requests, routing, acknowledgements, and Events API
 
 ### Where the API comes from
 
-Web API methods and request parameters come from the community-maintained [slack-api-ref](https://github.com/slack-ruby/slack-api-ref). Response models are inferred from the recorded responses in Slack's official [java-slack-sdk](https://github.com/slackapi/java-slack-sdk), so a method is available only when that SDK has a response sample for it. Many response properties are optional because they are inferred from samples.
+Web API methods and request parameters come from the community-maintained [slack-api-ref](https://github.com/slack-ruby/slack-api-ref). Response and event models follow the model classes of Slack's official [java-slack-sdk](https://github.com/slackapi/java-slack-sdk), and a method is available only when that SDK has a recorded response for it. Almost every model property is optional, because Slack omits fields depending on the method, the object and the workspace. To upgrade from the models of earlier releases, see <doc:ModelMigrationGuide>.
 
 ## Topics
 
@@ -26,6 +26,7 @@ Web API methods and request parameters come from the community-maintained [slack
 
 - <doc:GettingStarted>
 - <doc:Traits>
+- <doc:ModelMigrationGuide>
 - ``Slack``
 
 ### Streaming messages
