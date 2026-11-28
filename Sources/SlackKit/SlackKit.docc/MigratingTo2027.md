@@ -6,9 +6,16 @@ Upgrade an app from swift-slack 2026.x to 2027.1.0.
 
 2027.1.0 replaces the Web API response and event models, removes the `SlackModels` module and the APIs that 2026.x deprecated, and raises the macOS minimum to 15. Requests, method names, response and event type names, `Event` cases and typed handlers such as `router.onEvent(AppMentionEvent.self)` keep working.
 
-A small bot that calls the Web API, reads responses through property chains and handles events usually needs only the first two steps. For the rest, build your app and follow the compiler errors to the page that covers them.
-
 Upgrading from a 2027.1.0 beta? Read the changes since your beta in the [changelog](https://github.com/ainame/swift-slack/blob/main/CHANGELOG.md) instead.
+
+Work through these steps in order. A small bot that calls the Web API, reads responses through property chains and handles events usually needs only the first two. For the rest, build your app and open the page that matches the compiler errors you see.
+
+1. <doc:MigratingTo2027#Update-the-package>: require 2027.1.0, remove `SlackModels` and raise the macOS deployment target to 15.
+2. <doc:MigratingTo2027#Replace-SlackModels-imports>: import `SlackKit` or `SlackClient` instead.
+3. <doc:UpdatingModelTypes>: a model type no longer exists, or a value no longer converts to a type your helper takes, such as `event.message` in a `message_changed` handler.
+4. <doc:ChangedModelProperties>: a property changed its type or name, a dictionary needs `additionalProperties`, or a model initializer in a test no longer compiles.
+5. <doc:UpdatingInteractionHandlers>: `onBlockAction`, `payload.actions`, `ack(responseAction: .clear, view:)` or `payload.team` no longer compiles.
+6. <doc:UpdatingBlockKitAndEventCode>: a `switch` over `Block`, `View`, a Block Kit element enum or `Event` is no longer exhaustive.
 
 ## Update the package
 
@@ -52,15 +59,6 @@ Response types have no top-level alias: keep writing `Components.Schemas.ChatPos
 ```swift
 typealias SlackUser = SlackClient.Components.Schemas.User
 ```
-
-## Fix the remaining errors
-
-Each of the following pages covers one kind of compiler error:
-
-- A model type no longer exists, or a value no longer converts to a type your helper takes, such as `event.message` in a `message_changed` handler: <doc:UpdatingModelTypes>.
-- A property changed its type or name, a dictionary needs `additionalProperties`, or a model initializer in a test no longer compiles: <doc:ChangedModelProperties>.
-- `onBlockAction`, `payload.actions`, `ack(responseAction: .clear, view:)` or `payload.team` no longer compiles: <doc:UpdatingInteractionHandlers>.
-- A `switch` over `Block`, `View`, a Block Kit element enum or `Event` is no longer exhaustive: <doc:UpdatingBlockKitAndEventCode>.
 
 ## Topics
 
