@@ -260,7 +260,7 @@ Events API handlers are acknowledged automatically. Slash commands, block action
 - [Package traits](Sources/SlackClient/SlackClient.docc/Traits.md): choose the APIs and integrations your app needs.
 - [API documentation](https://ainame.github.io/swift-slack/documentation): explore the package's modules and types.
 - [Migration guide](Sources/SlackApp/SlackApp.docc/MigrationGuide.md): upgrade from 0.5.x to `SlackApp`.
-- [Migrating to the 2027.1.0 models](Sources/SlackClient/SlackClient.docc/ModelMigrationGuide.md): upgrade apps that used `SlackModels` or spell out Web API and event model types.
+- [Migrating to 2027.1.0](Sources/SlackKit/SlackKit.docc/MigratingTo2027.md): upgrade apps from 2026.x, including the new models, removed APIs and new enum cases.
 
 ## Develop with the Slack CLI
 

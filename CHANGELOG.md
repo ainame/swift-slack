@@ -87,7 +87,7 @@ This beta adds typed Slack Code channel helpers, top-level message streaming and
 > [!WARNING]
 > **Upgrading from beta.2:** `BlockActionsPayload.team` is now optional so organization-installed apps can handle button interactions with `team: null`. Use optional chaining or unwrap it before accessing workspace information - #255
 >
-> Upgrading from earlier versions also requires the migration described in the beta.1 and beta.2 notes below and [Migrating to the 2027.1.0 models](Sources/SlackClient/SlackClient.docc/ModelMigrationGuide.md).
+> Upgrading from earlier versions also requires the migration described in the beta.1 and beta.2 notes below and [Migrating to 2027.1.0](Sources/SlackKit/SlackKit.docc/MigratingTo2027.md).
 
 ### Added
 
@@ -118,7 +118,7 @@ This beta expands swift-slack's agent APIs and adds a public message streaming A
 > [!WARNING]
 > **Upgrading from beta.1:** exhaustive `switch` statements over `Event` need `.agentSessionStopped` and `.agentSessionTitleChanged`, or `default` - #245
 >
-> Upgrading from 2026.x also requires the migration described in the beta.1 notes below and [Migrating to the 2027.1.0 models](Sources/SlackClient/SlackClient.docc/ModelMigrationGuide.md).
+> Upgrading from 2026.x also requires the migration described in the beta.1 notes below and [Migrating to 2027.1.0](Sources/SlackKit/SlackKit.docc/MigratingTo2027.md).
 
 ### Added
 
@@ -163,7 +163,7 @@ This is the first beta of 2027.1.0, a major release that is worth upgrading to. 
 
 * **Dependency:** require `from: "2027.1.0-beta.1"`. SwiftPM does not resolve a beta or a 2027 release from a `2026.x` requirement.
 * **Imports:** remove the `SlackModels` product and replace `import SlackModels` with `import SlackClient`, or `import SlackKit` in apps. For most bots that call the Web API, read responses through property chains and handle events, this is the only change.
-* **Model types spelled out in your code:** some shared models were renamed, and objects declared inside a response or event are now nested types. See [Migrating to the 2027.1.0 models](Sources/SlackClient/SlackClient.docc/ModelMigrationGuide.md).
+* **Model types spelled out in your code:** some shared models were renamed, and objects declared inside a response or event are now nested types. See [Migrating to 2027.1.0](Sources/SlackKit/SlackKit.docc/MigratingTo2027.md).
 * **Removed APIs:** use `onAction(_:blockId:handler:)` instead of `onBlockAction(_:handler:)`, `payload.blockActions` instead of `payload.actions`, and `ack(responseAction: .clear)` instead of `ack(responseAction: .clear, view:)`.
 * **Exhaustive `switch` statements** over `Block`, `View` or the Block Kit element enums need `.unknown` and the new cases, or `default`.
 
