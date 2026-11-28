@@ -83,6 +83,10 @@ Use two phases. Stop after Phase A unless the release metadata PR has already be
 10. Re-check final state.
    - Confirm `HEAD`, `origin/main`, and `<version>^{}` resolve to the same commit.
    - Confirm the GitHub release URL and whether it is a draft or prerelease.
+11. Point `main`'s README at a published prerelease.
+   - While a prerelease line such as `2027.1.0-beta.N` is released from a release branch, `main`'s README has a callout that recommends the latest prerelease and links its release page, migration guide and `CHANGELOG.md` at that tag.
+   - After publishing a new prerelease, open a PR against `main` that moves every link in the callout to the new tag and updates its requirement notes, such as the minimum Swift or macOS version.
+   - Check that each linked path exists in the new tag with `git cat-file -e <version>:<path>`, because files move between prereleases. From the first prerelease after 2027.1.0-beta.5, the model migration guide is `Sources/SlackClient/SlackClient.docc/ModelMigrationGuide.md`, not `MIGRATING_TO_JAVA_DERIVED_MODELS.md`.
 
 ## Guardrails
 
@@ -126,3 +130,4 @@ Report:
 - Whether verification was run
 - Whether the tag was newly created or moved
 - The GitHub release URL
+- For a prerelease, the PR that updates `main`'s README callout
