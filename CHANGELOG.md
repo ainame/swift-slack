@@ -16,7 +16,7 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 #### Added
 
-* Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It starts with the package and import changes and links one page each for model types, changed model properties, interaction handlers, and Block Kit and event cases. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #295
+* Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It lists what every app must change, then links one page each for model code, interaction handlers, and Block Kit and event code, with reference tables for renamed types and changed properties under model code. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #295
 
 ## [2027.1.0-beta.5] - 2026-11-25
 

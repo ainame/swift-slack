@@ -1,18 +1,10 @@
-# Updating Model Types
+# Renamed and Nested Model Types
 
-Find the 2027.1.0 type for each model type your code spells out.
+Find the 2027.1.0 type for each model type your code names.
 
 ## Overview
 
-swift-slack 2027.1.0 replaces its Web API response and event models. Earlier releases inferred them from recorded JSON samples; from 2027.1.0 they follow the model classes of Slack's official [Java SDK](https://github.com/slackapi/java-slack-sdk), so they describe every field that SDK models rather than only the ones a sample happened to contain.
-
-Code that reads responses and events through property chains and type inference rarely needs these steps. They matter where your own signatures, stored properties or helpers name a model type.
-
-- **Top-level model classes are shared; nested ones are not.** Where the Java SDK uses its shared `Message` or `File` class, Web API responses and events now use the same Swift type. Where it declares a class inside a response or event, that type is specific to it (see <doc:UpdatingModelTypes#Types-owned-by-one-response-or-event>).
-- **Models describe every field the Java SDK knows.** Fields that a single recorded sample happened to lack are now present. Across the 268 Web API responses, 469 top-level properties are new and none are gone.
-- **Every property is optional except `ok` on responses and `_type` on events.** Slack omits fields depending on the method, the object and the workspace.
-
-For properties whose type or name changed, see <doc:ChangedModelProperties>.
+Some model names changed, and objects that the Java SDK declares inside one response or event became nested types of it. Find the type your code names in the tables below. For properties whose type or name changed, see <doc:ChangedModelProperties>.
 
 ## Renamed shared models
 
@@ -82,7 +74,3 @@ let step = workflow.steps?.first                    // AppWorkflow.StepsPayloadP
 | `team.profile.get` | `Components.Schemas.TeamProfileGetResponse.ProfilePayload` |
 
 `User.ProfilePayload` has no `name`, `isRestricted` or `isUltraRestricted`; read `user.name`, `user.isRestricted` and `user.isUltraRestricted` instead.
-
-## Events
-
-Event types are aliases of `Components.Schemas` types declared in `SlackApp`. Handlers registered with `router.onEvent(MessageEvent.self)` and `switch` statements over `Event` are unchanged. Events gained the fields the Java SDK declares and use shared models where it does (`MessageEvent.files` is `[File]?`); see <doc:UpdatingModelTypes#Types-owned-by-one-response-or-event> for the nested ones.
