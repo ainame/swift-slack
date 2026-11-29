@@ -4,7 +4,7 @@ Load your app's tokens and signing secret from the environment or from swift-con
 
 ## Overview
 
-`SlackApp` reads its credentials from `Slack.Configuration`, which `SlackApp.Configuration` aliases:
+`SlackApp` reads its credentials from ``/SlackClient/Slack/Configuration``, which `SlackApp.Configuration` aliases:
 
 | Property | Slack credential | Needed for |
 | --- | --- | --- |
