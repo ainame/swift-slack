@@ -2,20 +2,21 @@
 
 set -euxo pipefail
 
-TMP_DIR=".tmp"
 HOSTING_BASE_PATH="swift-slack"
 OUTPUT_DIR="docs/${HOSTING_BASE_PATH}"
 
-rm -rf "${TMP_DIR}"/*.doccarchive
 rm -rf "$OUTPUT_DIR"
 mkdir -p "${OUTPUT_DIR}"
-mkdir -p "${TMP_DIR}"
 
 # Document trait-gated API such as HummingbirdAdapter, which is off by default.
-swift package --enable-all-traits --allow-writing-to-directory "${TMP_DIR}" \
+# Combined documentation builds each product with its dependencies' documentation
+# available, so articles can link to symbols and articles in the modules they
+# depend on, and merges the products into one archive.
+swift package --enable-all-traits --allow-writing-to-directory "${OUTPUT_DIR}" \
     generate-documentation \
+    --enable-experimental-combined-documentation \
+    --output-path "${OUTPUT_DIR}" \
     --product SlackKit \
-    --output-path "${TMP_DIR}" \
     --product SlackApp \
     --product SlackClient \
     --product SlackBlockKit \
@@ -26,5 +27,3 @@ swift package --enable-all-traits --allow-writing-to-directory "${TMP_DIR}" \
     --source-service-base-url https://github.com/ainame/swift-slack/blob/main \
     --checkout-path "$(pwd)" \
     --hosting-base-path "${HOSTING_BASE_PATH}"
-
-docc merge "${TMP_DIR}"/*.doccarchive --output-path "${OUTPUT_DIR}"
