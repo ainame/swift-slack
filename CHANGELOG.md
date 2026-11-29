@@ -18,6 +18,10 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 * Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It lists what every app must change, then links one page each for model code, interaction handlers, and Block Kit and event code, with reference tables for renamed types and changed properties under model code. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #295
 
+### Maintenance
+
+* `make doc` builds the documentation with swift-docc-plugin's experimental combined documentation instead of merging separately built archives, so articles can link to the documentation of the modules they depend on with absolute paths such as `<doc:/SlackClient/Traits>` - #296
+
 ## [2027.1.0-beta.5] - 2026-11-25
 
 This beta lowers the Swift minimum back to 6.2 and raises the macOS minimum to 15. It adds `slack run` support with configuration read from the environment or swift-configuration, `Router.onUnmatched(_:)`, and Slackbot skills and plan blocks from the upstream schema updates. APIs may still change before the January 2027 release.
