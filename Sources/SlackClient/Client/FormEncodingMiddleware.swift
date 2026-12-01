@@ -16,6 +16,8 @@ struct FormEncodingMiddleware: ClientMiddleware {
         "adminSlackbotSkillsSetAutoEnabled": ["usergroup_ids"],
         "adminSlackbotSkillsUnpublish": ["skill_ids"],
         "assistantSearchContext": ["channel_types", "content_types"],
+        "slackbotSkillSetsItemsAdd": ["skill_ids"],
+        "slackbotSkillSetsItemsRemove": ["skill_ids"],
     ]
 
     func intercept(

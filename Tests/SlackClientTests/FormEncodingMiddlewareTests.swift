@@ -115,6 +115,26 @@ struct FormEncodingMiddlewareTests {
         #expect(fields == ["skill_ids": "SK1,SK2"])
     }
 
+    @Test(arguments: [Operations.SlackbotSkillSetsItemsAdd.id, Operations.SlackbotSkillSetsItemsRemove.id])
+    func `skill set item IDs use comma separated form values`(operationID: String) async throws {
+        let payload = Operations.SlackbotSkillSetsItemsAdd.Input.Body.JsonPayload(
+            skillSetId: "SS1",
+            skillIds: ["SK1", "SK2"],
+        )
+        var request = HTTPRequest(method: .post, scheme: "https", authority: "slack.com", path: "/api")
+        request.headerFields[.contentType] = "application/json"
+        let (_, body) = try await FormEncodingMiddleware().intercept(
+            request,
+            body: HTTPBody(JSONEncoder().encode(payload)),
+            baseURL: #require(URL(string: "https://slack.com/api")),
+            operationID: operationID,
+            next: { _, body, _ in (HTTPResponse(status: .ok), body) },
+        )
+        let data = try await Data(collecting: #require(body), upTo: .max)
+        let fields = try #require(parseFormBody(String(decoding: data, as: UTF8.self)))
+        #expect(fields == ["skill_set_id": "SS1", "skill_ids": "SK1,SK2"])
+    }
+
     @Test func `assistant search filter lists use comma separated values`() async throws {
         var request = HTTPRequest(method: .post, scheme: "https", authority: "slack.com", path: "/api/assistant.search.context")
         request.headerFields[.contentType] = "application/json"
