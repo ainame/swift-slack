@@ -18,6 +18,15 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 * Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It lists what every app must change, then links one page each for model code, interaction handlers, and Block Kit and event code, with reference tables for renamed types and changed properties under model code. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #295
 
+### Slack API updates
+
+Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #297 (2026-12-01).
+
+#### Added
+
+* Added nine `slackbot.skillSets.*` Web API operations and the `SkillSet` model for managing collections of Slackbot skills. Added `apps.user.connection.bulkUpdate` and `apps.user.connection.requestAuth` for updating connection status in bulk and showing Slack's authentication modal - #297
+* **BREAKING**: Added `.htmlFile`, `.keyedDiff`, `.list` and `.pullRequest` to `CodeChannel.View`. Update exhaustive switches to handle the new cases. The generated `agents.conversations.setView` request also exposes `fileId`, `listId` and `prUrl` - #297
+
 ### Maintenance
 
 * `make doc` builds the documentation with swift-docc-plugin's experimental combined documentation instead of merging separately built archives, so articles can link to the documentation of the modules they depend on with absolute paths such as `<doc:/SlackClient/Traits>` - #296
