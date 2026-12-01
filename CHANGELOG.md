@@ -25,7 +25,7 @@ Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, syn
 #### Added
 
 * Added nine `slackbot.skillSets.*` Web API operations and the `SkillSet` model for managing collections of Slackbot skills. Added `apps.user.connection.bulkUpdate` and `apps.user.connection.requestAuth` for updating connection status in bulk and showing Slack's authentication modal - #297
-* **BREAKING**: Added `.htmlFile`, `.keyedDiff`, `.list` and `.pullRequest` to `CodeChannel.View`. Update exhaustive switches to handle the new cases. The generated `agents.conversations.setView` request also exposes `fileId`, `listId` and `prUrl` - #297
+* Added file-backed HTML, keyed diff, Slack List and pull request views to `CodeChannel.View`. The generated `agents.conversations.setView` request also exposes `fileId`, `listId` and `prUrl`. **Swift migration** — Handle the new cases in exhaustive switches over `CodeChannel.View` - #297
 
 ### Maintenance
 
