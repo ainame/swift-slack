@@ -13,6 +13,143 @@ import SlackBlockKit
 
 #if WebAPI_Apps
 extension Components.Schemas {
+    /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse`.
+    public struct AppsUserConnectionBulkUpdateResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ResponseMetadata?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/changed_user_ids`.
+        public var changedUserIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/FailuresPayload`.
+        public struct FailuresPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/FailuresPayload/user_id`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/FailuresPayload/error`.
+            public var error: Swift.String?
+            /// Creates a new `FailuresPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - userId:
+            ///   - error:
+            public init(
+                userId: Swift.String? = nil,
+                error: Swift.String? = nil,
+            ) {
+                self.userId = userId
+                self.error = error
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case userId = "user_id"
+                case error
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/failures`.
+        public typealias FailuresPayload = [Components.Schemas.AppsUserConnectionBulkUpdateResponse.FailuresPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionBulkUpdateResponse/failures`.
+        public var failures: Components.Schemas.AppsUserConnectionBulkUpdateResponse.FailuresPayload?
+        /// Creates a new `AppsUserConnectionBulkUpdateResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        ///   - changedUserIds:
+        ///   - failures:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ResponseMetadata? = nil,
+            changedUserIds: [Swift.String]? = nil,
+            failures: Components.Schemas.AppsUserConnectionBulkUpdateResponse.FailuresPayload? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+            self.changedUserIds = changedUserIds
+            self.failures = failures
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+            case changedUserIds = "changed_user_ids"
+            case failures
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AppsUserConnectionRequestAuthResponse`.
+    public struct AppsUserConnectionRequestAuthResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionRequestAuthResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionRequestAuthResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionRequestAuthResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionRequestAuthResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionRequestAuthResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsUserConnectionRequestAuthResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ResponseMetadata?
+        /// Creates a new `AppsUserConnectionRequestAuthResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/AppsUserConnectionUpdateResponse`.
     public struct AppsUserConnectionUpdateResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/AppsUserConnectionUpdateResponse/ok`.

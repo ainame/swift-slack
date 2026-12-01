@@ -681,6 +681,16 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /apps.uninstall`.
     /// - Remark: Generated from `#/paths//apps.uninstall/post(appsUninstall)`.
     func appsUninstall(_ input: Operations.AppsUninstall.Input) async throws -> Operations.AppsUninstall.Output
+    /// Updates the connection status between an app and many users in one call, for backfilling an existing user base.
+    ///
+    /// - Remark: HTTP `POST /apps.user.connection.bulkUpdate`.
+    /// - Remark: Generated from `#/paths//apps.user.connection.bulkUpdate/post(appsUserConnectionBulkUpdate)`.
+    func appsUserConnectionBulkUpdate(_ input: Operations.AppsUserConnectionBulkUpdate.Input) async throws -> Operations.AppsUserConnectionBulkUpdate.Output
+    /// Opens or updates a standardized authentication modal for the calling app. Pass trigger_id to open a modal, or user_id to update the one already open for that user.
+    ///
+    /// - Remark: HTTP `POST /apps.user.connection.requestAuth`.
+    /// - Remark: Generated from `#/paths//apps.user.connection.requestAuth/post(appsUserConnectionRequestAuth)`.
+    func appsUserConnectionRequestAuth(_ input: Operations.AppsUserConnectionRequestAuth.Input) async throws -> Operations.AppsUserConnectionRequestAuth.Output
     /// Updates the connection status between a user and an app.
     ///
     /// - Remark: HTTP `POST /apps.user.connection.update`.
@@ -1327,6 +1337,51 @@ public protocol APIProtocol: Sendable {
     func searchMessages(_ input: Operations.SearchMessages.Input) async throws -> Operations.SearchMessages.Output
     #endif
     #if WebAPI_Slackbot
+    /// Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.create`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.create/post(slackbotSkillSetsCreate)`.
+    func slackbotSkillSetsCreate(_ input: Operations.SlackbotSkillSetsCreate.Input) async throws -> Operations.SlackbotSkillSetsCreate.Output
+    /// Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.delete`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.delete/post(slackbotSkillSetsDelete)`.
+    func slackbotSkillSetsDelete(_ input: Operations.SlackbotSkillSetsDelete.Input) async throws -> Operations.SlackbotSkillSetsDelete.Output
+    /// Returns one Slackbot skill set and the skills in it, in display order.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.info`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.info/post(slackbotSkillSetsInfo)`.
+    func slackbotSkillSetsInfo(_ input: Operations.SlackbotSkillSetsInfo.Input) async throws -> Operations.SlackbotSkillSetsInfo.Output
+    /// Adds skills to a Slackbot skill set.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.items.add`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.items.add/post(slackbotSkillSetsItemsAdd)`.
+    func slackbotSkillSetsItemsAdd(_ input: Operations.SlackbotSkillSetsItemsAdd.Input) async throws -> Operations.SlackbotSkillSetsItemsAdd.Output
+    /// Removes skills from a Slackbot skill set.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.items.remove`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.items.remove/post(slackbotSkillSetsItemsRemove)`.
+    func slackbotSkillSetsItemsRemove(_ input: Operations.SlackbotSkillSetsItemsRemove.Input) async throws -> Operations.SlackbotSkillSetsItemsRemove.Output
+    /// Adds a Slackbot skill set to the caller's library.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.library.add`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.library.add/post(slackbotSkillSetsLibraryAdd)`.
+    func slackbotSkillSetsLibraryAdd(_ input: Operations.SlackbotSkillSetsLibraryAdd.Input) async throws -> Operations.SlackbotSkillSetsLibraryAdd.Output
+    /// Removes a Slackbot skill set from the caller's library.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.library.remove`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.library.remove/post(slackbotSkillSetsLibraryRemove)`.
+    func slackbotSkillSetsLibraryRemove(_ input: Operations.SlackbotSkillSetsLibraryRemove.Input) async throws -> Operations.SlackbotSkillSetsLibraryRemove.Output
+    /// Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.list`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.list/post(slackbotSkillSetsList)`.
+    func slackbotSkillSetsList(_ input: Operations.SlackbotSkillSetsList.Input) async throws -> Operations.SlackbotSkillSetsList.Output
+    /// Changes a Slackbot skill set's display name or description.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.update`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.update/post(slackbotSkillSetsUpdate)`.
+    func slackbotSkillSetsUpdate(_ input: Operations.SlackbotSkillSetsUpdate.Input) async throws -> Operations.SlackbotSkillSetsUpdate.Output
     /// Creates a skill from markdown instructions, or turns an existing canvas the caller owns into a skill.
     ///
     /// - Remark: HTTP `POST /slackbot.skills.create`.
@@ -3287,6 +3342,32 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Updates the connection status between an app and many users in one call, for backfilling an existing user base.
+    ///
+    /// - Remark: HTTP `POST /apps.user.connection.bulkUpdate`.
+    /// - Remark: Generated from `#/paths//apps.user.connection.bulkUpdate/post(appsUserConnectionBulkUpdate)`.
+    public func appsUserConnectionBulkUpdate(
+        headers: Operations.AppsUserConnectionBulkUpdate.Input.Headers = .init(),
+        body: Operations.AppsUserConnectionBulkUpdate.Input.Body
+    ) async throws -> Operations.AppsUserConnectionBulkUpdate.Output {
+        try await appsUserConnectionBulkUpdate(Operations.AppsUserConnectionBulkUpdate.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Opens or updates a standardized authentication modal for the calling app. Pass trigger_id to open a modal, or user_id to update the one already open for that user.
+    ///
+    /// - Remark: HTTP `POST /apps.user.connection.requestAuth`.
+    /// - Remark: Generated from `#/paths//apps.user.connection.requestAuth/post(appsUserConnectionRequestAuth)`.
+    public func appsUserConnectionRequestAuth(
+        headers: Operations.AppsUserConnectionRequestAuth.Input.Headers = .init(),
+        body: Operations.AppsUserConnectionRequestAuth.Input.Body
+    ) async throws -> Operations.AppsUserConnectionRequestAuth.Output {
+        try await appsUserConnectionRequestAuth(Operations.AppsUserConnectionRequestAuth.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Updates the connection status between a user and an app.
     ///
     /// - Remark: HTTP `POST /apps.user.connection.update`.
@@ -4893,6 +4974,123 @@ extension APIProtocol {
     }
     #endif
     #if WebAPI_Slackbot
+    /// Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.create`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.create/post(slackbotSkillSetsCreate)`.
+    public func slackbotSkillSetsCreate(
+        headers: Operations.SlackbotSkillSetsCreate.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsCreate.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsCreate.Output {
+        try await slackbotSkillSetsCreate(Operations.SlackbotSkillSetsCreate.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Deletes a Slackbot skill set. The skills in it, and their library entries, are kept.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.delete`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.delete/post(slackbotSkillSetsDelete)`.
+    public func slackbotSkillSetsDelete(
+        headers: Operations.SlackbotSkillSetsDelete.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsDelete.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsDelete.Output {
+        try await slackbotSkillSetsDelete(Operations.SlackbotSkillSetsDelete.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Returns one Slackbot skill set and the skills in it, in display order.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.info`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.info/post(slackbotSkillSetsInfo)`.
+    public func slackbotSkillSetsInfo(
+        headers: Operations.SlackbotSkillSetsInfo.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsInfo.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsInfo.Output {
+        try await slackbotSkillSetsInfo(Operations.SlackbotSkillSetsInfo.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Adds skills to a Slackbot skill set.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.items.add`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.items.add/post(slackbotSkillSetsItemsAdd)`.
+    public func slackbotSkillSetsItemsAdd(
+        headers: Operations.SlackbotSkillSetsItemsAdd.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsItemsAdd.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsItemsAdd.Output {
+        try await slackbotSkillSetsItemsAdd(Operations.SlackbotSkillSetsItemsAdd.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Removes skills from a Slackbot skill set.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.items.remove`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.items.remove/post(slackbotSkillSetsItemsRemove)`.
+    public func slackbotSkillSetsItemsRemove(
+        headers: Operations.SlackbotSkillSetsItemsRemove.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsItemsRemove.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsItemsRemove.Output {
+        try await slackbotSkillSetsItemsRemove(Operations.SlackbotSkillSetsItemsRemove.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Adds a Slackbot skill set to the caller's library.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.library.add`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.library.add/post(slackbotSkillSetsLibraryAdd)`.
+    public func slackbotSkillSetsLibraryAdd(
+        headers: Operations.SlackbotSkillSetsLibraryAdd.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsLibraryAdd.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsLibraryAdd.Output {
+        try await slackbotSkillSetsLibraryAdd(Operations.SlackbotSkillSetsLibraryAdd.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Removes a Slackbot skill set from the caller's library.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.library.remove`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.library.remove/post(slackbotSkillSetsLibraryRemove)`.
+    public func slackbotSkillSetsLibraryRemove(
+        headers: Operations.SlackbotSkillSetsLibraryRemove.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsLibraryRemove.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsLibraryRemove.Output {
+        try await slackbotSkillSetsLibraryRemove(Operations.SlackbotSkillSetsLibraryRemove.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Lists Slackbot skill sets from the caller's point of view. The skills in each set are not included.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.list`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.list/post(slackbotSkillSetsList)`.
+    public func slackbotSkillSetsList(
+        headers: Operations.SlackbotSkillSetsList.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsList.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsList.Output {
+        try await slackbotSkillSetsList(Operations.SlackbotSkillSetsList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Changes a Slackbot skill set's display name or description.
+    ///
+    /// - Remark: HTTP `POST /slackbot.skillSets.update`.
+    /// - Remark: Generated from `#/paths//slackbot.skillSets.update/post(slackbotSkillSetsUpdate)`.
+    public func slackbotSkillSetsUpdate(
+        headers: Operations.SlackbotSkillSetsUpdate.Input.Headers = .init(),
+        body: Operations.SlackbotSkillSetsUpdate.Input.Body
+    ) async throws -> Operations.SlackbotSkillSetsUpdate.Output {
+        try await slackbotSkillSetsUpdate(Operations.SlackbotSkillSetsUpdate.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Creates a skill from markdown instructions, or turns an existing canvas the caller owns into a skill.
     ///
     /// - Remark: HTTP `POST /slackbot.skills.create`.

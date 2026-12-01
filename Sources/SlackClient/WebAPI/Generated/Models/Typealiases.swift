@@ -80,6 +80,7 @@ public typealias RoleAssignment = Components.Schemas.RoleAssignment
 public typealias Room = Components.Schemas.Room
 public typealias SearchResult = Components.Schemas.SearchResult
 public typealias Skill = Components.Schemas.Skill
+public typealias SkillSet = Components.Schemas.SkillSet
 public typealias Team = Components.Schemas.Team
 public typealias TeamIcon = Components.Schemas.TeamIcon
 public typealias Topic = Components.Schemas.Topic

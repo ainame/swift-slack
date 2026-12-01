@@ -247,9 +247,9 @@ def normalize_type(name, attributes)
 end
 
 # The compact slack-api-ref method index drops array item shapes. Use the detailed
-# request definitions for the new Slackbot skill and MCP administration families.
+# request definitions where the compact index omits known item shapes.
 def detailed_array_items(path, method_name)
-  return {} unless method_name.match?(/\A(?:slackbot\.skills|admin\.slackbot\.skills|admin\.apps\.mcp\.servers)\./)
+  return {} unless method_name.match?(/\A(?:slackbot\.(?:skillSets|skills)|admin\.slackbot\.skills|admin\.apps\.mcp\.servers|apps\.user\.connection)\./)
 
   detailed_path = File.expand_path("../../docs.slack.dev/methods/#{method_name}.json", File.dirname(path))
   arguments = JSON.parse(File.read(detailed_path)).dig('args', 'properties')

@@ -730,11 +730,13 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.removeView/POST/requestBody/json/channel_id`.
                     public var channelId: Swift.String
-                    /// Agent-assigned key of the view to remove. Provide exactly one of view_key or view_id.
+                    /// Agent-assigned key of the view to remove. For a canvas or list view, pass the canvas or list ID. The Code tab diff has no view_key, so this never removes it. Provide exactly
+                    /// one of view_key or view_id.
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.removeView/POST/requestBody/json/view_key`.
                     public var viewKey: Swift.String?
-                    /// Encoded channel tab ID of the view to remove. Provide exactly one of view_key or view_id.
+                    /// Encoded channel tab ID of the view to remove, as returned by agents.conversations.setView or agents.conversations.listViews. The Code tab diff's ID is always code; a keyed
+                    /// diff's ID is its tab's ID. Provide exactly one of view_key or view_id.
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.removeView/POST/requestBody/json/view_id`.
                     public var viewId: Swift.String?
@@ -742,8 +744,10 @@ extension Operations {
                     ///
                     /// - Parameters:
                     ///   - channelId: ID of the code channel to remove the view from.
-                    ///   - viewKey: Agent-assigned key of the view to remove. Provide exactly one of view_key or view_id.
-                    ///   - viewId: Encoded channel tab ID of the view to remove. Provide exactly one of view_key or view_id.
+                    ///   - viewKey: Agent-assigned key of the view to remove. For a canvas or list view, pass the canvas or list ID. The Code tab diff has no view_key, so this never removes it.
+                    /// Provide exactly one of view_key or view_id.
+                    ///   - viewId: Encoded channel tab ID of the view to remove, as returned by agents.conversations.setView or agents.conversations.listViews. The Code tab diff's ID is always code;
+                    /// a keyed diff's ID is its tab's ID. Provide exactly one of view_key or view_id.
                     public init(
                         channelId: Swift.String,
                         viewKey: Swift.String? = nil,
@@ -1412,22 +1416,29 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/channel_id`.
                     public var channelId: Swift.String
-                    /// The kind of view to create or update. Defaults to html. Determines which other arguments are required: html and diff require content, block_kit requires blocks, and canvas
-                    /// requires canvas_id.
+                    /// The kind of view to create or update: html, diff, block_kit, canvas, list, or pull_request. Defaults to html. Determines which other arguments are required: html requires
+                    /// exactly one of content or file_id, diff requires content, block_kit requires blocks, canvas requires canvas_id, list requires list_id, and pull_request requires pr_url and
+                    /// view_key.
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/type`.
                     public var _type: Swift.String?
-                    /// Agent-assigned stable identity for the view (e.g. the source file path on the agent's machine). Used as the upsert key: calls with the same view_key update the same view.
-                    /// Required for html, block_kit, and canvas views; ignored for diff (a diff view is a per-channel singleton).
+                    /// Agent-assigned stable identity for the view (for example, the source file path on the agent's machine, or owner/repo#number for a pull request). Used as the upsert key: calls
+                    /// with the same view_key and type update the same view. Required for html, block_kit, and pull_request views. Optional for diff: omit it to write the channel's Code tab diff, or
+                    /// pass one to create or update a keyed diff with its own tab. Ignored for canvas and list (the canvas or list identifies the view).
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/view_key`.
                     public var viewKey: Swift.String?
                     /// View content. For html, a full self-contained HTML document; for diff, raw unified diff text. Capped at 1,000,000 bytes; larger content returns content_too_large. The cap is
-                    /// enforced by the handler (not schema maxLength) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when type is html or
-                    /// diff.
+                    /// enforced by the handler (not schema maxLength) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when type is diff. For
+                    /// html, pass exactly one of content or file_id.
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/content`.
                     public var content: Swift.String?
+                    /// For html views: ID of an HTML file your bot uploaded, attached as the view instead of content. Subject to the same 1,000,000 byte cap as content, and can't be combined with
+                    /// csp. Your app owns the file: to change the view, upload a new file and call again with the same view_key. Ignored for other view types.
+                    ///
+                    /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/file_id`.
+                    public var fileId: Swift.String?
                     /// Block Kit blocks to render in the view tab. Required when type is block_kit; ignored otherwise.
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/blocks`.
@@ -1436,6 +1447,16 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/canvas_id`.
                     public var canvasId: Swift.String?
+                    /// Encoded ID of the Slack List to attach as the view. Required when type is list; ignored otherwise. The list must be one the calling agent created or one already shared in the
+                    /// channel. If the list already has a tab in the channel, that tab is reused and keeps its access level.
+                    ///
+                    /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/list_id`.
+                    public var listId: Swift.String?
+                    /// For pull_request views: URL of the pull request to show, such as https://github.com/borant/billing/pull/42. Must be a pull request on github.com. Slack stores it in canonical
+                    /// form. Required when type is pull_request; ignored otherwise.
+                    ///
+                    /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/pr_url`.
+                    public var prUrl: Swift.String?
                     /// For canvas views: access level granted to the channel for the canvas tab. Defaults to write. Use comment to grant channel members comment access (read and comment, no editing)
                     /// so the agent remains the sole author of the canvas text.
                     ///
@@ -1445,20 +1466,24 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/agent_content_hash`.
                     public var agentContentHash: Swift.String?
-                    /// For diff views: base branch name for display purposes.
+                    /// For diff views: base branch name for display purposes. With no view_key, it is the channel's base branch; with a view_key, it is stored on that diff only. If omitted, a keyed
+                    /// diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/base_branch`.
                     public var baseBranch: Swift.String?
-                    /// For diff views: head branch name for display purposes.
+                    /// For diff views: head branch name for display purposes. With no view_key, it is the channel's head branch; with a view_key, it is stored on that diff only. If omitted, a keyed
+                    /// diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/head_branch`.
                     public var headBranch: Swift.String?
-                    /// Display label for the view tab. Preferred over the legacy label argument (name wins if both are supplied). Defaults to the last path segment of view_key, stripped of any .html
-                    /// or .htm extension.
+                    /// Display label for the view tab. Preferred over the legacy label argument (name wins if both are supplied). For html, block_kit, and pull_request views, defaults to the last
+                    /// path segment of view_key, stripped of any .html or .htm extension; a keyed diff defaults to Diff. For canvas and list views there is no default: without a name, the tab shows
+                    /// the canvas or list's own title. Ignored for the Code tab diff (a diff with no view_key).
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/name`.
                     public var name: Swift.String?
-                    /// Deprecated alias for name. Display label for the view tab. Defaults to the last path segment of view_key, stripped of any .html or .htm extension.
+                    /// Deprecated alias for name. Display label for the view tab. Defaults to the last path segment of view_key, stripped of any .html or .htm extension; a keyed diff defaults to
+                    /// Diff.
                     ///
                     /// - Remark: Generated from `#/paths/agents.conversations.setView/POST/requestBody/json/label`.
                     public var label: Swift.String?
@@ -1470,32 +1495,47 @@ extension Operations {
                     ///
                     /// - Parameters:
                     ///   - channelId: ID of the code channel to render the view in.
-                    ///   - _type: The kind of view to create or update. Defaults to html. Determines which other arguments are required: html and diff require content, block_kit requires blocks, and
-                    /// canvas requires canvas_id.
-                    ///   - viewKey: Agent-assigned stable identity for the view (e.g. the source file path on the agent's machine). Used as the upsert key: calls with the same view_key update the
-                    /// same view. Required for html, block_kit, and canvas views; ignored for diff (a diff view is a per-channel singleton).
+                    ///   - _type: The kind of view to create or update: html, diff, block_kit, canvas, list, or pull_request. Defaults to html. Determines which other arguments are required: html
+                    /// requires exactly one of content or file_id, diff requires content, block_kit requires blocks, canvas requires canvas_id, list requires list_id, and pull_request requires pr_url
+                    /// and view_key.
+                    ///   - viewKey: Agent-assigned stable identity for the view (for example, the source file path on the agent's machine, or owner/repo#number for a pull request). Used as the upsert
+                    /// key: calls with the same view_key and type update the same view. Required for html, block_kit, and pull_request views. Optional for diff: omit it to write the channel's Code
+                    /// tab diff, or pass one to create or update a keyed diff with its own tab. Ignored for canvas and list (the canvas or list identifies the view).
                     ///   - content: View content. For html, a full self-contained HTML document; for diff, raw unified diff text. Capped at 1,000,000 bytes; larger content returns content_too_large.
                     /// The cap is enforced by the handler (not schema maxLength) so the documented error code actually surfaces instead of a generic argument-validation failure. Required when type is
-                    /// html or diff.
+                    /// diff. For html, pass exactly one of content or file_id.
+                    ///   - fileId: For html views: ID of an HTML file your bot uploaded, attached as the view instead of content. Subject to the same 1,000,000 byte cap as content, and can't be
+                    /// combined with csp. Your app owns the file: to change the view, upload a new file and call again with the same view_key. Ignored for other view types.
                     ///   - blocks: Block Kit blocks to render in the view tab. Required when type is block_kit; ignored otherwise.
                     ///   - canvasId: Encoded ID of the canvas to attach as the view. Required when type is canvas; ignored otherwise.
+                    ///   - listId: Encoded ID of the Slack List to attach as the view. Required when type is list; ignored otherwise. The list must be one the calling agent created or one already
+                    /// shared in the channel. If the list already has a tab in the channel, that tab is reused and keeps its access level.
+                    ///   - prUrl: For pull_request views: URL of the pull request to show, such as https://github.com/borant/billing/pull/42. Must be a pull request on github.com. Slack stores it in
+                    /// canonical form. Required when type is pull_request; ignored otherwise.
                     ///   - accessLevel: For canvas views: access level granted to the channel for the canvas tab. Defaults to write. Use comment to grant channel members comment access (read and
                     /// comment, no editing) so the agent remains the sole author of the canvas text.
                     ///   - agentContentHash: For canvas views: hash of the canvas-derived markdown the agent last wrote, recorded so the agent can later detect human edits to the canvas. Opaque to
                     /// the server.
-                    ///   - baseBranch: For diff views: base branch name for display purposes.
-                    ///   - headBranch: For diff views: head branch name for display purposes.
-                    ///   - name: Display label for the view tab. Preferred over the legacy label argument (name wins if both are supplied). Defaults to the last path segment of view_key, stripped of
-                    /// any .html or .htm extension.
-                    ///   - label: Deprecated alias for name. Display label for the view tab. Defaults to the last path segment of view_key, stripped of any .html or .htm extension.
+                    ///   - baseBranch: For diff views: base branch name for display purposes. With no view_key, it is the channel's base branch; with a view_key, it is stored on that diff only. If
+                    /// omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.
+                    ///   - headBranch: For diff views: head branch name for display purposes. With no view_key, it is the channel's head branch; with a view_key, it is stored on that diff only. If
+                    /// omitted, a keyed diff keeps its stored branch, or shows the channel's. An empty string clears a keyed diff's stored branch, so it shows the channel's.
+                    ///   - name: Display label for the view tab. Preferred over the legacy label argument (name wins if both are supplied). For html, block_kit, and pull_request views, defaults to
+                    /// the last path segment of view_key, stripped of any .html or .htm extension; a keyed diff defaults to Diff. For canvas and list views there is no default: without a name, the
+                    /// tab shows the canvas or list's own title. Ignored for the Code tab diff (a diff with no view_key).
+                    ///   - label: Deprecated alias for name. Display label for the view tab. Defaults to the last path segment of view_key, stripped of any .html or .htm extension; a keyed diff
+                    /// defaults to Diff.
                     ///   - csp: Content-Security-Policy domain declarations for the view. Domains are validated server-side (https:// only, no private or internal hosts) and persisted.
                     public init(
                         channelId: Swift.String,
                         _type: Swift.String? = nil,
                         viewKey: Swift.String? = nil,
                         content: Swift.String? = nil,
+                        fileId: Swift.String? = nil,
                         blocks: [Components.Schemas.Block]? = nil,
                         canvasId: Swift.String? = nil,
+                        listId: Swift.String? = nil,
+                        prUrl: Swift.String? = nil,
                         accessLevel: Swift.String? = nil,
                         agentContentHash: Swift.String? = nil,
                         baseBranch: Swift.String? = nil,
@@ -1508,8 +1548,11 @@ extension Operations {
                         self._type = _type
                         self.viewKey = viewKey
                         self.content = content
+                        self.fileId = fileId
                         self.blocks = blocks
                         self.canvasId = canvasId
+                        self.listId = listId
+                        self.prUrl = prUrl
                         self.accessLevel = accessLevel
                         self.agentContentHash = agentContentHash
                         self.baseBranch = baseBranch
@@ -1524,8 +1567,11 @@ extension Operations {
                         case _type = "type"
                         case viewKey = "view_key"
                         case content
+                        case fileId = "file_id"
                         case blocks
                         case canvasId = "canvas_id"
+                        case listId = "list_id"
+                        case prUrl = "pr_url"
                         case accessLevel = "access_level"
                         case agentContentHash = "agent_content_hash"
                         case baseBranch = "base_branch"

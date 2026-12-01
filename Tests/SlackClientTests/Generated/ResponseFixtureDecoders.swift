@@ -136,6 +136,8 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["apps.manifest.update"] = { try JSONDecoder().decode(Components.Schemas.AppsManifestUpdateResponse.self, from: $0) }
     decoders["apps.manifest.validate"] = { try JSONDecoder().decode(Components.Schemas.AppsManifestValidateResponse.self, from: $0) }
     decoders["apps.uninstall"] = { try JSONDecoder().decode(Components.Schemas.AppsUninstallResponse.self, from: $0) }
+    decoders["apps.user.connection.bulkUpdate"] = { try JSONDecoder().decode(Components.Schemas.AppsUserConnectionBulkUpdateResponse.self, from: $0) }
+    decoders["apps.user.connection.requestAuth"] = { try JSONDecoder().decode(Components.Schemas.AppsUserConnectionRequestAuthResponse.self, from: $0) }
     decoders["apps.user.connection.update"] = { try JSONDecoder().decode(Components.Schemas.AppsUserConnectionUpdateResponse.self, from: $0) }
     #endif
     #if WebAPI_Assistant
@@ -306,6 +308,15 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["slackLists.update"] = { try JSONDecoder().decode(Components.Schemas.SlackListsUpdateResponse.self, from: $0) }
     #endif
     #if WebAPI_Slackbot
+    decoders["slackbot.skillSets.create"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsCreateResponse.self, from: $0) }
+    decoders["slackbot.skillSets.delete"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsDeleteResponse.self, from: $0) }
+    decoders["slackbot.skillSets.info"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsInfoResponse.self, from: $0) }
+    decoders["slackbot.skillSets.items.add"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsItemsAddResponse.self, from: $0) }
+    decoders["slackbot.skillSets.items.remove"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsItemsRemoveResponse.self, from: $0) }
+    decoders["slackbot.skillSets.library.add"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsLibraryAddResponse.self, from: $0) }
+    decoders["slackbot.skillSets.library.remove"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsLibraryRemoveResponse.self, from: $0) }
+    decoders["slackbot.skillSets.list"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsListResponse.self, from: $0) }
+    decoders["slackbot.skillSets.update"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsUpdateResponse.self, from: $0) }
     decoders["slackbot.skills.create"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillsCreateResponse.self, from: $0) }
     decoders["slackbot.skills.delete"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillsDeleteResponse.self, from: $0) }
     decoders["slackbot.skills.info"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillsInfoResponse.self, from: $0) }

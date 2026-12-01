@@ -13,6 +13,334 @@ import SlackBlockKit
 
 #if WebAPI_Apps
 extension Operations {
+    /// Updates the connection status between an app and many users in one call, for backfilling an existing user base.
+    ///
+    /// - Remark: HTTP `POST /apps.user.connection.bulkUpdate`.
+    /// - Remark: Generated from `#/paths//apps.user.connection.bulkUpdate/post(appsUserConnectionBulkUpdate)`.
+    public enum AppsUserConnectionBulkUpdate {
+        public static let id: Swift.String = "appsUserConnectionBulkUpdate"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/apps.user.connection.bulkUpdate/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsUserConnectionBulkUpdate.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsUserConnectionBulkUpdate.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AppsUserConnectionBulkUpdate.Input.Headers
+            /// - Remark: Generated from `#/paths/apps.user.connection.bulkUpdate/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.user.connection.bulkUpdate/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// IDs of users connected to the app. One of connected_user_ids or disconnected_user_ids is required; combined they may not exceed 1000.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.user.connection.bulkUpdate/POST/requestBody/json/connected_user_ids`.
+                    public var connectedUserIds: [Swift.String]?
+                    /// IDs of users not connected to the app. One of connected_user_ids or disconnected_user_ids is required; combined they may not exceed 1000.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.user.connection.bulkUpdate/POST/requestBody/json/disconnected_user_ids`.
+                    public var disconnectedUserIds: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - connectedUserIds: IDs of users connected to the app. One of connected_user_ids or disconnected_user_ids is required; combined they may not exceed 1000.
+                    ///   - disconnectedUserIds: IDs of users not connected to the app. One of connected_user_ids or disconnected_user_ids is required; combined they may not exceed 1000.
+                    public init(
+                        connectedUserIds: [Swift.String]? = nil,
+                        disconnectedUserIds: [Swift.String]? = nil,
+                    ) {
+                        self.connectedUserIds = connectedUserIds
+                        self.disconnectedUserIds = disconnectedUserIds
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case connectedUserIds = "connected_user_ids"
+                        case disconnectedUserIds = "disconnected_user_ids"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/apps.user.connection.bulkUpdate/POST/requestBody/content/application\/json`.
+                case json(Operations.AppsUserConnectionBulkUpdate.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AppsUserConnectionBulkUpdate.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AppsUserConnectionBulkUpdate.Input.Headers = .init(),
+                body: Operations.AppsUserConnectionBulkUpdate.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.user.connection.bulkUpdate/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/apps.user.connection.bulkUpdate/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AppsUserConnectionBulkUpdateResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AppsUserConnectionBulkUpdateResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AppsUserConnectionBulkUpdate.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AppsUserConnectionBulkUpdate.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//apps.user.connection.bulkUpdate/post(appsUserConnectionBulkUpdate)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AppsUserConnectionBulkUpdate.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AppsUserConnectionBulkUpdate.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Opens or updates a standardized authentication modal for the calling app. Pass trigger_id to open a modal, or user_id to update the one already open for that user.
+    ///
+    /// - Remark: HTTP `POST /apps.user.connection.requestAuth`.
+    /// - Remark: Generated from `#/paths//apps.user.connection.requestAuth/post(appsUserConnectionRequestAuth)`.
+    public enum AppsUserConnectionRequestAuth {
+        public static let id: Swift.String = "appsUserConnectionRequestAuth"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsUserConnectionRequestAuth.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsUserConnectionRequestAuth.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AppsUserConnectionRequestAuth.Input.Headers
+            /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// The trigger_id from the user_connection event. Opens a new modal. When primary_provider has an auth_url, Slack may open it for the user immediately instead.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/requestBody/json/trigger_id`.
+                    public var triggerId: Swift.String?
+                    /// The user whose auth modal to update. Required when trigger_id is omitted, and ignored when it is present.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/requestBody/json/user_id`.
+                    public var userId: Swift.String?
+                    /// The connection to render. Its icon_url defaults to the app's own avatar when omitted.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/requestBody/json/primary_provider`.
+                    public var primaryProvider: OpenAPIRuntime.OpenAPIObjectContainer
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - triggerId: The trigger_id from the user_connection event. Opens a new modal. When primary_provider has an auth_url, Slack may open it for the user immediately instead.
+                    ///   - userId: The user whose auth modal to update. Required when trigger_id is omitted, and ignored when it is present.
+                    ///   - primaryProvider: The connection to render. Its icon_url defaults to the app's own avatar when omitted.
+                    public init(
+                        triggerId: Swift.String? = nil,
+                        userId: Swift.String? = nil,
+                        primaryProvider: OpenAPIRuntime.OpenAPIObjectContainer,
+                    ) {
+                        self.triggerId = triggerId
+                        self.userId = userId
+                        self.primaryProvider = primaryProvider
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case triggerId = "trigger_id"
+                        case userId = "user_id"
+                        case primaryProvider = "primary_provider"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/requestBody/content/application\/json`.
+                case json(Operations.AppsUserConnectionRequestAuth.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AppsUserConnectionRequestAuth.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AppsUserConnectionRequestAuth.Input.Headers = .init(),
+                body: Operations.AppsUserConnectionRequestAuth.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/apps.user.connection.requestAuth/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AppsUserConnectionRequestAuthResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AppsUserConnectionRequestAuthResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AppsUserConnectionRequestAuth.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AppsUserConnectionRequestAuth.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//apps.user.connection.requestAuth/post(appsUserConnectionRequestAuth)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AppsUserConnectionRequestAuth.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AppsUserConnectionRequestAuth.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
     /// Updates the connection status between a user and an app.
     ///
     /// - Remark: HTTP `POST /apps.user.connection.update`.
@@ -37,7 +365,7 @@ extension Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/apps.user.connection.update/POST/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
-                    /// The ID of the user for the status update.
+                    /// The ID of the user whose connection status is being updated.
                     ///
                     /// - Remark: Generated from `#/paths/apps.user.connection.update/POST/requestBody/json/user_id`.
                     public var userId: Swift.String
@@ -48,7 +376,7 @@ extension Operations {
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
-                    ///   - userId: The ID of the user for the status update.
+                    ///   - userId: The ID of the user whose connection status is being updated.
                     ///   - status: The status that should be set for the user.
                     public init(
                         userId: Swift.String,
