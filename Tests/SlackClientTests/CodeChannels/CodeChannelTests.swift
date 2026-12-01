@@ -123,6 +123,22 @@ struct CodeChannelTests {
             ["type": "diff", "content": "diff --git", "base_branch": "main", "head_branch": "fix", "name": "Changes"],
         ),
         (
+            .htmlFile(key: "report", fileId: "F1", name: "Report"),
+            ["type": "html", "view_key": "report", "file_id": "F1", "name": "Report"],
+        ),
+        (
+            .keyedDiff(key: "Sources/App.swift", content: "diff --git"),
+            ["type": "diff", "view_key": "Sources/App.swift", "content": "diff --git"],
+        ),
+        (
+            .list(listId: "F2"),
+            ["type": "list", "list_id": "F2"],
+        ),
+        (
+            .pullRequest(key: "example/project#42", url: "https://github.com/example/project/pull/42"),
+            ["type": "pull_request", "view_key": "example/project#42", "pr_url": "https://github.com/example/project/pull/42"],
+        ),
+        (
             .canvas(key: "notes", canvasId: "F1", accessLevel: .comment, agentContentHash: "abc", name: "Notes"),
             [
                 "type": "canvas",

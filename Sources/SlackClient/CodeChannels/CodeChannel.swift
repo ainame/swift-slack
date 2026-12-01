@@ -165,13 +165,17 @@ public enum CodeChannel {
 
     /// A view tab that `agents.conversations.setView` creates or updates.
     ///
-    /// Each case takes the arguments its `type` needs. Calls with the same `key` update the same view; a diff
-    /// view is one per channel. `name` labels the tab and defaults to the last path segment of `key`.
+    /// Calls with the same view type and key update the same view. Use ``diff`` for the channel's Code tab
+    /// and ``keyedDiff`` for a separate diff tab. `name` sets the tab label.
     public enum View: Sendable, Hashable {
         /// A self-contained HTML document of up to 1,000,000 bytes.
         case html(key: String, content: String, name: String? = nil, csp: CSP? = nil)
-        /// A unified diff of up to 1,000,000 bytes.
+        /// An uploaded HTML file of up to 1,000,000 bytes, rendered with Slack's default CSP.
+        case htmlFile(key: String, fileId: String, name: String? = nil)
+        /// A unified diff of up to 1,000,000 bytes in the channel's Code tab.
         case diff(content: String, baseBranch: String? = nil, headBranch: String? = nil, name: String? = nil)
+        /// A unified diff of up to 1,000,000 bytes in a separate tab.
+        case keyedDiff(key: String, content: String, baseBranch: String? = nil, headBranch: String? = nil, name: String? = nil)
         /// Block Kit blocks.
         case blockKit(key: String, blocks: [Block], name: String? = nil)
         /// A canvas. `agentContentHash` is opaque to Slack; record the hash of what you last wrote to detect
@@ -183,6 +187,11 @@ public enum CodeChannel {
             agentContentHash: String? = nil,
             name: String? = nil,
         )
+
+        /// A Slack List created by the agent or already shared in the channel.
+        case list(listId: String, name: String? = nil)
+        /// A GitHub pull request. Slack uses `key` as the view's stable identity.
+        case pullRequest(key: String, url: String, name: String? = nil)
 
         /// The access a canvas view grants the channel's members. Slack defaults to `write`.
         public enum AccessLevel: String, Sendable, Hashable {
