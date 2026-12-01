@@ -78,8 +78,10 @@ For events, compare the Java event classes with java-slack-sdk's recorded
 - Generation fails when a copy drifts from its unit test: copy it again and review the
   changed fields. It also fails once upstream records the event: delete the copy and
   its entry, then review the recorded fixture like any other.
-- A new generated event adds an `Event` case, which breaks exhaustive switches; mark it
-  `**BREAKING**:` in the changelog.
+- When a sync adds cases to an existing public enum such as `Event`, `Block` or
+  `CodeChannel.View`, describe the addition under Added and use the inline
+  `**Swift migration**` note for callers with exhaustive switches. Follow the
+  update-changelog skill for other compatibility breaks.
 
 Decide whether work is needed from the reviewed upstream delta, not generated-file
 changes alone. Do not make vendor-only PRs for irrelevant churn by default. If no

@@ -94,7 +94,12 @@ effects and references while changing the current PR's contribution.
   group, keep applicable categories in Added, Changed, Deprecated, Removed, Fixed,
   Security order. Omit empty categories and groups.
 - Describe the reader-visible result. Use the repository's `**BREAKING**:` marker
-  for compatibility breaks and explain what consumers must change.
+  for compatibility breaks and explain what consumers must change. When adding
+  cases to a public Swift enum only requires callers to update exhaustive switches,
+  describe the new capability under Added and append `**Swift migration** — Handle
+  the new cases in exhaustive switches over `TypeName`` to the same bullet. Keep
+  the usual breaking marker for removals, renames, associated-value changes and
+  other compatibility breaks.
 - End each bullet with its PR reference, for example `- #149`. Identify important
   public names and affected fields without enumerating every internal file.
 - Keep transient hosted CI status, local paths, verification logs, and review
