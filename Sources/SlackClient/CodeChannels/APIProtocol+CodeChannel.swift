@@ -101,10 +101,22 @@ extension CodeChannel.View {
                 name: name,
                 csp: csp.map { try CodeChannel.container($0) },
             )
+        case let .htmlFile(key, fileId, name):
+            .init(channelId: channelId, _type: "html", viewKey: key, fileId: fileId, name: name)
         case let .diff(content, baseBranch, headBranch, name):
             .init(
                 channelId: channelId,
                 _type: "diff",
+                content: content,
+                baseBranch: baseBranch,
+                headBranch: headBranch,
+                name: name,
+            )
+        case let .keyedDiff(key, content, baseBranch, headBranch, name):
+            .init(
+                channelId: channelId,
+                _type: "diff",
+                viewKey: key,
                 content: content,
                 baseBranch: baseBranch,
                 headBranch: headBranch,
@@ -122,6 +134,10 @@ extension CodeChannel.View {
                 agentContentHash: agentContentHash,
                 name: name,
             )
+        case let .list(listId, name):
+            .init(channelId: channelId, _type: "list", listId: listId, name: name)
+        case let .pullRequest(key, url, name):
+            .init(channelId: channelId, _type: "pull_request", viewKey: key, prUrl: url, name: name)
         }
     }
 }
