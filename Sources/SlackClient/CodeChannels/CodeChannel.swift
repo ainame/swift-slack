@@ -165,8 +165,9 @@ public enum CodeChannel {
 
     /// A view tab that `agents.conversations.setView` creates or updates.
     ///
-    /// Calls with the same view type and key update the same view. Use ``diff`` for the channel's Code tab
-    /// and ``keyedDiff`` for a separate diff tab. `name` sets the tab label.
+    /// Slack identifies HTML, Block Kit, keyed diff, and pull request views by type and key.
+    /// It identifies canvas and list views by their resource IDs.
+    /// Use ``diff`` for the channel's Code tab and ``keyedDiff`` for a separate diff tab.
     public enum View: Sendable, Hashable {
         /// A self-contained HTML document of up to 1,000,000 bytes.
         case html(key: String, content: String, name: String? = nil, csp: CSP? = nil)
@@ -178,8 +179,8 @@ public enum CodeChannel {
         case keyedDiff(key: String, content: String, baseBranch: String? = nil, headBranch: String? = nil, name: String? = nil)
         /// Block Kit blocks.
         case blockKit(key: String, blocks: [Block], name: String? = nil)
-        /// A canvas. `agentContentHash` is opaque to Slack; record the hash of what you last wrote to detect
-        /// edits by people later.
+        /// A canvas identified by `canvasId`. Slack ignores `key`.
+        /// Record the hash of what you last wrote in `agentContentHash` to detect later edits.
         case canvas(
             key: String,
             canvasId: String,
