@@ -14,6 +14,144 @@ import HTTPTypes
 import SlackBlockKit
 
 extension Client {
+    /// Updates the connection status between an app and many users in one call, for backfilling an existing user base.
+    ///
+    /// - Remark: HTTP `POST /apps.user.connection.bulkUpdate`.
+    /// - Remark: Generated from `#/paths//apps.user.connection.bulkUpdate/post(appsUserConnectionBulkUpdate)`.
+    func appsUserConnectionBulkUpdate(_ input: Operations.AppsUserConnectionBulkUpdate.Input) async throws -> Operations.AppsUserConnectionBulkUpdate.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AppsUserConnectionBulkUpdate.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/apps.user.connection.bulkUpdate",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AppsUserConnectionBulkUpdate.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AppsUserConnectionBulkUpdateResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Opens or updates a standardized authentication modal for the calling app. Pass trigger_id to open a modal, or user_id to update the one already open for that user.
+    ///
+    /// - Remark: HTTP `POST /apps.user.connection.requestAuth`.
+    /// - Remark: Generated from `#/paths//apps.user.connection.requestAuth/post(appsUserConnectionRequestAuth)`.
+    func appsUserConnectionRequestAuth(_ input: Operations.AppsUserConnectionRequestAuth.Input) async throws -> Operations.AppsUserConnectionRequestAuth.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AppsUserConnectionRequestAuth.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/apps.user.connection.requestAuth",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AppsUserConnectionRequestAuth.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AppsUserConnectionRequestAuthResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
     /// Updates the connection status between a user and an app.
     ///
     /// - Remark: HTTP `POST /apps.user.connection.update`.

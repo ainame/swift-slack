@@ -3,6 +3,48 @@
 The submodule gitlinks are the generation inputs. Review coverage applies to the
 selected delta, not complete historical parity or live Slack service behavior.
 
+## Review on 2026-12-01
+
+| Source | Previous commit | Reviewed snapshot |
+| --- | --- | --- |
+| java-slack-sdk | `4e9ffad2ac4a914f9f5b63bc6d17e6da165c3826` | `a0a0bcbe43dfba445f23f96217aaba062d4710bd` |
+| slack-api-ref | `0337ce96941e94fa787b458174de1441a716da5b` | `69166bb0db5df9a79551ebfbd4b87ebbf11f986f` |
+
+Both snapshots fast-forward from the pins at `release-2027-01` commit
+`a602e063`. The base and PR target are `release-2027-01`.
+
+### Implemented
+
+- Added nine `slackbot.skillSets.*` operations for creating, listing, inspecting,
+  updating and deleting sets, managing their items, and adding or removing sets
+  from a library. The swift-slack `SkillSet`, nested skill items and per-item
+  failures follow java-slack-sdk declarations. Skill IDs use comma-separated form
+  values, matching java-slack-sdk.
+- Added `apps.user.connection.bulkUpdate` and `apps.user.connection.requestAuth`.
+  slack-api-ref now supplies the missing request definitions and java-slack-sdk
+  supplies both recorded responses. Bulk user ID arrays use JSON form values,
+  matching java-slack-sdk. The auth modal accepts the provider as an OpenAPI
+  object with fields such as `value`, `name` and `is_connected`.
+- Updated the swift-slack `agents.conversations.setView` request for uploaded
+  HTML, Slack Lists and restored pull request URLs. Added corresponding
+  `CodeChannel.View` cases and support for keyed diff tabs, keeping the existing
+  Code tab diff. The new cases require updates to exhaustive switches.
+
+### Reviewed exclusions and coverage gaps
+
+- slack-api-ref view response examples and additional Code Channel properties
+  lack corresponding java-slack-sdk fixture or request schema coverage. The
+  generated view response models stay based on java-slack-sdk. Existing
+  `CodeChannel.CSP` continues to expose `resourceDomains`.
+- slack-api-ref now lists both user-connection events that swift-slack already
+  generates via java-slack-sdk unit-test fixtures. The Java event classes and
+  payloads are unchanged. The delta adds no Block Kit types.
+- swift-slack already handles the java-slack-sdk DND timestamp widening with
+  64-bit `Int` and encodes one `thread_ts` for `chat.postMessage`. The canvas
+  fixture omits an optional field and the remote-file fixture reorders a key.
+  Java-only client wiring, CI metadata and Audit Logs/SCIM updates are out of scope.
+  Previous missing-fixture gaps and binary icon upload remain open.
+
 ## Review on 2026-11-21
 
 Sync PR: #284.
