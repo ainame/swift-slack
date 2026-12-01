@@ -125,11 +125,14 @@ explain any such authorized additions in the PR body.
   updating a sync PR.
 - Use the dated title `Update Slack API schemas (YYYY-MM-DD)` with the review date.
   Write short bullets beneath `####` change headings (operations, models, generator,
-  coverage gaps, verification); identify additions, changes and removals explicitly.
+  verification). Identify additions, changes and removals explicitly. Report open
+  gaps when they require follow-up or materially limit an API added by the sync.
   Avoid tables in the PR body. Refresh hosted-check notes when their verified status
   changes, and never predict that a pending run will pass.
-- Explain implemented changes, handwritten model decisions, exclusions, breaking
-  changes, and validation. Separate local checks from hosted CI and live Slack
+- Record reviewed exclusions, existing support, and gaps that require no action
+  in `UPSTREAM.md`. Keep these notes out of the PR body and run notification.
+- Explain implemented changes, handwritten model decisions, breaking changes, and
+  validation. Separate local checks from hosted CI and live Slack
   testing. If push or PR creation fails, preserve commits and report the exact
   blocker. A partially resolved sync may be a draft PR with explicit remaining work.
 - Leave merge and release publication for separate user instructions. Stay quiet on
