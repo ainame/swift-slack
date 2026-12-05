@@ -13,6 +13,104 @@ import SlackBlockKit
 
 #if WebAPI_Entity
 extension Components.Schemas {
+    /// - Remark: Generated from `#/components/schemas/EntityAcknowledgeCommentActionResponse`.
+    public struct EntityAcknowledgeCommentActionResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/EntityAcknowledgeCommentActionResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/EntityAcknowledgeCommentActionResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/EntityAcknowledgeCommentActionResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/EntityAcknowledgeCommentActionResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/EntityAcknowledgeCommentActionResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/EntityAcknowledgeCommentActionResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `EntityAcknowledgeCommentActionResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/EntityPresentCommentsResponse`.
+    public struct EntityPresentCommentsResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/EntityPresentCommentsResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/EntityPresentCommentsResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/EntityPresentCommentsResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/EntityPresentCommentsResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/EntityPresentCommentsResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/EntityPresentCommentsResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `EntityPresentCommentsResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/EntityPresentDetailsResponse`.
     public struct EntityPresentDetailsResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/EntityPresentDetailsResponse/ok`.

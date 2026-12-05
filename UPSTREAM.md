@@ -3,6 +3,47 @@
 The submodule gitlinks are the generation inputs. Review coverage applies to the
 selected delta, not complete historical parity or live Slack service behavior.
 
+## Review on 2026-12-05
+
+| Source | Previous commit | Reviewed snapshot |
+| --- | --- | --- |
+| java-slack-sdk | `a0a0bcbe43dfba445f23f96217aaba062d4710bd` | `579e679822d931e6117b2e20722a62d7ecaa13e8` |
+| slack-api-ref | `69166bb0db5df9a79551ebfbd4b87ebbf11f986f` | `acab46b8ed33406bc19eaee6f5f421c755091a41` |
+
+Both snapshots fast-forward from the pins at `release-2027-01` commit
+`a7e12df4`. The base and PR target are `release-2027-01`.
+
+### Implemented
+
+- Added swift-slack Web API operations for `oauth.v2.user.access`,
+  `entity.presentComments` and `entity.acknowledgeCommentAction`, using
+  slack-api-ref requests and java-slack-sdk response classes and fixtures.
+  Entity comment arrays and error objects use JSON form values. The OAuth
+  request exposes application credentials, code verifier, refresh token and
+  assertion arguments defined by slack-api-ref.
+- Generated custom category and agent app options for Slackbot skills, bookmark
+  folder options and the Slack Lists view filter from slack-api-ref.
+- Generated bookmark parent IDs, conversation setup eligibility, record-channel
+  naming flags, conversation agent statuses and expiry, skill custom categories,
+  admin skill MCP servers and external user profile photos from java-slack-sdk.
+- Added handwritten swift-slack table and data table blocks, their cell types
+  and DSL conformance. Both new java-slack-sdk Gson adapters map to SlackBlockKit.
+  Unknown typed cells and fallback objects preserve their payloads.
+
+### Reviewed exclusions and coverage gaps
+
+- The existing swift-slack `entity.presentDetails` string accepts a serialized
+  JSON error object as a form value. Java now serializes its typed object to
+  that same wire representation. The swift-slack signature stays compatible.
+- java-slack-sdk Bolt reads `SLACK_API_URL` for its default client. swift-slack
+  already accepts an explicit `serverURL` in Slack and SlackApp. This sync
+  leaves their configuration defaults unchanged.
+- java-slack-sdk changes no generated events, and slack-api-ref changes no event
+  definitions. Java Audit Logs and SCIM changes, test and release metadata,
+  rate changes, and reference-only response and error documentation do not
+  change generated swift-slack types. Previous missing-fixture gaps and binary
+  icon upload remain open, except OAuth user access now has its fixture.
+
 ## Review on 2026-12-01
 
 Sync PR: #297.
