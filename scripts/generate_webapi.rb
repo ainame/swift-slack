@@ -249,7 +249,7 @@ end
 # The compact slack-api-ref method index drops array item shapes. Use the detailed
 # request definitions where the compact index omits known item shapes.
 def detailed_array_items(path, method_name)
-  return {} unless method_name.match?(/\A(?:slackbot\.(?:skillSets|skills)|admin\.slackbot\.skills|admin\.apps\.mcp\.servers|apps\.user\.connection)\./)
+  return {} unless method_name.match?(/\A(?:slackbot\.(?:skillSets|skills)|admin\.slackbot\.skills|admin\.apps\.mcp\.servers|apps\.user\.connection|entity)\./)
 
   detailed_path = File.expand_path("../../docs.slack.dev/methods/#{method_name}.json", File.dirname(path))
   arguments = JSON.parse(File.read(detailed_path)).dig('args', 'properties')
@@ -293,7 +293,12 @@ def generate_openapi_path(path, response_model_name)
     when 'image'
       props['image'] = { 'type': 'string', 'format': 'binary' }
     else
-      normalized_type = normalize_type(name, attributes)
+      # The reference uses an untyped shared error schema for entity.presentComments.
+      normalized_type = if method_name == 'entity.presentComments' && name == 'error'
+                          'object'
+                        else
+                          normalize_type(name, attributes)
+                        end
       props[name] = { 'type': normalized_type }
       props[name]['items'] = array_items.fetch(name) if normalized_type == 'array' && array_items.key?(name)
     end

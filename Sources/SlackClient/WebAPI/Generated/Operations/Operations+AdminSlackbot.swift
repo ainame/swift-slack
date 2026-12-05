@@ -37,7 +37,7 @@ extension Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/admin.slackbot.skills.list/POST/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
-                    /// Only return skills in this category.
+                    /// Only return skills in this built-in category. Cannot be combined with custom_category_id.
                     ///
                     /// - Remark: Generated from `#/paths/admin.slackbot.skills.list/POST/requestBody/json/category`.
                     public var category: Swift.String?
@@ -70,10 +70,14 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/admin.slackbot.skills.list/POST/requestBody/json/sort_dir`.
                     public var sortDir: Swift.String?
+                    /// Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.slackbot.skills.list/POST/requestBody/json/custom_category_id`.
+                    public var customCategoryId: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
-                    ///   - category: Only return skills in this category.
+                    ///   - category: Only return skills in this built-in category. Cannot be combined with custom_category_id.
                     ///   - cursor: Continuation from the previous page. Keep all filters and sorting unchanged. Pages can be empty while a continuation remains; continue until next_cursor is empty.
                     /// Changes during traversal may move results; pagination is not a snapshot.
                     ///   - limit: The maximum number of skills to return. Fewer may be returned even when more remain.
@@ -82,6 +86,8 @@ extension Operations {
                     ///   - autoEnabledStatus: Filter by org deployment, independently of publication.
                     ///   - sort: Sort across the inventory. Name uses case-insensitive ordering. Unedited skills use their creation date for date_updated sorting.
                     ///   - sortDir: Sort direction; file ID breaks ties.
+                    ///   - customCategoryId: Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined
+                    /// with category.
                     public init(
                         category: Swift.String? = nil,
                         cursor: Swift.String? = nil,
@@ -91,6 +97,7 @@ extension Operations {
                         autoEnabledStatus: Swift.String? = nil,
                         sort: Swift.String? = nil,
                         sortDir: Swift.String? = nil,
+                        customCategoryId: Swift.String? = nil,
                     ) {
                         self.category = category
                         self.cursor = cursor
@@ -100,6 +107,7 @@ extension Operations {
                         self.autoEnabledStatus = autoEnabledStatus
                         self.sort = sort
                         self.sortDir = sortDir
+                        self.customCategoryId = customCategoryId
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -111,6 +119,7 @@ extension Operations {
                         case autoEnabledStatus = "auto_enabled_status"
                         case sort
                         case sortDir = "sort_dir"
+                        case customCategoryId = "custom_category_id"
                     }
                 }
 

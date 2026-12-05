@@ -721,6 +721,12 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/slackLists.items.list/POST/requestBody/json/include_list`.
                     public var includeList: Swift.Bool?
+                    /// ID of a view on the list, from list_metadata.views. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and subtasks are
+                    /// left out, as they are from a view's count. Page with cursor as usual; a cursor from one view does not work for another or without view_id. Can't be combined with archived.
+                    /// Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated.
+                    ///
+                    /// - Remark: Generated from `#/paths/slackLists.items.list/POST/requestBody/json/view_id`.
+                    public var viewId: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -729,18 +735,23 @@ extension Operations {
                     ///   - cursor: Next cursor for pagination.
                     ///   - archived: Boolean indicating whether archived items or normal items should be returned.
                     ///   - includeList: Set to true to also return the parent list object, including its title, column schema, and total row count. Defaults to false to keep the response small.
+                    ///   - viewId: ID of a view on the list, from list_metadata.views. Returns only the items that view shows, in its order: its filters, sorts and completed-items setting apply, and
+                    /// subtasks are left out, as they are from a view's count. Page with cursor as usual; a cursor from one view does not work for another or without view_id. Can't be combined with
+                    /// archived. Pages are positions in the view when each is read, so items that change between pages can be skipped or repeated.
                     public init(
                         listId: Swift.String,
                         limit: Swift.Int? = nil,
                         cursor: Swift.String? = nil,
                         archived: Swift.Bool? = nil,
                         includeList: Swift.Bool? = nil,
+                        viewId: Swift.String? = nil,
                     ) {
                         self.listId = listId
                         self.limit = limit
                         self.cursor = cursor
                         self.archived = archived
                         self.includeList = includeList
+                        self.viewId = viewId
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -749,6 +760,7 @@ extension Operations {
                         case cursor
                         case archived
                         case includeList = "include_list"
+                        case viewId = "view_id"
                     }
                 }
 

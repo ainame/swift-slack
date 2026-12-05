@@ -21,6 +21,7 @@ module JavaOpenAPI
     'oauth.token' => 'OAuthTokenResponse',
     'oauth.v2.access' => 'OAuthV2AccessResponse',
     'oauth.v2.exchange' => 'OAuthV2ExchangeResponse',
+    'oauth.v2.user.access' => 'OAuthV2UserAccessResponse',
     'openid.connect.token' => 'OpenIDConnectTokenResponse',
     'openid.connect.userInfo' => 'OpenIDConnectUserInfoResponse',
     'rtm.connect' => 'RTMConnectResponse',
