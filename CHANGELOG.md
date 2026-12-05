@@ -20,12 +20,15 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 ### Slack API updates
 
-Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #297 (2026-12-01).
+Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #297 (2026-12-01) and #299 (2026-12-05).
 
 #### Added
 
 * Added nine `slackbot.skillSets.*` Web API operations and the `SkillSet` model for managing collections of Slackbot skills. Added `apps.user.connection.bulkUpdate` and `apps.user.connection.requestAuth` for updating connection status in bulk and showing Slack's authentication modal - #297
 * Added file-backed HTML, keyed diff, Slack List and pull request views to `CodeChannel.View`. The generated `agents.conversations.setView` request also exposes `fileId`, `listId` and `prUrl`. **Swift migration** — Handle the new cases in exhaustive switches over `CodeChannel.View` - #297
+* Added swift-slack Web API support for OAuth user token exchange and two Work Object comment operations. Added Slackbot skill category and agent app options, bookmark folder options, and a Slack Lists view filter from slack-api-ref - #299
+* Added support for `table` and `data_table` Block Kit layouts and their cells, including Block Kit DSL rendering. **Swift migration** — Handle `.table` and `.dataTable` in exhaustive switches over `Block` - #299
+* Exposed conversation setup eligibility, record-channel naming flags, agent status metadata, skill categories and admin skill MCP servers, bookmark parent IDs, and external profile photos in swift-slack models from java-slack-sdk - #299
 
 ### Maintenance
 
