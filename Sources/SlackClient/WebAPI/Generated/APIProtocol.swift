@@ -1070,6 +1070,16 @@ public protocol APIProtocol: Sendable {
     func emojiList(_ input: Operations.EmojiList.Input) async throws -> Operations.EmojiList.Output
     #endif
     #if WebAPI_Entity
+    /// Acknowledge a comment mutation (edit, delete, or post) on a work object entity. Apps call this endpoint to confirm they have processed a comment action, and the backend emits a dedicated RTM event to the user.
+    ///
+    /// - Remark: HTTP `POST /entity.acknowledgeCommentAction`.
+    /// - Remark: Generated from `#/paths//entity.acknowledgeCommentAction/post(entityAcknowledgeCommentAction)`.
+    func entityAcknowledgeCommentAction(_ input: Operations.EntityAcknowledgeCommentAction.Input) async throws -> Operations.EntityAcknowledgeCommentAction.Output
+    /// Provide comments for work objects. Apps call this endpoint to send per-user flexpane comment data to the client.
+    ///
+    /// - Remark: HTTP `POST /entity.presentComments`.
+    /// - Remark: Generated from `#/paths//entity.presentComments/post(entityPresentComments)`.
+    func entityPresentComments(_ input: Operations.EntityPresentComments.Input) async throws -> Operations.EntityPresentComments.Output
     /// Provide custom flexpane behavior for Work Objects. Apps call this endpoint to send per-user flexpane metadata to the client.
     ///
     /// - Remark: HTTP `POST /entity.presentDetails`.
@@ -1240,6 +1250,11 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /oauth.v2.exchange`.
     /// - Remark: Generated from `#/paths//oauth.v2.exchange/post(oauthV2Exchange)`.
     func oauthV2Exchange(_ input: Operations.OauthV2Exchange.Input) async throws -> Operations.OauthV2Exchange.Output
+    /// Exchanges a temporary OAuth verifier code for a user access token.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.user.access`.
+    /// - Remark: Generated from `#/paths//oauth.v2.user.access/post(oauthV2UserAccess)`.
+    func oauthV2UserAccess(_ input: Operations.OauthV2UserAccess.Input) async throws -> Operations.OauthV2UserAccess.Output
     #endif
     #if WebAPI_OpenID
     /// Exchanges a temporary OAuth verifier code for an access token for Sign in with Slack.
@@ -4315,6 +4330,32 @@ extension APIProtocol {
     }
     #endif
     #if WebAPI_Entity
+    /// Acknowledge a comment mutation (edit, delete, or post) on a work object entity. Apps call this endpoint to confirm they have processed a comment action, and the backend emits a dedicated RTM event to the user.
+    ///
+    /// - Remark: HTTP `POST /entity.acknowledgeCommentAction`.
+    /// - Remark: Generated from `#/paths//entity.acknowledgeCommentAction/post(entityAcknowledgeCommentAction)`.
+    public func entityAcknowledgeCommentAction(
+        headers: Operations.EntityAcknowledgeCommentAction.Input.Headers = .init(),
+        body: Operations.EntityAcknowledgeCommentAction.Input.Body
+    ) async throws -> Operations.EntityAcknowledgeCommentAction.Output {
+        try await entityAcknowledgeCommentAction(Operations.EntityAcknowledgeCommentAction.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Provide comments for work objects. Apps call this endpoint to send per-user flexpane comment data to the client.
+    ///
+    /// - Remark: HTTP `POST /entity.presentComments`.
+    /// - Remark: Generated from `#/paths//entity.presentComments/post(entityPresentComments)`.
+    public func entityPresentComments(
+        headers: Operations.EntityPresentComments.Input.Headers = .init(),
+        body: Operations.EntityPresentComments.Input.Body
+    ) async throws -> Operations.EntityPresentComments.Output {
+        try await entityPresentComments(Operations.EntityPresentComments.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Provide custom flexpane behavior for Work Objects. Apps call this endpoint to send per-user flexpane metadata to the client.
     ///
     /// - Remark: HTTP `POST /entity.presentDetails`.
@@ -4737,6 +4778,19 @@ extension APIProtocol {
         body: Operations.OauthV2Exchange.Input.Body
     ) async throws -> Operations.OauthV2Exchange.Output {
         try await oauthV2Exchange(Operations.OauthV2Exchange.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Exchanges a temporary OAuth verifier code for a user access token.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.user.access`.
+    /// - Remark: Generated from `#/paths//oauth.v2.user.access/post(oauthV2UserAccess)`.
+    public func oauthV2UserAccess(
+        headers: Operations.OauthV2UserAccess.Input.Headers = .init(),
+        body: Operations.OauthV2UserAccess.Input.Body
+    ) async throws -> Operations.OauthV2UserAccess.Output {
+        try await oauthV2UserAccess(Operations.OauthV2UserAccess.Input(
             headers: headers,
             body: body
         ))

@@ -520,5 +520,158 @@ extension Components.Schemas {
             case responseMetadata = "response_metadata"
         }
     }
+
+    /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse`.
+    public struct OauthV2UserAccessResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/access_token`.
+        public var accessToken: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/token_type`.
+        public var tokenType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/scope`.
+        public var scope: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/refresh_token`.
+        public var refreshToken: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/expires_in`.
+        public var expiresIn: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/user_id`.
+        public var userId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/app_id`.
+        public var appId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/team`.
+        public struct TeamPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/team/id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/team/name`.
+            public var name: Swift.String?
+            /// Creates a new `TeamPayload`.
+            ///
+            /// - Parameters:
+            ///   - id:
+            ///   - name:
+            public init(
+                id: Swift.String? = nil,
+                name: Swift.String? = nil,
+            ) {
+                self.id = id
+                self.name = name
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case id
+                case name
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/team`.
+        public var team: Components.Schemas.OauthV2UserAccessResponse.TeamPayload?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/enterprise`.
+        public struct EnterprisePayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/enterprise/id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/enterprise/name`.
+            public var name: Swift.String?
+            /// Creates a new `EnterprisePayload`.
+            ///
+            /// - Parameters:
+            ///   - id:
+            ///   - name:
+            public init(
+                id: Swift.String? = nil,
+                name: Swift.String? = nil,
+            ) {
+                self.id = id
+                self.name = name
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case id
+                case name
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/enterprise`.
+        public var enterprise: Components.Schemas.OauthV2UserAccessResponse.EnterprisePayload?
+        /// - Remark: Generated from `#/components/schemas/OauthV2UserAccessResponse/is_enterprise_install`.
+        public var isEnterpriseInstall: Swift.Bool?
+        /// Creates a new `OauthV2UserAccessResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - accessToken:
+        ///   - tokenType:
+        ///   - scope:
+        ///   - refreshToken:
+        ///   - expiresIn:
+        ///   - userId:
+        ///   - appId:
+        ///   - team:
+        ///   - enterprise:
+        ///   - isEnterpriseInstall:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            accessToken: Swift.String? = nil,
+            tokenType: Swift.String? = nil,
+            scope: Swift.String? = nil,
+            refreshToken: Swift.String? = nil,
+            expiresIn: Swift.Int? = nil,
+            userId: Swift.String? = nil,
+            appId: Swift.String? = nil,
+            team: Components.Schemas.OauthV2UserAccessResponse.TeamPayload? = nil,
+            enterprise: Components.Schemas.OauthV2UserAccessResponse.EnterprisePayload? = nil,
+            isEnterpriseInstall: Swift.Bool? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.accessToken = accessToken
+            self.tokenType = tokenType
+            self.scope = scope
+            self.refreshToken = refreshToken
+            self.expiresIn = expiresIn
+            self.userId = userId
+            self.appId = appId
+            self.team = team
+            self.enterprise = enterprise
+            self.isEnterpriseInstall = isEnterpriseInstall
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case accessToken = "access_token"
+            case tokenType = "token_type"
+            case scope
+            case refreshToken = "refresh_token"
+            case expiresIn = "expires_in"
+            case userId = "user_id"
+            case appId = "app_id"
+            case team
+            case enterprise
+            case isEnterpriseInstall = "is_enterprise_install"
+        }
+    }
 }
 #endif

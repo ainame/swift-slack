@@ -60,6 +60,10 @@ extension Components.Schemas {
             public var category: Swift.String?
             /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/creator_id`.
             public var creatorId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/custom_category_id`.
+            public var customCategoryId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/custom_category_name`.
+            public var customCategoryName: Swift.String?
             /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/date_created`.
             public var dateCreated: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/date_updated`.
@@ -74,6 +78,53 @@ extension Components.Schemas {
             public var isOfficial: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/library_count`.
             public var libraryCount: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/McpServersPayload`.
+            public struct McpServersPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/McpServersPayload/service_type`.
+                public var serviceType: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/McpServersPayload/app_id`.
+                public var appId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/McpServersPayload/server_id`.
+                public var serverId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/McpServersPayload/display_name`.
+                public var displayName: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/McpServersPayload/is_available`.
+                public var isAvailable: Swift.Bool?
+                /// Creates a new `McpServersPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - serviceType:
+                ///   - appId:
+                ///   - serverId:
+                ///   - displayName:
+                ///   - isAvailable:
+                public init(
+                    serviceType: Swift.String? = nil,
+                    appId: Swift.String? = nil,
+                    serverId: Swift.String? = nil,
+                    displayName: Swift.String? = nil,
+                    isAvailable: Swift.Bool? = nil,
+                ) {
+                    self.serviceType = serviceType
+                    self.appId = appId
+                    self.serverId = serverId
+                    self.displayName = displayName
+                    self.isAvailable = isAvailable
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case serviceType = "service_type"
+                    case appId = "app_id"
+                    case serverId = "server_id"
+                    case displayName = "display_name"
+                    case isAvailable = "is_available"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/mcp_servers`.
+            public typealias McpServersPayload = [Components.Schemas.AdminSlackbotSkillsListResponse.SkillsPayloadPayload.McpServersPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/mcp_servers`.
+            public var mcpServers: Components.Schemas.AdminSlackbotSkillsListResponse.SkillsPayloadPayload.McpServersPayload?
             /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/usage_count`.
             public var usageCount: Swift.Int?
             /// - Remark: Generated from `#/components/schemas/AdminSlackbotSkillsListResponse/SkillsPayload/visibility`.
@@ -84,6 +135,8 @@ extension Components.Schemas {
             ///   - autoEnabled:
             ///   - category:
             ///   - creatorId:
+            ///   - customCategoryId:
+            ///   - customCategoryName:
             ///   - dateCreated:
             ///   - dateUpdated:
             ///   - description:
@@ -91,12 +144,15 @@ extension Components.Schemas {
             ///   - id:
             ///   - isOfficial:
             ///   - libraryCount:
+            ///   - mcpServers:
             ///   - usageCount:
             ///   - visibility:
             public init(
                 autoEnabled: Components.Schemas.AdminSlackbotSkillsListResponse.SkillsPayloadPayload.AutoEnabledPayload? = nil,
                 category: Swift.String? = nil,
                 creatorId: Swift.String? = nil,
+                customCategoryId: Swift.String? = nil,
+                customCategoryName: Swift.String? = nil,
                 dateCreated: Swift.Int? = nil,
                 dateUpdated: Swift.Int? = nil,
                 description: Swift.String? = nil,
@@ -104,12 +160,15 @@ extension Components.Schemas {
                 id: Swift.String? = nil,
                 isOfficial: Swift.Bool? = nil,
                 libraryCount: Swift.Int? = nil,
+                mcpServers: Components.Schemas.AdminSlackbotSkillsListResponse.SkillsPayloadPayload.McpServersPayload? = nil,
                 usageCount: Swift.Int? = nil,
                 visibility: Swift.String? = nil,
             ) {
                 self.autoEnabled = autoEnabled
                 self.category = category
                 self.creatorId = creatorId
+                self.customCategoryId = customCategoryId
+                self.customCategoryName = customCategoryName
                 self.dateCreated = dateCreated
                 self.dateUpdated = dateUpdated
                 self.description = description
@@ -117,6 +176,7 @@ extension Components.Schemas {
                 self.id = id
                 self.isOfficial = isOfficial
                 self.libraryCount = libraryCount
+                self.mcpServers = mcpServers
                 self.usageCount = usageCount
                 self.visibility = visibility
             }
@@ -125,6 +185,8 @@ extension Components.Schemas {
                 case autoEnabled = "auto_enabled"
                 case category
                 case creatorId = "creator_id"
+                case customCategoryId = "custom_category_id"
+                case customCategoryName = "custom_category_name"
                 case dateCreated = "date_created"
                 case dateUpdated = "date_updated"
                 case description
@@ -132,6 +194,7 @@ extension Components.Schemas {
                 case id
                 case isOfficial = "is_official"
                 case libraryCount = "library_count"
+                case mcpServers = "mcp_servers"
                 case usageCount = "usage_count"
                 case visibility
             }

@@ -441,6 +441,10 @@ extension Components.Schemas {
             public var recordLabel: Swift.String?
             /// - Remark: Generated from `#/components/schemas/ConversationProperties/record_channel/record_label_plural`.
             public var recordLabelPlural: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConversationProperties/record_channel/name_sync`.
+            public var nameSync: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/ConversationProperties/record_channel/name_override`.
+            public var nameOverride: Swift.Bool?
             /// Creates a new `RecordChannelPayload`.
             ///
             /// - Parameters:
@@ -448,16 +452,22 @@ extension Components.Schemas {
             ///   - recordType:
             ///   - recordLabel:
             ///   - recordLabelPlural:
+            ///   - nameSync:
+            ///   - nameOverride:
             public init(
                 recordId: Swift.String? = nil,
                 recordType: Swift.String? = nil,
                 recordLabel: Swift.String? = nil,
                 recordLabelPlural: Swift.String? = nil,
+                nameSync: Swift.Bool? = nil,
+                nameOverride: Swift.Bool? = nil,
             ) {
                 self.recordId = recordId
                 self.recordType = recordType
                 self.recordLabel = recordLabel
                 self.recordLabelPlural = recordLabelPlural
+                self.nameSync = nameSync
+                self.nameOverride = nameOverride
             }
 
             public enum CodingKeys: String, CodingKey {
@@ -465,6 +475,8 @@ extension Components.Schemas {
                 case recordType = "record_type"
                 case recordLabel = "record_label"
                 case recordLabelPlural = "record_label_plural"
+                case nameSync = "name_sync"
+                case nameOverride = "name_override"
             }
         }
 
@@ -573,6 +585,37 @@ extension Components.Schemas {
             public var originLink: Components.Schemas.ConversationProperties.AgentSessionPayload.OriginLinkPayload?
             /// - Remark: Generated from `#/components/schemas/ConversationProperties/agent_session/encoded_initiator_user_id`.
             public var encodedInitiatorUserId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/ConversationProperties/agent_session/date_status_processing_expire`.
+            public var dateStatusProcessingExpire: Swift.Int?
+            /// - Remark: Generated from `#/components/schemas/ConversationProperties/agent_session/AgentStatusesPayload`.
+            public struct AgentStatusesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/ConversationProperties/agent_session/AgentStatusesPayload/agent_bot_user_id`.
+                public var agentBotUserId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/ConversationProperties/agent_session/AgentStatusesPayload/status`.
+                public var status: Swift.String?
+                /// Creates a new `AgentStatusesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - agentBotUserId:
+                ///   - status:
+                public init(
+                    agentBotUserId: Swift.String? = nil,
+                    status: Swift.String? = nil,
+                ) {
+                    self.agentBotUserId = agentBotUserId
+                    self.status = status
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case agentBotUserId = "agent_bot_user_id"
+                    case status
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/ConversationProperties/agent_session/agent_statuses`.
+            public typealias AgentStatusesPayload = [Components.Schemas.ConversationProperties.AgentSessionPayload.AgentStatusesPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/ConversationProperties/agent_session/agent_statuses`.
+            public var agentStatuses: Components.Schemas.ConversationProperties.AgentSessionPayload.AgentStatusesPayload?
             /// Creates a new `AgentSessionPayload`.
             ///
             /// - Parameters:
@@ -582,6 +625,8 @@ extension Components.Schemas {
             ///   - title:
             ///   - originLink:
             ///   - encodedInitiatorUserId:
+            ///   - dateStatusProcessingExpire:
+            ///   - agentStatuses:
             public init(
                 status: Swift.String? = nil,
                 agentBotUserIds: [Swift.String]? = nil,
@@ -589,6 +634,8 @@ extension Components.Schemas {
                 title: Swift.String? = nil,
                 originLink: Components.Schemas.ConversationProperties.AgentSessionPayload.OriginLinkPayload? = nil,
                 encodedInitiatorUserId: Swift.String? = nil,
+                dateStatusProcessingExpire: Swift.Int? = nil,
+                agentStatuses: Components.Schemas.ConversationProperties.AgentSessionPayload.AgentStatusesPayload? = nil,
             ) {
                 self.status = status
                 self.agentBotUserIds = agentBotUserIds
@@ -596,6 +643,8 @@ extension Components.Schemas {
                 self.title = title
                 self.originLink = originLink
                 self.encodedInitiatorUserId = encodedInitiatorUserId
+                self.dateStatusProcessingExpire = dateStatusProcessingExpire
+                self.agentStatuses = agentStatuses
             }
 
             public enum CodingKeys: String, CodingKey {
@@ -605,11 +654,15 @@ extension Components.Schemas {
                 case title
                 case originLink = "origin_link"
                 case encodedInitiatorUserId = "encoded_initiator_user_id"
+                case dateStatusProcessingExpire = "date_status_processing_expire"
+                case agentStatuses = "agent_statuses"
             }
         }
 
         /// - Remark: Generated from `#/components/schemas/ConversationProperties/agent_session`.
         public var agentSession: Components.Schemas.ConversationProperties.AgentSessionPayload?
+        /// - Remark: Generated from `#/components/schemas/ConversationProperties/is_channel_setup_eligible`.
+        public var isChannelSetupEligible: Swift.Bool?
         /// Creates a new `ConversationProperties`.
         ///
         /// - Parameters:
@@ -629,6 +682,7 @@ extension Components.Schemas {
         ///   - recordChannel:
         ///   - codeChannel:
         ///   - agentSession:
+        ///   - isChannelSetupEligible:
         public init(
             canvas: Components.Schemas.ConversationProperties.CanvasPayload? = nil,
             postingRestrictedTo: Components.Schemas.ConversationProperties.PostingRestrictedToPayload? = nil,
@@ -646,6 +700,7 @@ extension Components.Schemas {
             recordChannel: Components.Schemas.ConversationProperties.RecordChannelPayload? = nil,
             codeChannel: Components.Schemas.ConversationProperties.CodeChannelPayload? = nil,
             agentSession: Components.Schemas.ConversationProperties.AgentSessionPayload? = nil,
+            isChannelSetupEligible: Swift.Bool? = nil,
         ) {
             self.canvas = canvas
             self.postingRestrictedTo = postingRestrictedTo
@@ -663,6 +718,7 @@ extension Components.Schemas {
             self.recordChannel = recordChannel
             self.codeChannel = codeChannel
             self.agentSession = agentSession
+            self.isChannelSetupEligible = isChannelSetupEligible
         }
 
         public enum CodingKeys: String, CodingKey {
@@ -682,6 +738,7 @@ extension Components.Schemas {
             case recordChannel = "record_channel"
             case codeChannel = "code_channel"
             case agentSession = "agent_session"
+            case isChannelSetupEligible = "is_channel_setup_eligible"
         }
     }
 }

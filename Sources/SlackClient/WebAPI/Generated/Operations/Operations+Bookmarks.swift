@@ -49,7 +49,7 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/bookmarks.add/POST/requestBody/json/link`.
                     public var link: Swift.String?
-                    /// Type of the bookmark i.e link.
+                    /// Type of the bookmark: link, or local_folder to create a folder.
                     ///
                     /// - Remark: Generated from `#/paths/bookmarks.add/POST/requestBody/json/type`.
                     public var _type: Swift.String
@@ -65,7 +65,7 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/bookmarks.add/POST/requestBody/json/access_level`.
                     public var accessLevel: Swift.String?
-                    /// Id of this bookmark's parent.
+                    /// ID of the folder to add this link to. Must be a local_folder bookmark.
                     ///
                     /// - Remark: Generated from `#/paths/bookmarks.add/POST/requestBody/json/parent_id`.
                     public var parentId: Swift.String?
@@ -75,11 +75,11 @@ extension Operations {
                     ///   - channelId: Channel to add bookmark in. Required for public channels.
                     ///   - title: Title for the bookmark.
                     ///   - link: Link to bookmark.
-                    ///   - _type: Type of the bookmark i.e link.
+                    ///   - _type: Type of the bookmark: link, or local_folder to create a folder.
                     ///   - emoji: Emoji tag to apply to the link.
                     ///   - entityId: ID of the entity being bookmarked. Only applies to message and file types.
                     ///   - accessLevel: The level that we are setting the file's permission to (read or write).
-                    ///   - parentId: Id of this bookmark's parent.
+                    ///   - parentId: ID of the folder to add this link to. Must be a local_folder bookmark.
                     public init(
                         channelId: Swift.String? = nil,
                         title: Swift.String,
@@ -433,16 +433,26 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/bookmarks.list/POST/requestBody/json/channel_id`.
                     public var channelId: Swift.String?
+                    /// Set to true to include folders in the results.
+                    ///
+                    /// - Remark: Generated from `#/paths/bookmarks.list/POST/requestBody/json/include_folders`.
+                    public var includeFolders: Swift.Bool?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - channelId: Channel to list bookmarks in. Required for public channels.
-                    public init(channelId: Swift.String? = nil) {
+                    ///   - includeFolders: Set to true to include folders in the results.
+                    public init(
+                        channelId: Swift.String? = nil,
+                        includeFolders: Swift.Bool? = nil,
+                    ) {
                         self.channelId = channelId
+                        self.includeFolders = includeFolders
                     }
 
                     public enum CodingKeys: String, CodingKey {
                         case channelId = "channel_id"
+                        case includeFolders = "include_folders"
                     }
                 }
 

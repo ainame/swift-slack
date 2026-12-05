@@ -365,6 +365,45 @@ extension Components.Schemas {
 
         /// - Remark: Generated from `#/components/schemas/UsersProfileGetResponse/profile`.
         public var profile: Components.Schemas.UsersProfileGetResponse.ProfilePayload?
+        /// - Remark: Generated from `#/components/schemas/UsersProfileGetResponse/external_photo`.
+        public struct ExternalPhotoPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/UsersProfileGetResponse/external_photo/avatar_hash`.
+            public var avatarHash: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UsersProfileGetResponse/external_photo/image_72`.
+            public var image72: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UsersProfileGetResponse/external_photo/image_192`.
+            public var image192: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/UsersProfileGetResponse/external_photo/image_512`.
+            public var image512: Swift.String?
+            /// Creates a new `ExternalPhotoPayload`.
+            ///
+            /// - Parameters:
+            ///   - avatarHash:
+            ///   - image72:
+            ///   - image192:
+            ///   - image512:
+            public init(
+                avatarHash: Swift.String? = nil,
+                image72: Swift.String? = nil,
+                image192: Swift.String? = nil,
+                image512: Swift.String? = nil,
+            ) {
+                self.avatarHash = avatarHash
+                self.image72 = image72
+                self.image192 = image192
+                self.image512 = image512
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case avatarHash = "avatar_hash"
+                case image72 = "image_72"
+                case image192 = "image_192"
+                case image512 = "image_512"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/UsersProfileGetResponse/external_photo`.
+        public var externalPhoto: Components.Schemas.UsersProfileGetResponse.ExternalPhotoPayload?
         /// Creates a new `UsersProfileGetResponse`.
         ///
         /// - Parameters:
@@ -374,6 +413,7 @@ extension Components.Schemas {
         ///   - needed:
         ///   - provided:
         ///   - profile:
+        ///   - externalPhoto:
         public init(
             ok: Swift.Bool,
             warning: Swift.String? = nil,
@@ -381,6 +421,7 @@ extension Components.Schemas {
             needed: Swift.String? = nil,
             provided: Swift.String? = nil,
             profile: Components.Schemas.UsersProfileGetResponse.ProfilePayload? = nil,
+            externalPhoto: Components.Schemas.UsersProfileGetResponse.ExternalPhotoPayload? = nil,
         ) {
             self.ok = ok
             self.warning = warning
@@ -388,6 +429,7 @@ extension Components.Schemas {
             self.needed = needed
             self.provided = provided
             self.profile = profile
+            self.externalPhoto = externalPhoto
         }
 
         public enum CodingKeys: String, CodingKey {
@@ -397,6 +439,7 @@ extension Components.Schemas {
             case needed
             case provided
             case profile
+            case externalPhoto = "external_photo"
         }
     }
 
