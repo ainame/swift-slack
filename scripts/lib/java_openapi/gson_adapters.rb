@@ -38,6 +38,12 @@ module GsonAdapters
     'com.slack.api.model.block.composition.TextObject' => Decision.new(
       kind: :swift, swift: 'SlackBlockKit.TextObject', module: 'SlackBlockKit', reason: 'Block Kit text objects.'
     ),
+    'com.slack.api.model.block.composition.TableCell' => Decision.new(
+      kind: :swift, swift: 'SlackBlockKit.TableCell', module: 'SlackBlockKit', reason: 'Block Kit table cells.'
+    ),
+    'com.slack.api.model.block.composition.ActionCellFallback' => Decision.new(
+      kind: :swift, swift: 'SlackBlockKit.ActionCellFallback', module: 'SlackBlockKit', reason: 'Block Kit action cell fallbacks.'
+    ),
     'com.slack.api.model.block.ContextBlockElement' => Decision.new(
       kind: :untyped, reason: 'Only used inside Block Kit blocks, which SlackBlockKit decodes.'
     ),

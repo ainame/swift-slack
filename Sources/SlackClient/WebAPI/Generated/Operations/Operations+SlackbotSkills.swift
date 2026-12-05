@@ -116,6 +116,10 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/slackbot.skills.create/POST/requestBody/json/mcp_servers`.
                     public var mcpServers: Operations.SlackbotSkillsCreate.Input.Body.JsonPayload.McpServersPayload?
+                    /// An existing custom category ID from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.
+                    ///
+                    /// - Remark: Generated from `#/paths/slackbot.skills.create/POST/requestBody/json/custom_category_id`.
+                    public var customCategoryId: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -126,6 +130,7 @@ extension Operations {
                     ///   - category: One of the skill categories.
                     ///   - examplePrompt: Max 200 characters. May contain {skill}, which becomes the skill mention.
                     ///   - mcpServers: Apps the skill needs, capped at the caller's MCP server limit. Declaring an app doesn't grant access to it.
+                    ///   - customCategoryId: An existing custom category ID from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.
                     public init(
                         displayName: Swift.String,
                         instructions: Swift.String? = nil,
@@ -134,6 +139,7 @@ extension Operations {
                         category: Swift.String? = nil,
                         examplePrompt: Swift.String? = nil,
                         mcpServers: Operations.SlackbotSkillsCreate.Input.Body.JsonPayload.McpServersPayload? = nil,
+                        customCategoryId: Swift.String? = nil,
                     ) {
                         self.displayName = displayName
                         self.instructions = instructions
@@ -142,6 +148,7 @@ extension Operations {
                         self.category = category
                         self.examplePrompt = examplePrompt
                         self.mcpServers = mcpServers
+                        self.customCategoryId = customCategoryId
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -152,6 +159,7 @@ extension Operations {
                         case category
                         case examplePrompt = "example_prompt"
                         case mcpServers = "mcp_servers"
+                        case customCategoryId = "custom_category_id"
                     }
                 }
 
@@ -592,16 +600,28 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/slackbot.skills.library.add/POST/requestBody/json/skill_id`.
                     public var skillId: Swift.String
+                    /// Encoded ID of an agent app. Turns the skill on for that agent only, leaving the caller's own library unchanged. A token issued to an app can only pass that app's own ID.
+                    /// Seamless user tokens can't pass app_id.
+                    ///
+                    /// - Remark: Generated from `#/paths/slackbot.skills.library.add/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - skillId: Skill to turn on for the caller.
-                    public init(skillId: Swift.String) {
+                    ///   - appId: Encoded ID of an agent app. Turns the skill on for that agent only, leaving the caller's own library unchanged. A token issued to an app can only pass that app's own
+                    /// ID. Seamless user tokens can't pass app_id.
+                    public init(
+                        skillId: Swift.String,
+                        appId: Swift.String? = nil,
+                    ) {
                         self.skillId = skillId
+                        self.appId = appId
                     }
 
                     public enum CodingKeys: String, CodingKey {
                         case skillId = "skill_id"
+                        case appId = "app_id"
                     }
                 }
 
@@ -742,16 +762,28 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/slackbot.skills.library.remove/POST/requestBody/json/skill_id`.
                     public var skillId: Swift.String
+                    /// Encoded ID of an agent app. Turns the skill off for that agent only, leaving the caller's own library unchanged. A token issued to an app can only pass that app's own ID.
+                    /// Seamless user tokens can't pass app_id.
+                    ///
+                    /// - Remark: Generated from `#/paths/slackbot.skills.library.remove/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - skillId: Skill to turn off for the caller.
-                    public init(skillId: Swift.String) {
+                    ///   - appId: Encoded ID of an agent app. Turns the skill off for that agent only, leaving the caller's own library unchanged. A token issued to an app can only pass that app's
+                    /// own ID. Seamless user tokens can't pass app_id.
+                    public init(
+                        skillId: Swift.String,
+                        appId: Swift.String? = nil,
+                    ) {
                         self.skillId = skillId
+                        self.appId = appId
                     }
 
                     public enum CodingKeys: String, CodingKey {
                         case skillId = "skill_id"
+                        case appId = "app_id"
                     }
                 }
 
@@ -892,7 +924,7 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/slackbot.skills.list/POST/requestBody/json/filter`.
                     public var filter: Swift.String?
-                    /// Only return skills in this category.
+                    /// Only return skills in this built-in category. Cannot be combined with custom_category_id.
                     ///
                     /// - Remark: Generated from `#/paths/slackbot.skills.list/POST/requestBody/json/category`.
                     public var category: Swift.String?
@@ -905,25 +937,42 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/slackbot.skills.list/POST/requestBody/json/limit`.
                     public var limit: Swift.Int?
+                    /// Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with category.
+                    ///
+                    /// - Remark: Generated from `#/paths/slackbot.skills.list/POST/requestBody/json/custom_category_id`.
+                    public var customCategoryId: Swift.String?
+                    /// Encoded ID of an agent app. Returns only the skills the caller turned on for that agent, instead of the caller's own library. filter must be library (the default). A token
+                    /// issued to an app can only pass that app's own ID. Seamless user tokens can't pass app_id.
+                    ///
+                    /// - Remark: Generated from `#/paths/slackbot.skills.list/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - filter: library: skills enabled for the caller, including auto-enabled skills and skills from skill sets. owned: skills the caller created. catalog: the organization's
                     /// official skills.
-                    ///   - category: Only return skills in this category.
+                    ///   - category: Only return skills in this built-in category. Cannot be combined with custom_category_id.
                     ///   - cursor: Paginate through collections of data by setting the cursor parameter to a next_cursor attribute returned by a previous request's response_metadata. Must be used
                     /// with the same filter and category.
                     ///   - limit: The maximum number of skills to return. Fewer may be returned even when more remain.
+                    ///   - customCategoryId: Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined
+                    /// with category.
+                    ///   - appId: Encoded ID of an agent app. Returns only the skills the caller turned on for that agent, instead of the caller's own library. filter must be library (the default). A
+                    /// token issued to an app can only pass that app's own ID. Seamless user tokens can't pass app_id.
                     public init(
                         filter: Swift.String? = nil,
                         category: Swift.String? = nil,
                         cursor: Swift.String? = nil,
                         limit: Swift.Int? = nil,
+                        customCategoryId: Swift.String? = nil,
+                        appId: Swift.String? = nil,
                     ) {
                         self.filter = filter
                         self.category = category
                         self.cursor = cursor
                         self.limit = limit
+                        self.customCategoryId = customCategoryId
+                        self.appId = appId
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -931,6 +980,8 @@ extension Operations {
                         case category
                         case cursor
                         case limit
+                        case customCategoryId = "custom_category_id"
+                        case appId = "app_id"
                     }
                 }
 
@@ -1146,6 +1197,11 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/slackbot.skills.update/POST/requestBody/json/mcp_servers`.
                     public var mcpServers: Operations.SlackbotSkillsUpdate.Input.Body.JsonPayload.McpServersPayload?
+                    /// An existing custom category ID from the caller's organization. Replaces the current category. Requires custom categories to be enabled for the caller. Cannot be combined with
+                    /// category; omit both fields to leave the category unchanged.
+                    ///
+                    /// - Remark: Generated from `#/paths/slackbot.skills.update/POST/requestBody/json/custom_category_id`.
+                    public var customCategoryId: Swift.String?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -1156,6 +1212,8 @@ extension Operations {
                     ///   - category: One of the skill categories. Send an empty string to clear.
                     ///   - examplePrompt: Max 200 characters. May contain {skill}. Send an empty string to clear.
                     ///   - mcpServers: Apps the skill needs. Replaces the whole list; send [] to clear.
+                    ///   - customCategoryId: An existing custom category ID from the caller's organization. Replaces the current category. Requires custom categories to be enabled for the caller.
+                    /// Cannot be combined with category; omit both fields to leave the category unchanged.
                     public init(
                         skillId: Swift.String,
                         displayName: Swift.String? = nil,
@@ -1164,6 +1222,7 @@ extension Operations {
                         category: Swift.String? = nil,
                         examplePrompt: Swift.String? = nil,
                         mcpServers: Operations.SlackbotSkillsUpdate.Input.Body.JsonPayload.McpServersPayload? = nil,
+                        customCategoryId: Swift.String? = nil,
                     ) {
                         self.skillId = skillId
                         self.displayName = displayName
@@ -1172,6 +1231,7 @@ extension Operations {
                         self.category = category
                         self.examplePrompt = examplePrompt
                         self.mcpServers = mcpServers
+                        self.customCategoryId = customCategoryId
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -1182,6 +1242,7 @@ extension Operations {
                         case category
                         case examplePrompt = "example_prompt"
                         case mcpServers = "mcp_servers"
+                        case customCategoryId = "custom_category_id"
                     }
                 }
 

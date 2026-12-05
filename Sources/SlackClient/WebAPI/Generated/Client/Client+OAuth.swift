@@ -151,5 +151,74 @@ extension Client {
             },
         )
     }
+
+    /// Exchanges a temporary OAuth verifier code for a user access token.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.user.access`.
+    /// - Remark: Generated from `#/paths//oauth.v2.user.access/post(oauthV2UserAccess)`.
+    func oauthV2UserAccess(_ input: Operations.OauthV2UserAccess.Input) async throws -> Operations.OauthV2UserAccess.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.OauthV2UserAccess.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/oauth.v2.user.access",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.OauthV2UserAccess.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.OauthV2UserAccessResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
 }
 #endif

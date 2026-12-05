@@ -237,6 +237,8 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["emoji.list"] = { try JSONDecoder().decode(Components.Schemas.EmojiListResponse.self, from: $0) }
     #endif
     #if WebAPI_Entity
+    decoders["entity.acknowledgeCommentAction"] = { try JSONDecoder().decode(Components.Schemas.EntityAcknowledgeCommentActionResponse.self, from: $0) }
+    decoders["entity.presentComments"] = { try JSONDecoder().decode(Components.Schemas.EntityPresentCommentsResponse.self, from: $0) }
     decoders["entity.presentDetails"] = { try JSONDecoder().decode(Components.Schemas.EntityPresentDetailsResponse.self, from: $0) }
     #endif
     #if WebAPI_Files
@@ -265,6 +267,7 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     #if WebAPI_OAuth
     decoders["oauth.v2.access"] = { try JSONDecoder().decode(Components.Schemas.OauthV2AccessResponse.self, from: $0) }
     decoders["oauth.v2.exchange"] = { try JSONDecoder().decode(Components.Schemas.OauthV2ExchangeResponse.self, from: $0) }
+    decoders["oauth.v2.user.access"] = { try JSONDecoder().decode(Components.Schemas.OauthV2UserAccessResponse.self, from: $0) }
     #endif
     #if WebAPI_OpenID
     decoders["openid.connect.token"] = { try JSONDecoder().decode(Components.Schemas.OpenidConnectTokenResponse.self, from: $0) }

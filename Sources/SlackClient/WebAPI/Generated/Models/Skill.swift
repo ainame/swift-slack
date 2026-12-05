@@ -20,6 +20,10 @@ extension Components.Schemas {
         public var category: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Skill/creator_id`.
         public var creatorId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/Skill/custom_category_id`.
+        public var customCategoryId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/Skill/custom_category_name`.
+        public var customCategoryName: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Skill/date_created`.
         public var dateCreated: Swift.Int?
         /// - Remark: Generated from `#/components/schemas/Skill/date_updated`.
@@ -101,6 +105,8 @@ extension Components.Schemas {
         ///   - access:
         ///   - category:
         ///   - creatorId:
+        ///   - customCategoryId:
+        ///   - customCategoryName:
         ///   - dateCreated:
         ///   - dateUpdated:
         ///   - description:
@@ -120,6 +126,8 @@ extension Components.Schemas {
             access: Swift.String? = nil,
             category: Swift.String? = nil,
             creatorId: Swift.String? = nil,
+            customCategoryId: Swift.String? = nil,
+            customCategoryName: Swift.String? = nil,
             dateCreated: Swift.Int? = nil,
             dateUpdated: Swift.Int? = nil,
             description: Swift.String? = nil,
@@ -139,6 +147,8 @@ extension Components.Schemas {
             self.access = access
             self.category = category
             self.creatorId = creatorId
+            self.customCategoryId = customCategoryId
+            self.customCategoryName = customCategoryName
             self.dateCreated = dateCreated
             self.dateUpdated = dateUpdated
             self.description = description
@@ -160,6 +170,8 @@ extension Components.Schemas {
             case access
             case category
             case creatorId = "creator_id"
+            case customCategoryId = "custom_category_id"
+            case customCategoryName = "custom_category_name"
             case dateCreated = "date_created"
             case dateUpdated = "date_updated"
             case description

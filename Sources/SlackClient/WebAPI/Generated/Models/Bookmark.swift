@@ -16,6 +16,8 @@ extension Components.Schemas {
     public struct Bookmark: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/Bookmark/id`.
         public var id: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/Bookmark/parent_id`.
+        public var parentId: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Bookmark/channel_id`.
         public var channelId: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Bookmark/title`.
@@ -50,6 +52,7 @@ extension Components.Schemas {
         ///
         /// - Parameters:
         ///   - id:
+        ///   - parentId:
         ///   - channelId:
         ///   - title:
         ///   - link:
@@ -67,6 +70,7 @@ extension Components.Schemas {
         ///   - appActionId:
         public init(
             id: Swift.String? = nil,
+            parentId: Swift.String? = nil,
             channelId: Swift.String? = nil,
             title: Swift.String? = nil,
             link: Swift.String? = nil,
@@ -84,6 +88,7 @@ extension Components.Schemas {
             appActionId: Swift.String? = nil,
         ) {
             self.id = id
+            self.parentId = parentId
             self.channelId = channelId
             self.title = title
             self.link = link
@@ -103,6 +108,7 @@ extension Components.Schemas {
 
         public enum CodingKeys: String, CodingKey {
             case id
+            case parentId = "parent_id"
             case channelId = "channel_id"
             case title
             case link

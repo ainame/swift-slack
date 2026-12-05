@@ -35,6 +35,19 @@ class GenerateWebapiTest < Minitest::Test
     assert schemas.key?('OauthV2AccessResponse'), 'oauth.v2.access uses OAuthV2AccessResponse in java-slack-sdk'
   end
 
+  def test_entity_comments_preserve_nested_request_values
+    openapi, = build(%w[entity.presentComments entity.acknowledgeCommentAction])
+    paths = openapi.fetch('paths')
+    comment_props = paths.dig('entity.presentComments', 'post', 'requestBody', 'content', 'application/json',
+                              'schema', 'properties')
+    assert_equal 'object', comment_props.dig('comments', 'items', 'type')
+    assert_equal 'object', comment_props.dig('error', 'type')
+    acknowledgement_props = paths.dig('entity.acknowledgeCommentAction', 'post', 'requestBody', 'content',
+                                      'application/json', 'schema', 'properties')
+    assert_equal 'object', acknowledgement_props.dig('comment', 'type')
+    assert_equal 'string', acknowledgement_props.dig('error', 'type')
+  end
+
   def test_top_level_model_classes_are_shared_schemas
     openapi, = build(%w[users.info conversations.info])
     schemas = openapi.dig('components', 'schemas')
