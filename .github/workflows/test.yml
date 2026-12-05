@@ -35,7 +35,7 @@ jobs:
   # Development uses the toolchain in .swift-version, so build with the manifest's minimum to catch
   # newer language or standard library features. Keep this in step with swift-tools-version.
   build-minimum-swift:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
