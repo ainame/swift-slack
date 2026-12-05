@@ -11,6 +11,7 @@ public enum Block: Codable, Hashable, Sendable {
     case container(ContainerBlock)
     case context(ContextBlock)
     case contextActions(ContextActionsBlock)
+    case dataTable(DataTableBlock)
     case divider(DividerBlock)
     case file(FileBlock)
     case header(HeaderBlock)
@@ -20,6 +21,7 @@ public enum Block: Codable, Hashable, Sendable {
     case plan(PlanBlock)
     case richText(RichTextBlock)
     case section(SectionBlock)
+    case table(TableBlock)
     case taskCard(TaskCardBlock)
     case video(VideoBlock)
     case unknown(type: String, payload: OpenAPIObjectContainer)
@@ -46,6 +48,8 @@ public enum Block: Codable, Hashable, Sendable {
             self = try .context(container.decode(ContextBlock.self))
         case "context_actions":
             self = try .contextActions(container.decode(ContextActionsBlock.self))
+        case "data_table":
+            self = try .dataTable(container.decode(DataTableBlock.self))
         case "divider":
             self = try .divider(container.decode(DividerBlock.self))
         case "file":
@@ -64,6 +68,8 @@ public enum Block: Codable, Hashable, Sendable {
             self = try .richText(container.decode(RichTextBlock.self))
         case "section":
             self = try .section(container.decode(SectionBlock.self))
+        case "table":
+            self = try .table(container.decode(TableBlock.self))
         case "task_card":
             self = try .taskCard(container.decode(TaskCardBlock.self))
         case "video":
@@ -93,6 +99,8 @@ public enum Block: Codable, Hashable, Sendable {
             try container.encode(block)
         case let .contextActions(block):
             try container.encode(block)
+        case let .dataTable(block):
+            try container.encode(block)
         case let .divider(block):
             try container.encode(block)
         case let .file(block):
@@ -110,6 +118,8 @@ public enum Block: Codable, Hashable, Sendable {
         case let .richText(block):
             try container.encode(block)
         case let .section(block):
+            try container.encode(block)
+        case let .table(block):
             try container.encode(block)
         case let .taskCard(block):
             try container.encode(block)
