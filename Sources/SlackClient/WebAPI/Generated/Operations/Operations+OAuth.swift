@@ -225,6 +225,334 @@ extension Operations {
         }
     }
 
+    /// Call this to rotate the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.completeShortTokenRotation to confirm the change.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.beginShortTokenRotation`.
+    /// - Remark: Generated from `#/paths//oauth.v2.beginShortTokenRotation/post(oauthV2BeginShortTokenRotation)`.
+    public enum OauthV2BeginShortTokenRotation {
+        public static let id: Swift.String = "oauthV2BeginShortTokenRotation"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/oauth.v2.beginShortTokenRotation/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.OauthV2BeginShortTokenRotation.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.OauthV2BeginShortTokenRotation.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.OauthV2BeginShortTokenRotation.Input.Headers
+            /// - Remark: Generated from `#/paths/oauth.v2.beginShortTokenRotation/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/oauth.v2.beginShortTokenRotation/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Issued when you created your application. Must be the app the token being rotated was issued to.
+                    ///
+                    /// - Remark: Generated from `#/paths/oauth.v2.beginShortTokenRotation/POST/requestBody/json/client_id`.
+                    public var clientId: Swift.String
+                    /// Issued when you created your application.
+                    ///
+                    /// - Remark: Generated from `#/paths/oauth.v2.beginShortTokenRotation/POST/requestBody/json/client_secret`.
+                    public var clientSecret: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - clientId: Issued when you created your application. Must be the app the token being rotated was issued to.
+                    ///   - clientSecret: Issued when you created your application.
+                    public init(
+                        clientId: Swift.String,
+                        clientSecret: Swift.String,
+                    ) {
+                        self.clientId = clientId
+                        self.clientSecret = clientSecret
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case clientId = "client_id"
+                        case clientSecret = "client_secret"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/oauth.v2.beginShortTokenRotation/POST/requestBody/content/application\/json`.
+                case json(Operations.OauthV2BeginShortTokenRotation.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.OauthV2BeginShortTokenRotation.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.OauthV2BeginShortTokenRotation.Input.Headers = .init(),
+                body: Operations.OauthV2BeginShortTokenRotation.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/oauth.v2.beginShortTokenRotation/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/oauth.v2.beginShortTokenRotation/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.OauthV2BeginShortTokenRotationResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.OauthV2BeginShortTokenRotationResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.OauthV2BeginShortTokenRotation.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.OauthV2BeginShortTokenRotation.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//oauth.v2.beginShortTokenRotation/post(oauthV2BeginShortTokenRotation)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.OauthV2BeginShortTokenRotation.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.OauthV2BeginShortTokenRotation.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Call this to finish rotating the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.beginShortTokenRotation to start the process.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.completeShortTokenRotation`.
+    /// - Remark: Generated from `#/paths//oauth.v2.completeShortTokenRotation/post(oauthV2CompleteShortTokenRotation)`.
+    public enum OauthV2CompleteShortTokenRotation {
+        public static let id: Swift.String = "oauthV2CompleteShortTokenRotation"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.OauthV2CompleteShortTokenRotation.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.OauthV2CompleteShortTokenRotation.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.OauthV2CompleteShortTokenRotation.Input.Headers
+            /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Issued when you created your application. Must be the app the token being rotated was issued to.
+                    ///
+                    /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/requestBody/json/client_id`.
+                    public var clientId: Swift.String
+                    /// Issued when you created your application.
+                    ///
+                    /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/requestBody/json/client_secret`.
+                    public var clientSecret: Swift.String
+                    /// The new xoxp token returned by oauth.v2.beginShortTokenRotation.
+                    ///
+                    /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/requestBody/json/new_token`.
+                    public var newToken: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - clientId: Issued when you created your application. Must be the app the token being rotated was issued to.
+                    ///   - clientSecret: Issued when you created your application.
+                    ///   - newToken: The new xoxp token returned by oauth.v2.beginShortTokenRotation.
+                    public init(
+                        clientId: Swift.String,
+                        clientSecret: Swift.String,
+                        newToken: Swift.String,
+                    ) {
+                        self.clientId = clientId
+                        self.clientSecret = clientSecret
+                        self.newToken = newToken
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case clientId = "client_id"
+                        case clientSecret = "client_secret"
+                        case newToken = "new_token"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/requestBody/content/application\/json`.
+                case json(Operations.OauthV2CompleteShortTokenRotation.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.OauthV2CompleteShortTokenRotation.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.OauthV2CompleteShortTokenRotation.Input.Headers = .init(),
+                body: Operations.OauthV2CompleteShortTokenRotation.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/oauth.v2.completeShortTokenRotation/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.OauthV2CompleteShortTokenRotationResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.OauthV2CompleteShortTokenRotationResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.OauthV2CompleteShortTokenRotation.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.OauthV2CompleteShortTokenRotation.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//oauth.v2.completeShortTokenRotation/post(oauthV2CompleteShortTokenRotation)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.OauthV2CompleteShortTokenRotation.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.OauthV2CompleteShortTokenRotation.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
     /// Exchanges a legacy access token for a new expiring access token and refresh token
     ///
     /// - Remark: HTTP `POST /oauth.v2.exchange`.

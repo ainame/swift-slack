@@ -60,6 +60,7 @@ Each trait enables the operations for one group of Slack Web API methods:
 | `WebAPI_Search` | `search.*` |
 | `WebAPI_Stars` | `stars.*` |
 | `WebAPI_Team` | `team.*` |
+| `WebAPI_Todos` | `todos.*` |
 | `WebAPI_Tooling` | `tooling.*` |
 | `WebAPI_Usergroups` | `usergroups.*` |
 | `WebAPI_Users` | `users.*` |

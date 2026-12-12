@@ -34,6 +34,7 @@ let webAPITraits: [String] = [
     "WebAPI_Slackbot",
     "WebAPI_Stars",
     "WebAPI_Team",
+    "WebAPI_Todos",
     "WebAPI_Tooling",
     "WebAPI_Usergroups",
     "WebAPI_Users",

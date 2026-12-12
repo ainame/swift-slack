@@ -200,6 +200,11 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.conversations.create`.
     /// - Remark: Generated from `#/paths//admin.conversations.create/post(adminConversationsCreate)`.
     func adminConversationsCreate(_ input: Operations.AdminConversationsCreate.Input) async throws -> Operations.AdminConversationsCreate.Output
+    /// Create a Salesforce channel for the corresponding object provided.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.createForObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.createForObjects/post(adminConversationsCreateForObjects)`.
+    func adminConversationsCreateForObjects(_ input: Operations.AdminConversationsCreateForObjects.Input) async throws -> Operations.AdminConversationsCreateForObjects.Output
     /// Delete a public or private channel.
     ///
     /// - Remark: HTTP `POST /admin.conversations.delete`.
@@ -235,6 +240,11 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.conversations.invite`.
     /// - Remark: Generated from `#/paths//admin.conversations.invite/post(adminConversationsInvite)`.
     func adminConversationsInvite(_ input: Operations.AdminConversationsInvite.Input) async throws -> Operations.AdminConversationsInvite.Output
+    /// Link a Salesforce record to a channel
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.linkObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.linkObjects/post(adminConversationsLinkObjects)`.
+    func adminConversationsLinkObjects(_ input: Operations.AdminConversationsLinkObjects.Input) async throws -> Operations.AdminConversationsLinkObjects.Output
     /// Returns channels on the given team using the filters.
     ///
     /// - Remark: HTTP `POST /admin.conversations.lookup`.
@@ -290,6 +300,11 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.conversations.unarchive`.
     /// - Remark: Generated from `#/paths//admin.conversations.unarchive/post(adminConversationsUnarchive)`.
     func adminConversationsUnarchive(_ input: Operations.AdminConversationsUnarchive.Input) async throws -> Operations.AdminConversationsUnarchive.Output
+    /// Unlink a Salesforce record from a channel
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.unlinkObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.unlinkObjects/post(adminConversationsUnlinkObjects)`.
+    func adminConversationsUnlinkObjects(_ input: Operations.AdminConversationsUnlinkObjects.Input) async throws -> Operations.AdminConversationsUnlinkObjects.Output
     /// Add an emoji.
     ///
     /// - Remark: HTTP `POST /admin.emoji.add`.
@@ -631,6 +646,16 @@ public protocol APIProtocol: Sendable {
     func apiTest(_ input: Operations.ApiTest.Input) async throws -> Operations.ApiTest.Output
     #endif
     #if WebAPI_Apps
+    /// Delete external auth tokens only on the Slack side
+    ///
+    /// - Remark: HTTP `POST /apps.auth.external.delete`.
+    /// - Remark: Generated from `#/paths//apps.auth.external.delete/post(appsAuthExternalDelete)`.
+    func appsAuthExternalDelete(_ input: Operations.AppsAuthExternalDelete.Input) async throws -> Operations.AppsAuthExternalDelete.Output
+    /// Get the access token for the provided token ID
+    ///
+    /// - Remark: HTTP `POST /apps.auth.external.get`.
+    /// - Remark: Generated from `#/paths//apps.auth.external.get/post(appsAuthExternalGet)`.
+    func appsAuthExternalGet(_ input: Operations.AppsAuthExternalGet.Input) async throws -> Operations.AppsAuthExternalGet.Output
     /// Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over.
     ///
     /// - Remark: HTTP `POST /apps.connections.open`.
@@ -1245,6 +1270,16 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /oauth.v2.access`.
     /// - Remark: Generated from `#/paths//oauth.v2.access/post(oauthV2Access)`.
     func oauthV2Access(_ input: Operations.OauthV2Access.Input) async throws -> Operations.OauthV2Access.Output
+    /// Call this to rotate the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.completeShortTokenRotation to confirm the change.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.beginShortTokenRotation`.
+    /// - Remark: Generated from `#/paths//oauth.v2.beginShortTokenRotation/post(oauthV2BeginShortTokenRotation)`.
+    func oauthV2BeginShortTokenRotation(_ input: Operations.OauthV2BeginShortTokenRotation.Input) async throws -> Operations.OauthV2BeginShortTokenRotation.Output
+    /// Call this to finish rotating the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.beginShortTokenRotation to start the process.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.completeShortTokenRotation`.
+    /// - Remark: Generated from `#/paths//oauth.v2.completeShortTokenRotation/post(oauthV2CompleteShortTokenRotation)`.
+    func oauthV2CompleteShortTokenRotation(_ input: Operations.OauthV2CompleteShortTokenRotation.Input) async throws -> Operations.OauthV2CompleteShortTokenRotation.Output
     /// Exchanges a legacy access token for a new expiring access token and refresh token
     ///
     /// - Remark: HTTP `POST /oauth.v2.exchange`.
@@ -1352,6 +1387,11 @@ public protocol APIProtocol: Sendable {
     func searchMessages(_ input: Operations.SearchMessages.Input) async throws -> Operations.SearchMessages.Output
     #endif
     #if WebAPI_Slackbot
+    /// List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.
+    ///
+    /// - Remark: HTTP `POST /slackbot.feedback.list`.
+    /// - Remark: Generated from `#/paths//slackbot.feedback.list/post(slackbotFeedbackList)`.
+    func slackbotFeedbackList(_ input: Operations.SlackbotFeedbackList.Input) async throws -> Operations.SlackbotFeedbackList.Output
     /// Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
     ///
     /// - Remark: HTTP `POST /slackbot.skillSets.create`.
@@ -1432,6 +1472,11 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /slackbot.skills.update`.
     /// - Remark: Generated from `#/paths//slackbot.skills.update/post(slackbotSkillsUpdate)`.
     func slackbotSkillsUpdate(_ input: Operations.SlackbotSkillsUpdate.Input) async throws -> Operations.SlackbotSkillsUpdate.Output
+    /// List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept. Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a gap of a day or more between until and now.
+    ///
+    /// - Remark: HTTP `POST /slackbot.traces.list`.
+    /// - Remark: Generated from `#/paths//slackbot.traces.list/post(slackbotTracesList)`.
+    func slackbotTracesList(_ input: Operations.SlackbotTracesList.Input) async throws -> Operations.SlackbotTracesList.Output
     #endif
     #if WebAPI_Stars
     /// Save an item for later. Formerly known as adding a star.
@@ -1496,6 +1541,23 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /team.profile.get`.
     /// - Remark: Generated from `#/paths//team.profile.get/post(teamProfileGet)`.
     func teamProfileGet(_ input: Operations.TeamProfileGet.Input) async throws -> Operations.TeamProfileGet.Output
+    #endif
+    #if WebAPI_Todos
+    /// Creates a to-do for the calling user, either a free-text to-do or one sourced from a Slack message.
+    ///
+    /// - Remark: HTTP `POST /todos.create`.
+    /// - Remark: Generated from `#/paths//todos.create/post(todosCreate)`.
+    func todosCreate(_ input: Operations.TodosCreate.Input) async throws -> Operations.TodosCreate.Output
+    /// Returns the user's to-dos, including messages and files they've saved to act on, manually created to-dos, and Salesforce task to-dos.
+    ///
+    /// - Remark: HTTP `POST /todos.list`.
+    /// - Remark: Generated from `#/paths//todos.list/post(todosList)`.
+    func todosList(_ input: Operations.TodosList.Input) async throws -> Operations.TodosList.Output
+    /// Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual to-do. A Salesforce task to-do can only be snoozed or woken with this method.
+    ///
+    /// - Remark: HTTP `POST /todos.update`.
+    /// - Remark: Generated from `#/paths//todos.update/post(todosUpdate)`.
+    func todosUpdate(_ input: Operations.TodosUpdate.Input) async throws -> Operations.TodosUpdate.Output
     #endif
     #if WebAPI_Tooling
     /// Exchanges a refresh token for a new app configuration token.
@@ -2116,6 +2178,19 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Create a Salesforce channel for the corresponding object provided.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.createForObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.createForObjects/post(adminConversationsCreateForObjects)`.
+    public func adminConversationsCreateForObjects(
+        headers: Operations.AdminConversationsCreateForObjects.Input.Headers = .init(),
+        body: Operations.AdminConversationsCreateForObjects.Input.Body
+    ) async throws -> Operations.AdminConversationsCreateForObjects.Output {
+        try await adminConversationsCreateForObjects(Operations.AdminConversationsCreateForObjects.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Delete a public or private channel.
     ///
     /// - Remark: HTTP `POST /admin.conversations.delete`.
@@ -2203,6 +2278,19 @@ extension APIProtocol {
         body: Operations.AdminConversationsInvite.Input.Body
     ) async throws -> Operations.AdminConversationsInvite.Output {
         try await adminConversationsInvite(Operations.AdminConversationsInvite.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Link a Salesforce record to a channel
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.linkObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.linkObjects/post(adminConversationsLinkObjects)`.
+    public func adminConversationsLinkObjects(
+        headers: Operations.AdminConversationsLinkObjects.Input.Headers = .init(),
+        body: Operations.AdminConversationsLinkObjects.Input.Body
+    ) async throws -> Operations.AdminConversationsLinkObjects.Output {
+        try await adminConversationsLinkObjects(Operations.AdminConversationsLinkObjects.Input(
             headers: headers,
             body: body
         ))
@@ -2346,6 +2434,19 @@ extension APIProtocol {
         body: Operations.AdminConversationsUnarchive.Input.Body
     ) async throws -> Operations.AdminConversationsUnarchive.Output {
         try await adminConversationsUnarchive(Operations.AdminConversationsUnarchive.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Unlink a Salesforce record from a channel
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.unlinkObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.unlinkObjects/post(adminConversationsUnlinkObjects)`.
+    public func adminConversationsUnlinkObjects(
+        headers: Operations.AdminConversationsUnlinkObjects.Input.Headers = .init(),
+        body: Operations.AdminConversationsUnlinkObjects.Input.Body
+    ) async throws -> Operations.AdminConversationsUnlinkObjects.Output {
+        try await adminConversationsUnlinkObjects(Operations.AdminConversationsUnlinkObjects.Input(
             headers: headers,
             body: body
         ))
@@ -3227,6 +3328,32 @@ extension APIProtocol {
     }
     #endif
     #if WebAPI_Apps
+    /// Delete external auth tokens only on the Slack side
+    ///
+    /// - Remark: HTTP `POST /apps.auth.external.delete`.
+    /// - Remark: Generated from `#/paths//apps.auth.external.delete/post(appsAuthExternalDelete)`.
+    public func appsAuthExternalDelete(
+        headers: Operations.AppsAuthExternalDelete.Input.Headers = .init(),
+        body: Operations.AppsAuthExternalDelete.Input.Body
+    ) async throws -> Operations.AppsAuthExternalDelete.Output {
+        try await appsAuthExternalDelete(Operations.AppsAuthExternalDelete.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Get the access token for the provided token ID
+    ///
+    /// - Remark: HTTP `POST /apps.auth.external.get`.
+    /// - Remark: Generated from `#/paths//apps.auth.external.get/post(appsAuthExternalGet)`.
+    public func appsAuthExternalGet(
+        headers: Operations.AppsAuthExternalGet.Input.Headers = .init(),
+        body: Operations.AppsAuthExternalGet.Input.Body
+    ) async throws -> Operations.AppsAuthExternalGet.Output {
+        try await appsAuthExternalGet(Operations.AppsAuthExternalGet.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over.
     ///
     /// - Remark: HTTP `POST /apps.connections.open`.
@@ -4769,6 +4896,32 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Call this to rotate the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.completeShortTokenRotation to confirm the change.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.beginShortTokenRotation`.
+    /// - Remark: Generated from `#/paths//oauth.v2.beginShortTokenRotation/post(oauthV2BeginShortTokenRotation)`.
+    public func oauthV2BeginShortTokenRotation(
+        headers: Operations.OauthV2BeginShortTokenRotation.Input.Headers = .init(),
+        body: Operations.OauthV2BeginShortTokenRotation.Input.Body
+    ) async throws -> Operations.OauthV2BeginShortTokenRotation.Output {
+        try await oauthV2BeginShortTokenRotation(Operations.OauthV2BeginShortTokenRotation.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Call this to finish rotating the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.beginShortTokenRotation to start the process.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.completeShortTokenRotation`.
+    /// - Remark: Generated from `#/paths//oauth.v2.completeShortTokenRotation/post(oauthV2CompleteShortTokenRotation)`.
+    public func oauthV2CompleteShortTokenRotation(
+        headers: Operations.OauthV2CompleteShortTokenRotation.Input.Headers = .init(),
+        body: Operations.OauthV2CompleteShortTokenRotation.Input.Body
+    ) async throws -> Operations.OauthV2CompleteShortTokenRotation.Output {
+        try await oauthV2CompleteShortTokenRotation(Operations.OauthV2CompleteShortTokenRotation.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Exchanges a legacy access token for a new expiring access token and refresh token
     ///
     /// - Remark: HTTP `POST /oauth.v2.exchange`.
@@ -5028,6 +5181,19 @@ extension APIProtocol {
     }
     #endif
     #if WebAPI_Slackbot
+    /// List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.
+    ///
+    /// - Remark: HTTP `POST /slackbot.feedback.list`.
+    /// - Remark: Generated from `#/paths//slackbot.feedback.list/post(slackbotFeedbackList)`.
+    public func slackbotFeedbackList(
+        headers: Operations.SlackbotFeedbackList.Input.Headers = .init(),
+        body: Operations.SlackbotFeedbackList.Input.Body
+    ) async throws -> Operations.SlackbotFeedbackList.Output {
+        try await slackbotFeedbackList(Operations.SlackbotFeedbackList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Creates an empty, private Slackbot skill set and attempts to add it to the caller's library.
     ///
     /// - Remark: HTTP `POST /slackbot.skillSets.create`.
@@ -5236,6 +5402,19 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept. Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a gap of a day or more between until and now.
+    ///
+    /// - Remark: HTTP `POST /slackbot.traces.list`.
+    /// - Remark: Generated from `#/paths//slackbot.traces.list/post(slackbotTracesList)`.
+    public func slackbotTracesList(
+        headers: Operations.SlackbotTracesList.Input.Headers = .init(),
+        body: Operations.SlackbotTracesList.Input.Body
+    ) async throws -> Operations.SlackbotTracesList.Output {
+        try await slackbotTracesList(Operations.SlackbotTracesList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     #endif
     #if WebAPI_Stars
     /// Save an item for later. Formerly known as adding a star.
@@ -5392,6 +5571,47 @@ extension APIProtocol {
         body: Operations.TeamProfileGet.Input.Body
     ) async throws -> Operations.TeamProfileGet.Output {
         try await teamProfileGet(Operations.TeamProfileGet.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    #endif
+    #if WebAPI_Todos
+    /// Creates a to-do for the calling user, either a free-text to-do or one sourced from a Slack message.
+    ///
+    /// - Remark: HTTP `POST /todos.create`.
+    /// - Remark: Generated from `#/paths//todos.create/post(todosCreate)`.
+    public func todosCreate(
+        headers: Operations.TodosCreate.Input.Headers = .init(),
+        body: Operations.TodosCreate.Input.Body
+    ) async throws -> Operations.TodosCreate.Output {
+        try await todosCreate(Operations.TodosCreate.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Returns the user's to-dos, including messages and files they've saved to act on, manually created to-dos, and Salesforce task to-dos.
+    ///
+    /// - Remark: HTTP `POST /todos.list`.
+    /// - Remark: Generated from `#/paths//todos.list/post(todosList)`.
+    public func todosList(
+        headers: Operations.TodosList.Input.Headers = .init(),
+        body: Operations.TodosList.Input.Body
+    ) async throws -> Operations.TodosList.Output {
+        try await todosList(Operations.TodosList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Updates one of the user's to-dos: mark it complete, reschedule it, snooze it, or retitle a manual to-do. A Salesforce task to-do can only be snoozed or woken with this method.
+    ///
+    /// - Remark: HTTP `POST /todos.update`.
+    /// - Remark: Generated from `#/paths//todos.update/post(todosUpdate)`.
+    public func todosUpdate(
+        headers: Operations.TodosUpdate.Input.Headers = .init(),
+        body: Operations.TodosUpdate.Input.Body
+    ) async throws -> Operations.TodosUpdate.Output {
+        try await todosUpdate(Operations.TodosUpdate.Input(
             headers: headers,
             body: body
         ))

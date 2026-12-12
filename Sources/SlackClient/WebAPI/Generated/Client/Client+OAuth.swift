@@ -83,6 +83,144 @@ extension Client {
         )
     }
 
+    /// Call this to rotate the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.completeShortTokenRotation to confirm the change.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.beginShortTokenRotation`.
+    /// - Remark: Generated from `#/paths//oauth.v2.beginShortTokenRotation/post(oauthV2BeginShortTokenRotation)`.
+    func oauthV2BeginShortTokenRotation(_ input: Operations.OauthV2BeginShortTokenRotation.Input) async throws -> Operations.OauthV2BeginShortTokenRotation.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.OauthV2BeginShortTokenRotation.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/oauth.v2.beginShortTokenRotation",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.OauthV2BeginShortTokenRotation.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.OauthV2BeginShortTokenRotationResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Call this to finish rotating the secret on an old API token with a short secret. Must be paired with a call to oauth.v2.beginShortTokenRotation to start the process.
+    ///
+    /// - Remark: HTTP `POST /oauth.v2.completeShortTokenRotation`.
+    /// - Remark: Generated from `#/paths//oauth.v2.completeShortTokenRotation/post(oauthV2CompleteShortTokenRotation)`.
+    func oauthV2CompleteShortTokenRotation(_ input: Operations.OauthV2CompleteShortTokenRotation.Input) async throws -> Operations.OauthV2CompleteShortTokenRotation.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.OauthV2CompleteShortTokenRotation.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/oauth.v2.completeShortTokenRotation",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.OauthV2CompleteShortTokenRotation.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.OauthV2CompleteShortTokenRotationResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
     /// Exchanges a legacy access token for a new expiring access token and refresh token
     ///
     /// - Remark: HTTP `POST /oauth.v2.exchange`.

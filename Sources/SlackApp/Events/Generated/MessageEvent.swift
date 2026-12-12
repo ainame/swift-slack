@@ -123,6 +123,8 @@ extension Components.Schemas {
 
         /// - Remark: Generated from `#/components/schemas/MessageEvent/edited`.
         public var edited: Components.Schemas.MessageEvent.EditedPayload?
+        /// - Remark: Generated from `#/components/schemas/MessageEvent/app_context`.
+        public var appContext: Components.Schemas.AppContext?
         /// Creates a new `MessageEvent`.
         ///
         /// - Parameters:
@@ -144,6 +146,7 @@ extension Components.Schemas {
         ///   - eventTs:
         ///   - channelType:
         ///   - edited:
+        ///   - appContext:
         public init(
             clientMsgId: Swift.String? = nil,
             _type: Swift.String,
@@ -163,6 +166,7 @@ extension Components.Schemas {
             eventTs: Swift.String? = nil,
             channelType: Swift.String? = nil,
             edited: Components.Schemas.MessageEvent.EditedPayload? = nil,
+            appContext: Components.Schemas.AppContext? = nil,
         ) {
             self.clientMsgId = clientMsgId
             self._type = _type
@@ -182,6 +186,7 @@ extension Components.Schemas {
             self.eventTs = eventTs
             self.channelType = channelType
             self.edited = edited
+            self.appContext = appContext
         }
 
         public enum CodingKeys: String, CodingKey {
@@ -203,6 +208,7 @@ extension Components.Schemas {
             case eventTs = "event_ts"
             case channelType = "channel_type"
             case edited
+            case appContext = "app_context"
         }
     }
 }

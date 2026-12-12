@@ -5,6 +5,7 @@ import Foundation
 public enum Event: Decodable, Hashable, Sendable {
     case agentSessionStopped(AgentSessionStoppedEvent)
     case agentSessionTitleChanged(AgentSessionTitleChangedEvent)
+    case appContextChanged(AppContextChangedEvent)
     case appHomeOpened(AppHomeOpenedEvent)
     case appMention(AppMentionEvent)
     case appRateLimited(AppRateLimitedEvent)
@@ -129,6 +130,7 @@ public enum Event: Decodable, Hashable, Sendable {
     private static let decoders: [String: Decode] = [
         "agent_session_stopped": { try .agentSessionStopped(AgentSessionStoppedEvent(from: $0)) },
         "agent_session_title_changed": { try .agentSessionTitleChanged(AgentSessionTitleChangedEvent(from: $0)) },
+        "app_context_changed": { try .appContextChanged(AppContextChangedEvent(from: $0)) },
         "app_home_opened": { try .appHomeOpened(AppHomeOpenedEvent(from: $0)) },
         "app_mention": { try .appMention(AppMentionEvent(from: $0)) },
         "app_rate_limited": { try .appRateLimited(AppRateLimitedEvent(from: $0)) },
@@ -236,6 +238,8 @@ public enum Event: Decodable, Hashable, Sendable {
         case let .agentSessionStopped(event):
             event
         case let .agentSessionTitleChanged(event):
+            event
+        case let .appContextChanged(event):
             event
         case let .appHomeOpened(event):
             event
