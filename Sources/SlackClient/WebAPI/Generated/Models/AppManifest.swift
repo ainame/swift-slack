@@ -41,6 +41,75 @@ extension Components.Schemas {
 
         /// - Remark: Generated from `#/components/schemas/AppManifest/_metadata`.
         public var _metadata: Components.Schemas.AppManifest._MetadataPayload?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory`.
+        public struct AppDirectoryPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/app_directory_categories`.
+            public var appDirectoryCategories: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/use_direct_install`.
+            public var useDirectInstall: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/direct_install_url`.
+            public var directInstallUrl: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/installation_landing_page`.
+            public var installationLandingPage: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/privacy_policy_url`.
+            public var privacyPolicyUrl: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/support_url`.
+            public var supportUrl: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/support_email`.
+            public var supportEmail: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/supported_languages`.
+            public var supportedLanguages: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory/pricing`.
+            public var pricing: Swift.String?
+            /// Creates a new `AppDirectoryPayload`.
+            ///
+            /// - Parameters:
+            ///   - appDirectoryCategories:
+            ///   - useDirectInstall:
+            ///   - directInstallUrl:
+            ///   - installationLandingPage:
+            ///   - privacyPolicyUrl:
+            ///   - supportUrl:
+            ///   - supportEmail:
+            ///   - supportedLanguages:
+            ///   - pricing:
+            public init(
+                appDirectoryCategories: [Swift.String]? = nil,
+                useDirectInstall: Swift.Bool? = nil,
+                directInstallUrl: Swift.String? = nil,
+                installationLandingPage: Swift.String? = nil,
+                privacyPolicyUrl: Swift.String? = nil,
+                supportUrl: Swift.String? = nil,
+                supportEmail: Swift.String? = nil,
+                supportedLanguages: [Swift.String]? = nil,
+                pricing: Swift.String? = nil,
+            ) {
+                self.appDirectoryCategories = appDirectoryCategories
+                self.useDirectInstall = useDirectInstall
+                self.directInstallUrl = directInstallUrl
+                self.installationLandingPage = installationLandingPage
+                self.privacyPolicyUrl = privacyPolicyUrl
+                self.supportUrl = supportUrl
+                self.supportEmail = supportEmail
+                self.supportedLanguages = supportedLanguages
+                self.pricing = pricing
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case appDirectoryCategories = "app_directory_categories"
+                case useDirectInstall = "use_direct_install"
+                case directInstallUrl = "direct_install_url"
+                case installationLandingPage = "installation_landing_page"
+                case privacyPolicyUrl = "privacy_policy_url"
+                case supportUrl = "support_url"
+                case supportEmail = "support_email"
+                case supportedLanguages = "supported_languages"
+                case pricing
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppManifest/app_directory`.
+        public var appDirectory: Components.Schemas.AppManifest.AppDirectoryPayload?
         /// - Remark: Generated from `#/components/schemas/AppManifest/display_information`.
         public struct DisplayInformationPayload: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/AppManifest/display_information/name`.
@@ -96,26 +165,59 @@ extension Components.Schemas {
                 public var userEvents: [Swift.String]?
                 /// - Remark: Generated from `#/components/schemas/AppManifest/settings/event_subscriptions/request_url`.
                 public var requestUrl: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/settings/event_subscriptions/MetadataSubscriptionsPayload`.
+                public struct MetadataSubscriptionsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/settings/event_subscriptions/MetadataSubscriptionsPayload/app_id`.
+                    public var appId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/settings/event_subscriptions/MetadataSubscriptionsPayload/event_type`.
+                    public var eventType: Swift.String?
+                    /// Creates a new `MetadataSubscriptionsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId:
+                    ///   - eventType:
+                    public init(
+                        appId: Swift.String? = nil,
+                        eventType: Swift.String? = nil,
+                    ) {
+                        self.appId = appId
+                        self.eventType = eventType
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                        case eventType = "event_type"
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/settings/event_subscriptions/metadata_subscriptions`.
+                public typealias MetadataSubscriptionsPayload = [Components.Schemas.AppManifest.SettingsPayload.EventSubscriptionsPayload.MetadataSubscriptionsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AppManifest/settings/event_subscriptions/metadata_subscriptions`.
+                public var metadataSubscriptions: Components.Schemas.AppManifest.SettingsPayload.EventSubscriptionsPayload.MetadataSubscriptionsPayload?
                 /// Creates a new `EventSubscriptionsPayload`.
                 ///
                 /// - Parameters:
                 ///   - botEvents:
                 ///   - userEvents:
                 ///   - requestUrl:
+                ///   - metadataSubscriptions:
                 public init(
                     botEvents: [Swift.String]? = nil,
                     userEvents: [Swift.String]? = nil,
                     requestUrl: Swift.String? = nil,
+                    metadataSubscriptions: Components.Schemas.AppManifest.SettingsPayload.EventSubscriptionsPayload.MetadataSubscriptionsPayload? = nil,
                 ) {
                     self.botEvents = botEvents
                     self.userEvents = userEvents
                     self.requestUrl = requestUrl
+                    self.metadataSubscriptions = metadataSubscriptions
                 }
 
                 public enum CodingKeys: String, CodingKey {
                     case botEvents = "bot_events"
                     case userEvents = "user_events"
                     case requestUrl = "request_url"
+                    case metadataSubscriptions = "metadata_subscriptions"
                 }
             }
 
@@ -170,6 +272,54 @@ extension Components.Schemas {
             public var functionRuntime: Swift.String?
             /// - Remark: Generated from `#/components/schemas/AppManifest/settings/is_mcp_enabled`.
             public var isMcpEnabled: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/settings/is_hosted`.
+            public var isHosted: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/settings/siws_links`.
+            public struct SiwsLinksPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/settings/siws_links/initiate_uri`.
+                public var initiateUri: Swift.String?
+                /// Creates a new `SiwsLinksPayload`.
+                ///
+                /// - Parameters:
+                ///   - initiateUri:
+                public init(initiateUri: Swift.String? = nil) {
+                    self.initiateUri = initiateUri
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case initiateUri = "initiate_uri"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AppManifest/settings/siws_links`.
+            public var siwsLinks: Components.Schemas.AppManifest.SettingsPayload.SiwsLinksPayload?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/settings/managed_app_settings`.
+            public struct ManagedAppSettingsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/settings/managed_app_settings/external_app_management_url`.
+                public var externalAppManagementUrl: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/settings/managed_app_settings/is_install_from_slack_disabled`.
+                public var isInstallFromSlackDisabled: Swift.Bool?
+                /// Creates a new `ManagedAppSettingsPayload`.
+                ///
+                /// - Parameters:
+                ///   - externalAppManagementUrl:
+                ///   - isInstallFromSlackDisabled:
+                public init(
+                    externalAppManagementUrl: Swift.String? = nil,
+                    isInstallFromSlackDisabled: Swift.Bool? = nil,
+                ) {
+                    self.externalAppManagementUrl = externalAppManagementUrl
+                    self.isInstallFromSlackDisabled = isInstallFromSlackDisabled
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case externalAppManagementUrl = "external_app_management_url"
+                    case isInstallFromSlackDisabled = "is_install_from_slack_disabled"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AppManifest/settings/managed_app_settings`.
+            public var managedAppSettings: Components.Schemas.AppManifest.SettingsPayload.ManagedAppSettingsPayload?
             /// Creates a new `SettingsPayload`.
             ///
             /// - Parameters:
@@ -186,6 +336,9 @@ extension Components.Schemas {
             ///   - hermesAppType:
             ///   - functionRuntime:
             ///   - isMcpEnabled:
+            ///   - isHosted:
+            ///   - siwsLinks:
+            ///   - managedAppSettings:
             public init(
                 description: Swift.String? = nil,
                 longDescription: Swift.String? = nil,
@@ -200,6 +353,9 @@ extension Components.Schemas {
                 hermesAppType: Swift.String? = nil,
                 functionRuntime: Swift.String? = nil,
                 isMcpEnabled: Swift.Bool? = nil,
+                isHosted: Swift.Bool? = nil,
+                siwsLinks: Components.Schemas.AppManifest.SettingsPayload.SiwsLinksPayload? = nil,
+                managedAppSettings: Components.Schemas.AppManifest.SettingsPayload.ManagedAppSettingsPayload? = nil,
             ) {
                 self.description = description
                 self.longDescription = longDescription
@@ -214,6 +370,9 @@ extension Components.Schemas {
                 self.hermesAppType = hermesAppType
                 self.functionRuntime = functionRuntime
                 self.isMcpEnabled = isMcpEnabled
+                self.isHosted = isHosted
+                self.siwsLinks = siwsLinks
+                self.managedAppSettings = managedAppSettings
             }
 
             public enum CodingKeys: String, CodingKey {
@@ -230,6 +389,9 @@ extension Components.Schemas {
                 case hermesAppType = "hermes_app_type"
                 case functionRuntime = "function_runtime"
                 case isMcpEnabled = "is_mcp_enabled"
+                case isHosted = "is_hosted"
+                case siwsLinks = "siws_links"
+                case managedAppSettings = "managed_app_settings"
             }
         }
 
@@ -237,8 +399,97 @@ extension Components.Schemas {
         public var settings: Components.Schemas.AppManifest.SettingsPayload?
         /// - Remark: Generated from `#/components/schemas/AppManifest/features`.
         public struct FeaturesPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view`.
+            public struct AgentViewPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/agent_description`.
+                public var agentDescription: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/SuggestedPromptsPayload`.
+                public struct SuggestedPromptsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/SuggestedPromptsPayload/title`.
+                    public var title: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/SuggestedPromptsPayload/message`.
+                    public var message: Swift.String?
+                    /// Creates a new `SuggestedPromptsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - title:
+                    ///   - message:
+                    public init(
+                        title: Swift.String? = nil,
+                        message: Swift.String? = nil,
+                    ) {
+                        self.title = title
+                        self.message = message
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case title
+                        case message
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/suggested_prompts`.
+                public typealias SuggestedPromptsPayload = [Components.Schemas.AppManifest.FeaturesPayload.AgentViewPayload.SuggestedPromptsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/suggested_prompts`.
+                public var suggestedPrompts: Components.Schemas.AppManifest.FeaturesPayload.AgentViewPayload.SuggestedPromptsPayload?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/ActionsPayload`.
+                public struct ActionsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/ActionsPayload/name`.
+                    public var name: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/ActionsPayload/description`.
+                    public var description: Swift.String?
+                    /// Creates a new `ActionsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - name:
+                    ///   - description:
+                    public init(
+                        name: Swift.String? = nil,
+                        description: Swift.String? = nil,
+                    ) {
+                        self.name = name
+                        self.description = description
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case name
+                        case description
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/actions`.
+                public typealias ActionsPayload = [Components.Schemas.AppManifest.FeaturesPayload.AgentViewPayload.ActionsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view/actions`.
+                public var actions: Components.Schemas.AppManifest.FeaturesPayload.AgentViewPayload.ActionsPayload?
+                /// Creates a new `AgentViewPayload`.
+                ///
+                /// - Parameters:
+                ///   - agentDescription:
+                ///   - suggestedPrompts:
+                ///   - actions:
+                public init(
+                    agentDescription: Swift.String? = nil,
+                    suggestedPrompts: Components.Schemas.AppManifest.FeaturesPayload.AgentViewPayload.SuggestedPromptsPayload? = nil,
+                    actions: Components.Schemas.AppManifest.FeaturesPayload.AgentViewPayload.ActionsPayload? = nil,
+                ) {
+                    self.agentDescription = agentDescription
+                    self.suggestedPrompts = suggestedPrompts
+                    self.actions = actions
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case agentDescription = "agent_description"
+                    case suggestedPrompts = "suggested_prompts"
+                    case actions
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/agent_view`.
+            public var agentView: Components.Schemas.AppManifest.FeaturesPayload.AgentViewPayload?
             /// - Remark: Generated from `#/components/schemas/AppManifest/features/app_home`.
             public struct AppHomePayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/app_home/agent_tasks_enabled`.
+                public var agentTasksEnabled: Swift.Bool?
                 /// - Remark: Generated from `#/components/schemas/AppManifest/features/app_home/home_tab_enabled`.
                 public var homeTabEnabled: Swift.Bool?
                 /// - Remark: Generated from `#/components/schemas/AppManifest/features/app_home/messages_tab_enabled`.
@@ -248,20 +499,24 @@ extension Components.Schemas {
                 /// Creates a new `AppHomePayload`.
                 ///
                 /// - Parameters:
+                ///   - agentTasksEnabled:
                 ///   - homeTabEnabled:
                 ///   - messagesTabEnabled:
                 ///   - messagesTabReadOnlyEnabled:
                 public init(
+                    agentTasksEnabled: Swift.Bool? = nil,
                     homeTabEnabled: Swift.Bool? = nil,
                     messagesTabEnabled: Swift.Bool? = nil,
                     messagesTabReadOnlyEnabled: Swift.Bool? = nil,
                 ) {
+                    self.agentTasksEnabled = agentTasksEnabled
                     self.homeTabEnabled = homeTabEnabled
                     self.messagesTabEnabled = messagesTabEnabled
                     self.messagesTabReadOnlyEnabled = messagesTabReadOnlyEnabled
                 }
 
                 public enum CodingKeys: String, CodingKey {
+                    case agentTasksEnabled = "agent_tasks_enabled"
                     case homeTabEnabled = "home_tab_enabled"
                     case messagesTabEnabled = "messages_tab_enabled"
                     case messagesTabReadOnlyEnabled = "messages_tab_read_only_enabled"
@@ -270,6 +525,93 @@ extension Components.Schemas {
 
             /// - Remark: Generated from `#/components/schemas/AppManifest/features/app_home`.
             public var appHome: Components.Schemas.AppManifest.FeaturesPayload.AppHomePayload?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view`.
+            public struct AssistantViewPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/assistant_description`.
+                public var assistantDescription: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/SuggestedPromptsPayload`.
+                public struct SuggestedPromptsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/SuggestedPromptsPayload/title`.
+                    public var title: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/SuggestedPromptsPayload/message`.
+                    public var message: Swift.String?
+                    /// Creates a new `SuggestedPromptsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - title:
+                    ///   - message:
+                    public init(
+                        title: Swift.String? = nil,
+                        message: Swift.String? = nil,
+                    ) {
+                        self.title = title
+                        self.message = message
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case title
+                        case message
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/suggested_prompts`.
+                public typealias SuggestedPromptsPayload = [Components.Schemas.AppManifest.FeaturesPayload.AssistantViewPayload.SuggestedPromptsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/suggested_prompts`.
+                public var suggestedPrompts: Components.Schemas.AppManifest.FeaturesPayload.AssistantViewPayload.SuggestedPromptsPayload?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/ActionsPayload`.
+                public struct ActionsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/ActionsPayload/name`.
+                    public var name: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/ActionsPayload/description`.
+                    public var description: Swift.String?
+                    /// Creates a new `ActionsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - name:
+                    ///   - description:
+                    public init(
+                        name: Swift.String? = nil,
+                        description: Swift.String? = nil,
+                    ) {
+                        self.name = name
+                        self.description = description
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case name
+                        case description
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/actions`.
+                public typealias ActionsPayload = [Components.Schemas.AppManifest.FeaturesPayload.AssistantViewPayload.ActionsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view/actions`.
+                public var actions: Components.Schemas.AppManifest.FeaturesPayload.AssistantViewPayload.ActionsPayload?
+                /// Creates a new `AssistantViewPayload`.
+                ///
+                /// - Parameters:
+                ///   - assistantDescription:
+                ///   - suggestedPrompts:
+                ///   - actions:
+                public init(
+                    assistantDescription: Swift.String? = nil,
+                    suggestedPrompts: Components.Schemas.AppManifest.FeaturesPayload.AssistantViewPayload.SuggestedPromptsPayload? = nil,
+                    actions: Components.Schemas.AppManifest.FeaturesPayload.AssistantViewPayload.ActionsPayload? = nil,
+                ) {
+                    self.assistantDescription = assistantDescription
+                    self.suggestedPrompts = suggestedPrompts
+                    self.actions = actions
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case assistantDescription = "assistant_description"
+                    case suggestedPrompts = "suggested_prompts"
+                    case actions
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/assistant_view`.
+            public var assistantView: Components.Schemas.AppManifest.FeaturesPayload.AssistantViewPayload?
             /// - Remark: Generated from `#/components/schemas/AppManifest/features/bot_user`.
             public struct BotUserPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/AppManifest/features/bot_user/display_name`.
@@ -297,6 +639,165 @@ extension Components.Schemas {
 
             /// - Remark: Generated from `#/components/schemas/AppManifest/features/bot_user`.
             public var botUser: Components.Schemas.AppManifest.FeaturesPayload.BotUserPayload?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/code_channels`.
+            public struct CodeChannelsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/code_channels/enabled`.
+                public var enabled: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/code_channels/slash_command_url`.
+                public var slashCommandUrl: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/code_channels/suppress_mention_ephemeral`.
+                public var suppressMentionEphemeral: Swift.Bool?
+                /// Creates a new `CodeChannelsPayload`.
+                ///
+                /// - Parameters:
+                ///   - enabled:
+                ///   - slashCommandUrl:
+                ///   - suppressMentionEphemeral:
+                public init(
+                    enabled: Swift.Bool? = nil,
+                    slashCommandUrl: Swift.String? = nil,
+                    suppressMentionEphemeral: Swift.Bool? = nil,
+                ) {
+                    self.enabled = enabled
+                    self.slashCommandUrl = slashCommandUrl
+                    self.suppressMentionEphemeral = suppressMentionEphemeral
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case enabled
+                    case slashCommandUrl = "slash_command_url"
+                    case suppressMentionEphemeral = "suppress_mention_ephemeral"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/code_channels`.
+            public var codeChannels: Components.Schemas.AppManifest.FeaturesPayload.CodeChannelsPayload?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews`.
+            public struct RichPreviewsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews/allow_same_origin`.
+                public var allowSameOrigin: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews/domain_allowlist`.
+                public var domainAllowlist: [Swift.String]?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews/entity_types`.
+                public var entityTypes: [Swift.String]?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews/is_active`.
+                public var isActive: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews/slug`.
+                public struct SlugPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews/slug/hide_display_id`.
+                    public var hideDisplayId: Swift.Bool?
+                    /// Creates a new `SlugPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - hideDisplayId:
+                    public init(hideDisplayId: Swift.Bool? = nil) {
+                        self.hideDisplayId = hideDisplayId
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case hideDisplayId = "hide_display_id"
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews/slug`.
+                public var slug: Components.Schemas.AppManifest.FeaturesPayload.RichPreviewsPayload.SlugPayload?
+                /// Creates a new `RichPreviewsPayload`.
+                ///
+                /// - Parameters:
+                ///   - allowSameOrigin:
+                ///   - domainAllowlist:
+                ///   - entityTypes:
+                ///   - isActive:
+                ///   - slug:
+                public init(
+                    allowSameOrigin: Swift.Bool? = nil,
+                    domainAllowlist: [Swift.String]? = nil,
+                    entityTypes: [Swift.String]? = nil,
+                    isActive: Swift.Bool? = nil,
+                    slug: Components.Schemas.AppManifest.FeaturesPayload.RichPreviewsPayload.SlugPayload? = nil,
+                ) {
+                    self.allowSameOrigin = allowSameOrigin
+                    self.domainAllowlist = domainAllowlist
+                    self.entityTypes = entityTypes
+                    self.isActive = isActive
+                    self.slug = slug
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case allowSameOrigin = "allow_same_origin"
+                    case domainAllowlist = "domain_allowlist"
+                    case entityTypes = "entity_types"
+                    case isActive = "is_active"
+                    case slug
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/rich_previews`.
+            public var richPreviews: Components.Schemas.AppManifest.FeaturesPayload.RichPreviewsPayload?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/search`.
+            public struct SearchPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/search/search_filters_function_callback_id`.
+                public var searchFiltersFunctionCallbackId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/search/search_function_callback_id`.
+                public var searchFunctionCallbackId: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/search/slackbot_metadata`.
+                public struct SlackbotMetadataPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/search/slackbot_metadata/description`.
+                    public var description: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/search/slackbot_metadata/examples`.
+                    public var examples: [Swift.String]?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/features/search/slackbot_metadata/example_query`.
+                    public var exampleQuery: Swift.String?
+                    /// Creates a new `SlackbotMetadataPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - description:
+                    ///   - examples:
+                    ///   - exampleQuery:
+                    public init(
+                        description: Swift.String? = nil,
+                        examples: [Swift.String]? = nil,
+                        exampleQuery: Swift.String? = nil,
+                    ) {
+                        self.description = description
+                        self.examples = examples
+                        self.exampleQuery = exampleQuery
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case description
+                        case examples
+                        case exampleQuery = "example_query"
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/features/search/slackbot_metadata`.
+                public var slackbotMetadata: Components.Schemas.AppManifest.FeaturesPayload.SearchPayload.SlackbotMetadataPayload?
+                /// Creates a new `SearchPayload`.
+                ///
+                /// - Parameters:
+                ///   - searchFiltersFunctionCallbackId:
+                ///   - searchFunctionCallbackId:
+                ///   - slackbotMetadata:
+                public init(
+                    searchFiltersFunctionCallbackId: Swift.String? = nil,
+                    searchFunctionCallbackId: Swift.String? = nil,
+                    slackbotMetadata: Components.Schemas.AppManifest.FeaturesPayload.SearchPayload.SlackbotMetadataPayload? = nil,
+                ) {
+                    self.searchFiltersFunctionCallbackId = searchFiltersFunctionCallbackId
+                    self.searchFunctionCallbackId = searchFunctionCallbackId
+                    self.slackbotMetadata = slackbotMetadata
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case searchFiltersFunctionCallbackId = "search_filters_function_callback_id"
+                    case searchFunctionCallbackId = "search_function_callback_id"
+                    case slackbotMetadata = "slackbot_metadata"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AppManifest/features/search`.
+            public var search: Components.Schemas.AppManifest.FeaturesPayload.SearchPayload?
             /// - Remark: Generated from `#/components/schemas/AppManifest/features/ShortcutsPayload`.
             public struct ShortcutsPayloadPayload: Codable, Hashable, Sendable {
                 /// - Remark: Generated from `#/components/schemas/AppManifest/features/ShortcutsPayload/type`.
@@ -417,22 +918,37 @@ extension Components.Schemas {
             /// Creates a new `FeaturesPayload`.
             ///
             /// - Parameters:
+            ///   - agentView:
             ///   - appHome:
+            ///   - assistantView:
             ///   - botUser:
+            ///   - codeChannels:
+            ///   - richPreviews:
+            ///   - search:
             ///   - shortcuts:
             ///   - slashCommands:
             ///   - unfurlDomains:
             ///   - userConnections:
             public init(
+                agentView: Components.Schemas.AppManifest.FeaturesPayload.AgentViewPayload? = nil,
                 appHome: Components.Schemas.AppManifest.FeaturesPayload.AppHomePayload? = nil,
+                assistantView: Components.Schemas.AppManifest.FeaturesPayload.AssistantViewPayload? = nil,
                 botUser: Components.Schemas.AppManifest.FeaturesPayload.BotUserPayload? = nil,
+                codeChannels: Components.Schemas.AppManifest.FeaturesPayload.CodeChannelsPayload? = nil,
+                richPreviews: Components.Schemas.AppManifest.FeaturesPayload.RichPreviewsPayload? = nil,
+                search: Components.Schemas.AppManifest.FeaturesPayload.SearchPayload? = nil,
                 shortcuts: Components.Schemas.AppManifest.FeaturesPayload.ShortcutsPayload? = nil,
                 slashCommands: Components.Schemas.AppManifest.FeaturesPayload.SlashCommandsPayload? = nil,
                 unfurlDomains: [Swift.String]? = nil,
                 userConnections: Components.Schemas.AppManifest.FeaturesPayload.UserConnectionsPayload? = nil,
             ) {
+                self.agentView = agentView
                 self.appHome = appHome
+                self.assistantView = assistantView
                 self.botUser = botUser
+                self.codeChannels = codeChannels
+                self.richPreviews = richPreviews
+                self.search = search
                 self.shortcuts = shortcuts
                 self.slashCommands = slashCommands
                 self.unfurlDomains = unfurlDomains
@@ -440,8 +956,13 @@ extension Components.Schemas {
             }
 
             public enum CodingKeys: String, CodingKey {
+                case agentView = "agent_view"
                 case appHome = "app_home"
+                case assistantView = "assistant_view"
                 case botUser = "bot_user"
+                case codeChannels = "code_channels"
+                case richPreviews = "rich_previews"
+                case search
                 case shortcuts
                 case slashCommands = "slash_commands"
                 case unfurlDomains = "unfurl_domains"
@@ -459,22 +980,34 @@ extension Components.Schemas {
                 public var bot: [Swift.String]?
                 /// - Remark: Generated from `#/components/schemas/AppManifest/oauth_config/scopes/user`.
                 public var user: [Swift.String]?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/oauth_config/scopes/bot_optional`.
+                public var botOptional: [Swift.String]?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/oauth_config/scopes/user_optional`.
+                public var userOptional: [Swift.String]?
                 /// Creates a new `ScopesPayload`.
                 ///
                 /// - Parameters:
                 ///   - bot:
                 ///   - user:
+                ///   - botOptional:
+                ///   - userOptional:
                 public init(
                     bot: [Swift.String]? = nil,
                     user: [Swift.String]? = nil,
+                    botOptional: [Swift.String]? = nil,
+                    userOptional: [Swift.String]? = nil,
                 ) {
                     self.bot = bot
                     self.user = user
+                    self.botOptional = botOptional
+                    self.userOptional = userOptional
                 }
 
                 public enum CodingKeys: String, CodingKey {
                     case bot
                     case user
+                    case botOptional = "bot_optional"
+                    case userOptional = "user_optional"
                 }
             }
 
@@ -486,6 +1019,8 @@ extension Components.Schemas {
             public var tokenManagementEnabled: Swift.Bool?
             /// - Remark: Generated from `#/components/schemas/AppManifest/oauth_config/pkce_enabled`.
             public var pkceEnabled: Swift.Bool?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/oauth_config/is_enterprise_managed_auth_supported`.
+            public var isEnterpriseManagedAuthSupported: Swift.Bool?
             /// Creates a new `OauthConfigPayload`.
             ///
             /// - Parameters:
@@ -493,16 +1028,19 @@ extension Components.Schemas {
             ///   - redirectUrls:
             ///   - tokenManagementEnabled:
             ///   - pkceEnabled:
+            ///   - isEnterpriseManagedAuthSupported:
             public init(
                 scopes: Components.Schemas.AppManifest.OauthConfigPayload.ScopesPayload? = nil,
                 redirectUrls: [Swift.String]? = nil,
                 tokenManagementEnabled: Swift.Bool? = nil,
                 pkceEnabled: Swift.Bool? = nil,
+                isEnterpriseManagedAuthSupported: Swift.Bool? = nil,
             ) {
                 self.scopes = scopes
                 self.redirectUrls = redirectUrls
                 self.tokenManagementEnabled = tokenManagementEnabled
                 self.pkceEnabled = pkceEnabled
+                self.isEnterpriseManagedAuthSupported = isEnterpriseManagedAuthSupported
             }
 
             public enum CodingKeys: String, CodingKey {
@@ -510,6 +1048,7 @@ extension Components.Schemas {
                 case redirectUrls = "redirect_urls"
                 case tokenManagementEnabled = "token_management_enabled"
                 case pkceEnabled = "pkce_enabled"
+                case isEnterpriseManagedAuthSupported = "is_enterprise_managed_auth_supported"
             }
         }
 
@@ -765,38 +1304,1200 @@ extension Components.Schemas {
 
         /// - Remark: Generated from `#/components/schemas/AppManifest/functions`.
         public var functions: Components.Schemas.AppManifest.FunctionsPayload?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows`.
+        public struct WorkflowsPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties`.
+            public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/title`.
+                public var title: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/description`.
+                public var description: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters`.
+                public struct InputParametersPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties`.
+                    public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/type`.
+                        public var _type: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/name`.
+                        public var name: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/is_required`.
+                        public var isRequired: Swift.Bool?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/description`.
+                        public var description: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/title`.
+                        public var title: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/hint`.
+                        public var hint: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/minLength`.
+                        public var minLength: Swift.Int?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/maxLength`.
+                        public var maxLength: Swift.Int?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/minimum`.
+                        public var minimum: Swift.Double?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters/additionalProperties/maximum`.
+                        public var maximum: Swift.Double?
+                        /// Creates a new `AdditionalPropertiesPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - _type:
+                        ///   - name:
+                        ///   - isRequired:
+                        ///   - description:
+                        ///   - title:
+                        ///   - hint:
+                        ///   - minLength:
+                        ///   - maxLength:
+                        ///   - minimum:
+                        ///   - maximum:
+                        public init(
+                            _type: Swift.String? = nil,
+                            name: Swift.String? = nil,
+                            isRequired: Swift.Bool? = nil,
+                            description: Swift.String? = nil,
+                            title: Swift.String? = nil,
+                            hint: Swift.String? = nil,
+                            minLength: Swift.Int? = nil,
+                            maxLength: Swift.Int? = nil,
+                            minimum: Swift.Double? = nil,
+                            maximum: Swift.Double? = nil,
+                        ) {
+                            self._type = _type
+                            self.name = name
+                            self.isRequired = isRequired
+                            self.description = description
+                            self.title = title
+                            self.hint = hint
+                            self.minLength = minLength
+                            self.maxLength = maxLength
+                            self.minimum = minimum
+                            self.maximum = maximum
+                        }
+
+                        public enum CodingKeys: String, CodingKey {
+                            case _type = "type"
+                            case name
+                            case isRequired = "is_required"
+                            case description
+                            case title
+                            case hint
+                            case minLength
+                            case maxLength
+                            case minimum
+                            case maximum
+                        }
+                    }
+
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.InputParametersPayload.AdditionalPropertiesPayload]
+                    /// Creates a new `InputParametersPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.InputParametersPayload.AdditionalPropertiesPayload] =
+                        .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/input_parameters`.
+                public var inputParameters: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.InputParametersPayload?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/StepsPayload`.
+                public struct StepsPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/StepsPayload/id`.
+                    public var id: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/StepsPayload/function_id`.
+                    public var functionId: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/StepsPayload/inputs`.
+                    public struct InputsPayload: Codable, Hashable, Sendable {
+                        /// A container of undocumented properties.
+                        public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                        /// Creates a new `InputsPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - additionalProperties: A container of undocumented properties.
+                        public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                            self.additionalProperties = additionalProperties
+                        }
+
+                        public init(from decoder: any Swift.Decoder) throws {
+                            additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                        }
+
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try encoder.encodeAdditionalProperties(additionalProperties)
+                        }
+                    }
+
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/StepsPayload/inputs`.
+                    public var inputs: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.StepsPayloadPayload.InputsPayload?
+                    /// Creates a new `StepsPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - id:
+                    ///   - functionId:
+                    ///   - inputs:
+                    public init(
+                        id: Swift.String? = nil,
+                        functionId: Swift.String? = nil,
+                        inputs: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.StepsPayloadPayload.InputsPayload? = nil,
+                    ) {
+                        self.id = id
+                        self.functionId = functionId
+                        self.inputs = inputs
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case id
+                        case functionId = "function_id"
+                        case inputs
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/steps`.
+                public typealias StepsPayload = [Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.StepsPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/steps`.
+                public var steps: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.StepsPayload?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/SuggestedTriggersPayload`.
+                public struct SuggestedTriggersPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/SuggestedTriggersPayload/type`.
+                    public var _type: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/SuggestedTriggersPayload/inputs`.
+                    public struct InputsPayload: Codable, Hashable, Sendable {
+                        /// A container of undocumented properties.
+                        public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                        /// Creates a new `InputsPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - additionalProperties: A container of undocumented properties.
+                        public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                            self.additionalProperties = additionalProperties
+                        }
+
+                        public init(from decoder: any Swift.Decoder) throws {
+                            additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                        }
+
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try encoder.encodeAdditionalProperties(additionalProperties)
+                        }
+                    }
+
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/SuggestedTriggersPayload/inputs`.
+                    public var inputs: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.SuggestedTriggersPayloadPayload.InputsPayload?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/SuggestedTriggersPayload/name`.
+                    public var name: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/SuggestedTriggersPayload/description`.
+                    public var description: Swift.String?
+                    /// Creates a new `SuggestedTriggersPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - _type:
+                    ///   - inputs:
+                    ///   - name:
+                    ///   - description:
+                    public init(
+                        _type: Swift.String? = nil,
+                        inputs: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.SuggestedTriggersPayloadPayload.InputsPayload? = nil,
+                        name: Swift.String? = nil,
+                        description: Swift.String? = nil,
+                    ) {
+                        self._type = _type
+                        self.inputs = inputs
+                        self.name = name
+                        self.description = description
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case _type = "type"
+                        case inputs
+                        case name
+                        case description
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/suggested_triggers`.
+                public typealias SuggestedTriggersPayload = [Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.SuggestedTriggersPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AppManifest/workflows/additionalProperties/suggested_triggers`.
+                public var suggestedTriggers: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.SuggestedTriggersPayload?
+                /// Creates a new `AdditionalPropertiesPayload`.
+                ///
+                /// - Parameters:
+                ///   - title:
+                ///   - description:
+                ///   - inputParameters:
+                ///   - steps:
+                ///   - suggestedTriggers:
+                public init(
+                    title: Swift.String? = nil,
+                    description: Swift.String? = nil,
+                    inputParameters: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.InputParametersPayload? = nil,
+                    steps: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.StepsPayload? = nil,
+                    suggestedTriggers: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.SuggestedTriggersPayload? = nil,
+                ) {
+                    self.title = title
+                    self.description = description
+                    self.inputParameters = inputParameters
+                    self.steps = steps
+                    self.suggestedTriggers = suggestedTriggers
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case title
+                    case description
+                    case inputParameters = "input_parameters"
+                    case steps
+                    case suggestedTriggers = "suggested_triggers"
+                }
+            }
+
+            /// A container of undocumented properties.
+            public var additionalProperties: [String: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload]
+            /// Creates a new `WorkflowsPayload`.
+            ///
+            /// - Parameters:
+            ///   - additionalProperties: A container of undocumented properties.
+            public init(additionalProperties: [String: Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload] = .init()) {
+                self.additionalProperties = additionalProperties
+            }
+
+            public init(from decoder: any Swift.Decoder) throws {
+                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+            }
+
+            public func encode(to encoder: any Swift.Encoder) throws {
+                try encoder.encodeAdditionalProperties(additionalProperties)
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppManifest/workflows`.
+        public var workflows: Components.Schemas.AppManifest.WorkflowsPayload?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/datastores`.
+        public struct DatastoresPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties`.
+            public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/primary_key`.
+                public var primaryKey: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/time_to_live_attribute`.
+                public var timeToLiveAttribute: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/attributes`.
+                public struct AttributesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/attributes/additionalProperties`.
+                    public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/attributes/additionalProperties/type`.
+                        public var _type: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/attributes/additionalProperties/items`.
+                        public struct ItemsPayload: Codable, Hashable, Sendable {
+                            /// A container of undocumented properties.
+                            public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                            /// Creates a new `ItemsPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - additionalProperties: A container of undocumented properties.
+                            public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                                self.additionalProperties = additionalProperties
+                            }
+
+                            public init(from decoder: any Swift.Decoder) throws {
+                                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                            }
+
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try encoder.encodeAdditionalProperties(additionalProperties)
+                            }
+                        }
+
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/attributes/additionalProperties/items`.
+                        public var items: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload.AdditionalPropertiesPayload.ItemsPayload?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/attributes/additionalProperties/properties`.
+                        public struct PropertiesPayload: Codable, Hashable, Sendable {
+                            /// A container of undocumented properties.
+                            public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                            /// Creates a new `PropertiesPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - additionalProperties: A container of undocumented properties.
+                            public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                                self.additionalProperties = additionalProperties
+                            }
+
+                            public init(from decoder: any Swift.Decoder) throws {
+                                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                            }
+
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try encoder.encodeAdditionalProperties(additionalProperties)
+                            }
+                        }
+
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/attributes/additionalProperties/properties`.
+                        public var properties: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload.AdditionalPropertiesPayload.PropertiesPayload?
+                        /// Creates a new `AdditionalPropertiesPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - _type:
+                        ///   - items:
+                        ///   - properties:
+                        public init(
+                            _type: Swift.String? = nil,
+                            items: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload.AdditionalPropertiesPayload.ItemsPayload? = nil,
+                            properties: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload.AdditionalPropertiesPayload.PropertiesPayload? = nil,
+                        ) {
+                            self._type = _type
+                            self.items = items
+                            self.properties = properties
+                        }
+
+                        public enum CodingKeys: String, CodingKey {
+                            case _type = "type"
+                            case items
+                            case properties
+                        }
+                    }
+
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload.AdditionalPropertiesPayload]
+                    /// Creates a new `AttributesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload.AdditionalPropertiesPayload] = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/datastores/additionalProperties/attributes`.
+                public var attributes: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload?
+                /// Creates a new `AdditionalPropertiesPayload`.
+                ///
+                /// - Parameters:
+                ///   - primaryKey:
+                ///   - timeToLiveAttribute:
+                ///   - attributes:
+                public init(
+                    primaryKey: Swift.String? = nil,
+                    timeToLiveAttribute: Swift.String? = nil,
+                    attributes: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload? = nil,
+                ) {
+                    self.primaryKey = primaryKey
+                    self.timeToLiveAttribute = timeToLiveAttribute
+                    self.attributes = attributes
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case primaryKey = "primary_key"
+                    case timeToLiveAttribute = "time_to_live_attribute"
+                    case attributes
+                }
+            }
+
+            /// A container of undocumented properties.
+            public var additionalProperties: [String: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload]
+            /// Creates a new `DatastoresPayload`.
+            ///
+            /// - Parameters:
+            ///   - additionalProperties: A container of undocumented properties.
+            public init(additionalProperties: [String: Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload] = .init()) {
+                self.additionalProperties = additionalProperties
+            }
+
+            public init(from decoder: any Swift.Decoder) throws {
+                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+            }
+
+            public func encode(to encoder: any Swift.Encoder) throws {
+                try encoder.encodeAdditionalProperties(additionalProperties)
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppManifest/datastores`.
+        public var datastores: Components.Schemas.AppManifest.DatastoresPayload?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/outgoing_domains`.
+        public var outgoingDomains: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/types`.
+        public struct TypesPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/types/additionalProperties`.
+            public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/types/additionalProperties/type`.
+                public var _type: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/types/additionalProperties/title`.
+                public var title: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/types/additionalProperties/description`.
+                public var description: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/types/additionalProperties/is_required`.
+                public var isRequired: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/types/additionalProperties/is_hidden`.
+                public var isHidden: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/types/additionalProperties/hint`.
+                public var hint: Swift.String?
+                /// Creates a new `AdditionalPropertiesPayload`.
+                ///
+                /// - Parameters:
+                ///   - _type:
+                ///   - title:
+                ///   - description:
+                ///   - isRequired:
+                ///   - isHidden:
+                ///   - hint:
+                public init(
+                    _type: Swift.String? = nil,
+                    title: Swift.String? = nil,
+                    description: Swift.String? = nil,
+                    isRequired: Swift.Bool? = nil,
+                    isHidden: Swift.Bool? = nil,
+                    hint: Swift.String? = nil,
+                ) {
+                    self._type = _type
+                    self.title = title
+                    self.description = description
+                    self.isRequired = isRequired
+                    self.isHidden = isHidden
+                    self.hint = hint
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                    case title
+                    case description
+                    case isRequired = "is_required"
+                    case isHidden = "is_hidden"
+                    case hint
+                }
+            }
+
+            /// A container of undocumented properties.
+            public var additionalProperties: [String: Components.Schemas.AppManifest.TypesPayload.AdditionalPropertiesPayload]
+            /// Creates a new `TypesPayload`.
+            ///
+            /// - Parameters:
+            ///   - additionalProperties: A container of undocumented properties.
+            public init(additionalProperties: [String: Components.Schemas.AppManifest.TypesPayload.AdditionalPropertiesPayload] = .init()) {
+                self.additionalProperties = additionalProperties
+            }
+
+            public init(from decoder: any Swift.Decoder) throws {
+                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+            }
+
+            public func encode(to encoder: any Swift.Encoder) throws {
+                try encoder.encodeAdditionalProperties(additionalProperties)
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppManifest/types`.
+        public var types: Components.Schemas.AppManifest.TypesPayload?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/events`.
+        public struct EventsPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties`.
+            public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/type`.
+                public var _type: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/title`.
+                public var title: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/description`.
+                public var description: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/default`.
+                public var _default: OpenAPIRuntime.OpenAPIValueContainer?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/examples`.
+                public var examples: [OpenAPIRuntime.OpenAPIValueContainer]?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/nullable`.
+                public var nullable: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/is_required`.
+                public var isRequired: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/is_hidden`.
+                public var isHidden: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/hint`.
+                public var hint: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/required`.
+                public var required: [Swift.String]?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/additionalProperties`.
+                public var additionalProperties: Swift.Bool?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/properties`.
+                public struct PropertiesPayload: Codable, Hashable, Sendable {
+                    /// A container of undocumented properties.
+                    public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                    /// Creates a new `PropertiesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/properties`.
+                public var properties: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.PropertiesPayload?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/ChoicesPayload`.
+                public struct ChoicesPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/ChoicesPayload/value`.
+                    public var value: OpenAPIRuntime.OpenAPIValueContainer?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/ChoicesPayload/title`.
+                    public var title: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/ChoicesPayload/description`.
+                    public var description: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/ChoicesPayload/is_hidden`.
+                    public var isHidden: Swift.Bool?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/ChoicesPayload/hint`.
+                    public var hint: Swift.String?
+                    /// Creates a new `ChoicesPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value:
+                    ///   - title:
+                    ///   - description:
+                    ///   - isHidden:
+                    ///   - hint:
+                    public init(
+                        value: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                        title: Swift.String? = nil,
+                        description: Swift.String? = nil,
+                        isHidden: Swift.Bool? = nil,
+                        hint: Swift.String? = nil,
+                    ) {
+                        self.value = value
+                        self.title = title
+                        self.description = description
+                        self.isHidden = isHidden
+                        self.hint = hint
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case value
+                        case title
+                        case description
+                        case isHidden = "is_hidden"
+                        case hint
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/choices`.
+                public typealias ChoicesPayload = [Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.ChoicesPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/choices`.
+                public var choices: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.ChoicesPayload?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/render_condition`.
+                public struct RenderConditionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/render_condition/operator`.
+                    public var _operator: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/render_condition/is_required`.
+                    public var isRequired: Swift.Bool?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/render_condition/ConditionsPayload`.
+                    public struct ConditionsPayloadPayload: Codable, Hashable, Sendable {
+                        /// A container of undocumented properties.
+                        public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                        /// Creates a new `ConditionsPayloadPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - additionalProperties: A container of undocumented properties.
+                        public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                            self.additionalProperties = additionalProperties
+                        }
+
+                        public init(from decoder: any Swift.Decoder) throws {
+                            additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                        }
+
+                        public func encode(to encoder: any Swift.Encoder) throws {
+                            try encoder.encodeAdditionalProperties(additionalProperties)
+                        }
+                    }
+
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/render_condition/conditions`.
+                    public typealias ConditionsPayload = [Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.RenderConditionPayload.ConditionsPayloadPayload]
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/render_condition/conditions`.
+                    public var conditions: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.RenderConditionPayload.ConditionsPayload?
+                    /// Creates a new `RenderConditionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - _operator:
+                    ///   - isRequired:
+                    ///   - conditions:
+                    public init(
+                        _operator: Swift.String? = nil,
+                        isRequired: Swift.Bool? = nil,
+                        conditions: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.RenderConditionPayload.ConditionsPayload? = nil,
+                    ) {
+                        self._operator = _operator
+                        self.isRequired = isRequired
+                        self.conditions = conditions
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case _operator = "operator"
+                        case isRequired = "is_required"
+                        case conditions
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/events/additionalProperties/render_condition`.
+                public var renderCondition: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.RenderConditionPayload?
+                /// Creates a new `AdditionalPropertiesPayload`.
+                ///
+                /// - Parameters:
+                ///   - _type:
+                ///   - title:
+                ///   - description:
+                ///   - _default:
+                ///   - examples:
+                ///   - nullable:
+                ///   - isRequired:
+                ///   - isHidden:
+                ///   - hint:
+                ///   - required:
+                ///   - additionalProperties:
+                ///   - properties:
+                ///   - choices:
+                ///   - renderCondition:
+                public init(
+                    _type: Swift.String? = nil,
+                    title: Swift.String? = nil,
+                    description: Swift.String? = nil,
+                    _default: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+                    examples: [OpenAPIRuntime.OpenAPIValueContainer]? = nil,
+                    nullable: Swift.Bool? = nil,
+                    isRequired: Swift.Bool? = nil,
+                    isHidden: Swift.Bool? = nil,
+                    hint: Swift.String? = nil,
+                    required: [Swift.String]? = nil,
+                    additionalProperties: Swift.Bool? = nil,
+                    properties: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.PropertiesPayload? = nil,
+                    choices: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.ChoicesPayload? = nil,
+                    renderCondition: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload.RenderConditionPayload? = nil,
+                ) {
+                    self._type = _type
+                    self.title = title
+                    self.description = description
+                    self._default = _default
+                    self.examples = examples
+                    self.nullable = nullable
+                    self.isRequired = isRequired
+                    self.isHidden = isHidden
+                    self.hint = hint
+                    self.required = required
+                    self.additionalProperties = additionalProperties
+                    self.properties = properties
+                    self.choices = choices
+                    self.renderCondition = renderCondition
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                    case title
+                    case description
+                    case _default = "default"
+                    case examples
+                    case nullable
+                    case isRequired = "is_required"
+                    case isHidden = "is_hidden"
+                    case hint
+                    case required
+                    case additionalProperties
+                    case properties
+                    case choices
+                    case renderCondition = "render_condition"
+                }
+            }
+
+            /// A container of undocumented properties.
+            public var additionalProperties: [String: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload]
+            /// Creates a new `EventsPayload`.
+            ///
+            /// - Parameters:
+            ///   - additionalProperties: A container of undocumented properties.
+            public init(additionalProperties: [String: Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload] = .init()) {
+                self.additionalProperties = additionalProperties
+            }
+
+            public init(from decoder: any Swift.Decoder) throws {
+                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+            }
+
+            public func encode(to encoder: any Swift.Encoder) throws {
+                try encoder.encodeAdditionalProperties(additionalProperties)
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppManifest/events`.
+        public var events: Components.Schemas.AppManifest.EventsPayload?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers`.
+        public struct ExternalAuthProvidersPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2`.
+            public struct Oauth2Payload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties`.
+                public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/provider_type`.
+                    public var providerType: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options`.
+                    public struct OptionsPayload: Codable, Hashable, Sendable {
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/client_id`.
+                        public var clientId: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/provider_name`.
+                        public var providerName: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/authorization_url`.
+                        public var authorizationUrl: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/token_url`.
+                        public var tokenUrl: Swift.String?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/scope`.
+                        public var scope: [Swift.String]?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/authorization_url_extras`.
+                        public struct AuthorizationUrlExtrasPayload: Codable, Hashable, Sendable {
+                            /// A container of undocumented properties.
+                            public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                            /// Creates a new `AuthorizationUrlExtrasPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - additionalProperties: A container of undocumented properties.
+                            public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                                self.additionalProperties = additionalProperties
+                            }
+
+                            public init(from decoder: any Swift.Decoder) throws {
+                                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                            }
+
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try encoder.encodeAdditionalProperties(additionalProperties)
+                            }
+                        }
+
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/authorization_url_extras`.
+                        public var authorizationUrlExtras: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload
+                            .AuthorizationUrlExtrasPayload?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config`.
+                        public struct IdentityConfigPayload: Codable, Hashable, Sendable {
+                            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config/url`.
+                            public var url: Swift.String?
+                            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config/account_identifier`.
+                            public var accountIdentifier: Swift.String?
+                            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config/headers`.
+                            public struct HeadersPayload: Codable, Hashable, Sendable {
+                                /// A container of undocumented properties.
+                                public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                                /// Creates a new `HeadersPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - additionalProperties: A container of undocumented properties.
+                                public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                                    self.additionalProperties = additionalProperties
+                                }
+
+                                public init(from decoder: any Swift.Decoder) throws {
+                                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                                }
+
+                                public func encode(to encoder: any Swift.Encoder) throws {
+                                    try encoder.encodeAdditionalProperties(additionalProperties)
+                                }
+                            }
+
+                            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config/headers`.
+                            public var headers: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload.IdentityConfigPayload
+                                .HeadersPayload?
+                            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config/body`.
+                            public struct BodyPayload: Codable, Hashable, Sendable {
+                                /// A container of undocumented properties.
+                                public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                                /// Creates a new `BodyPayload`.
+                                ///
+                                /// - Parameters:
+                                ///   - additionalProperties: A container of undocumented properties.
+                                public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                                    self.additionalProperties = additionalProperties
+                                }
+
+                                public init(from decoder: any Swift.Decoder) throws {
+                                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                                }
+
+                                public func encode(to encoder: any Swift.Encoder) throws {
+                                    try encoder.encodeAdditionalProperties(additionalProperties)
+                                }
+                            }
+
+                            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config/body`.
+                            public var body: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload.IdentityConfigPayload.BodyPayload?
+                            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config/http_method_type`.
+                            public var httpMethodType: Swift.String?
+                            /// Creates a new `IdentityConfigPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - url:
+                            ///   - accountIdentifier:
+                            ///   - headers:
+                            ///   - body:
+                            ///   - httpMethodType:
+                            public init(
+                                url: Swift.String? = nil,
+                                accountIdentifier: Swift.String? = nil,
+                                headers: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload.IdentityConfigPayload
+                                    .HeadersPayload? = nil,
+                                body: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload.IdentityConfigPayload.BodyPayload? = nil,
+                                httpMethodType: Swift.String? = nil,
+                            ) {
+                                self.url = url
+                                self.accountIdentifier = accountIdentifier
+                                self.headers = headers
+                                self.body = body
+                                self.httpMethodType = httpMethodType
+                            }
+
+                            public enum CodingKeys: String, CodingKey {
+                                case url
+                                case accountIdentifier = "account_identifier"
+                                case headers
+                                case body
+                                case httpMethodType = "http_method_type"
+                            }
+                        }
+
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/identity_config`.
+                        public var identityConfig: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload.IdentityConfigPayload?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/use_pkce`.
+                        public var usePkce: Swift.Bool?
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/token_url_config`.
+                        public struct TokenUrlConfigPayload: Codable, Hashable, Sendable {
+                            /// A container of undocumented properties.
+                            public var additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer
+                            /// Creates a new `TokenUrlConfigPayload`.
+                            ///
+                            /// - Parameters:
+                            ///   - additionalProperties: A container of undocumented properties.
+                            public init(additionalProperties: OpenAPIRuntime.OpenAPIObjectContainer = .init()) {
+                                self.additionalProperties = additionalProperties
+                            }
+
+                            public init(from decoder: any Swift.Decoder) throws {
+                                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                            }
+
+                            public func encode(to encoder: any Swift.Encoder) throws {
+                                try encoder.encodeAdditionalProperties(additionalProperties)
+                            }
+                        }
+
+                        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options/token_url_config`.
+                        public var tokenUrlConfig: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload.TokenUrlConfigPayload?
+                        /// Creates a new `OptionsPayload`.
+                        ///
+                        /// - Parameters:
+                        ///   - clientId:
+                        ///   - providerName:
+                        ///   - authorizationUrl:
+                        ///   - tokenUrl:
+                        ///   - scope:
+                        ///   - authorizationUrlExtras:
+                        ///   - identityConfig:
+                        ///   - usePkce:
+                        ///   - tokenUrlConfig:
+                        public init(
+                            clientId: Swift.String? = nil,
+                            providerName: Swift.String? = nil,
+                            authorizationUrl: Swift.String? = nil,
+                            tokenUrl: Swift.String? = nil,
+                            scope: [Swift.String]? = nil,
+                            authorizationUrlExtras: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload
+                                .AuthorizationUrlExtrasPayload? = nil,
+                            identityConfig: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload.IdentityConfigPayload? = nil,
+                            usePkce: Swift.Bool? = nil,
+                            tokenUrlConfig: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload.TokenUrlConfigPayload? = nil,
+                        ) {
+                            self.clientId = clientId
+                            self.providerName = providerName
+                            self.authorizationUrl = authorizationUrl
+                            self.tokenUrl = tokenUrl
+                            self.scope = scope
+                            self.authorizationUrlExtras = authorizationUrlExtras
+                            self.identityConfig = identityConfig
+                            self.usePkce = usePkce
+                            self.tokenUrlConfig = tokenUrlConfig
+                        }
+
+                        public enum CodingKeys: String, CodingKey {
+                            case clientId = "client_id"
+                            case providerName = "provider_name"
+                            case authorizationUrl = "authorization_url"
+                            case tokenUrl = "token_url"
+                            case scope
+                            case authorizationUrlExtras = "authorization_url_extras"
+                            case identityConfig = "identity_config"
+                            case usePkce = "use_pkce"
+                            case tokenUrlConfig = "token_url_config"
+                        }
+                    }
+
+                    /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2/additionalProperties/options`.
+                    public var options: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload?
+                    /// Creates a new `AdditionalPropertiesPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - providerType:
+                    ///   - options:
+                    public init(
+                        providerType: Swift.String? = nil,
+                        options: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload.OptionsPayload? = nil,
+                    ) {
+                        self.providerType = providerType
+                        self.options = options
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case providerType = "provider_type"
+                        case options
+                    }
+                }
+
+                /// A container of undocumented properties.
+                public var additionalProperties: [String: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload]
+                /// Creates a new `Oauth2Payload`.
+                ///
+                /// - Parameters:
+                ///   - additionalProperties: A container of undocumented properties.
+                public init(additionalProperties: [String: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload] = .init()) {
+                    self.additionalProperties = additionalProperties
+                }
+
+                public init(from decoder: any Swift.Decoder) throws {
+                    additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                }
+
+                public func encode(to encoder: any Swift.Encoder) throws {
+                    try encoder.encodeAdditionalProperties(additionalProperties)
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers/oauth2`.
+            public var oauth2: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload?
+            /// Creates a new `ExternalAuthProvidersPayload`.
+            ///
+            /// - Parameters:
+            ///   - oauth2:
+            public init(oauth2: Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload? = nil) {
+                self.oauth2 = oauth2
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case oauth2
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppManifest/external_auth_providers`.
+        public var externalAuthProviders: Components.Schemas.AppManifest.ExternalAuthProvidersPayload?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/compliance`.
+        public struct CompliancePayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/compliance/fedramp_authorization`.
+            public var fedrampAuthorization: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/compliance/dod_srg_ilx`.
+            public var dodSrgIlx: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppManifest/compliance/itar_compliant`.
+            public var itarCompliant: Swift.String?
+            /// Creates a new `CompliancePayload`.
+            ///
+            /// - Parameters:
+            ///   - fedrampAuthorization:
+            ///   - dodSrgIlx:
+            ///   - itarCompliant:
+            public init(
+                fedrampAuthorization: Swift.String? = nil,
+                dodSrgIlx: Swift.String? = nil,
+                itarCompliant: Swift.String? = nil,
+            ) {
+                self.fedrampAuthorization = fedrampAuthorization
+                self.dodSrgIlx = dodSrgIlx
+                self.itarCompliant = itarCompliant
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case fedrampAuthorization = "fedramp_authorization"
+                case dodSrgIlx = "dod_srg_ilx"
+                case itarCompliant = "itar_compliant"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppManifest/compliance`.
+        public var compliance: Components.Schemas.AppManifest.CompliancePayload?
+        /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers`.
+        public struct McpServersPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers/additionalProperties`.
+            public struct AdditionalPropertiesPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers/additionalProperties/auth_provider_key`.
+                public var authProviderKey: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers/additionalProperties/auth_type`.
+                public var authType: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers/additionalProperties/description`.
+                public var description: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers/additionalProperties/headers`.
+                public struct HeadersPayload: Codable, Hashable, Sendable {
+                    /// A container of undocumented properties.
+                    public var additionalProperties: [String: Swift.String]
+                    /// Creates a new `HeadersPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - additionalProperties: A container of undocumented properties.
+                    public init(additionalProperties: [String: Swift.String] = .init()) {
+                        self.additionalProperties = additionalProperties
+                    }
+
+                    public init(from decoder: any Swift.Decoder) throws {
+                        additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+                    }
+
+                    public func encode(to encoder: any Swift.Encoder) throws {
+                        try encoder.encodeAdditionalProperties(additionalProperties)
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers/additionalProperties/headers`.
+                public var headers: Components.Schemas.AppManifest.McpServersPayload.AdditionalPropertiesPayload.HeadersPayload?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers/additionalProperties/icon_emoji`.
+                public var iconEmoji: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers/additionalProperties/url`.
+                public var url: Swift.String?
+                /// Creates a new `AdditionalPropertiesPayload`.
+                ///
+                /// - Parameters:
+                ///   - authProviderKey:
+                ///   - authType:
+                ///   - description:
+                ///   - headers:
+                ///   - iconEmoji:
+                ///   - url:
+                public init(
+                    authProviderKey: Swift.String? = nil,
+                    authType: Swift.String? = nil,
+                    description: Swift.String? = nil,
+                    headers: Components.Schemas.AppManifest.McpServersPayload.AdditionalPropertiesPayload.HeadersPayload? = nil,
+                    iconEmoji: Swift.String? = nil,
+                    url: Swift.String? = nil,
+                ) {
+                    self.authProviderKey = authProviderKey
+                    self.authType = authType
+                    self.description = description
+                    self.headers = headers
+                    self.iconEmoji = iconEmoji
+                    self.url = url
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case authProviderKey = "auth_provider_key"
+                    case authType = "auth_type"
+                    case description
+                    case headers
+                    case iconEmoji = "icon_emoji"
+                    case url
+                }
+            }
+
+            /// A container of undocumented properties.
+            public var additionalProperties: [String: Components.Schemas.AppManifest.McpServersPayload.AdditionalPropertiesPayload]
+            /// Creates a new `McpServersPayload`.
+            ///
+            /// - Parameters:
+            ///   - additionalProperties: A container of undocumented properties.
+            public init(additionalProperties: [String: Components.Schemas.AppManifest.McpServersPayload.AdditionalPropertiesPayload] = .init()) {
+                self.additionalProperties = additionalProperties
+            }
+
+            public init(from decoder: any Swift.Decoder) throws {
+                additionalProperties = try decoder.decodeAdditionalProperties(knownKeys: [])
+            }
+
+            public func encode(to encoder: any Swift.Encoder) throws {
+                try encoder.encodeAdditionalProperties(additionalProperties)
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppManifest/mcp_servers`.
+        public var mcpServers: Components.Schemas.AppManifest.McpServersPayload?
         /// Creates a new `AppManifest`.
         ///
         /// - Parameters:
         ///   - _metadata:
+        ///   - appDirectory:
         ///   - displayInformation:
         ///   - settings:
         ///   - features:
         ///   - oauthConfig:
         ///   - functions:
+        ///   - workflows:
+        ///   - datastores:
+        ///   - outgoingDomains:
+        ///   - types:
+        ///   - events:
+        ///   - externalAuthProviders:
+        ///   - compliance:
+        ///   - mcpServers:
         public init(
             _metadata: Components.Schemas.AppManifest._MetadataPayload? = nil,
+            appDirectory: Components.Schemas.AppManifest.AppDirectoryPayload? = nil,
             displayInformation: Components.Schemas.AppManifest.DisplayInformationPayload? = nil,
             settings: Components.Schemas.AppManifest.SettingsPayload? = nil,
             features: Components.Schemas.AppManifest.FeaturesPayload? = nil,
             oauthConfig: Components.Schemas.AppManifest.OauthConfigPayload? = nil,
             functions: Components.Schemas.AppManifest.FunctionsPayload? = nil,
+            workflows: Components.Schemas.AppManifest.WorkflowsPayload? = nil,
+            datastores: Components.Schemas.AppManifest.DatastoresPayload? = nil,
+            outgoingDomains: [Swift.String]? = nil,
+            types: Components.Schemas.AppManifest.TypesPayload? = nil,
+            events: Components.Schemas.AppManifest.EventsPayload? = nil,
+            externalAuthProviders: Components.Schemas.AppManifest.ExternalAuthProvidersPayload? = nil,
+            compliance: Components.Schemas.AppManifest.CompliancePayload? = nil,
+            mcpServers: Components.Schemas.AppManifest.McpServersPayload? = nil,
         ) {
             self._metadata = _metadata
+            self.appDirectory = appDirectory
             self.displayInformation = displayInformation
             self.settings = settings
             self.features = features
             self.oauthConfig = oauthConfig
             self.functions = functions
+            self.workflows = workflows
+            self.datastores = datastores
+            self.outgoingDomains = outgoingDomains
+            self.types = types
+            self.events = events
+            self.externalAuthProviders = externalAuthProviders
+            self.compliance = compliance
+            self.mcpServers = mcpServers
         }
 
         public enum CodingKeys: String, CodingKey {
             case _metadata
+            case appDirectory = "app_directory"
             case displayInformation = "display_information"
             case settings
             case features
             case oauthConfig = "oauth_config"
             case functions
+            case workflows
+            case datastores
+            case outgoingDomains = "outgoing_domains"
+            case types
+            case events
+            case externalAuthProviders = "external_auth_providers"
+            case compliance
+            case mcpServers = "mcp_servers"
         }
     }
 }
@@ -815,6 +2516,60 @@ extension Components.Schemas.AppManifest.FunctionsPayload.AdditionalPropertiesPa
 
 extension Components.Schemas.AppManifest.FunctionsPayload.AdditionalPropertiesPayload.OutputParametersPayload {
     public subscript(key: Swift.String) -> Components.Schemas.AppManifest.FunctionsPayload.AdditionalPropertiesPayload.OutputParametersPayload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.WorkflowsPayload {
+    public subscript(key: Swift.String) -> Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.InputParametersPayload {
+    public subscript(key: Swift.String) -> Components.Schemas.AppManifest.WorkflowsPayload.AdditionalPropertiesPayload.InputParametersPayload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.DatastoresPayload {
+    public subscript(key: Swift.String) -> Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload {
+    public subscript(key: Swift.String) -> Components.Schemas.AppManifest.DatastoresPayload.AdditionalPropertiesPayload.AttributesPayload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.TypesPayload {
+    public subscript(key: Swift.String) -> Components.Schemas.AppManifest.TypesPayload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.EventsPayload {
+    public subscript(key: Swift.String) -> Components.Schemas.AppManifest.EventsPayload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload {
+    public subscript(key: Swift.String) -> Components.Schemas.AppManifest.ExternalAuthProvidersPayload.Oauth2Payload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.McpServersPayload {
+    public subscript(key: Swift.String) -> Components.Schemas.AppManifest.McpServersPayload.AdditionalPropertiesPayload? {
+        additionalProperties[key]
+    }
+}
+
+extension Components.Schemas.AppManifest.McpServersPayload.AdditionalPropertiesPayload.HeadersPayload {
+    public subscript(key: Swift.String) -> Swift.String? {
         additionalProperties[key]
     }
 }

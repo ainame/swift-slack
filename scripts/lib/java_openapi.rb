@@ -20,6 +20,8 @@ module JavaOpenAPI
     'oauth.access' => 'OAuthAccessResponse',
     'oauth.token' => 'OAuthTokenResponse',
     'oauth.v2.access' => 'OAuthV2AccessResponse',
+    'oauth.v2.beginShortTokenRotation' => 'OAuthV2BeginShortTokenRotationResponse',
+    'oauth.v2.completeShortTokenRotation' => 'OAuthV2CompleteShortTokenRotationResponse',
     'oauth.v2.exchange' => 'OAuthV2ExchangeResponse',
     'oauth.v2.user.access' => 'OAuthV2UserAccessResponse',
     'openid.connect.token' => 'OpenIDConnectTokenResponse',

@@ -681,6 +681,8 @@ extension Components.Schemas {
         public var _type: Swift.String?
         /// - Remark: Generated from `#/components/schemas/AgentsConversationsSetViewResponse/canvas_id`.
         public var canvasId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AgentsConversationsSetViewResponse/list_id`.
+        public var listId: Swift.String?
         /// Creates a new `AgentsConversationsSetViewResponse`.
         ///
         /// - Parameters:
@@ -695,6 +697,7 @@ extension Components.Schemas {
         ///   - contentVersion:
         ///   - _type:
         ///   - canvasId:
+        ///   - listId:
         public init(
             ok: Swift.Bool,
             warning: Swift.String? = nil,
@@ -707,6 +710,7 @@ extension Components.Schemas {
             contentVersion: Swift.Int? = nil,
             _type: Swift.String? = nil,
             canvasId: Swift.String? = nil,
+            listId: Swift.String? = nil,
         ) {
             self.ok = ok
             self.warning = warning
@@ -719,6 +723,7 @@ extension Components.Schemas {
             self.contentVersion = contentVersion
             self._type = _type
             self.canvasId = canvasId
+            self.listId = listId
         }
 
         public enum CodingKeys: String, CodingKey {
@@ -733,6 +738,7 @@ extension Components.Schemas {
             case contentVersion = "content_version"
             case _type = "type"
             case canvasId = "canvas_id"
+            case listId = "list_id"
         }
     }
 }

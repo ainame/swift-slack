@@ -133,3 +133,14 @@ ListRecordFieldMessageElement:
     - x-java-class: com.slack.api.model.Message
     - type: string
   x-swift-accessors: [message, permalink]
+
+AppContextEntityValue:
+  oneOf:
+    - type: string
+    - type: object
+      properties:
+        channel_id:
+          type: string
+        message_ts:
+          type: string
+  x-swift-accessors: [id, messageContext]

@@ -1,0 +1,24 @@
+{
+    "type": "app_context_changed",
+    "channel": "D123ABC456",
+    "user": "U123ABC456",
+    "context": {
+        "entities": [
+            {
+                "type": "slack#/types/message_context",
+                "value": {
+                    "message_ts": "1782919931.619439",
+                    "channel_id": "C01AB234CDE"
+                },
+                "team_id": "T012345ABCDE",
+                "enterprise_id": "E012345ABCDE"
+            },
+            {
+                "type": "slack#/types/channel_id",
+                "value": "C01234ABDCE",
+                "team_id": "T0ABCDE6543"
+            }
+        ]
+    },
+    "event_ts": "1782919940.000100"
+}

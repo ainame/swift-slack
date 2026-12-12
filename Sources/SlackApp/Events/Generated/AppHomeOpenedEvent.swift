@@ -28,6 +28,8 @@ extension Components.Schemas {
         public var eventTs: Swift.String?
         /// - Remark: Generated from `#/components/schemas/AppHomeOpenedEvent/view`.
         public var view: Components.Schemas.View?
+        /// - Remark: Generated from `#/components/schemas/AppHomeOpenedEvent/context`.
+        public var context: Components.Schemas.AppContext?
         /// Creates a new `AppHomeOpenedEvent`.
         ///
         /// - Parameters:
@@ -37,6 +39,7 @@ extension Components.Schemas {
         ///   - tab:
         ///   - eventTs:
         ///   - view:
+        ///   - context:
         public init(
             _type: Swift.String,
             user: Swift.String? = nil,
@@ -44,6 +47,7 @@ extension Components.Schemas {
             tab: Swift.String? = nil,
             eventTs: Swift.String? = nil,
             view: Components.Schemas.View? = nil,
+            context: Components.Schemas.AppContext? = nil,
         ) {
             self._type = _type
             self.user = user
@@ -51,6 +55,7 @@ extension Components.Schemas {
             self.tab = tab
             self.eventTs = eventTs
             self.view = view
+            self.context = context
         }
 
         public enum CodingKeys: String, CodingKey {
@@ -60,6 +65,7 @@ extension Components.Schemas {
             case tab
             case eventTs = "event_ts"
             case view
+            case context
         }
     }
 }
