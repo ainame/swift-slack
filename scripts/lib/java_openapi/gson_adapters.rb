@@ -15,6 +15,10 @@ module GsonAdapters
   Decision = Struct.new(:kind, :swift, :module, :schema, :properties, :reason, keyword_init: true)
 
   DECISIONS = {
+    'com.slack.api.model.AppContext.EntityValue' => Decision.new(
+      kind: :schema, schema: 'AppContextEntityValue',
+      reason: 'An entity ID string or an object with message context.'
+    ),
     'com.slack.api.model.admin.AppActivity.FunctionInputValue' => Decision.new(
       kind: :untyped, reason: 'The adapter accepts arbitrary JSON, including credential objects and mixed arrays.'
     ),

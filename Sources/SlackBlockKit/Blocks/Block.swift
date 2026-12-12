@@ -24,6 +24,8 @@ public enum Block: Codable, Hashable, Sendable {
     case table(TableBlock)
     case taskCard(TaskCardBlock)
     case video(VideoBlock)
+    case layout(LayoutGridBlock)
+    case dataVisualization(DataVisualizationBlock)
     case unknown(type: String, payload: OpenAPIObjectContainer)
 
     public init(from decoder: Decoder) throws {
@@ -74,6 +76,10 @@ public enum Block: Codable, Hashable, Sendable {
             self = try .taskCard(container.decode(TaskCardBlock.self))
         case "video":
             self = try .video(container.decode(VideoBlock.self))
+        case "layout":
+            self = try .layout(container.decode(LayoutGridBlock.self))
+        case "data_visualization":
+            self = try .dataVisualization(container.decode(DataVisualizationBlock.self))
         default:
             self = try .unknown(type: type, payload: OpenAPIObjectContainer(from: decoder))
         }
@@ -125,6 +131,10 @@ public enum Block: Codable, Hashable, Sendable {
             try container.encode(block)
         case let .video(block):
             try container.encode(block)
+        case let .layout(value):
+            try container.encode(value)
+        case let .dataVisualization(value):
+            try container.encode(value)
         case let .unknown(type, payload):
             try container.encode(OpenAPIObjectContainer.unknown(type: type, payload: payload))
         }

@@ -3,6 +3,60 @@
 The submodule gitlinks are the generation inputs. Review coverage applies to the
 selected delta, not complete historical parity or live Slack service behavior.
 
+## Review on 2026-12-12
+
+Sync PR: #302.
+
+| Source | Previous commit | Reviewed snapshot |
+| --- | --- | --- |
+| java-slack-sdk | `579e679822d931e6117b2e20722a62d7ecaa13e8` | `b90b6143439a5a8ae8f7c6765d35ba00eb11bec4` |
+| slack-api-ref | `acab46b8ed33406bc19eaee6f5f421c755091a41` | `8014a8656480f4bdbc0fd69af5d4ec6af0ebbdb9` |
+
+Both snapshots fast-forward from the pins at `release-2027-01` commit
+`1cab9368`. The base and PR target are `release-2027-01`.
+
+### Implemented
+
+- Added 12 swift-slack operations using slack-api-ref arguments and
+  java-slack-sdk response fixtures. These cover work-object channel creation,
+  linking and unlinking, external auth tokens, OAuth short token rotation,
+  Slackbot feedback and traces, and personal to-dos. The new to-do operations
+  belong to the `WebAPI_Todos` trait.
+- Expanded the generated swift-slack app manifest with agent settings,
+  subscriptions, functions, workflows, datastores, types, events, OAuth and
+  managed app settings from java-slack-sdk. Triggers and step inputs can carry
+  arbitrary JSON values. Added the generated channel PR status and
+  `setView` result list ID, admin search discoverability, and the typed
+  `CodeChannel.Properties.prStatus` request option.
+- Added `app_context_changed` to the generated event dispatch using the
+  java-slack-sdk unit-test payload. The entity ID and message context shapes
+  also match Slack's event documentation and the Node SDK. The Gson adapter
+  maps to a Swift union for the documented ID string and message context
+  object. The existing message and app-home events expose the added context.
+- Added handwritten swift-slack layout and data visualization blocks, and
+  typed rich text canvas and mention elements. Block Kit DSL renders both
+  blocks and allows a language on preformatted rich text.
+
+### Reviewed exclusions and coverage gaps
+
+- The two `admin.analytics.channels.*` and three `apps.collaborators.*`
+  operations have java-slack-sdk fixtures but lack slack-api-ref request
+  definitions at these pins. Earlier fixture and binary upload gaps remain.
+- The removed slack-api-ref file comment event references were not generated in
+  swift-slack. The Java-backed message subtype for channel posting permissions
+  remains eligible after removal of the standalone reference. Archive event
+  reference additions do not change Java-backed eligibility.
+- Swift-slack already exposes bookmarks' `include_folders`, the Code Channel
+  view IDs and access level in the generated request, OAuth PKCE and optional
+  client secret, and the streaming chunk fields and task display mode. The
+  handwritten streaming transport already serializes typed chunks. Option
+  descriptions already accept both plain text and mrkdwn.
+- The allow-message-deletion deprecation changes Java annotations while the
+  swift-slack field continues to decode older responses. Java-specific logging,
+  storage, rate limits, test infrastructure, and Audit Logs and SCIM updates
+  do not change these swift-slack schemas. Reference-only error and response
+  documentation do not change generated models.
+
 ## Review on 2026-12-05
 
 Sync PR: #299.

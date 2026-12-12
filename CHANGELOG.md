@@ -20,7 +20,7 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 ### Slack API updates
 
-Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #297 (2026-12-01) and #299 (2026-12-05).
+Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #297 (2026-12-01), #299 (2026-12-05), and #302 (2026-12-12).
 
 #### Added
 
@@ -29,6 +29,10 @@ Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, syn
 * Added swift-slack Web API support for OAuth user token exchange and two Work Object comment operations. Added Slackbot skill category and agent app options, bookmark folder options, and a Slack Lists view filter from slack-api-ref - #299
 * Added support for `table` and `data_table` Block Kit layouts and their cells, including Block Kit DSL rendering. **Swift migration** — Handle `.table` and `.dataTable` in exhaustive switches over `Block` - #299
 * Exposed conversation setup eligibility, record-channel naming flags, agent status metadata, skill categories and admin skill MCP servers, bookmark parent IDs, and external profile photos in swift-slack models from java-slack-sdk - #299
+* Added 12 swift-slack Web API operations for work-object channels, external auth tokens, OAuth short token rotation, Slackbot feedback and traces, and personal to-dos. Enable `WebAPI_Todos` when selecting to-do operations explicitly - #302
+* Added `app_context_changed` and active-view context on swift-slack message and app-home events. **Swift migration** — Handle `.appContextChanged` in exhaustive switches over `Event` - #302
+* Added swift-slack layout grids, data visualizations, rich text canvas and mention elements, and preformatted language support. The Block Kit DSL renders both new blocks. **Swift migration** — Handle the new cases in exhaustive switches over `Block` and `RichTextContentElement` - #302
+* Expanded the swift-slack app manifest model with agent settings, subscriptions, workflows, datastores, custom types, and OAuth settings from java-slack-sdk. Added Code Channel pull request status and set-view list IDs, and channel discoverability in admin search responses - #302
 
 ### Maintenance
 
