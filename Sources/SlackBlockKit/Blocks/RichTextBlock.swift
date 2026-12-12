@@ -120,17 +120,20 @@ public struct RichTextPreformatted: Codable, Hashable, Sendable {
     public let type: String
     public let elements: [RichTextContentElement]
     public let border: Int?
+    public let language: String?
 
-    public init(elements: [RichTextContentElement], border: Int? = nil) {
+    public init(elements: [RichTextContentElement], border: Int? = nil, language: String? = nil) {
         type = "rich_text_preformatted"
         self.elements = elements
         self.border = border
+        self.language = language
     }
 
     private enum CodingKeys: String, CodingKey {
         case type
         case elements
         case border
+        case language
     }
 }
 
@@ -167,6 +170,13 @@ public enum RichTextContentElement: Codable, Hashable, Sendable {
     case broadcast(RichTextBroadcastElement)
     case color(RichTextColorElement)
     case usergroup(RichTextUsergroupElement)
+    case attachmentMention(RichTextAttachmentMentionElement)
+    case canvas(RichTextCanvasElement)
+    case canvasMessageUnfurl(RichTextCanvasMessageUnfurlElement)
+    case canvasUserMention(RichTextCanvasUserMentionElement)
+    case messageMention(RichTextMessageMentionElement)
+    case workObjectMention(RichTextWorkObjectMentionElement)
+    case workflowMention(RichTextWorkflowMentionElement)
     case unknown(type: String, payload: OpenAPIObjectContainer)
 
     public init(from decoder: Decoder) throws {
@@ -193,6 +203,20 @@ public enum RichTextContentElement: Codable, Hashable, Sendable {
             self = try .color(container.decode(RichTextColorElement.self))
         case "usergroup":
             self = try .usergroup(container.decode(RichTextUsergroupElement.self))
+        case "attachment_mention":
+            self = try .attachmentMention(container.decode(RichTextAttachmentMentionElement.self))
+        case "canvas":
+            self = try .canvas(container.decode(RichTextCanvasElement.self))
+        case "canvas_message_unfurl":
+            self = try .canvasMessageUnfurl(container.decode(RichTextCanvasMessageUnfurlElement.self))
+        case "canvas_user_mention":
+            self = try .canvasUserMention(container.decode(RichTextCanvasUserMentionElement.self))
+        case "message_mention":
+            self = try .messageMention(container.decode(RichTextMessageMentionElement.self))
+        case "work_object_mention":
+            self = try .workObjectMention(container.decode(RichTextWorkObjectMentionElement.self))
+        case "workflow_mention":
+            self = try .workflowMention(container.decode(RichTextWorkflowMentionElement.self))
         default:
             self = try .unknown(type: type, payload: OpenAPIObjectContainer(from: decoder))
         }
@@ -220,6 +244,20 @@ public enum RichTextContentElement: Codable, Hashable, Sendable {
             try container.encode(element)
         case let .usergroup(element):
             try container.encode(element)
+        case let .attachmentMention(value):
+            try container.encode(value)
+        case let .canvas(value):
+            try container.encode(value)
+        case let .canvasMessageUnfurl(value):
+            try container.encode(value)
+        case let .canvasUserMention(value):
+            try container.encode(value)
+        case let .messageMention(value):
+            try container.encode(value)
+        case let .workObjectMention(value):
+            try container.encode(value)
+        case let .workflowMention(value):
+            try container.encode(value)
         case let .unknown(type, payload):
             try container.encode(OpenAPIObjectContainer.unknown(type: type, payload: payload))
         }
