@@ -18,14 +18,23 @@ public enum CodeChannel {
         /// The message that summarizes the channel's work.
         public var summaryMessage: SummaryMessage?
 
-        public init(contextBarItems: [ContextBarItem]? = nil, summaryMessage: SummaryMessage? = nil) {
+        /// The channel's pull request status. Pass an empty string to clear it.
+        public var prStatus: String?
+
+        public init(
+            contextBarItems: [ContextBarItem]? = nil,
+            summaryMessage: SummaryMessage? = nil,
+            prStatus: String? = nil,
+        ) {
             self.contextBarItems = contextBarItems
             self.summaryMessage = summaryMessage
+            self.prStatus = prStatus
         }
 
         private enum CodingKeys: String, CodingKey {
             case contextBarItems = "context_bar_items"
             case summaryMessage = "summary_message"
+            case prStatus = "pr_status"
         }
     }
 
