@@ -851,14 +851,16 @@ public struct RichUsergroup {
 public struct RichPreformatted {
     private let elements: [RichTextContentElement]
     private let border: Int?
+    private let language: String?
 
-    public init(border: Int? = nil, @RichTextContentBuilder _ content: () -> [RichTextContentElement]) {
+    public init(border: Int? = nil, language: String? = nil, @RichTextContentBuilder _ content: () -> [RichTextContentElement]) {
         elements = content()
         self.border = border
+        self.language = language
     }
 
     public func asRichTextElement() -> RichTextElementType {
-        .preformatted(RichTextPreformatted(elements: elements, border: border))
+        .preformatted(RichTextPreformatted(elements: elements, border: border, language: language))
     }
 }
 
