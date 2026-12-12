@@ -1117,6 +1117,175 @@ extension Operations {
         }
     }
 
+    /// Create a Salesforce channel for the corresponding object provided.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.createForObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.createForObjects/post(adminConversationsCreateForObjects)`.
+    public enum AdminConversationsCreateForObjects {
+        public static let id: Swift.String = "adminConversationsCreateForObjects"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsCreateForObjects.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsCreateForObjects.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminConversationsCreateForObjects.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Object / Record ID (15 or 18 digit accepted). See here for how to look up an ID.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/requestBody/json/object_id`.
+                    public var objectId: Swift.String
+                    /// Salesforce org ID (15 or 18 digit accepted). See here for how to look up Salesforce org ID.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/requestBody/json/salesforce_org_id`.
+                    public var salesforceOrgId: Swift.String
+                    /// Optional flag to add all team members related to the object to the newly created Salesforce channel. When true, adds a maximum of 100 team members to the channel.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/requestBody/json/invite_object_team`.
+                    public var inviteObjectTeam: Swift.Bool?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - objectId: Object / Record ID (15 or 18 digit accepted). See here for how to look up an ID.
+                    ///   - salesforceOrgId: Salesforce org ID (15 or 18 digit accepted). See here for how to look up Salesforce org ID.
+                    ///   - inviteObjectTeam: Optional flag to add all team members related to the object to the newly created Salesforce channel. When true, adds a maximum of 100 team members to the
+                    /// channel.
+                    public init(
+                        objectId: Swift.String,
+                        salesforceOrgId: Swift.String,
+                        inviteObjectTeam: Swift.Bool? = nil,
+                    ) {
+                        self.objectId = objectId
+                        self.salesforceOrgId = salesforceOrgId
+                        self.inviteObjectTeam = inviteObjectTeam
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case objectId = "object_id"
+                        case salesforceOrgId = "salesforce_org_id"
+                        case inviteObjectTeam = "invite_object_team"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminConversationsCreateForObjects.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminConversationsCreateForObjects.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminConversationsCreateForObjects.Input.Headers = .init(),
+                body: Operations.AdminConversationsCreateForObjects.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.conversations.createForObjects/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminConversationsCreateForObjectsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminConversationsCreateForObjectsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminConversationsCreateForObjects.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminConversationsCreateForObjects.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.conversations.createForObjects/post(adminConversationsCreateForObjects)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminConversationsCreateForObjects.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminConversationsCreateForObjects.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
     /// Delete a public or private channel.
     ///
     /// - Remark: HTTP `POST /admin.conversations.delete`.
@@ -2183,6 +2352,174 @@ extension Operations {
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
             public var ok: Operations.AdminConversationsInvite.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Link a Salesforce record to a channel
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.linkObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.linkObjects/post(adminConversationsLinkObjects)`.
+    public enum AdminConversationsLinkObjects {
+        public static let id: Swift.String = "adminConversationsLinkObjects"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsLinkObjects.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsLinkObjects.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminConversationsLinkObjects.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Channel ID for Slack channel that will be linked to a Salesforce record.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/requestBody/json/channel`.
+                    public var channel: Swift.String
+                    /// Salesforce record ID (15 or 18 digit accepted). See here for how to look up record ID.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/requestBody/json/record_id`.
+                    public var recordId: Swift.String
+                    /// Salesforce org ID (15 or 18 digit accepted). See here for how to look up Salesforce org ID.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/requestBody/json/salesforce_org_id`.
+                    public var salesforceOrgId: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - channel: Channel ID for Slack channel that will be linked to a Salesforce record.
+                    ///   - recordId: Salesforce record ID (15 or 18 digit accepted). See here for how to look up record ID.
+                    ///   - salesforceOrgId: Salesforce org ID (15 or 18 digit accepted). See here for how to look up Salesforce org ID.
+                    public init(
+                        channel: Swift.String,
+                        recordId: Swift.String,
+                        salesforceOrgId: Swift.String,
+                    ) {
+                        self.channel = channel
+                        self.recordId = recordId
+                        self.salesforceOrgId = salesforceOrgId
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case channel
+                        case recordId = "record_id"
+                        case salesforceOrgId = "salesforce_org_id"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminConversationsLinkObjects.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminConversationsLinkObjects.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminConversationsLinkObjects.Input.Headers = .init(),
+                body: Operations.AdminConversationsLinkObjects.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.conversations.linkObjects/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminConversationsLinkObjectsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminConversationsLinkObjectsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminConversationsLinkObjects.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminConversationsLinkObjects.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.conversations.linkObjects/post(adminConversationsLinkObjects)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminConversationsLinkObjects.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminConversationsLinkObjects.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):
@@ -4043,6 +4380,166 @@ extension Operations {
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
             public var ok: Operations.AdminConversationsUnarchive.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Unlink a Salesforce record from a channel
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.unlinkObjects`.
+    /// - Remark: Generated from `#/paths//admin.conversations.unlinkObjects/post(adminConversationsUnlinkObjects)`.
+    public enum AdminConversationsUnlinkObjects {
+        public static let id: Swift.String = "adminConversationsUnlinkObjects"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.conversations.unlinkObjects/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsUnlinkObjects.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsUnlinkObjects.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminConversationsUnlinkObjects.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.conversations.unlinkObjects/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.unlinkObjects/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Channel ID for Slack channel that will be unlinked from the Salesforce record.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.unlinkObjects/POST/requestBody/json/channel`.
+                    public var channel: Swift.String
+                    /// Channel name you would like to give to the channel that is being unlinked from the Salesforce record.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.unlinkObjects/POST/requestBody/json/new_name`.
+                    public var newName: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - channel: Channel ID for Slack channel that will be unlinked from the Salesforce record.
+                    ///   - newName: Channel name you would like to give to the channel that is being unlinked from the Salesforce record.
+                    public init(
+                        channel: Swift.String,
+                        newName: Swift.String,
+                    ) {
+                        self.channel = channel
+                        self.newName = newName
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case channel
+                        case newName = "new_name"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.conversations.unlinkObjects/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminConversationsUnlinkObjects.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminConversationsUnlinkObjects.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminConversationsUnlinkObjects.Input.Headers = .init(),
+                body: Operations.AdminConversationsUnlinkObjects.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.unlinkObjects/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.conversations.unlinkObjects/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminConversationsUnlinkObjectsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminConversationsUnlinkObjectsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminConversationsUnlinkObjects.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminConversationsUnlinkObjects.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.conversations.unlinkObjects/post(adminConversationsUnlinkObjects)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminConversationsUnlinkObjects.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminConversationsUnlinkObjects.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):

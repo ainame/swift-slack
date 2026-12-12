@@ -34,6 +34,7 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["admin.conversations.convertToPrivate"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsConvertToPrivateResponse.self, from: $0) }
     decoders["admin.conversations.convertToPublic"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsConvertToPublicResponse.self, from: $0) }
     decoders["admin.conversations.create"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsCreateResponse.self, from: $0) }
+    decoders["admin.conversations.createForObjects"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsCreateForObjectsResponse.self, from: $0) }
     decoders["admin.conversations.delete"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsDeleteResponse.self, from: $0) }
     decoders["admin.conversations.disconnectShared"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsDisconnectSharedResponse.self, from: $0) }
     decoders["admin.conversations.ekm.listOriginalConnectedChannelInfo"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsEkmListOriginalConnectedChannelInfoResponse.self, from: $0) }
@@ -41,6 +42,7 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["admin.conversations.getCustomRetention"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsGetCustomRetentionResponse.self, from: $0) }
     decoders["admin.conversations.getTeams"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsGetTeamsResponse.self, from: $0) }
     decoders["admin.conversations.invite"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsInviteResponse.self, from: $0) }
+    decoders["admin.conversations.linkObjects"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsLinkObjectsResponse.self, from: $0) }
     decoders["admin.conversations.lookup"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsLookupResponse.self, from: $0) }
     decoders["admin.conversations.removeCustomRetention"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsRemoveCustomRetentionResponse.self, from: $0) }
     decoders["admin.conversations.rename"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsRenameResponse.self, from: $0) }
@@ -52,6 +54,7 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["admin.conversations.setCustomRetention"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsSetCustomRetentionResponse.self, from: $0) }
     decoders["admin.conversations.setTeams"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsSetTeamsResponse.self, from: $0) }
     decoders["admin.conversations.unarchive"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsUnarchiveResponse.self, from: $0) }
+    decoders["admin.conversations.unlinkObjects"] = { try JSONDecoder().decode(Components.Schemas.AdminConversationsUnlinkObjectsResponse.self, from: $0) }
     decoders["admin.emoji.add"] = { try JSONDecoder().decode(Components.Schemas.AdminEmojiAddResponse.self, from: $0) }
     decoders["admin.emoji.addAlias"] = { try JSONDecoder().decode(Components.Schemas.AdminEmojiAddAliasResponse.self, from: $0) }
     decoders["admin.emoji.list"] = { try JSONDecoder().decode(Components.Schemas.AdminEmojiListResponse.self, from: $0) }
@@ -126,6 +129,8 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["api.test"] = { try JSONDecoder().decode(Components.Schemas.APITestResponse.self, from: $0) }
     #endif
     #if WebAPI_Apps
+    decoders["apps.auth.external.delete"] = { try JSONDecoder().decode(Components.Schemas.AppsAuthExternalDeleteResponse.self, from: $0) }
+    decoders["apps.auth.external.get"] = { try JSONDecoder().decode(Components.Schemas.AppsAuthExternalGetResponse.self, from: $0) }
     decoders["apps.connections.open"] = { try JSONDecoder().decode(Components.Schemas.AppsConnectionsOpenResponse.self, from: $0) }
     decoders["apps.event.authorizations.list"] = { try JSONDecoder().decode(Components.Schemas.AppsEventAuthorizationsListResponse.self, from: $0) }
     decoders["apps.icon.set"] = { try JSONDecoder().decode(Components.Schemas.AppsIconSetResponse.self, from: $0) }
@@ -266,6 +271,8 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     #endif
     #if WebAPI_OAuth
     decoders["oauth.v2.access"] = { try JSONDecoder().decode(Components.Schemas.OauthV2AccessResponse.self, from: $0) }
+    decoders["oauth.v2.beginShortTokenRotation"] = { try JSONDecoder().decode(Components.Schemas.OauthV2BeginShortTokenRotationResponse.self, from: $0) }
+    decoders["oauth.v2.completeShortTokenRotation"] = { try JSONDecoder().decode(Components.Schemas.OauthV2CompleteShortTokenRotationResponse.self, from: $0) }
     decoders["oauth.v2.exchange"] = { try JSONDecoder().decode(Components.Schemas.OauthV2ExchangeResponse.self, from: $0) }
     decoders["oauth.v2.user.access"] = { try JSONDecoder().decode(Components.Schemas.OauthV2UserAccessResponse.self, from: $0) }
     #endif
@@ -311,6 +318,7 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["slackLists.update"] = { try JSONDecoder().decode(Components.Schemas.SlackListsUpdateResponse.self, from: $0) }
     #endif
     #if WebAPI_Slackbot
+    decoders["slackbot.feedback.list"] = { try JSONDecoder().decode(Components.Schemas.SlackbotFeedbackListResponse.self, from: $0) }
     decoders["slackbot.skillSets.create"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsCreateResponse.self, from: $0) }
     decoders["slackbot.skillSets.delete"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsDeleteResponse.self, from: $0) }
     decoders["slackbot.skillSets.info"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillSetsInfoResponse.self, from: $0) }
@@ -327,6 +335,7 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["slackbot.skills.library.remove"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillsLibraryRemoveResponse.self, from: $0) }
     decoders["slackbot.skills.list"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillsListResponse.self, from: $0) }
     decoders["slackbot.skills.update"] = { try JSONDecoder().decode(Components.Schemas.SlackbotSkillsUpdateResponse.self, from: $0) }
+    decoders["slackbot.traces.list"] = { try JSONDecoder().decode(Components.Schemas.SlackbotTracesListResponse.self, from: $0) }
     #endif
     #if WebAPI_Stars
     decoders["stars.add"] = { try JSONDecoder().decode(Components.Schemas.StarsAddResponse.self, from: $0) }
@@ -343,6 +352,11 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["team.integrationLogs"] = { try JSONDecoder().decode(Components.Schemas.TeamIntegrationLogsResponse.self, from: $0) }
     decoders["team.preferences.list"] = { try JSONDecoder().decode(Components.Schemas.TeamPreferencesListResponse.self, from: $0) }
     decoders["team.profile.get"] = { try JSONDecoder().decode(Components.Schemas.TeamProfileGetResponse.self, from: $0) }
+    #endif
+    #if WebAPI_Todos
+    decoders["todos.create"] = { try JSONDecoder().decode(Components.Schemas.TodosCreateResponse.self, from: $0) }
+    decoders["todos.list"] = { try JSONDecoder().decode(Components.Schemas.TodosListResponse.self, from: $0) }
+    decoders["todos.update"] = { try JSONDecoder().decode(Components.Schemas.TodosUpdateResponse.self, from: $0) }
     #endif
     #if WebAPI_Tooling
     decoders["tooling.tokens.rotate"] = { try JSONDecoder().decode(Components.Schemas.ToolingTokensRotateResponse.self, from: $0) }

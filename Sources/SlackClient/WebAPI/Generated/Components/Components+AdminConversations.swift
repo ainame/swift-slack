@@ -424,6 +424,61 @@ extension Components.Schemas {
         }
     }
 
+    /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateForObjectsResponse`.
+    public struct AdminConversationsCreateForObjectsResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateForObjectsResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateForObjectsResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateForObjectsResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateForObjectsResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateForObjectsResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateForObjectsResponse/channel_id`.
+        public var channelId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateForObjectsResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminConversationsCreateForObjectsResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - channelId:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            channelId: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.channelId = channelId
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case channelId = "channel_id"
+            case responseMetadata = "response_metadata"
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateResponse`.
     public struct AdminConversationsCreateResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/AdminConversationsCreateResponse/ok`.
@@ -1040,6 +1095,55 @@ extension Components.Schemas {
         }
     }
 
+    /// - Remark: Generated from `#/components/schemas/AdminConversationsLinkObjectsResponse`.
+    public struct AdminConversationsLinkObjectsResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsLinkObjectsResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsLinkObjectsResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsLinkObjectsResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsLinkObjectsResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsLinkObjectsResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsLinkObjectsResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminConversationsLinkObjectsResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/AdminConversationsLookupResponse`.
     public struct AdminConversationsLookupResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/AdminConversationsLookupResponse/ok`.
@@ -1528,6 +1632,8 @@ extension Components.Schemas {
             public var lists: Components.Schemas.AdminConversationsSearchResponse.ConversationsPayloadPayload.ListsPayload?
             /// - Remark: Generated from `#/components/schemas/AdminConversationsSearchResponse/ConversationsPayload/properties`.
             public var properties: Components.Schemas.ConversationProperties?
+            /// - Remark: Generated from `#/components/schemas/AdminConversationsSearchResponse/ConversationsPayload/is_discoverable`.
+            public var isDiscoverable: Swift.Bool?
             /// Creates a new `ConversationsPayloadPayload`.
             ///
             /// - Parameters:
@@ -1563,6 +1669,7 @@ extension Components.Schemas {
             ///   - canvas:
             ///   - lists:
             ///   - properties:
+            ///   - isDiscoverable:
             public init(
                 id: Swift.String? = nil,
                 name: Swift.String? = nil,
@@ -1596,6 +1703,7 @@ extension Components.Schemas {
                 canvas: Components.Schemas.AdminConversationsSearchResponse.ConversationsPayloadPayload.CanvasPayload? = nil,
                 lists: Components.Schemas.AdminConversationsSearchResponse.ConversationsPayloadPayload.ListsPayload? = nil,
                 properties: Components.Schemas.ConversationProperties? = nil,
+                isDiscoverable: Swift.Bool? = nil,
             ) {
                 self.id = id
                 self.name = name
@@ -1629,6 +1737,7 @@ extension Components.Schemas {
                 self.canvas = canvas
                 self.lists = lists
                 self.properties = properties
+                self.isDiscoverable = isDiscoverable
             }
 
             public enum CodingKeys: String, CodingKey {
@@ -1664,6 +1773,7 @@ extension Components.Schemas {
                 case canvas
                 case lists
                 case properties
+                case isDiscoverable = "is_discoverable"
             }
         }
 
@@ -1892,6 +2002,55 @@ extension Components.Schemas {
         /// - Remark: Generated from `#/components/schemas/AdminConversationsUnarchiveResponse/response_metadata`.
         public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
         /// Creates a new `AdminConversationsUnarchiveResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminConversationsUnlinkObjectsResponse`.
+    public struct AdminConversationsUnlinkObjectsResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsUnlinkObjectsResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsUnlinkObjectsResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsUnlinkObjectsResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsUnlinkObjectsResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsUnlinkObjectsResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsUnlinkObjectsResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminConversationsUnlinkObjectsResponse`.
         ///
         /// - Parameters:
         ///   - ok:

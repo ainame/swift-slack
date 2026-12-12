@@ -531,16 +531,24 @@ extension Components.Schemas {
             public typealias ContextBarItemsPayload = [Components.Schemas.ConversationProperties.CodeChannelPayload.ContextBarItemsPayloadPayload]
             /// - Remark: Generated from `#/components/schemas/ConversationProperties/code_channel/context_bar_items`.
             public var contextBarItems: Components.Schemas.ConversationProperties.CodeChannelPayload.ContextBarItemsPayload?
+            /// - Remark: Generated from `#/components/schemas/ConversationProperties/code_channel/pr_status`.
+            public var prStatus: Swift.String?
             /// Creates a new `CodeChannelPayload`.
             ///
             /// - Parameters:
             ///   - contextBarItems:
-            public init(contextBarItems: Components.Schemas.ConversationProperties.CodeChannelPayload.ContextBarItemsPayload? = nil) {
+            ///   - prStatus:
+            public init(
+                contextBarItems: Components.Schemas.ConversationProperties.CodeChannelPayload.ContextBarItemsPayload? = nil,
+                prStatus: Swift.String? = nil,
+            ) {
                 self.contextBarItems = contextBarItems
+                self.prStatus = prStatus
             }
 
             public enum CodingKeys: String, CodingKey {
                 case contextBarItems = "context_bar_items"
+                case prStatus = "pr_status"
             }
         }
 

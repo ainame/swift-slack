@@ -264,6 +264,104 @@ extension Components.Schemas {
         }
     }
 
+    /// - Remark: Generated from `#/components/schemas/OauthV2BeginShortTokenRotationResponse`.
+    public struct OauthV2BeginShortTokenRotationResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/OauthV2BeginShortTokenRotationResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/OauthV2BeginShortTokenRotationResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2BeginShortTokenRotationResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2BeginShortTokenRotationResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2BeginShortTokenRotationResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2BeginShortTokenRotationResponse/new_token`.
+        public var newToken: Swift.String?
+        /// Creates a new `OauthV2BeginShortTokenRotationResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - newToken:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            newToken: Swift.String? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.newToken = newToken
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case newToken = "new_token"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/OauthV2CompleteShortTokenRotationResponse`.
+    public struct OauthV2CompleteShortTokenRotationResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/OauthV2CompleteShortTokenRotationResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/OauthV2CompleteShortTokenRotationResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2CompleteShortTokenRotationResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2CompleteShortTokenRotationResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2CompleteShortTokenRotationResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/OauthV2CompleteShortTokenRotationResponse/token`.
+        public var token: Swift.String?
+        /// Creates a new `OauthV2CompleteShortTokenRotationResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - token:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            token: Swift.String? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.token = token
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case token
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/OauthV2ExchangeResponse`.
     public struct OauthV2ExchangeResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/OauthV2ExchangeResponse/ok`.
