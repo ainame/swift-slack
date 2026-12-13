@@ -172,6 +172,8 @@ Cancellation does not guarantee a prompt return or a successful stop. `streamMes
 
 The library starts with `chat.startStream`, appends with `chat.appendStream`, and closes with `chat.stopStream`. It collects parts while calls are in flight, merging adjacent markdown up to 12,000 characters per chunk and adjacent blocks up to 50 per chunk. Parts of different kinds preserve their order.
 
+The sender queues up to 64 chunks after splitting markdown and blocks. When the queue fills, it pauses input consumption until a request frees space. This limit excludes the current input element, in-flight requests and any buffering in your sequence. An unbounded `AsyncStream` can still grow if its producer outpaces delivery. Use `notifySessionStopped()` for immediate stop notification when input consumption is paused.
+
 `minimumInterval:` defaults to one second between streaming calls. HTTP 429 responses wait for `Retry-After` and retry, up to three attempts per call, unless the task is cancelled. Closing calls run as soon as the final buffered batch is available.
 
 ### Delivery failures while input is idle

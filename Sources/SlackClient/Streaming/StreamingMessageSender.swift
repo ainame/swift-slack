@@ -414,20 +414,58 @@ actor PartBuffer {
     /// Slack limits a `blocks` chunk to 50 blocks.
     static let blocksLimit = 50
 
+    // A single producer and sender share this bounded queue. Count split chunks, so one
+    // large input cannot enqueue an arbitrary number of requests before the sender runs.
+    private let capacity: Int
+    private var producer: CheckedContinuation<Void, Never>?
     private var parts: [StreamingMessage.Part] = []
+
+    init(capacity: Int = 64) {
+        precondition(capacity > 0)
+        self.capacity = capacity
+    }
+
     private var isFinished = false
     private var failure: (any Error)?
     private var isClosed = false
     /// The sender waiting in ``next()``. There is only one sender, so one waiter is enough.
     private var waiter: CheckedContinuation<Void, Never>?
 
-    /// Adds `part`, or returns `false` once the sender has closed the buffer and takes no more parts.
+    /// Returns false if delivery ends or cancellation interrupts a capacity wait.
     @discardableResult
-    func append(_ part: StreamingMessage.Part) -> Bool {
-        guard !isClosed else { return false }
-        add(part)
+    func append(_ part: StreamingMessage.Part) async -> Bool {
+        guard await waitForSpace() else { return false }
+        switch part {
+        case let .markdown(text):
+            guard await appendMarkdown(text) else { return false }
+        case let .blocks(blocks):
+            guard await appendBlocks(blocks) else { return false }
+        case .task, .plan:
+            parts.append(part)
+        }
         resumeWaiter()
         return true
+    }
+
+    private func waitForSpace() async -> Bool {
+        while parts.count >= capacity, !isClosed, !isFinished, !Task.isCancelled {
+            // A single input may fill the queue before append returns.
+            resumeWaiter()
+            await withTaskCancellationHandler {
+                await withCheckedContinuation { continuation in
+                    precondition(producer == nil, "PartBuffer supports one producer")
+                    producer = continuation
+                }
+            } onCancel: {
+                Task { await self.resumeProducer() }
+            }
+        }
+        return !isClosed && !isFinished && !Task.isCancelled
+    }
+
+    private func resumeProducer() {
+        producer?.resume()
+        producer = nil
     }
 
     /// Ends the input, with the error it threw if any.
@@ -435,6 +473,7 @@ actor PartBuffer {
         guard !isFinished else { return }
         isFinished = true
         failure = error
+        resumeProducer()
         resumeWaiter()
     }
 
@@ -442,6 +481,7 @@ actor PartBuffer {
     func close() {
         isClosed = true
         parts = []
+        resumeProducer()
     }
 
     /// Drops the buffered parts, takes no more, and ends the input, because Slack has ended the session.
@@ -475,16 +515,15 @@ actor PartBuffer {
     }
 
     private func take(isFinal: Bool) -> Batch {
-        let taken = Self.requestBatches(parts)[0]
+        let taken = firstRequest()
         parts.removeFirst(taken.count)
+        resumeProducer()
         let final = isFinal && parts.isEmpty
         return Batch(parts: taken, isFinal: final, failure: final ? failure : nil)
     }
 
     /// Limits the aggregate markdown and blocks in each request, including non-adjacent chunks.
-    /// Input parts have already been split to the individual chunk limits by `add`.
-    static func requestBatches(_ parts: [StreamingMessage.Part]) -> [[StreamingMessage.Part]] {
-        var batches: [[StreamingMessage.Part]] = []
+    private func firstRequest() -> [StreamingMessage.Part] {
         var batch: [StreamingMessage.Part] = []
         var markdown = 0
         var blocks = 0
@@ -502,33 +541,18 @@ actor PartBuffer {
                 textCount = 0
                 blockCount = 0
             }
-            if !batch.isEmpty, markdown + textCount > markdownLimit || blocks + blockCount > blocksLimit {
-                batches.append(batch)
-                batch = []
-                markdown = 0
-                blocks = 0
+            if markdown + textCount > Self.markdownLimit || blocks + blockCount > Self.blocksLimit {
+                break
             }
             batch.append(part)
             markdown += textCount
             blocks += blockCount
         }
-        batches.append(batch)
-        return batches
+        return batch
     }
 
-    private func add(_ part: StreamingMessage.Part) {
-        switch part {
-        case let .markdown(text):
-            appendMarkdown(text)
-        case let .blocks(blocks):
-            appendBlocks(blocks)
-        case .task, .plan:
-            parts.append(part)
-        }
-    }
-
-    private func appendMarkdown(_ text: String) {
-        guard !text.isEmpty else { return }
+    private func appendMarkdown(_ text: String) async -> Bool {
+        guard !text.isEmpty else { return true }
         // Count UTF-16 units conservatively: Swift's Character count treats an emoji sequence as
         // one character, while Slack can count its individual code points or UTF-16 units.
         var chunk = ""
@@ -542,6 +566,7 @@ actor PartBuffer {
             let width = scalar.value > 0xFFFF ? 2 : 1
             if count + width > Self.markdownLimit {
                 parts.append(.markdown(chunk))
+                guard await waitForSpace() else { return false }
                 chunk = ""
                 count = 0
             }
@@ -551,9 +576,10 @@ actor PartBuffer {
         if !chunk.isEmpty {
             parts.append(.markdown(chunk))
         }
+        return true
     }
 
-    private func appendBlocks(_ blocks: [Block]) {
+    private func appendBlocks(_ blocks: [Block]) async -> Bool {
         var blocks = blocks[...]
         if case let .blocks(previous)? = parts.last, previous.count < Self.blocksLimit {
             let head = blocks.prefix(Self.blocksLimit - previous.count)
@@ -561,9 +587,11 @@ actor PartBuffer {
             blocks = blocks.dropFirst(head.count)
         }
         while !blocks.isEmpty {
+            guard await waitForSpace() else { return false }
             parts.append(.blocks(Array(blocks.prefix(Self.blocksLimit))))
             blocks = blocks.dropFirst(Self.blocksLimit)
         }
+        return true
     }
 
     private func resumeWaiter() {
