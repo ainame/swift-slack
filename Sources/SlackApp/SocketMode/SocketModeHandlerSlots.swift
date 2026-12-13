@@ -1,30 +1,74 @@
 #if SocketMode
-/// One reader submits work. Each child returns its slot even when it throws.
-/// Keeping the discarding group lets child failures cancel an idle reader immediately.
-struct SocketModeHandlerSlots {
-    private var available: AsyncStream<Void>.Iterator
-    private let returned: AsyncStream<Void>.Continuation
+/// The reader never waits for a handler. Only automatically acknowledged events can queue.
+actor SocketModeHandlerSlots {
+    typealias Handler = @Sendable () async throws -> Void
 
-    init(limit: Int) {
-        precondition(limit > 0)
-        let (stream, continuation) = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingOldest(limit))
-        for _ in 0 ..< limit {
-            continuation.yield(())
-        }
-        available = stream.makeAsyncIterator()
-        returned = continuation
+    private let limit: Int
+    private let queueLimit: Int
+    private var running = 0
+    private var reservations = 0
+    private var pending: [Handler] = []
+
+    init(limit: Int, queueLimit: Int) {
+        precondition(limit > 0 && queueLimit >= 0)
+        self.limit = limit
+        self.queueLimit = queueLimit
     }
 
-    mutating func submit(
+    /// Reserve room before suspending for the ACK. A worker can finish during the write,
+    /// so choose between starting and queueing only after it succeeds.
+    nonisolated func submit(
         to group: inout ThrowingDiscardingTaskGroup<any Error>,
-        operation: @escaping @Sendable () async throws -> Void,
-    ) async throws {
-        guard await available.next() != nil else { throw CancellationError() }
+        acknowledge: (@Sendable () async throws -> Void)? = nil,
+        operation: @escaping Handler,
+    ) async throws -> Bool {
         try Task.checkCancellation()
-        group.addTask { [returned] in
-            defer { returned.yield(()) }
-            try await operation()
+        guard await reserve(canQueue: acknowledge != nil) else { return false }
+        do {
+            try await acknowledge?()
+        } catch {
+            await releaseReservation()
+            throw error
         }
+        if await needsWorker(operation) {
+            group.addTask {
+                var next: Handler? = operation
+                while let handler = next {
+                    try Task.checkCancellation()
+                    try await handler()
+                    next = await self.nextHandler()
+                }
+            }
+        }
+        return true
+    }
+
+    private func reserve(canQueue: Bool) -> Bool {
+        guard running + reservations + pending.count < limit + (canQueue ? queueLimit : 0) else { return false }
+        reservations += 1
+        return true
+    }
+
+    private func releaseReservation() {
+        reservations -= 1
+    }
+
+    private func needsWorker(_ handler: @escaping Handler) -> Bool {
+        releaseReservation()
+        if running < limit {
+            running += 1
+            return true
+        }
+        pending.append(handler)
+        return false
+    }
+
+    private func nextHandler() -> Handler? {
+        if !pending.isEmpty {
+            return pending.removeFirst()
+        }
+        running -= 1
+        return nil
     }
 }
 #endif

@@ -136,7 +136,7 @@ extension SlackApp {
             context.logger.info("SocketMode client connected")
 
             try await withThrowingDiscardingTaskGroup { group in
-                var slots = SocketModeHandlerSlots(limit: 64)
+                let slots = SocketModeHandlerSlots(limit: 64, queueLimit: 64)
                 for try await message in inbound.messages(maxSize: Self.socketModeMessageLimit) {
                     guard case let .text(text) = message else { continue }
 
@@ -146,52 +146,72 @@ extension SlackApp {
                     guard let envelope else { continue }
 
                     let request = Self.request(from: envelope)
-                    try await slots.submit(to: &group) {
-                        do {
-                            switch request {
-                            #if Events
-                            case .event:
-                                try await SocketModeAcknowledger.sendBasicAck(
-                                    envelopeId: envelope.envelopeId,
-                                    writer: outbound,
-                                )
-                                let context = EventContext(
-                                    client: client,
-                                    logger: runtimeLogger,
-                                    respond: Respond(transport: transport, logger: logger),
-                                    say: Say(client: client, logger: logger),
-                                    retryNum: envelope.retryAttempt,
-                                    retryReason: envelope.retryReason,
-                                )
-                                try await router.dispatch(context: .event(context), request: request)
-                            #endif
-                            case .interactive, .slashCommand:
-                                try await SocketModeAcknowledger.dispatch(
-                                    request,
-                                    to: router,
-                                    envelopeId: envelope.envelopeId,
-                                    write: { text in try await outbound.write(.text(text)) },
-                                ) { ack in
-                                    Context(
+                    let acknowledge: @Sendable () async throws -> Void = {
+                        try await SocketModeAcknowledger.sendBasicAck(envelopeId: envelope.envelopeId, writer: outbound)
+                    }
+                    do {
+                        let autoAck: (@Sendable () async throws -> Void)?
+                        switch request {
+                        case let .unsupported(type):
+                            runtimeLogger.warning("Ignoring unsupported Socket Mode envelope type: \(type)")
+                            try await acknowledge()
+                            continue
+                        #if Events
+                        case .event:
+                            autoAck = acknowledge
+                        #endif
+                        case .interactive, .slashCommand:
+                            autoAck = nil
+                        }
+
+                        let accepted = try await slots.submit(to: &group, acknowledge: autoAck) {
+                            do {
+                                switch request {
+                                #if Events
+                                case .event:
+                                    let context = EventContext(
                                         client: client,
                                         logger: runtimeLogger,
                                         respond: Respond(transport: transport, logger: logger),
                                         say: Say(client: client, logger: logger),
-                                        ack: ack,
+                                        retryNum: envelope.retryAttempt,
+                                        retryReason: envelope.retryReason,
                                     )
+                                    try await router.dispatch(context: .event(context), request: request)
+                                #endif
+                                case .interactive, .slashCommand:
+                                    try await SocketModeAcknowledger.dispatch(
+                                        request,
+                                        to: router,
+                                        envelopeId: envelope.envelopeId,
+                                        write: { text in try await outbound.write(.text(text)) },
+                                    ) { ack in
+                                        Context(
+                                            client: client,
+                                            logger: runtimeLogger,
+                                            respond: Respond(transport: transport, logger: logger),
+                                            say: Say(client: client, logger: logger),
+                                            ack: ack,
+                                        )
+                                    }
+                                case .unsupported:
+                                    break
                                 }
-                            case let .unsupported(type):
-                                runtimeLogger.warning("Ignoring unsupported Socket Mode envelope type: \(type)")
-                                try await SocketModeAcknowledger.sendBasicAck(
-                                    envelopeId: envelope.envelopeId,
-                                    writer: outbound,
-                                )
+                            } catch {
+                                runtimeLogger.error("Socket Mode handler failed: \(type(of: error))")
+                                if !options.contains(.recoverFromAppError) {
+                                    throw error
+                                }
                             }
-                        } catch {
-                            runtimeLogger.error("Socket Mode handler failed: \(type(of: error))")
-                            if !options.contains(.recoverFromAppError) {
-                                throw error
-                            }
+                        }
+                        if !accepted {
+                            runtimeLogger.warning("Socket Mode overloaded; leaving envelope unacknowledged")
+                        }
+                    } catch {
+                        try Task.checkCancellation()
+                        runtimeLogger.error("Socket Mode acknowledgement failed: \(type(of: error))")
+                        if !options.contains(.recoverFromAppError) {
+                            throw error
                         }
                     }
                 }
