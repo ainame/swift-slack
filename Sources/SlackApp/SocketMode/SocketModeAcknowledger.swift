@@ -12,7 +12,7 @@ enum SocketModeAcknowledger {
 
     /// Builds an `Ack` that encodes each acknowledgement for `envelopeId` and passes the JSON text to `write`.
     static func makeAck(envelopeId: String, write: @escaping @Sendable (String) async throws -> Void) -> Ack {
-        @Sendable func send(_ payload: some Encodable) async throws {
+        @Sendable func send(_ payload: some Encodable & Sendable) async throws {
             try await write(encode(payload))
         }
 

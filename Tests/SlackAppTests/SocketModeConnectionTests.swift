@@ -11,6 +11,33 @@ import Testing
 
 struct SocketModeConnectionTests {
     @Test
+    func `slots limit concurrent handlers and return after completion`() async throws {
+        actor Count {
+            var running = 0
+            var peak = 0
+            var completed = 0
+
+            func run() async {
+                running += 1
+                peak = max(peak, running)
+                await Task.yield()
+                running -= 1
+                completed += 1
+            }
+        }
+
+        let count = Count()
+        try await withThrowingDiscardingTaskGroup { group in
+            var slots = SocketModeHandlerSlots(limit: 2)
+            for _ in 0 ..< 100 {
+                try await slots.submit(to: &group) { await count.run() }
+            }
+        }
+        #expect(await count.peak <= 2)
+        #expect(await count.completed == 100)
+    }
+
+    @Test
     func `Socket Mode accepts frames larger than the websocket default`() throws {
         let payload = String(repeating: "x", count: 64000)
         let channel = EmbeddedChannel()
@@ -78,7 +105,9 @@ struct SocketModeConnectionTests {
     func `opening a connection preserves rotated or absent bot credentials`(rotate: Bool) async throws {
         let transport = ConnectionTransport(response: #"{"ok":true,"url":"wss://example.invalid/socket"}"#)
         let slack = Slack(transport: transport, configuration: .init(appToken: "app", token: rotate ? "original" : nil))
-        if rotate { await slack.setToken("rotated") }
+        if rotate {
+            await slack.setToken("rotated")
+        }
         _ = try await slack.openSocketModeConnection()
         _ = try await slack.client.authTest()
         #expect(await transport.authorization == ["Bearer app", rotate ? "Bearer rotated" : ""])

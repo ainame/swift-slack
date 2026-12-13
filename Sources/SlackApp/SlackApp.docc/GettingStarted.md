@@ -24,6 +24,8 @@ The default traits include Socket Mode, Events API payloads, and every Web API g
 
 ## Socket Mode
 
+Each connection runs up to 64 handlers concurrently. When they are all busy, the app waits for a slot before dispatching another envelope. This can delay acknowledgements and cause Slack to retry. Keep handlers short and offload long work to a bounded queue. The 1 MiB limit applies to the complete WebSocket message, including all fragments.
+
 Socket Mode connects to Slack over a WebSocket, so your app doesn't need a public URL. It needs an app-level token with the `connections:write` scope and a bot token. To read them from environment variables or swift-configuration, or to run with `slack run`, see <doc:Configuration>.
 
 ```swift
