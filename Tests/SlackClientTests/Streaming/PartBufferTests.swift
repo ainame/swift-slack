@@ -6,6 +6,54 @@ struct PartBufferTests {
     let task = StreamingMessage.TaskUpdate(id: "t1", title: "Fetch", status: .inProgress)
 
     @Test
+    func `one oversized input can span multiple capacity waits without losing text`() async {
+        let buffer = PartBuffer(capacity: 1)
+        let chunk = String(repeating: "a", count: PartBuffer.markdownLimit)
+        async let accepted = buffer.append(.markdown(chunk + chunk + "last"))
+        for _ in 0 ..< 2 {
+            let batch = await buffer.next()
+            #expect(batch.parts == [.markdown(chunk)])
+            #expect(!batch.isFinal)
+        }
+        let completed = await accepted
+        #expect(completed)
+        await buffer.finish(throwing: nil)
+        let last = await buffer.next()
+        #expect(last.parts == [.markdown("last")])
+        #expect(last.isFinal)
+    }
+
+    @Test(arguments: [false, true])
+    func `closing or discarding unblocks a producer splitting blocks`(discard: Bool) async {
+        let buffer = PartBuffer(capacity: 1)
+        let blocks = Array(repeating: Block.divider(DividerBlock()), count: 151)
+        async let accepted = buffer.append(.blocks(blocks))
+        #expect(await buffer.next().parts == [.blocks(Array(blocks.prefix(50)))])
+        if discard {
+            await buffer.discard()
+        } else {
+            await buffer.close()
+        }
+        let completed = await accepted
+        #expect(!completed)
+        await buffer.finish(throwing: nil)
+        let final = await buffer.next()
+        #expect(final.isFinal)
+        #expect(final.parts.isEmpty)
+        #expect((final.failure is StreamingMessage.SessionStopped) == discard)
+    }
+
+    @Test
+    func `cancellation releases a producer even without further reads`() async {
+        let buffer = PartBuffer(capacity: 1)
+        let text = String(repeating: "a", count: PartBuffer.markdownLimit * 4)
+        let producer = Task { await buffer.append(.markdown(text)) }
+        _ = await buffer.next()
+        producer.cancel()
+        #expect(await producer.value == false)
+    }
+
+    @Test
     func `merges adjacent markdown and keeps tasks in order`() async {
         let buffer = PartBuffer()
         await buffer.append(.markdown("Hel"))
