@@ -28,13 +28,63 @@ struct SocketModeConnectionTests {
 
         let count = Count()
         try await withThrowingDiscardingTaskGroup { group in
-            var slots = SocketModeHandlerSlots(limit: 2)
+            let slots = SocketModeHandlerSlots(limit: 2, queueLimit: 100)
             for _ in 0 ..< 100 {
-                try await slots.submit(to: &group) { await count.run() }
+                let accepted = try await slots.submit(to: &group, acknowledge: {}) { await count.run() }
+                #expect(accepted)
             }
         }
         #expect(await count.peak <= 2)
         #expect(await count.completed == 100)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a busy connection acknowledges queued events and rejects overflow without blocking the reader`() async throws {
+        actor Trace {
+            var entries: [String] = []
+            func record(_ entry: String) {
+                entries.append(entry)
+            }
+        }
+
+        let trace = Trace()
+        let slots = SocketModeHandlerSlots(limit: 1, queueLimit: 2)
+        let (gate, release) = AsyncStream<Void>.makeStream()
+        try await withThrowingDiscardingTaskGroup { group in
+            defer { release.finish() }
+            let started = try await slots.submit(to: &group) {
+                for await _ in gate {}
+            }
+            #expect(started)
+            let interactive = try await slots.submit(to: &group) { Issue.record("Unexpected interaction") }
+            #expect(!interactive)
+            for id in 1 ... 3 {
+                let accepted = try await slots.submit(to: &group, acknowledge: {
+                    await trace.record("ack \(id)")
+                }) {
+                    await trace.record("dispatch \(id)")
+                }
+                #expect(accepted == (id <= 2))
+            }
+            #expect(await trace.entries == ["ack 1", "ack 2"])
+        }
+        #expect(await trace.entries == ["ack 1", "ack 2", "dispatch 1", "dispatch 2"])
+    }
+
+    @Test
+    func `a failed automatic acknowledgement frees its reservation without dispatching`() async throws {
+        struct Failure: Error {}
+        let slots = SocketModeHandlerSlots(limit: 1, queueLimit: 0)
+        try await withThrowingDiscardingTaskGroup { group in
+            do {
+                _ = try await slots.submit(to: &group, acknowledge: { throw Failure() }) {
+                    Issue.record("Dispatched after a failed ACK")
+                }
+                Issue.record("Missing ACK failure")
+            } catch is Failure {}
+            let accepted = try await slots.submit(to: &group) {}
+            #expect(accepted)
+        }
     }
 
     @Test

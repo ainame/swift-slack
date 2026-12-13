@@ -20,7 +20,7 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 #### Changed
 
-* Socket Mode now runs up to 64 handlers per connection. Saturation can delay acknowledgements and trigger retries. SwiftNIO 2.106.0 and swift-websocket 1.6.2 are now required. - #303
+* Socket Mode now runs up to 64 handlers per connection. It can queue 64 additional acknowledged events. Requests without capacity are left unacknowledged and may be retried. SwiftNIO 2.106.0 and swift-websocket 1.6.2 are now required. - #303
 
 #### Fixed
 
