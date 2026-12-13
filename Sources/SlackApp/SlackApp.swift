@@ -136,16 +136,17 @@ extension SlackApp {
             context.logger.info("SocketMode client connected")
 
             try await withThrowingDiscardingTaskGroup { group in
-                for try await frame in inbound {
-                    guard frame.opcode == .text else { continue }
+                var slots = SocketModeHandlerSlots(limit: 64)
+                for try await message in inbound.messages(maxSize: Self.socketModeMessageLimit) {
+                    guard case let .text(text) = message else { continue }
 
-                    let envelope = await Self.decodeSocketModeFrame(frame.data, logger: logger) { envelopeId in
+                    let envelope = await Self.decodeSocketModeFrame(ByteBuffer(string: text), logger: logger) { envelopeId in
                         try await SocketModeAcknowledger.sendBasicAck(envelopeId: envelopeId, writer: outbound)
                     }
                     guard let envelope else { continue }
 
                     let request = Self.request(from: envelope)
-                    group.addTask {
+                    try await slots.submit(to: &group) {
                         do {
                             switch request {
                             #if Events
@@ -187,7 +188,7 @@ extension SlackApp {
                                 )
                             }
                         } catch {
-                            runtimeLogger.error("App Level Error: \(error)")
+                            runtimeLogger.error("Socket Mode handler failed: \(type(of: error))")
                             if !options.contains(.recoverFromAppError) {
                                 throw error
                             }
@@ -229,8 +230,10 @@ extension SlackApp {
 
     /// Slack envelopes can include complete messages and Block Kit payloads. WSClient's 16 KiB
     /// default rejects ordinary large events; retain a finite 1 MiB bound for incoming frames.
+    static let socketModeMessageLimit = 1 << 20
+
     static var socketModeConfiguration: WebSocketClientConfiguration {
-        .init(maxFrameSize: 1 << 20)
+        .init(maxFrameSize: socketModeMessageLimit)
     }
 
     static func shouldReconnectSocketMode(after error: any Error) -> Bool {
@@ -274,9 +277,8 @@ extension SlackApp {
         } catch {
             let header = try? JSONDecoder().decode(SocketModeEnvelopeHeader.self, from: buffer)
             logger.error(
-                "Parsing Socket Mode message failed (envelope_id: \(header?.envelopeId ?? "none"), type: \(header?._type ?? "unknown")): \(error)",
+                "Parsing Socket Mode message failed (envelope_id: \(header?.envelopeId ?? "none"), type: \(header?._type ?? "unknown")): \(type(of: error))",
             )
-            logger.debug("Socket Mode message that failed to parse: \(String(buffer: buffer))")
 
             guard let header, let envelopeId = header.envelopeId else { return nil }
             guard header._type == "events_api" else {
@@ -286,7 +288,7 @@ extension SlackApp {
             do {
                 try await sendBasicAck(envelopeId)
             } catch {
-                logger.error("Acknowledging Socket Mode envelope \(envelopeId) failed: \(error)")
+                logger.error("Acknowledging Socket Mode envelope \(envelopeId) failed: \(type(of: error))")
             }
             return nil
         }
