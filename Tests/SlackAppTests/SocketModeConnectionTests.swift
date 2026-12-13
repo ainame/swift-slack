@@ -74,6 +74,16 @@ struct SocketModeConnectionTests {
         }
     }
 
+    @Test(arguments: [true, false])
+    func `opening a connection preserves rotated or absent bot credentials`(rotate: Bool) async throws {
+        let transport = ConnectionTransport(response: #"{"ok":true,"url":"wss://example.invalid/socket"}"#)
+        let slack = Slack(transport: transport, configuration: .init(appToken: "app", token: rotate ? "original" : nil))
+        if rotate { await slack.setToken("rotated") }
+        _ = try await slack.openSocketModeConnection()
+        _ = try await slack.client.authTest()
+        #expect(await transport.authorization == ["Bearer app", rotate ? "Bearer rotated" : ""])
+    }
+
     @Test
     func `missing app tokens fail before calling Slack`() async {
         let transport = ConnectionTransport(response: nil)
