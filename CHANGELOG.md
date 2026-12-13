@@ -16,6 +16,7 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 #### Added
 
+* Added backpressure to `streamMessage` and `StreamingMessage.Delivery.send`. They pause input consumption at 64 queued chunks and prepare only the next request when draining a backlog. - #304
 * Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It lists what every app must change, then links one page each for model code, interaction handlers, and Block Kit and event code, with reference tables for renamed types and changed properties under model code. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #295
 
 #### Changed
