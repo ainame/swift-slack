@@ -30,6 +30,9 @@ import OpenAPIRuntime
 ///
 public actor Slack {
     public let client: APIProtocol
+    #if SocketMode
+    package let socketModeClient: APIProtocol?
+    #endif
     package let transport: any ClientTransport
     package let clientConfiguration: Configuration
     var requestMiddleware: RequestMiddlware
@@ -54,6 +57,19 @@ public actor Slack {
             transport: transport,
             middlewares: middlewares + [formEncodingMiddleware, requestMiddleware],
         )
+        #if SocketMode
+        // Opening a connection can overlap bot requests and token rotation across suspensions.
+        if let token = configuration.appToken, !token.isEmpty {
+            let appAuth = RequestMiddlware(configuration: .init(token: token, userAgent: configuration.userAgent))
+            socketModeClient = Client(
+                serverURL: serverURL,
+                transport: transport,
+                middlewares: middlewares + [formEncodingMiddleware, appAuth],
+            )
+        } else {
+            socketModeClient = nil
+        }
+        #endif
         self.transport = transport
         self.logger = logger ?? Logger(label: "Slack")
     }
