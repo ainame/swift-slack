@@ -18,6 +18,14 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 * Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It lists what every app must change, then links one page each for model code, interaction handlers, and Block Kit and event code, with reference tables for renamed types and changed properties under model code. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #295
 
+#### Changed
+
+* Socket Mode now runs up to 64 handlers per connection. Saturation can delay acknowledgements and trigger retries. SwiftNIO 2.106.0 and swift-websocket 1.6.2 are now required. - #303
+
+#### Fixed
+
+* Socket Mode preserves the current bot credentials across reconnects, assembles fragmented messages up to 1 MiB and omits failed payloads and error descriptions from its logs. - #303
+
 ### Slack API updates
 
 Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #297 (2026-12-01) and #299 (2026-12-05).
