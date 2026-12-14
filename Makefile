@@ -30,6 +30,22 @@ check-fixtures: tree-sitter-java
 	bundle exec ruby scripts/scan_fixture_mismatches.rb
 	bundle exec ruby scripts/check_fixtures.rb
 
+# Live sandbox tests only. See Tests/LiveSlack.md for the two app configurations.
+.PHONY: test-e2e test-e2e-release
+test-e2e-release:
+	@set -eu; \
+		: "$${SLACK_E2E_CHANNEL:?Missing SLACK_E2E_CHANNEL}" \
+		  "$${SLACK_E2E_SOCKET_BOT_TOKEN:?Missing SLACK_E2E_SOCKET_BOT_TOKEN}" \
+		  "$${SLACK_E2E_APP_TOKEN:?Missing SLACK_E2E_APP_TOKEN}" \
+		  "$${SLACK_E2E_HTTP_BOT_TOKEN:?Missing SLACK_E2E_HTTP_BOT_TOKEN}" \
+		  "$${SLACK_E2E_SIGNING_SECRET:?Missing SLACK_E2E_SIGNING_SECRET}"
+	$(MAKE) test-e2e SLACK_E2E_MODE=socket
+	$(MAKE) test-e2e SLACK_E2E_MODE=http
+
+test-e2e:
+	@case "$$SLACK_E2E_MODE" in hello|socket|verify|http) ;; *) echo "Set SLACK_E2E_MODE to hello, socket, verify or http" >&2; exit 2 ;; esac
+	swift test --traits default,HummingbirdHTTPAdapter --filter SlackAppE2ETests
+
 test-scripts: tree-sitter-java
 	bundle exec ruby -I scripts/tests -e 'Dir["scripts/tests/*_test.rb"].sort.each { require File.expand_path(_1) }'
 

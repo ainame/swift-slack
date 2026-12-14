@@ -18,13 +18,6 @@ final class LogRecorder: Sendable {
         Logger(label: "test") { [continuation] _ in Handler(continuation: continuation) }
     }
 
-    func waitForSocketHello() async throws {
-        for await entry in stream where entry.message.hasPrefix("SocketModeHelloMessage(") {
-            return
-        }
-        throw CancellationError()
-    }
-
     /// Stops recording and returns the warnings logged so far. Call it once per recorder.
     func warnings() async -> [String] {
         continuation.finish()
