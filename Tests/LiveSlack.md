@@ -7,33 +7,48 @@ an otherwise empty private channel. Use the channel ID for `SLACK_E2E_CHANNEL`.
 Keep credentials in a secret store. Run one test at a time and stop any other
 Socket Mode consumer for the test app.
 
-The tests are opt-in. From the repository root, define this shell function
-with the HTTP adapter enabled for all modes.
+## Pre-release check
+
+Configure both apps as described below and export these variables from
+your secret manager or a trusted shell file outside the checkout.
+
+| Variable | Value |
+| --- | --- |
+| `SLACK_E2E_CHANNEL` | Private channel ID shared by both apps |
+| `SLACK_E2E_SOCKET_BOT_TOKEN` | Socket Mode bot token |
+| `SLACK_E2E_APP_TOKEN` | Socket Mode app-level token with `connections:write` |
+| `SLACK_E2E_HTTP_BOT_TOKEN` | HTTP bot token |
+| `SLACK_E2E_SIGNING_SECRET` | HTTP app signing secret |
+
+With the tunnel running and the callback configured, run this from the
+repository root before publishing.
 
 ```sh
-run_live_slack_test() {
-  SLACK_E2E_MODE="$1" swift test --traits default,HummingbirdHTTPAdapter --filter LiveSlackTests
-}
+make test-e2e-release
 ```
+
+This checks for all five variables, then runs Socket Mode and HTTP in
+sequence, stopping on failure. It creates no tags or releases. The
+`SlackAppE2ETests` target ignores ordinary Slack credentials. Leave
+`SLACK_E2E_MODE` unset outside individual test commands. The default
+`swift test` build excludes the live tests.
 
 ## WebSocket
 
-Enable Socket Mode. Export the app's `SLACK_BOT_TOKEN` and `SLACK_APP_TOKEN`
-(app-level token with `connections:write`). Run `run_live_slack_test hello`
+Enable Socket Mode. Export the two Socket Mode variables above. Run `make test-e2e SLACK_E2E_MODE=hello`
 to check bot authentication and receipt of a decoded Slack hello without
 posting. Even this check opens a real connection that can receive events.
-Run `run_live_slack_test socket` to exercise event delivery.
+Run `make test-e2e SLACK_E2E_MODE=socket` to exercise event delivery.
 
 ## Signed HTTP
 
-Leave Socket Mode disabled. Export the HTTP app's `SLACK_BOT_TOKEN` and
-`SLACK_SIGNING_SECRET`. Start a tunnel to the dedicated loopback listener
+Leave Socket Mode disabled. Export both HTTP variables above. Start a tunnel to the dedicated loopback listener
 with `ngrok http 127.0.0.1:18080 --inspect=false`. Keep it running through
 verification and delivery.
 
 Choose one way to configure the callback.
 
-- **App settings**. Run `run_live_slack_test verify`. Once Hummingbird starts, enter
+- **App settings**. Run `make test-e2e SLACK_E2E_MODE=verify`. Once Hummingbird starts, enter
   `https://<tunnel-host>/slack/events` as the Events API request URL in
   Slack's app settings. The test waits for a signed challenge and a nonempty
   response. Confirm Slack marks the URL verified and save the settings.
@@ -52,7 +67,7 @@ settings:
       - message.groups
 ```
 
-Run `run_live_slack_test http` to test actual delivery. Remove the temporary
+Run `make test-e2e SLACK_E2E_MODE=http` to test actual delivery. Remove the temporary
 callback or delete the test app before stopping the tunnel. Reconfigure the
 callback if the URL changes.
 
