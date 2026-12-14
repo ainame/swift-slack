@@ -151,6 +151,14 @@ let package = Package(
             ],
         ),
         .testTarget(
+            name: "SlackAppE2ETests",
+            dependencies: [
+                "SlackApp",
+                "SlackClient",
+                .product(name: "Logging", package: "swift-log"),
+            ],
+        ),
+        .testTarget(
             name: "SlackAppTests",
             dependencies: [
                 "SlackApp",
