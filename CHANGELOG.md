@@ -41,6 +41,7 @@ Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, syn
 
 ### Maintenance
 
+* Added `make test-e2e-release` to verify live Slack event delivery over Socket Mode and signed HTTP before publishing a release. See [the setup guide](Tests/LiveSlack.md) for sandbox configuration. - #305
 * `make doc` builds the documentation with swift-docc-plugin's experimental combined documentation instead of merging separately built archives, so articles can link to the documentation of the modules they depend on with absolute paths such as `<doc:/SlackClient/Traits>` - #296
 
 ## [2027.1.0-beta.5] - 2026-11-25
