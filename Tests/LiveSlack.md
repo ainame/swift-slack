@@ -31,12 +31,30 @@ Leave Socket Mode disabled. Export the HTTP app's `SLACK_BOT_TOKEN` and
 with `ngrok http 127.0.0.1:18080 --inspect=false`. Keep it running through
 verification and delivery.
 
-1. Run `run_live_slack_test verify`. Once Hummingbird starts, enter
-   `https://<tunnel-host>/slack/events` as the Events API request URL in
-   Slack's app settings. The test waits for a signed challenge and a nonempty
-   response. Confirm Slack marks the URL verified and save the settings.
-2. Run `run_live_slack_test http` with the same URL and app credentials.
-3. Stop the tunnel. Repeat verification if the public URL changes.
+Choose one way to configure the callback.
+
+- **App settings**. Run `run_live_slack_test verify`. Once Hummingbird starts, enter
+  `https://<tunnel-host>/slack/events` as the Events API request URL in
+  Slack's app settings. The test waits for a signed challenge and a nonempty
+  response. Confirm Slack marks the URL verified and save the settings.
+- **App manifest**. Export the dedicated HTTP app's manifest, preserve its
+  other settings and apply the following settings with `apps.manifest.update`.
+  Substitute the current tunnel host at runtime. Keep the rendered manifest
+  and app credentials outside the checkout. A manifest update can succeed
+  without sending a URL verification challenge, so skip `verify` on this path.
+
+```yaml
+settings:
+  socket_mode_enabled: false
+  event_subscriptions:
+    request_url: https://<tunnel-host>/slack/events
+    bot_events:
+      - message.groups
+```
+
+Run `run_live_slack_test http` to test actual delivery. Remove the temporary
+callback or delete the test app before stopping the tunnel. Reconfigure the
+callback if the URL changes.
 
 ## What a pass means
 
