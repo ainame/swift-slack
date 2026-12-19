@@ -19,3 +19,9 @@ UserConnectionStatusRequested:
   java_test: slack-api-model/src/test/java/test_locally/api/model/event/UserConnectionStatusRequestedEventTest.java
 AppContextChanged:
   java_test: slack-api-model/src/test/java/test_locally/api/model/event/AppContextChangedEventTest.java
+EntityCommentsRequested:
+  java_test: slack-api-model/src/test/java/test_locally/api/model/event/EntityCommentsRequestedEventTest.java
+ManagedAppDeleted:
+  java_test: slack-api-model/src/test/java/test_locally/api/model/event/ManagedAppDeletedEventTest.java
+UserGuestStatusChanged:
+  java_test: slack-api-model/src/test/java/test_locally/api/model/event/UserGuestStatusChangedEventTest.java

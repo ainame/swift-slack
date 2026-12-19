@@ -610,6 +610,298 @@ extension Components.Schemas {
         }
     }
 
+    /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse`.
+    public struct AdminAppsPermissionsAddResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/permission_type`.
+        public var permissionType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/user_ids`.
+        public var userIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/usergroup_ids`.
+        public var usergroupIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/channel_restriction_mode`.
+        public var channelRestrictionMode: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsAddResponse/channel_ids`.
+        public var channelIds: [Swift.String]?
+        /// Creates a new `AdminAppsPermissionsAddResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - permissionType:
+        ///   - userIds:
+        ///   - usergroupIds:
+        ///   - channelRestrictionMode:
+        ///   - channelIds:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            permissionType: Swift.String? = nil,
+            userIds: [Swift.String]? = nil,
+            usergroupIds: [Swift.String]? = nil,
+            channelRestrictionMode: Swift.String? = nil,
+            channelIds: [Swift.String]? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.permissionType = permissionType
+            self.userIds = userIds
+            self.usergroupIds = usergroupIds
+            self.channelRestrictionMode = channelRestrictionMode
+            self.channelIds = channelIds
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case permissionType = "permission_type"
+            case userIds = "user_ids"
+            case usergroupIds = "usergroup_ids"
+            case channelRestrictionMode = "channel_restriction_mode"
+            case channelIds = "channel_ids"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse`.
+    public struct AdminAppsPermissionsListResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/permission_type`.
+        public var permissionType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/user_ids`.
+        public var userIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/usergroup_ids`.
+        public var usergroupIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/channel_restriction_mode`.
+        public var channelRestrictionMode: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsListResponse/channel_ids`.
+        public var channelIds: [Swift.String]?
+        /// Creates a new `AdminAppsPermissionsListResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - permissionType:
+        ///   - userIds:
+        ///   - usergroupIds:
+        ///   - channelRestrictionMode:
+        ///   - channelIds:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            permissionType: Swift.String? = nil,
+            userIds: [Swift.String]? = nil,
+            usergroupIds: [Swift.String]? = nil,
+            channelRestrictionMode: Swift.String? = nil,
+            channelIds: [Swift.String]? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.permissionType = permissionType
+            self.userIds = userIds
+            self.usergroupIds = usergroupIds
+            self.channelRestrictionMode = channelRestrictionMode
+            self.channelIds = channelIds
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case permissionType = "permission_type"
+            case userIds = "user_ids"
+            case usergroupIds = "usergroup_ids"
+            case channelRestrictionMode = "channel_restriction_mode"
+            case channelIds = "channel_ids"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse`.
+    public struct AdminAppsPermissionsRemoveResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/permission_type`.
+        public var permissionType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/user_ids`.
+        public var userIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/usergroup_ids`.
+        public var usergroupIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/channel_restriction_mode`.
+        public var channelRestrictionMode: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsRemoveResponse/channel_ids`.
+        public var channelIds: [Swift.String]?
+        /// Creates a new `AdminAppsPermissionsRemoveResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - permissionType:
+        ///   - userIds:
+        ///   - usergroupIds:
+        ///   - channelRestrictionMode:
+        ///   - channelIds:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            permissionType: Swift.String? = nil,
+            userIds: [Swift.String]? = nil,
+            usergroupIds: [Swift.String]? = nil,
+            channelRestrictionMode: Swift.String? = nil,
+            channelIds: [Swift.String]? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.permissionType = permissionType
+            self.userIds = userIds
+            self.usergroupIds = usergroupIds
+            self.channelRestrictionMode = channelRestrictionMode
+            self.channelIds = channelIds
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case permissionType = "permission_type"
+            case userIds = "user_ids"
+            case usergroupIds = "usergroup_ids"
+            case channelRestrictionMode = "channel_restriction_mode"
+            case channelIds = "channel_ids"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse`.
+    public struct AdminAppsPermissionsSetResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/permission_type`.
+        public var permissionType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/user_ids`.
+        public var userIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/usergroup_ids`.
+        public var usergroupIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/channel_restriction_mode`.
+        public var channelRestrictionMode: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminAppsPermissionsSetResponse/channel_ids`.
+        public var channelIds: [Swift.String]?
+        /// Creates a new `AdminAppsPermissionsSetResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - permissionType:
+        ///   - userIds:
+        ///   - usergroupIds:
+        ///   - channelRestrictionMode:
+        ///   - channelIds:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            permissionType: Swift.String? = nil,
+            userIds: [Swift.String]? = nil,
+            usergroupIds: [Swift.String]? = nil,
+            channelRestrictionMode: Swift.String? = nil,
+            channelIds: [Swift.String]? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.permissionType = permissionType
+            self.userIds = userIds
+            self.usergroupIds = usergroupIds
+            self.channelRestrictionMode = channelRestrictionMode
+            self.channelIds = channelIds
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case permissionType = "permission_type"
+            case userIds = "user_ids"
+            case usergroupIds = "usergroup_ids"
+            case channelRestrictionMode = "channel_restriction_mode"
+            case channelIds = "channel_ids"
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/AdminAppsRequestsCancelResponse`.
     public struct AdminAppsRequestsCancelResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/AdminAppsRequestsCancelResponse/ok`.

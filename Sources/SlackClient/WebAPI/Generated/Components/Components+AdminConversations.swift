@@ -326,6 +326,182 @@ extension Components.Schemas {
         }
     }
 
+    /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse`.
+    public struct AdminConversationsBulkSetExcludeFromSlackAiResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/bulk_action_id`.
+        public var bulkActionId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/NotAddedPayload`.
+        public struct NotAddedPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/NotAddedPayload/channel_id`.
+            public var channelId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/NotAddedPayload/errors`.
+            public var errors: [Swift.String]?
+            /// Creates a new `NotAddedPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - channelId:
+            ///   - errors:
+            public init(
+                channelId: Swift.String? = nil,
+                errors: [Swift.String]? = nil,
+            ) {
+                self.channelId = channelId
+                self.errors = errors
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case channelId = "channel_id"
+                case errors
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/not_added`.
+        public typealias NotAddedPayload = [Components.Schemas.AdminConversationsBulkSetExcludeFromSlackAiResponse.NotAddedPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/not_added`.
+        public var notAdded: Components.Schemas.AdminConversationsBulkSetExcludeFromSlackAiResponse.NotAddedPayload?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetExcludeFromSlackAiResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminConversationsBulkSetExcludeFromSlackAiResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - bulkActionId:
+        ///   - notAdded:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            bulkActionId: Swift.String? = nil,
+            notAdded: Components.Schemas.AdminConversationsBulkSetExcludeFromSlackAiResponse.NotAddedPayload? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.bulkActionId = bulkActionId
+            self.notAdded = notAdded
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case bulkActionId = "bulk_action_id"
+            case notAdded = "not_added"
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse`.
+    public struct AdminConversationsBulkSetPropertiesResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/bulk_action_id`.
+        public var bulkActionId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/NotUpdatedPayload`.
+        public struct NotUpdatedPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/NotUpdatedPayload/channel_id`.
+            public var channelId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/NotUpdatedPayload/errors`.
+            public var errors: [Swift.String]?
+            /// Creates a new `NotUpdatedPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - channelId:
+            ///   - errors:
+            public init(
+                channelId: Swift.String? = nil,
+                errors: [Swift.String]? = nil,
+            ) {
+                self.channelId = channelId
+                self.errors = errors
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case channelId = "channel_id"
+                case errors
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/not_updated`.
+        public typealias NotUpdatedPayload = [Components.Schemas.AdminConversationsBulkSetPropertiesResponse.NotUpdatedPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/not_updated`.
+        public var notUpdated: Components.Schemas.AdminConversationsBulkSetPropertiesResponse.NotUpdatedPayload?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsBulkSetPropertiesResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminConversationsBulkSetPropertiesResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - bulkActionId:
+        ///   - notUpdated:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            bulkActionId: Swift.String? = nil,
+            notUpdated: Components.Schemas.AdminConversationsBulkSetPropertiesResponse.NotUpdatedPayload? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.bulkActionId = bulkActionId
+            self.notUpdated = notUpdated
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case bulkActionId = "bulk_action_id"
+            case notUpdated = "not_updated"
+            case responseMetadata = "response_metadata"
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/AdminConversationsConvertToPrivateResponse`.
     public struct AdminConversationsConvertToPrivateResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/AdminConversationsConvertToPrivateResponse/ok`.
@@ -1090,6 +1266,94 @@ extension Components.Schemas {
             case error
             case needed
             case provided
+            case failedUserIds = "failed_user_ids"
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse`.
+    public struct AdminConversationsKickResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/removed_user_ids`.
+        public var removedUserIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/FailedUserIdsPayload`.
+        public struct FailedUserIdsPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/FailedUserIdsPayload/user_id`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/FailedUserIdsPayload/error`.
+            public var error: Swift.String?
+            /// Creates a new `FailedUserIdsPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - userId:
+            ///   - error:
+            public init(
+                userId: Swift.String? = nil,
+                error: Swift.String? = nil,
+            ) {
+                self.userId = userId
+                self.error = error
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case userId = "user_id"
+                case error
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/failed_user_ids`.
+        public typealias FailedUserIdsPayload = [Components.Schemas.AdminConversationsKickResponse.FailedUserIdsPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/failed_user_ids`.
+        public var failedUserIds: Components.Schemas.AdminConversationsKickResponse.FailedUserIdsPayload?
+        /// - Remark: Generated from `#/components/schemas/AdminConversationsKickResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminConversationsKickResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - removedUserIds:
+        ///   - failedUserIds:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            removedUserIds: [Swift.String]? = nil,
+            failedUserIds: Components.Schemas.AdminConversationsKickResponse.FailedUserIdsPayload? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.removedUserIds = removedUserIds
+            self.failedUserIds = failedUserIds
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case removedUserIds = "removed_user_ids"
             case failedUserIds = "failed_user_ids"
             case responseMetadata = "response_metadata"
         }
