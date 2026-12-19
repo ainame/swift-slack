@@ -30,6 +30,7 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 * Socket Mode preserves the current bot credentials across reconnects, assembles fragmented messages up to 1 MiB and omits failed payloads and error descriptions from its logs. - #303
 * Socket Mode reconnects without waiting for running handlers, and a read timeout no longer cancels them - #307
 * `SlackApp.run()` returns after a graceful shutdown in Socket Mode, once running handlers and queued events finish. It previously kept reopening the connection - #307
+* Encode applicable administrator, managed app, and workflow list arguments as comma-separated form values according to java-slack-sdk - #306
 
 #### Security
 
@@ -38,7 +39,7 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 ### Slack API updates
 
-Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #297 (2026-12-01), #299 (2026-12-05), and #302 (2026-12-12).
+Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #297 (2026-12-01), #299 (2026-12-05), #302 (2026-12-12), and #306 (2026-12-19).
 
 #### Added
 
@@ -51,6 +52,10 @@ Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, syn
 * Added `app_context_changed` and active-view context on swift-slack message and app-home events. **Swift migration** — Handle `.appContextChanged` in exhaustive switches over `Event` - #302
 * Added swift-slack layout grids, data visualizations, rich text canvas and mention elements, and preformatted language support. The Block Kit DSL renders both new blocks. **Swift migration** — Handle the new cases in exhaustive switches over `Block` and `RichTextContentElement` - #302
 * Expanded the swift-slack app manifest model with agent settings, subscriptions, workflows, datastores, custom types, and OAuth settings from java-slack-sdk. Added Code Channel pull request status and set-view list IDs, and channel discoverability in admin search responses - #302
+* Added 43 swift-slack Web API operations covering administrator analytics, permissions, audit anomaly allowlists, bulk channel properties, user groups and access, managed apps and collaborators, function distributions and workflow steps and triggers. Added managed app permission member lists and the app manifest creation token option - #306
+* Added three swift-slack events, `entity_comments_requested`, `managed_app_deleted`, and `user_guest_status_changed`. **Swift migration** — Handle the new cases in exhaustive switches over `Event` - #306
+* Added static select search-input control, including the Block Kit DSL, and rich text citation, file, list record, Salesforce data field, and tag elements. **Swift migration** — Handle the new cases in exhaustive switches over `RichTextContentElement` - #306
+* Added enterprise ID and teams to the generated swift-slack `Usergroup` model and agent app ID to `Skill` - #306
 
 ### Maintenance
 

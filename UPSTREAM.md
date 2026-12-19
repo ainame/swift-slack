@@ -5,6 +5,8 @@ selected delta, not complete historical parity or live Slack service behavior.
 
 ## Review on 2026-12-19
 
+Sync PR: #306.
+
 | Source | Previous commit | Reviewed snapshot |
 | --- | --- | --- |
 | java-slack-sdk | `b90b6143439a5a8ae8f7c6765d35ba00eb11bec4` | `3f6ed8e28636291b10ad4d5aa80bc04d6781aed7` |
