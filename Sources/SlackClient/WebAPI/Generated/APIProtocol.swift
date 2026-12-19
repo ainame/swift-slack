@@ -42,6 +42,13 @@ public protocol APIProtocol: Sendable {
     /// - Remark: Generated from `#/paths//chat.update/post(chatUpdate)`.
     func chatUpdate(_ input: Operations.ChatUpdate.Input) async throws -> Operations.ChatUpdate.Output
     #endif
+    #if WebAPI_Functions
+    /// Set the access type of a custom slack function and define the users, team or org ids to be granted access if permission_type is set to named_entities
+    ///
+    /// - Remark: HTTP `POST /functions.distributions.permissions.set`.
+    /// - Remark: Generated from `#/paths//functions.distributions.permissions.set/post(functionsDistributionsPermissionsSet)`.
+    func functionsDistributionsPermissionsSet(_ input: Operations.FunctionsDistributionsPermissionsSet.Input) async throws -> Operations.FunctionsDistributionsPermissionsSet.Output
+    #endif
     #if WebAPI_Views
     /// Open a view for a user.
     ///
@@ -60,6 +67,46 @@ public protocol APIProtocol: Sendable {
     func viewsUpdate(_ input: Operations.ViewsUpdate.Input) async throws -> Operations.ViewsUpdate.Output
     #endif
     #if WebAPI_Admin
+    /// Retrieves activity metrics for each channel of an organization or workspace for one day. Returns the same metrics as the channel analytics dashboard, sorted by channel ID.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.channels.activity`.
+    /// - Remark: Generated from `#/paths//admin.analytics.channels.activity/post(adminAnalyticsChannelsActivity)`.
+    func adminAnalyticsChannelsActivity(_ input: Operations.AdminAnalyticsChannelsActivity.Input) async throws -> Operations.AdminAnalyticsChannelsActivity.Output
+    /// Retrieves metadata for each channel of an organization or workspace: name, topic, purpose, sharing, and member counts as of the latest day with analytics data. Sorted by channel ID, with optional search by name.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.channels.metadata`.
+    /// - Remark: Generated from `#/paths//admin.analytics.channels.metadata/post(adminAnalyticsChannelsMetadata)`.
+    func adminAnalyticsChannelsMetadata(_ input: Operations.AdminAnalyticsChannelsMetadata.Input) async throws -> Operations.AdminAnalyticsChannelsMetadata.Output
+    /// Retrieves activity metrics for each member of an organization or workspace for one day. Returns the same metrics as the member analytics dashboard, sorted by user ID.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.members.activity`.
+    /// - Remark: Generated from `#/paths//admin.analytics.members.activity/post(adminAnalyticsMembersActivity)`.
+    func adminAnalyticsMembersActivity(_ input: Operations.AdminAnalyticsMembersActivity.Input) async throws -> Operations.AdminAnalyticsMembersActivity.Output
+    /// Retrieves profile metadata for each member of an organization or workspace. Returns the same profile fields as the member analytics dashboard, sorted by user ID, as the companion of admin.analytics.members.activity.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.members.metadata`.
+    /// - Remark: Generated from `#/paths//admin.analytics.members.metadata/post(adminAnalyticsMembersMetadata)`.
+    func adminAnalyticsMembersMetadata(_ input: Operations.AdminAnalyticsMembersMetadata.Input) async throws -> Operations.AdminAnalyticsMembersMetadata.Output
+    /// Retrieves activity metrics for messages from a given channel, created between oldest_ts and latest_ts
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.messages.activity`.
+    /// - Remark: Generated from `#/paths//admin.analytics.messages.activity/post(adminAnalyticsMessagesActivity)`.
+    func adminAnalyticsMessagesActivity(_ input: Operations.AdminAnalyticsMessagesActivity.Input) async throws -> Operations.AdminAnalyticsMessagesActivity.Output
+    /// Retrieves metadata for a list of messages from a given channel.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.messages.metadata`.
+    /// - Remark: Generated from `#/paths//admin.analytics.messages.metadata/post(adminAnalyticsMessagesMetadata)`.
+    func adminAnalyticsMessagesMetadata(_ input: Operations.AdminAnalyticsMessagesMetadata.Input) async throws -> Operations.AdminAnalyticsMessagesMetadata.Output
+    /// Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned as paginated JSON.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.slackbot.skills`.
+    /// - Remark: Generated from `#/paths//admin.analytics.slackbot.skills/post(adminAnalyticsSlackbotSkills)`.
+    func adminAnalyticsSlackbotSkills(_ input: Operations.AdminAnalyticsSlackbotSkills.Input) async throws -> Operations.AdminAnalyticsSlackbotSkills.Output
+    /// Retrieve per-user Slackbot tool usage for an Enterprise organization on a single date, returned as paginated JSON.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.slackbot.tools`.
+    /// - Remark: Generated from `#/paths//admin.analytics.slackbot.tools/post(adminAnalyticsSlackbotTools)`.
+    func adminAnalyticsSlackbotTools(_ input: Operations.AdminAnalyticsSlackbotTools.Input) async throws -> Operations.AdminAnalyticsSlackbotTools.Output
     /// Get logs for a specified team/org
     ///
     /// - Remark: HTTP `POST /admin.apps.activities.list`.
@@ -105,6 +152,26 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.apps.mcp.servers.permissions.set`.
     /// - Remark: Generated from `#/paths//admin.apps.mcp.servers.permissions.set/post(adminAppsMcpServersPermissionsSet)`.
     func adminAppsMcpServersPermissionsSet(_ input: Operations.AdminAppsMcpServersPermissionsSet.Input) async throws -> Operations.AdminAppsMcpServersPermissionsSet.Output
+    /// Grant permission for entities to access an app that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.add`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.add/post(adminAppsPermissionsAdd)`.
+    func adminAppsPermissionsAdd(_ input: Operations.AdminAppsPermissionsAdd.Input) async throws -> Operations.AdminAppsPermissionsAdd.Output
+    /// Returns the permission type of an app and if applicable, includes the entities that have been granted access
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.list`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.list/post(adminAppsPermissionsList)`.
+    func adminAppsPermissionsList(_ input: Operations.AdminAppsPermissionsList.Input) async throws -> Operations.AdminAppsPermissionsList.Output
+    /// Revoke an entity's access to an app that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.remove`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.remove/post(adminAppsPermissionsRemove)`.
+    func adminAppsPermissionsRemove(_ input: Operations.AdminAppsPermissionsRemove.Input) async throws -> Operations.AdminAppsPermissionsRemove.Output
+    /// Set the permission type for who can access an app
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.set`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.set/post(adminAppsPermissionsSet)`.
+    func adminAppsPermissionsSet(_ input: Operations.AdminAppsPermissionsSet.Input) async throws -> Operations.AdminAppsPermissionsSet.Output
     /// Cancel app request for team
     ///
     /// - Remark: HTTP `POST /admin.apps.requests.cancel`.
@@ -130,6 +197,16 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.apps.uninstall`.
     /// - Remark: Generated from `#/paths//admin.apps.uninstall/post(adminAppsUninstall)`.
     func adminAppsUninstall(_ input: Operations.AdminAppsUninstall.Input) async throws -> Operations.AdminAppsUninstall.Output
+    /// API to allow Enterprise org admins to read the allow list of IP blocks and ASNs from the enterprise configuration.
+    ///
+    /// - Remark: HTTP `POST /admin.audit.anomaly.allow.getItem`.
+    /// - Remark: Generated from `#/paths//admin.audit.anomaly.allow.getItem/post(adminAuditAnomalyAllowGetItem)`.
+    func adminAuditAnomalyAllowGetItem(_ input: Operations.AdminAuditAnomalyAllowGetItem.Input) async throws -> Operations.AdminAuditAnomalyAllowGetItem.Output
+    /// API to allow Enterprise org admins to write/overwrite the allow list of IP blocks and ASNs from the enterprise configuration.
+    ///
+    /// - Remark: HTTP `POST /admin.audit.anomaly.allow.updateItem`.
+    /// - Remark: Generated from `#/paths//admin.audit.anomaly.allow.updateItem/post(adminAuditAnomalyAllowUpdateItem)`.
+    func adminAuditAnomalyAllowUpdateItem(_ input: Operations.AdminAuditAnomalyAllowUpdateItem.Input) async throws -> Operations.AdminAuditAnomalyAllowUpdateItem.Output
     /// Assign entities to a particular authentication policy.
     ///
     /// - Remark: HTTP `POST /admin.auth.policy.assignEntities`.
@@ -185,6 +262,16 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.conversations.bulkMove`.
     /// - Remark: Generated from `#/paths//admin.conversations.bulkMove/post(adminConversationsBulkMove)`.
     func adminConversationsBulkMove(_ input: Operations.AdminConversationsBulkMove.Input) async throws -> Operations.AdminConversationsBulkMove.Output
+    /// Exclude channels from Slack AI in bulk.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.bulkSetExcludeFromSlackAi`.
+    /// - Remark: Generated from `#/paths//admin.conversations.bulkSetExcludeFromSlackAi/post(adminConversationsBulkSetExcludeFromSlackAi)`.
+    func adminConversationsBulkSetExcludeFromSlackAi(_ input: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input) async throws -> Operations.AdminConversationsBulkSetExcludeFromSlackAi.Output
+    /// Set properties on channels in bulk.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.bulkSetProperties`.
+    /// - Remark: Generated from `#/paths//admin.conversations.bulkSetProperties/post(adminConversationsBulkSetProperties)`.
+    func adminConversationsBulkSetProperties(_ input: Operations.AdminConversationsBulkSetProperties.Input) async throws -> Operations.AdminConversationsBulkSetProperties.Output
     /// Convert a public channel to a private channel.
     ///
     /// - Remark: HTTP `POST /admin.conversations.convertToPrivate`.
@@ -240,6 +327,11 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.conversations.invite`.
     /// - Remark: Generated from `#/paths//admin.conversations.invite/post(adminConversationsInvite)`.
     func adminConversationsInvite(_ input: Operations.AdminConversationsInvite.Input) async throws -> Operations.AdminConversationsInvite.Output
+    /// Remove multiple users from a conversation. Admin version of conversations.kick with support for bulk user removal.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.kick`.
+    /// - Remark: Generated from `#/paths//admin.conversations.kick/post(adminConversationsKick)`.
+    func adminConversationsKick(_ input: Operations.AdminConversationsKick.Input) async throws -> Operations.AdminConversationsKick.Output
     /// Link a Salesforce record to a channel
     ///
     /// - Remark: HTTP `POST /admin.conversations.linkObjects`.
@@ -465,6 +557,21 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.usergroups.addTeams`.
     /// - Remark: Generated from `#/paths//admin.usergroups.addTeams/post(adminUsergroupsAddTeams)`.
     func adminUsergroupsAddTeams(_ input: Operations.AdminUsergroupsAddTeams.Input) async throws -> Operations.AdminUsergroupsAddTeams.Output
+    /// Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.addUsers`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.addUsers/post(adminUsergroupsAddUsers)`.
+    func adminUsergroupsAddUsers(_ input: Operations.AdminUsergroupsAddUsers.Input) async throws -> Operations.AdminUsergroupsAddUsers.Output
+    /// Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.create`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.create/post(adminUsergroupsCreate)`.
+    func adminUsergroupsCreate(_ input: Operations.AdminUsergroupsCreate.Input) async throws -> Operations.AdminUsergroupsCreate.Output
+    /// Fetch an organizational usergroup.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.fetch`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.fetch/post(adminUsergroupsFetch)`.
+    func adminUsergroupsFetch(_ input: Operations.AdminUsergroupsFetch.Input) async throws -> Operations.AdminUsergroupsFetch.Output
     /// List the channels linked to an org-level IDP group (user group).
     ///
     /// - Remark: HTTP `POST /admin.usergroups.listChannels`.
@@ -475,11 +582,41 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /admin.usergroups.removeChannels`.
     /// - Remark: Generated from `#/paths//admin.usergroups.removeChannels/post(adminUsergroupsRemoveChannels)`.
     func adminUsergroupsRemoveChannels(_ input: Operations.AdminUsergroupsRemoveChannels.Input) async throws -> Operations.AdminUsergroupsRemoveChannels.Output
+    /// Remove one or more default workspaces from an organization-wide IDP Group or Admin Group.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.removeTeams`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.removeTeams/post(adminUsergroupsRemoveTeams)`.
+    func adminUsergroupsRemoveTeams(_ input: Operations.AdminUsergroupsRemoveTeams.Input) async throws -> Operations.AdminUsergroupsRemoveTeams.Output
+    /// Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.removeUsers`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.removeUsers/post(adminUsergroupsRemoveUsers)`.
+    func adminUsergroupsRemoveUsers(_ input: Operations.AdminUsergroupsRemoveUsers.Input) async throws -> Operations.AdminUsergroupsRemoveUsers.Output
+    /// Update one or more properties of an existing organizational usergroup.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.update`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.update/post(adminUsergroupsUpdate)`.
+    func adminUsergroupsUpdate(_ input: Operations.AdminUsergroupsUpdate.Input) async throws -> Operations.AdminUsergroupsUpdate.Output
+    /// Pause access across the organization for up to 1,000 frontline members. Success means the request was queued, not that all updates have completed.
+    ///
+    /// - Remark: HTTP `POST /admin.users.access.pause`.
+    /// - Remark: Generated from `#/paths//admin.users.access.pause/post(adminUsersAccessPause)`.
+    func adminUsersAccessPause(_ input: Operations.AdminUsersAccessPause.Input) async throws -> Operations.AdminUsersAccessPause.Output
+    /// Resume access across the organization for up to 1,000 frontline members. Success means the request was queued, not that all updates have completed.
+    ///
+    /// - Remark: HTTP `POST /admin.users.access.resume`.
+    /// - Remark: Generated from `#/paths//admin.users.access.resume/post(adminUsersAccessResume)`.
+    func adminUsersAccessResume(_ input: Operations.AdminUsersAccessResume.Input) async throws -> Operations.AdminUsersAccessResume.Output
     /// Add an Enterprise user to a workspace.
     ///
     /// - Remark: HTTP `POST /admin.users.assign`.
     /// - Remark: Generated from `#/paths//admin.users.assign/post(adminUsersAssign)`.
     func adminUsersAssign(_ input: Operations.AdminUsersAssign.Input) async throws -> Operations.AdminUsersAssign.Output
+    /// Deactivate a user from an enterprise organization and all its workspaces.
+    ///
+    /// - Remark: HTTP `POST /admin.users.deactivate`.
+    /// - Remark: Generated from `#/paths//admin.users.deactivate/post(adminUsersDeactivate)`.
+    func adminUsersDeactivate(_ input: Operations.AdminUsersDeactivate.Input) async throws -> Operations.AdminUsersDeactivate.Output
     /// Fetches the expiration timestamp for a guest
     ///
     /// - Remark: HTTP `POST /admin.users.getExpiration`.
@@ -656,11 +793,36 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /apps.auth.external.get`.
     /// - Remark: Generated from `#/paths//apps.auth.external.get/post(appsAuthExternalGet)`.
     func appsAuthExternalGet(_ input: Operations.AppsAuthExternalGet.Input) async throws -> Operations.AppsAuthExternalGet.Output
+    /// Add a collaborator to a managed app
+    ///
+    /// - Remark: HTTP `POST /apps.collaborators.add`.
+    /// - Remark: Generated from `#/paths//apps.collaborators.add/post(appsCollaboratorsAdd)`.
+    func appsCollaboratorsAdd(_ input: Operations.AppsCollaboratorsAdd.Input) async throws -> Operations.AppsCollaboratorsAdd.Output
+    /// List collaborators for a managed app
+    ///
+    /// - Remark: HTTP `POST /apps.collaborators.list`.
+    /// - Remark: Generated from `#/paths//apps.collaborators.list/post(appsCollaboratorsList)`.
+    func appsCollaboratorsList(_ input: Operations.AppsCollaboratorsList.Input) async throws -> Operations.AppsCollaboratorsList.Output
+    /// Remove a collaborator from a managed app
+    ///
+    /// - Remark: HTTP `POST /apps.collaborators.remove`.
+    /// - Remark: Generated from `#/paths//apps.collaborators.remove/post(appsCollaboratorsRemove)`.
+    func appsCollaboratorsRemove(_ input: Operations.AppsCollaboratorsRemove.Input) async throws -> Operations.AppsCollaboratorsRemove.Output
+    /// Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected.
+    ///
+    /// - Remark: HTTP `POST /apps.connectManager`.
+    /// - Remark: Generated from `#/paths//apps.connectManager/post(appsConnectManager)`.
+    func appsConnectManager(_ input: Operations.AppsConnectManager.Input) async throws -> Operations.AppsConnectManager.Output
     /// Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over.
     ///
     /// - Remark: HTTP `POST /apps.connections.open`.
     /// - Remark: Generated from `#/paths//apps.connections.open/post(appsConnectionsOpen)`.
     func appsConnectionsOpen(_ input: Operations.AppsConnectionsOpen.Input) async throws -> Operations.AppsConnectionsOpen.Output
+    /// Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control.
+    ///
+    /// - Remark: HTTP `POST /apps.disconnectManager`.
+    /// - Remark: Generated from `#/paths//apps.disconnectManager/post(appsDisconnectManager)`.
+    func appsDisconnectManager(_ input: Operations.AppsDisconnectManager.Input) async throws -> Operations.AppsDisconnectManager.Output
     /// Get a list of authorizations for the given event context. Each authorization represents an app installation that the event is visible to.
     ///
     /// - Remark: HTTP `POST /apps.event.authorizations.list`.
@@ -671,27 +833,37 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /apps.icon.set`.
     /// - Remark: Generated from `#/paths//apps.icon.set/post(appsIconSet)`.
     func appsIconSet(_ input: Operations.AppsIconSet.Input) async throws -> Operations.AppsIconSet.Output
-    /// Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
+    /// Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
     ///
     /// - Remark: HTTP `POST /apps.managed.permissions.set`.
     /// - Remark: Generated from `#/paths//apps.managed.permissions.set/post(appsManagedPermissionsSet)`.
     func appsManagedPermissionsSet(_ input: Operations.AppsManagedPermissionsSet.Input) async throws -> Operations.AppsManagedPermissionsSet.Output
+    /// Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and only the workspace grants named in team_ids are removed.
+    ///
+    /// - Remark: HTTP `POST /apps.managed.teamAccess.revoke`.
+    /// - Remark: Generated from `#/paths//apps.managed.teamAccess.revoke/post(appsManagedTeamAccessRevoke)`.
+    func appsManagedTeamAccessRevoke(_ input: Operations.AppsManagedTeamAccessRevoke.Input) async throws -> Operations.AppsManagedTeamAccessRevoke.Output
+    /// Install a managed app on behalf of a manager app
+    ///
+    /// - Remark: HTTP `POST /apps.managedInstall`.
+    /// - Remark: Generated from `#/paths//apps.managedInstall/post(appsManagedInstall)`.
+    func appsManagedInstall(_ input: Operations.AppsManagedInstall.Input) async throws -> Operations.AppsManagedInstall.Output
     /// Create an app from an app manifest.
     ///
     /// - Remark: HTTP `POST /apps.manifest.create`.
     /// - Remark: Generated from `#/paths//apps.manifest.create/post(appsManifestCreate)`.
     func appsManifestCreate(_ input: Operations.AppsManifestCreate.Input) async throws -> Operations.AppsManifestCreate.Output
-    /// Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps that were created by that manager app.
+    /// Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps the manager app manages.
     ///
     /// - Remark: HTTP `POST /apps.manifest.delete`.
     /// - Remark: Generated from `#/paths//apps.manifest.delete/post(appsManifestDelete)`.
     func appsManifestDelete(_ input: Operations.AppsManifestDelete.Input) async throws -> Operations.AppsManifestDelete.Output
-    /// Export an app manifest from an existing app. When called with a manager app token, this method can only export apps that were created by that manager app.
+    /// Export an app manifest from an existing app. When called with a manager app token, this method can only export apps the manager app manages.
     ///
     /// - Remark: HTTP `POST /apps.manifest.export`.
     /// - Remark: Generated from `#/paths//apps.manifest.export/post(appsManifestExport)`.
     func appsManifestExport(_ input: Operations.AppsManifestExport.Input) async throws -> Operations.AppsManifestExport.Output
-    /// Update an app from an app manifest. When called with a manager app token, this method can only update apps that were created by that manager app.
+    /// Update an app from an app manifest. When called with a manager app token, this method can only update apps the manager app manages.
     ///
     /// - Remark: HTTP `POST /apps.manifest.update`.
     /// - Remark: Generated from `#/paths//apps.manifest.update/post(appsManifestUpdate)`.
@@ -1194,6 +1366,31 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /functions.completeSuccess`.
     /// - Remark: Generated from `#/paths//functions.completeSuccess/post(functionsCompleteSuccess)`.
     func functionsCompleteSuccess(_ input: Operations.FunctionsCompleteSuccess.Input) async throws -> Operations.FunctionsCompleteSuccess.Output
+    /// Grant users access to a custom slack function if its permission_type is set to named_entities
+    ///
+    /// - Remark: HTTP `POST /functions.distributions.permissions.add`.
+    /// - Remark: Generated from `#/paths//functions.distributions.permissions.add/post(functionsDistributionsPermissionsAdd)`.
+    func functionsDistributionsPermissionsAdd(_ input: Operations.FunctionsDistributionsPermissionsAdd.Input) async throws -> Operations.FunctionsDistributionsPermissionsAdd.Output
+    /// List the access type of a custom slack function and include the users, team or org ids with access if its permission_type is set to named_entities
+    ///
+    /// - Remark: HTTP `POST /functions.distributions.permissions.list`.
+    /// - Remark: Generated from `#/paths//functions.distributions.permissions.list/post(functionsDistributionsPermissionsList)`.
+    func functionsDistributionsPermissionsList(_ input: Operations.FunctionsDistributionsPermissionsList.Input) async throws -> Operations.FunctionsDistributionsPermissionsList.Output
+    /// Revoke user access to a custom slack function if permission_type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /functions.distributions.permissions.remove`.
+    /// - Remark: Generated from `#/paths//functions.distributions.permissions.remove/post(functionsDistributionsPermissionsRemove)`.
+    func functionsDistributionsPermissionsRemove(_ input: Operations.FunctionsDistributionsPermissionsRemove.Input) async throws -> Operations.FunctionsDistributionsPermissionsRemove.Output
+    /// List the steps of a specific function of a workflow's versions
+    ///
+    /// - Remark: HTTP `POST /functions.workflows.steps.list`.
+    /// - Remark: Generated from `#/paths//functions.workflows.steps.list/post(functionsWorkflowsStepsList)`.
+    func functionsWorkflowsStepsList(_ input: Operations.FunctionsWorkflowsStepsList.Input) async throws -> Operations.FunctionsWorkflowsStepsList.Output
+    /// Download form responses of a workflow
+    ///
+    /// - Remark: HTTP `POST /functions.workflows.steps.responses.export`.
+    /// - Remark: Generated from `#/paths//functions.workflows.steps.responses.export/post(functionsWorkflowsStepsResponsesExport)`.
+    func functionsWorkflowsStepsResponsesExport(_ input: Operations.FunctionsWorkflowsStepsResponsesExport.Input) async throws -> Operations.FunctionsWorkflowsStepsResponsesExport.Output
     #endif
     #if WebAPI_Lists
     /// Revoke access to a List for specified entities.
@@ -1698,6 +1895,26 @@ public protocol APIProtocol: Sendable {
     /// - Remark: HTTP `POST /workflows.featured.set`.
     /// - Remark: Generated from `#/paths//workflows.featured.set/post(workflowsFeaturedSet)`.
     func workflowsFeaturedSet(_ input: Operations.WorkflowsFeaturedSet.Input) async throws -> Operations.WorkflowsFeaturedSet.Output
+    /// Allows users to run a trigger that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /workflows.triggers.permissions.add`.
+    /// - Remark: Generated from `#/paths//workflows.triggers.permissions.add/post(workflowsTriggersPermissionsAdd)`.
+    func workflowsTriggersPermissionsAdd(_ input: Operations.WorkflowsTriggersPermissionsAdd.Input) async throws -> Operations.WorkflowsTriggersPermissionsAdd.Output
+    /// Returns the permission type of a trigger and if applicable, includes the entities that have been granted access
+    ///
+    /// - Remark: HTTP `POST /workflows.triggers.permissions.list`.
+    /// - Remark: Generated from `#/paths//workflows.triggers.permissions.list/post(workflowsTriggersPermissionsList)`.
+    func workflowsTriggersPermissionsList(_ input: Operations.WorkflowsTriggersPermissionsList.Input) async throws -> Operations.WorkflowsTriggersPermissionsList.Output
+    /// Revoke an entity's access to a trigger that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /workflows.triggers.permissions.remove`.
+    /// - Remark: Generated from `#/paths//workflows.triggers.permissions.remove/post(workflowsTriggersPermissionsRemove)`.
+    func workflowsTriggersPermissionsRemove(_ input: Operations.WorkflowsTriggersPermissionsRemove.Input) async throws -> Operations.WorkflowsTriggersPermissionsRemove.Output
+    /// Set the permission type for who can run a trigger
+    ///
+    /// - Remark: HTTP `POST /workflows.triggers.permissions.set`.
+    /// - Remark: Generated from `#/paths//workflows.triggers.permissions.set/post(workflowsTriggersPermissionsSet)`.
+    func workflowsTriggersPermissionsSet(_ input: Operations.WorkflowsTriggersPermissionsSet.Input) async throws -> Operations.WorkflowsTriggersPermissionsSet.Output
     #endif
 }
 
@@ -1772,6 +1989,21 @@ extension APIProtocol {
         ))
     }
     #endif
+    #if WebAPI_Functions
+    /// Set the access type of a custom slack function and define the users, team or org ids to be granted access if permission_type is set to named_entities
+    ///
+    /// - Remark: HTTP `POST /functions.distributions.permissions.set`.
+    /// - Remark: Generated from `#/paths//functions.distributions.permissions.set/post(functionsDistributionsPermissionsSet)`.
+    public func functionsDistributionsPermissionsSet(
+        headers: Operations.FunctionsDistributionsPermissionsSet.Input.Headers = .init(),
+        body: Operations.FunctionsDistributionsPermissionsSet.Input.Body
+    ) async throws -> Operations.FunctionsDistributionsPermissionsSet.Output {
+        try await functionsDistributionsPermissionsSet(Operations.FunctionsDistributionsPermissionsSet.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    #endif
     #if WebAPI_Views
     /// Open a view for a user.
     ///
@@ -1814,6 +2046,110 @@ extension APIProtocol {
     }
     #endif
     #if WebAPI_Admin
+    /// Retrieves activity metrics for each channel of an organization or workspace for one day. Returns the same metrics as the channel analytics dashboard, sorted by channel ID.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.channels.activity`.
+    /// - Remark: Generated from `#/paths//admin.analytics.channels.activity/post(adminAnalyticsChannelsActivity)`.
+    public func adminAnalyticsChannelsActivity(
+        headers: Operations.AdminAnalyticsChannelsActivity.Input.Headers = .init(),
+        body: Operations.AdminAnalyticsChannelsActivity.Input.Body
+    ) async throws -> Operations.AdminAnalyticsChannelsActivity.Output {
+        try await adminAnalyticsChannelsActivity(Operations.AdminAnalyticsChannelsActivity.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Retrieves metadata for each channel of an organization or workspace: name, topic, purpose, sharing, and member counts as of the latest day with analytics data. Sorted by channel ID, with optional search by name.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.channels.metadata`.
+    /// - Remark: Generated from `#/paths//admin.analytics.channels.metadata/post(adminAnalyticsChannelsMetadata)`.
+    public func adminAnalyticsChannelsMetadata(
+        headers: Operations.AdminAnalyticsChannelsMetadata.Input.Headers = .init(),
+        body: Operations.AdminAnalyticsChannelsMetadata.Input.Body
+    ) async throws -> Operations.AdminAnalyticsChannelsMetadata.Output {
+        try await adminAnalyticsChannelsMetadata(Operations.AdminAnalyticsChannelsMetadata.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Retrieves activity metrics for each member of an organization or workspace for one day. Returns the same metrics as the member analytics dashboard, sorted by user ID.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.members.activity`.
+    /// - Remark: Generated from `#/paths//admin.analytics.members.activity/post(adminAnalyticsMembersActivity)`.
+    public func adminAnalyticsMembersActivity(
+        headers: Operations.AdminAnalyticsMembersActivity.Input.Headers = .init(),
+        body: Operations.AdminAnalyticsMembersActivity.Input.Body
+    ) async throws -> Operations.AdminAnalyticsMembersActivity.Output {
+        try await adminAnalyticsMembersActivity(Operations.AdminAnalyticsMembersActivity.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Retrieves profile metadata for each member of an organization or workspace. Returns the same profile fields as the member analytics dashboard, sorted by user ID, as the companion of admin.analytics.members.activity.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.members.metadata`.
+    /// - Remark: Generated from `#/paths//admin.analytics.members.metadata/post(adminAnalyticsMembersMetadata)`.
+    public func adminAnalyticsMembersMetadata(
+        headers: Operations.AdminAnalyticsMembersMetadata.Input.Headers = .init(),
+        body: Operations.AdminAnalyticsMembersMetadata.Input.Body
+    ) async throws -> Operations.AdminAnalyticsMembersMetadata.Output {
+        try await adminAnalyticsMembersMetadata(Operations.AdminAnalyticsMembersMetadata.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Retrieves activity metrics for messages from a given channel, created between oldest_ts and latest_ts
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.messages.activity`.
+    /// - Remark: Generated from `#/paths//admin.analytics.messages.activity/post(adminAnalyticsMessagesActivity)`.
+    public func adminAnalyticsMessagesActivity(
+        headers: Operations.AdminAnalyticsMessagesActivity.Input.Headers = .init(),
+        body: Operations.AdminAnalyticsMessagesActivity.Input.Body
+    ) async throws -> Operations.AdminAnalyticsMessagesActivity.Output {
+        try await adminAnalyticsMessagesActivity(Operations.AdminAnalyticsMessagesActivity.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Retrieves metadata for a list of messages from a given channel.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.messages.metadata`.
+    /// - Remark: Generated from `#/paths//admin.analytics.messages.metadata/post(adminAnalyticsMessagesMetadata)`.
+    public func adminAnalyticsMessagesMetadata(
+        headers: Operations.AdminAnalyticsMessagesMetadata.Input.Headers = .init(),
+        body: Operations.AdminAnalyticsMessagesMetadata.Input.Body
+    ) async throws -> Operations.AdminAnalyticsMessagesMetadata.Output {
+        try await adminAnalyticsMessagesMetadata(Operations.AdminAnalyticsMessagesMetadata.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Retrieve per-user Slackbot skill usage for an Enterprise organization on a single date, returned as paginated JSON.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.slackbot.skills`.
+    /// - Remark: Generated from `#/paths//admin.analytics.slackbot.skills/post(adminAnalyticsSlackbotSkills)`.
+    public func adminAnalyticsSlackbotSkills(
+        headers: Operations.AdminAnalyticsSlackbotSkills.Input.Headers = .init(),
+        body: Operations.AdminAnalyticsSlackbotSkills.Input.Body
+    ) async throws -> Operations.AdminAnalyticsSlackbotSkills.Output {
+        try await adminAnalyticsSlackbotSkills(Operations.AdminAnalyticsSlackbotSkills.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Retrieve per-user Slackbot tool usage for an Enterprise organization on a single date, returned as paginated JSON.
+    ///
+    /// - Remark: HTTP `POST /admin.analytics.slackbot.tools`.
+    /// - Remark: Generated from `#/paths//admin.analytics.slackbot.tools/post(adminAnalyticsSlackbotTools)`.
+    public func adminAnalyticsSlackbotTools(
+        headers: Operations.AdminAnalyticsSlackbotTools.Input.Headers = .init(),
+        body: Operations.AdminAnalyticsSlackbotTools.Input.Body
+    ) async throws -> Operations.AdminAnalyticsSlackbotTools.Output {
+        try await adminAnalyticsSlackbotTools(Operations.AdminAnalyticsSlackbotTools.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Get logs for a specified team/org
     ///
     /// - Remark: HTTP `POST /admin.apps.activities.list`.
@@ -1931,6 +2267,58 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Grant permission for entities to access an app that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.add`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.add/post(adminAppsPermissionsAdd)`.
+    public func adminAppsPermissionsAdd(
+        headers: Operations.AdminAppsPermissionsAdd.Input.Headers = .init(),
+        body: Operations.AdminAppsPermissionsAdd.Input.Body
+    ) async throws -> Operations.AdminAppsPermissionsAdd.Output {
+        try await adminAppsPermissionsAdd(Operations.AdminAppsPermissionsAdd.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Returns the permission type of an app and if applicable, includes the entities that have been granted access
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.list`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.list/post(adminAppsPermissionsList)`.
+    public func adminAppsPermissionsList(
+        headers: Operations.AdminAppsPermissionsList.Input.Headers = .init(),
+        body: Operations.AdminAppsPermissionsList.Input.Body
+    ) async throws -> Operations.AdminAppsPermissionsList.Output {
+        try await adminAppsPermissionsList(Operations.AdminAppsPermissionsList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Revoke an entity's access to an app that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.remove`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.remove/post(adminAppsPermissionsRemove)`.
+    public func adminAppsPermissionsRemove(
+        headers: Operations.AdminAppsPermissionsRemove.Input.Headers = .init(),
+        body: Operations.AdminAppsPermissionsRemove.Input.Body
+    ) async throws -> Operations.AdminAppsPermissionsRemove.Output {
+        try await adminAppsPermissionsRemove(Operations.AdminAppsPermissionsRemove.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Set the permission type for who can access an app
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.set`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.set/post(adminAppsPermissionsSet)`.
+    public func adminAppsPermissionsSet(
+        headers: Operations.AdminAppsPermissionsSet.Input.Headers = .init(),
+        body: Operations.AdminAppsPermissionsSet.Input.Body
+    ) async throws -> Operations.AdminAppsPermissionsSet.Output {
+        try await adminAppsPermissionsSet(Operations.AdminAppsPermissionsSet.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Cancel app request for team
     ///
     /// - Remark: HTTP `POST /admin.apps.requests.cancel`.
@@ -1992,6 +2380,32 @@ extension APIProtocol {
         body: Operations.AdminAppsUninstall.Input.Body
     ) async throws -> Operations.AdminAppsUninstall.Output {
         try await adminAppsUninstall(Operations.AdminAppsUninstall.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// API to allow Enterprise org admins to read the allow list of IP blocks and ASNs from the enterprise configuration.
+    ///
+    /// - Remark: HTTP `POST /admin.audit.anomaly.allow.getItem`.
+    /// - Remark: Generated from `#/paths//admin.audit.anomaly.allow.getItem/post(adminAuditAnomalyAllowGetItem)`.
+    public func adminAuditAnomalyAllowGetItem(
+        headers: Operations.AdminAuditAnomalyAllowGetItem.Input.Headers = .init(),
+        body: Operations.AdminAuditAnomalyAllowGetItem.Input.Body? = nil
+    ) async throws -> Operations.AdminAuditAnomalyAllowGetItem.Output {
+        try await adminAuditAnomalyAllowGetItem(Operations.AdminAuditAnomalyAllowGetItem.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// API to allow Enterprise org admins to write/overwrite the allow list of IP blocks and ASNs from the enterprise configuration.
+    ///
+    /// - Remark: HTTP `POST /admin.audit.anomaly.allow.updateItem`.
+    /// - Remark: Generated from `#/paths//admin.audit.anomaly.allow.updateItem/post(adminAuditAnomalyAllowUpdateItem)`.
+    public func adminAuditAnomalyAllowUpdateItem(
+        headers: Operations.AdminAuditAnomalyAllowUpdateItem.Input.Headers = .init(),
+        body: Operations.AdminAuditAnomalyAllowUpdateItem.Input.Body
+    ) async throws -> Operations.AdminAuditAnomalyAllowUpdateItem.Output {
+        try await adminAuditAnomalyAllowUpdateItem(Operations.AdminAuditAnomalyAllowUpdateItem.Input(
             headers: headers,
             body: body
         ))
@@ -2139,6 +2553,32 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Exclude channels from Slack AI in bulk.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.bulkSetExcludeFromSlackAi`.
+    /// - Remark: Generated from `#/paths//admin.conversations.bulkSetExcludeFromSlackAi/post(adminConversationsBulkSetExcludeFromSlackAi)`.
+    public func adminConversationsBulkSetExcludeFromSlackAi(
+        headers: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input.Headers = .init(),
+        body: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input.Body
+    ) async throws -> Operations.AdminConversationsBulkSetExcludeFromSlackAi.Output {
+        try await adminConversationsBulkSetExcludeFromSlackAi(Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Set properties on channels in bulk.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.bulkSetProperties`.
+    /// - Remark: Generated from `#/paths//admin.conversations.bulkSetProperties/post(adminConversationsBulkSetProperties)`.
+    public func adminConversationsBulkSetProperties(
+        headers: Operations.AdminConversationsBulkSetProperties.Input.Headers = .init(),
+        body: Operations.AdminConversationsBulkSetProperties.Input.Body
+    ) async throws -> Operations.AdminConversationsBulkSetProperties.Output {
+        try await adminConversationsBulkSetProperties(Operations.AdminConversationsBulkSetProperties.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Convert a public channel to a private channel.
     ///
     /// - Remark: HTTP `POST /admin.conversations.convertToPrivate`.
@@ -2278,6 +2718,19 @@ extension APIProtocol {
         body: Operations.AdminConversationsInvite.Input.Body
     ) async throws -> Operations.AdminConversationsInvite.Output {
         try await adminConversationsInvite(Operations.AdminConversationsInvite.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Remove multiple users from a conversation. Admin version of conversations.kick with support for bulk user removal.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.kick`.
+    /// - Remark: Generated from `#/paths//admin.conversations.kick/post(adminConversationsKick)`.
+    public func adminConversationsKick(
+        headers: Operations.AdminConversationsKick.Input.Headers = .init(),
+        body: Operations.AdminConversationsKick.Input.Body
+    ) async throws -> Operations.AdminConversationsKick.Output {
+        try await adminConversationsKick(Operations.AdminConversationsKick.Input(
             headers: headers,
             body: body
         ))
@@ -2867,6 +3320,45 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.addUsers`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.addUsers/post(adminUsergroupsAddUsers)`.
+    public func adminUsergroupsAddUsers(
+        headers: Operations.AdminUsergroupsAddUsers.Input.Headers = .init(),
+        body: Operations.AdminUsergroupsAddUsers.Input.Body
+    ) async throws -> Operations.AdminUsergroupsAddUsers.Output {
+        try await adminUsergroupsAddUsers(Operations.AdminUsergroupsAddUsers.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.create`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.create/post(adminUsergroupsCreate)`.
+    public func adminUsergroupsCreate(
+        headers: Operations.AdminUsergroupsCreate.Input.Headers = .init(),
+        body: Operations.AdminUsergroupsCreate.Input.Body
+    ) async throws -> Operations.AdminUsergroupsCreate.Output {
+        try await adminUsergroupsCreate(Operations.AdminUsergroupsCreate.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Fetch an organizational usergroup.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.fetch`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.fetch/post(adminUsergroupsFetch)`.
+    public func adminUsergroupsFetch(
+        headers: Operations.AdminUsergroupsFetch.Input.Headers = .init(),
+        body: Operations.AdminUsergroupsFetch.Input.Body
+    ) async throws -> Operations.AdminUsergroupsFetch.Output {
+        try await adminUsergroupsFetch(Operations.AdminUsergroupsFetch.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// List the channels linked to an org-level IDP group (user group).
     ///
     /// - Remark: HTTP `POST /admin.usergroups.listChannels`.
@@ -2893,6 +3385,71 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Remove one or more default workspaces from an organization-wide IDP Group or Admin Group.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.removeTeams`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.removeTeams/post(adminUsergroupsRemoveTeams)`.
+    public func adminUsergroupsRemoveTeams(
+        headers: Operations.AdminUsergroupsRemoveTeams.Input.Headers = .init(),
+        body: Operations.AdminUsergroupsRemoveTeams.Input.Body
+    ) async throws -> Operations.AdminUsergroupsRemoveTeams.Output {
+        try await adminUsergroupsRemoveTeams(Operations.AdminUsergroupsRemoveTeams.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.removeUsers`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.removeUsers/post(adminUsergroupsRemoveUsers)`.
+    public func adminUsergroupsRemoveUsers(
+        headers: Operations.AdminUsergroupsRemoveUsers.Input.Headers = .init(),
+        body: Operations.AdminUsergroupsRemoveUsers.Input.Body
+    ) async throws -> Operations.AdminUsergroupsRemoveUsers.Output {
+        try await adminUsergroupsRemoveUsers(Operations.AdminUsergroupsRemoveUsers.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Update one or more properties of an existing organizational usergroup.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.update`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.update/post(adminUsergroupsUpdate)`.
+    public func adminUsergroupsUpdate(
+        headers: Operations.AdminUsergroupsUpdate.Input.Headers = .init(),
+        body: Operations.AdminUsergroupsUpdate.Input.Body
+    ) async throws -> Operations.AdminUsergroupsUpdate.Output {
+        try await adminUsergroupsUpdate(Operations.AdminUsergroupsUpdate.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Pause access across the organization for up to 1,000 frontline members. Success means the request was queued, not that all updates have completed.
+    ///
+    /// - Remark: HTTP `POST /admin.users.access.pause`.
+    /// - Remark: Generated from `#/paths//admin.users.access.pause/post(adminUsersAccessPause)`.
+    public func adminUsersAccessPause(
+        headers: Operations.AdminUsersAccessPause.Input.Headers = .init(),
+        body: Operations.AdminUsersAccessPause.Input.Body
+    ) async throws -> Operations.AdminUsersAccessPause.Output {
+        try await adminUsersAccessPause(Operations.AdminUsersAccessPause.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Resume access across the organization for up to 1,000 frontline members. Success means the request was queued, not that all updates have completed.
+    ///
+    /// - Remark: HTTP `POST /admin.users.access.resume`.
+    /// - Remark: Generated from `#/paths//admin.users.access.resume/post(adminUsersAccessResume)`.
+    public func adminUsersAccessResume(
+        headers: Operations.AdminUsersAccessResume.Input.Headers = .init(),
+        body: Operations.AdminUsersAccessResume.Input.Body
+    ) async throws -> Operations.AdminUsersAccessResume.Output {
+        try await adminUsersAccessResume(Operations.AdminUsersAccessResume.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Add an Enterprise user to a workspace.
     ///
     /// - Remark: HTTP `POST /admin.users.assign`.
@@ -2902,6 +3459,19 @@ extension APIProtocol {
         body: Operations.AdminUsersAssign.Input.Body
     ) async throws -> Operations.AdminUsersAssign.Output {
         try await adminUsersAssign(Operations.AdminUsersAssign.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Deactivate a user from an enterprise organization and all its workspaces.
+    ///
+    /// - Remark: HTTP `POST /admin.users.deactivate`.
+    /// - Remark: Generated from `#/paths//admin.users.deactivate/post(adminUsersDeactivate)`.
+    public func adminUsersDeactivate(
+        headers: Operations.AdminUsersDeactivate.Input.Headers = .init(),
+        body: Operations.AdminUsersDeactivate.Input.Body
+    ) async throws -> Operations.AdminUsersDeactivate.Output {
+        try await adminUsersDeactivate(Operations.AdminUsersDeactivate.Input(
             headers: headers,
             body: body
         ))
@@ -3354,6 +3924,58 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Add a collaborator to a managed app
+    ///
+    /// - Remark: HTTP `POST /apps.collaborators.add`.
+    /// - Remark: Generated from `#/paths//apps.collaborators.add/post(appsCollaboratorsAdd)`.
+    public func appsCollaboratorsAdd(
+        headers: Operations.AppsCollaboratorsAdd.Input.Headers = .init(),
+        body: Operations.AppsCollaboratorsAdd.Input.Body
+    ) async throws -> Operations.AppsCollaboratorsAdd.Output {
+        try await appsCollaboratorsAdd(Operations.AppsCollaboratorsAdd.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List collaborators for a managed app
+    ///
+    /// - Remark: HTTP `POST /apps.collaborators.list`.
+    /// - Remark: Generated from `#/paths//apps.collaborators.list/post(appsCollaboratorsList)`.
+    public func appsCollaboratorsList(
+        headers: Operations.AppsCollaboratorsList.Input.Headers = .init(),
+        body: Operations.AppsCollaboratorsList.Input.Body
+    ) async throws -> Operations.AppsCollaboratorsList.Output {
+        try await appsCollaboratorsList(Operations.AppsCollaboratorsList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Remove a collaborator from a managed app
+    ///
+    /// - Remark: HTTP `POST /apps.collaborators.remove`.
+    /// - Remark: Generated from `#/paths//apps.collaborators.remove/post(appsCollaboratorsRemove)`.
+    public func appsCollaboratorsRemove(
+        headers: Operations.AppsCollaboratorsRemove.Input.Headers = .init(),
+        body: Operations.AppsCollaboratorsRemove.Input.Body
+    ) async throws -> Operations.AppsCollaboratorsRemove.Output {
+        try await appsCollaboratorsRemove(Operations.AppsCollaboratorsRemove.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected.
+    ///
+    /// - Remark: HTTP `POST /apps.connectManager`.
+    /// - Remark: Generated from `#/paths//apps.connectManager/post(appsConnectManager)`.
+    public func appsConnectManager(
+        headers: Operations.AppsConnectManager.Input.Headers = .init(),
+        body: Operations.AppsConnectManager.Input.Body
+    ) async throws -> Operations.AppsConnectManager.Output {
+        try await appsConnectManager(Operations.AppsConnectManager.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     /// Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over.
     ///
     /// - Remark: HTTP `POST /apps.connections.open`.
@@ -3363,6 +3985,19 @@ extension APIProtocol {
         body: Operations.AppsConnectionsOpen.Input.Body? = nil
     ) async throws -> Operations.AppsConnectionsOpen.Output {
         try await appsConnectionsOpen(Operations.AppsConnectionsOpen.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control.
+    ///
+    /// - Remark: HTTP `POST /apps.disconnectManager`.
+    /// - Remark: Generated from `#/paths//apps.disconnectManager/post(appsDisconnectManager)`.
+    public func appsDisconnectManager(
+        headers: Operations.AppsDisconnectManager.Input.Headers = .init(),
+        body: Operations.AppsDisconnectManager.Input.Body
+    ) async throws -> Operations.AppsDisconnectManager.Output {
+        try await appsDisconnectManager(Operations.AppsDisconnectManager.Input(
             headers: headers,
             body: body
         ))
@@ -3393,7 +4028,7 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
+    /// Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
     ///
     /// - Remark: HTTP `POST /apps.managed.permissions.set`.
     /// - Remark: Generated from `#/paths//apps.managed.permissions.set/post(appsManagedPermissionsSet)`.
@@ -3402,6 +4037,32 @@ extension APIProtocol {
         body: Operations.AppsManagedPermissionsSet.Input.Body
     ) async throws -> Operations.AppsManagedPermissionsSet.Output {
         try await appsManagedPermissionsSet(Operations.AppsManagedPermissionsSet.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and only the workspace grants named in team_ids are removed.
+    ///
+    /// - Remark: HTTP `POST /apps.managed.teamAccess.revoke`.
+    /// - Remark: Generated from `#/paths//apps.managed.teamAccess.revoke/post(appsManagedTeamAccessRevoke)`.
+    public func appsManagedTeamAccessRevoke(
+        headers: Operations.AppsManagedTeamAccessRevoke.Input.Headers = .init(),
+        body: Operations.AppsManagedTeamAccessRevoke.Input.Body
+    ) async throws -> Operations.AppsManagedTeamAccessRevoke.Output {
+        try await appsManagedTeamAccessRevoke(Operations.AppsManagedTeamAccessRevoke.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Install a managed app on behalf of a manager app
+    ///
+    /// - Remark: HTTP `POST /apps.managedInstall`.
+    /// - Remark: Generated from `#/paths//apps.managedInstall/post(appsManagedInstall)`.
+    public func appsManagedInstall(
+        headers: Operations.AppsManagedInstall.Input.Headers = .init(),
+        body: Operations.AppsManagedInstall.Input.Body
+    ) async throws -> Operations.AppsManagedInstall.Output {
+        try await appsManagedInstall(Operations.AppsManagedInstall.Input(
             headers: headers,
             body: body
         ))
@@ -3419,7 +4080,7 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps that were created by that manager app.
+    /// Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps the manager app manages.
     ///
     /// - Remark: HTTP `POST /apps.manifest.delete`.
     /// - Remark: Generated from `#/paths//apps.manifest.delete/post(appsManifestDelete)`.
@@ -3432,7 +4093,7 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Export an app manifest from an existing app. When called with a manager app token, this method can only export apps that were created by that manager app.
+    /// Export an app manifest from an existing app. When called with a manager app token, this method can only export apps the manager app manages.
     ///
     /// - Remark: HTTP `POST /apps.manifest.export`.
     /// - Remark: Generated from `#/paths//apps.manifest.export/post(appsManifestExport)`.
@@ -3445,7 +4106,7 @@ extension APIProtocol {
             body: body
         ))
     }
-    /// Update an app from an app manifest. When called with a manager app token, this method can only update apps that were created by that manager app.
+    /// Update an app from an app manifest. When called with a manager app token, this method can only update apps the manager app manages.
     ///
     /// - Remark: HTTP `POST /apps.manifest.update`.
     /// - Remark: Generated from `#/paths//apps.manifest.update/post(appsManifestUpdate)`.
@@ -4708,6 +5369,71 @@ extension APIProtocol {
             body: body
         ))
     }
+    /// Grant users access to a custom slack function if its permission_type is set to named_entities
+    ///
+    /// - Remark: HTTP `POST /functions.distributions.permissions.add`.
+    /// - Remark: Generated from `#/paths//functions.distributions.permissions.add/post(functionsDistributionsPermissionsAdd)`.
+    public func functionsDistributionsPermissionsAdd(
+        headers: Operations.FunctionsDistributionsPermissionsAdd.Input.Headers = .init(),
+        body: Operations.FunctionsDistributionsPermissionsAdd.Input.Body
+    ) async throws -> Operations.FunctionsDistributionsPermissionsAdd.Output {
+        try await functionsDistributionsPermissionsAdd(Operations.FunctionsDistributionsPermissionsAdd.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List the access type of a custom slack function and include the users, team or org ids with access if its permission_type is set to named_entities
+    ///
+    /// - Remark: HTTP `POST /functions.distributions.permissions.list`.
+    /// - Remark: Generated from `#/paths//functions.distributions.permissions.list/post(functionsDistributionsPermissionsList)`.
+    public func functionsDistributionsPermissionsList(
+        headers: Operations.FunctionsDistributionsPermissionsList.Input.Headers = .init(),
+        body: Operations.FunctionsDistributionsPermissionsList.Input.Body
+    ) async throws -> Operations.FunctionsDistributionsPermissionsList.Output {
+        try await functionsDistributionsPermissionsList(Operations.FunctionsDistributionsPermissionsList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Revoke user access to a custom slack function if permission_type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /functions.distributions.permissions.remove`.
+    /// - Remark: Generated from `#/paths//functions.distributions.permissions.remove/post(functionsDistributionsPermissionsRemove)`.
+    public func functionsDistributionsPermissionsRemove(
+        headers: Operations.FunctionsDistributionsPermissionsRemove.Input.Headers = .init(),
+        body: Operations.FunctionsDistributionsPermissionsRemove.Input.Body
+    ) async throws -> Operations.FunctionsDistributionsPermissionsRemove.Output {
+        try await functionsDistributionsPermissionsRemove(Operations.FunctionsDistributionsPermissionsRemove.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// List the steps of a specific function of a workflow's versions
+    ///
+    /// - Remark: HTTP `POST /functions.workflows.steps.list`.
+    /// - Remark: Generated from `#/paths//functions.workflows.steps.list/post(functionsWorkflowsStepsList)`.
+    public func functionsWorkflowsStepsList(
+        headers: Operations.FunctionsWorkflowsStepsList.Input.Headers = .init(),
+        body: Operations.FunctionsWorkflowsStepsList.Input.Body
+    ) async throws -> Operations.FunctionsWorkflowsStepsList.Output {
+        try await functionsWorkflowsStepsList(Operations.FunctionsWorkflowsStepsList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Download form responses of a workflow
+    ///
+    /// - Remark: HTTP `POST /functions.workflows.steps.responses.export`.
+    /// - Remark: Generated from `#/paths//functions.workflows.steps.responses.export/post(functionsWorkflowsStepsResponsesExport)`.
+    public func functionsWorkflowsStepsResponsesExport(
+        headers: Operations.FunctionsWorkflowsStepsResponsesExport.Input.Headers = .init(),
+        body: Operations.FunctionsWorkflowsStepsResponsesExport.Input.Body
+    ) async throws -> Operations.FunctionsWorkflowsStepsResponsesExport.Output {
+        try await functionsWorkflowsStepsResponsesExport(Operations.FunctionsWorkflowsStepsResponsesExport.Input(
+            headers: headers,
+            body: body
+        ))
+    }
     #endif
     #if WebAPI_Lists
     /// Revoke access to a List for specified entities.
@@ -5960,6 +6686,58 @@ extension APIProtocol {
         body: Operations.WorkflowsFeaturedSet.Input.Body
     ) async throws -> Operations.WorkflowsFeaturedSet.Output {
         try await workflowsFeaturedSet(Operations.WorkflowsFeaturedSet.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Allows users to run a trigger that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /workflows.triggers.permissions.add`.
+    /// - Remark: Generated from `#/paths//workflows.triggers.permissions.add/post(workflowsTriggersPermissionsAdd)`.
+    public func workflowsTriggersPermissionsAdd(
+        headers: Operations.WorkflowsTriggersPermissionsAdd.Input.Headers = .init(),
+        body: Operations.WorkflowsTriggersPermissionsAdd.Input.Body
+    ) async throws -> Operations.WorkflowsTriggersPermissionsAdd.Output {
+        try await workflowsTriggersPermissionsAdd(Operations.WorkflowsTriggersPermissionsAdd.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Returns the permission type of a trigger and if applicable, includes the entities that have been granted access
+    ///
+    /// - Remark: HTTP `POST /workflows.triggers.permissions.list`.
+    /// - Remark: Generated from `#/paths//workflows.triggers.permissions.list/post(workflowsTriggersPermissionsList)`.
+    public func workflowsTriggersPermissionsList(
+        headers: Operations.WorkflowsTriggersPermissionsList.Input.Headers = .init(),
+        body: Operations.WorkflowsTriggersPermissionsList.Input.Body
+    ) async throws -> Operations.WorkflowsTriggersPermissionsList.Output {
+        try await workflowsTriggersPermissionsList(Operations.WorkflowsTriggersPermissionsList.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Revoke an entity's access to a trigger that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /workflows.triggers.permissions.remove`.
+    /// - Remark: Generated from `#/paths//workflows.triggers.permissions.remove/post(workflowsTriggersPermissionsRemove)`.
+    public func workflowsTriggersPermissionsRemove(
+        headers: Operations.WorkflowsTriggersPermissionsRemove.Input.Headers = .init(),
+        body: Operations.WorkflowsTriggersPermissionsRemove.Input.Body
+    ) async throws -> Operations.WorkflowsTriggersPermissionsRemove.Output {
+        try await workflowsTriggersPermissionsRemove(Operations.WorkflowsTriggersPermissionsRemove.Input(
+            headers: headers,
+            body: body
+        ))
+    }
+    /// Set the permission type for who can run a trigger
+    ///
+    /// - Remark: HTTP `POST /workflows.triggers.permissions.set`.
+    /// - Remark: Generated from `#/paths//workflows.triggers.permissions.set/post(workflowsTriggersPermissionsSet)`.
+    public func workflowsTriggersPermissionsSet(
+        headers: Operations.WorkflowsTriggersPermissionsSet.Input.Headers = .init(),
+        body: Operations.WorkflowsTriggersPermissionsSet.Input.Body
+    ) async throws -> Operations.WorkflowsTriggersPermissionsSet.Output {
+        try await workflowsTriggersPermissionsSet(Operations.WorkflowsTriggersPermissionsSet.Input(
             headers: headers,
             body: body
         ))

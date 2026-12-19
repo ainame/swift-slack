@@ -152,6 +152,213 @@ extension Client {
         )
     }
 
+    /// Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.addUsers`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.addUsers/post(adminUsergroupsAddUsers)`.
+    func adminUsergroupsAddUsers(_ input: Operations.AdminUsergroupsAddUsers.Input) async throws -> Operations.AdminUsergroupsAddUsers.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsergroupsAddUsers.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.usergroups.addUsers",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsergroupsAddUsers.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsergroupsAddUsersResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.create`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.create/post(adminUsergroupsCreate)`.
+    func adminUsergroupsCreate(_ input: Operations.AdminUsergroupsCreate.Input) async throws -> Operations.AdminUsergroupsCreate.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsergroupsCreate.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.usergroups.create",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsergroupsCreate.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsergroupsCreateResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Fetch an organizational usergroup.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.fetch`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.fetch/post(adminUsergroupsFetch)`.
+    func adminUsergroupsFetch(_ input: Operations.AdminUsergroupsFetch.Input) async throws -> Operations.AdminUsergroupsFetch.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsergroupsFetch.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.usergroups.fetch",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsergroupsFetch.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsergroupsFetchResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
     /// List the channels linked to an org-level IDP group (user group).
     ///
     /// - Remark: HTTP `POST /admin.usergroups.listChannels`.
@@ -268,6 +475,213 @@ extension Client {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
                             Components.Schemas.AdminUsergroupsRemoveChannelsResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Remove one or more default workspaces from an organization-wide IDP Group or Admin Group.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.removeTeams`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.removeTeams/post(adminUsergroupsRemoveTeams)`.
+    func adminUsergroupsRemoveTeams(_ input: Operations.AdminUsergroupsRemoveTeams.Input) async throws -> Operations.AdminUsergroupsRemoveTeams.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsergroupsRemoveTeams.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.usergroups.removeTeams",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsergroupsRemoveTeams.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsergroupsRemoveTeamsResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.removeUsers`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.removeUsers/post(adminUsergroupsRemoveUsers)`.
+    func adminUsergroupsRemoveUsers(_ input: Operations.AdminUsergroupsRemoveUsers.Input) async throws -> Operations.AdminUsergroupsRemoveUsers.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsergroupsRemoveUsers.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.usergroups.removeUsers",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsergroupsRemoveUsers.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsergroupsRemoveUsersResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Update one or more properties of an existing organizational usergroup.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.update`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.update/post(adminUsergroupsUpdate)`.
+    func adminUsergroupsUpdate(_ input: Operations.AdminUsergroupsUpdate.Input) async throws -> Operations.AdminUsergroupsUpdate.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsergroupsUpdate.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.usergroups.update",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsergroupsUpdate.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsergroupsUpdateResponse.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)

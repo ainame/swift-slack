@@ -26,6 +26,7 @@ public enum Event: Decodable, Hashable, Sendable {
     case dndUpdatedUser(DndUpdatedUserEvent)
     case emailDomainChanged(EmailDomainChangedEvent)
     case emojiChanged(EmojiChangedEvent)
+    case entityCommentsRequested(EntityCommentsRequestedEvent)
     case fileChange(FileChangeEvent)
     case fileCreated(FileCreatedEvent)
     case fileDeleted(FileDeletedEvent)
@@ -49,6 +50,7 @@ public enum Event: Decodable, Hashable, Sendable {
     case imOpen(IMOpenEvent)
     case inviteRequested(InviteRequestedEvent)
     case linkShared(LinkSharedEvent)
+    case managedAppDeleted(ManagedAppDeletedEvent)
     case memberJoinedChannel(MemberJoinedChannelEvent)
     case memberLeftChannel(MemberLeftChannelEvent)
     case messageBot(MessageBotEvent)
@@ -91,6 +93,7 @@ public enum Event: Decodable, Hashable, Sendable {
     case userChange(UserChangeEvent)
     case userConnection(UserConnectionEvent)
     case userConnectionStatusRequested(UserConnectionStatusRequestedEvent)
+    case userGuestStatusChanged(UserGuestStatusChangedEvent)
     case userHuddleChanged(UserHuddleChangedEvent)
     case userProfileChanged(UserProfileChangedEvent)
     case userStatusChanged(UserStatusChangedEvent)
@@ -151,6 +154,7 @@ public enum Event: Decodable, Hashable, Sendable {
         "dnd_updated_user": { try .dndUpdatedUser(DndUpdatedUserEvent(from: $0)) },
         "email_domain_changed": { try .emailDomainChanged(EmailDomainChangedEvent(from: $0)) },
         "emoji_changed": { try .emojiChanged(EmojiChangedEvent(from: $0)) },
+        "entity_comments_requested": { try .entityCommentsRequested(EntityCommentsRequestedEvent(from: $0)) },
         "file_change": { try .fileChange(FileChangeEvent(from: $0)) },
         "file_created": { try .fileCreated(FileCreatedEvent(from: $0)) },
         "file_deleted": { try .fileDeleted(FileDeletedEvent(from: $0)) },
@@ -174,6 +178,7 @@ public enum Event: Decodable, Hashable, Sendable {
         "im_open": { try .imOpen(IMOpenEvent(from: $0)) },
         "invite_requested": { try .inviteRequested(InviteRequestedEvent(from: $0)) },
         "link_shared": { try .linkShared(LinkSharedEvent(from: $0)) },
+        "managed_app_deleted": { try .managedAppDeleted(ManagedAppDeletedEvent(from: $0)) },
         "member_joined_channel": { try .memberJoinedChannel(MemberJoinedChannelEvent(from: $0)) },
         "member_left_channel": { try .memberLeftChannel(MemberLeftChannelEvent(from: $0)) },
         "pin_added": { try .pinAdded(PinAddedEvent(from: $0)) },
@@ -198,6 +203,7 @@ public enum Event: Decodable, Hashable, Sendable {
         "user_change": { try .userChange(UserChangeEvent(from: $0)) },
         "user_connection": { try .userConnection(UserConnectionEvent(from: $0)) },
         "user_connection_status_requested": { try .userConnectionStatusRequested(UserConnectionStatusRequestedEvent(from: $0)) },
+        "user_guest_status_changed": { try .userGuestStatusChanged(UserGuestStatusChangedEvent(from: $0)) },
         "user_huddle_changed": { try .userHuddleChanged(UserHuddleChangedEvent(from: $0)) },
         "user_profile_changed": { try .userProfileChanged(UserProfileChangedEvent(from: $0)) },
         "user_status_changed": { try .userStatusChanged(UserStatusChangedEvent(from: $0)) },
@@ -281,6 +287,8 @@ public enum Event: Decodable, Hashable, Sendable {
             event
         case let .emojiChanged(event):
             event
+        case let .entityCommentsRequested(event):
+            event
         case let .fileChange(event):
             event
         case let .fileCreated(event):
@@ -326,6 +334,8 @@ public enum Event: Decodable, Hashable, Sendable {
         case let .inviteRequested(event):
             event
         case let .linkShared(event):
+            event
+        case let .managedAppDeleted(event):
             event
         case let .memberJoinedChannel(event):
             event
@@ -410,6 +420,8 @@ public enum Event: Decodable, Hashable, Sendable {
         case let .userConnection(event):
             event
         case let .userConnectionStatusRequested(event):
+            event
+        case let .userGuestStatusChanged(event):
             event
         case let .userHuddleChanged(event):
             event

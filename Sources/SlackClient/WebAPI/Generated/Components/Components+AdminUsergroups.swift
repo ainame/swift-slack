@@ -117,6 +117,198 @@ extension Components.Schemas {
         }
     }
 
+    /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse`.
+    public struct AdminUsergroupsAddUsersResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/InvalidUsersPayload`.
+        public struct InvalidUsersPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/InvalidUsersPayload/user_id`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/InvalidUsersPayload/reason`.
+            public var reason: Swift.String?
+            /// Creates a new `InvalidUsersPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - userId:
+            ///   - reason:
+            public init(
+                userId: Swift.String? = nil,
+                reason: Swift.String? = nil,
+            ) {
+                self.userId = userId
+                self.reason = reason
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case userId = "user_id"
+                case reason
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/invalid_users`.
+        public typealias InvalidUsersPayload = [Components.Schemas.AdminUsergroupsAddUsersResponse.InvalidUsersPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsAddUsersResponse/invalid_users`.
+        public var invalidUsers: Components.Schemas.AdminUsergroupsAddUsersResponse.InvalidUsersPayload?
+        /// Creates a new `AdminUsergroupsAddUsersResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        ///   - invalidUsers:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+            invalidUsers: Components.Schemas.AdminUsergroupsAddUsersResponse.InvalidUsersPayload? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+            self.invalidUsers = invalidUsers
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+            case invalidUsers = "invalid_users"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminUsergroupsCreateResponse`.
+    public struct AdminUsergroupsCreateResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsCreateResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsCreateResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsCreateResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsCreateResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsCreateResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsCreateResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsCreateResponse/subteam`.
+        public var subteam: Components.Schemas.Usergroup?
+        /// Creates a new `AdminUsergroupsCreateResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        ///   - subteam:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+            subteam: Components.Schemas.Usergroup? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+            self.subteam = subteam
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+            case subteam
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminUsergroupsFetchResponse`.
+    public struct AdminUsergroupsFetchResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsFetchResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsFetchResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsFetchResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsFetchResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsFetchResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsFetchResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsFetchResponse/subteam`.
+        public var subteam: Components.Schemas.Usergroup?
+        /// Creates a new `AdminUsergroupsFetchResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        ///   - subteam:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+            subteam: Components.Schemas.Usergroup? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+            self.subteam = subteam
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+            case subteam
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/AdminUsergroupsListChannelsResponse`.
     public struct AdminUsergroupsListChannelsResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/AdminUsergroupsListChannelsResponse/ok`.
@@ -218,6 +410,159 @@ extension Components.Schemas {
             case needed
             case provided
             case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveTeamsResponse`.
+    public struct AdminUsergroupsRemoveTeamsResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveTeamsResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveTeamsResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveTeamsResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveTeamsResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveTeamsResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveTeamsResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminUsergroupsRemoveTeamsResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveUsersResponse`.
+    public struct AdminUsergroupsRemoveUsersResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveUsersResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveUsersResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveUsersResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveUsersResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveUsersResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsRemoveUsersResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminUsergroupsRemoveUsersResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminUsergroupsUpdateResponse`.
+    public struct AdminUsergroupsUpdateResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsUpdateResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsUpdateResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsUpdateResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsUpdateResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsUpdateResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsUpdateResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// - Remark: Generated from `#/components/schemas/AdminUsergroupsUpdateResponse/subteam`.
+        public var subteam: Components.Schemas.Usergroup?
+        /// Creates a new `AdminUsergroupsUpdateResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        ///   - subteam:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+            subteam: Components.Schemas.Usergroup? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+            self.subteam = subteam
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+            case subteam
         }
     }
 }
