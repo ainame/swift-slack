@@ -1650,6 +1650,705 @@ extension Operations {
         }
     }
 
+    /// Grant permission for entities to access an app that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.add`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.add/post(adminAppsPermissionsAdd)`.
+    public enum AdminAppsPermissionsAdd {
+        public static let id: Swift.String = "adminAppsPermissionsAdd"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminAppsPermissionsAdd.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminAppsPermissionsAdd.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminAppsPermissionsAdd.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Encoded ID of the app.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String
+                    /// List of user IDs to allow for named_entities visibility.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/requestBody/json/user_ids`.
+                    public var userIds: [Swift.String]?
+                    /// List of encoded usergroup IDs.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/requestBody/json/usergroup_ids`.
+                    public var usergroupIds: [Swift.String]?
+                    /// List of encoded channel IDs to add to the channel restriction list. Interpretation depends on the app's channel_restriction_mode, which is configured via the
+                    /// admin.apps.permissions.set method.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/requestBody/json/channel_ids`.
+                    public var channelIds: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId: Encoded ID of the app.
+                    ///   - userIds: List of user IDs to allow for named_entities visibility.
+                    ///   - usergroupIds: List of encoded usergroup IDs.
+                    ///   - channelIds: List of encoded channel IDs to add to the channel restriction list. Interpretation depends on the app's channel_restriction_mode, which is configured via the
+                    /// admin.apps.permissions.set method.
+                    public init(
+                        appId: Swift.String,
+                        userIds: [Swift.String]? = nil,
+                        usergroupIds: [Swift.String]? = nil,
+                        channelIds: [Swift.String]? = nil,
+                    ) {
+                        self.appId = appId
+                        self.userIds = userIds
+                        self.usergroupIds = usergroupIds
+                        self.channelIds = channelIds
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                        case userIds = "user_ids"
+                        case usergroupIds = "usergroup_ids"
+                        case channelIds = "channel_ids"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminAppsPermissionsAdd.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminAppsPermissionsAdd.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminAppsPermissionsAdd.Input.Headers = .init(),
+                body: Operations.AdminAppsPermissionsAdd.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.add/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminAppsPermissionsAddResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminAppsPermissionsAddResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminAppsPermissionsAdd.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminAppsPermissionsAdd.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.apps.permissions.add/post(adminAppsPermissionsAdd)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminAppsPermissionsAdd.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminAppsPermissionsAdd.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Returns the permission type of an app and if applicable, includes the entities that have been granted access
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.list`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.list/post(adminAppsPermissionsList)`.
+    public enum AdminAppsPermissionsList {
+        public static let id: Swift.String = "adminAppsPermissionsList"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.apps.permissions.list/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminAppsPermissionsList.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminAppsPermissionsList.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminAppsPermissionsList.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.apps.permissions.list/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.list/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Encoded ID of the app.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.list/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId: Encoded ID of the app.
+                    public init(appId: Swift.String) {
+                        self.appId = appId
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.list/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminAppsPermissionsList.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminAppsPermissionsList.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminAppsPermissionsList.Input.Headers = .init(),
+                body: Operations.AdminAppsPermissionsList.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.list/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.list/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminAppsPermissionsListResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminAppsPermissionsListResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminAppsPermissionsList.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminAppsPermissionsList.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.apps.permissions.list/post(adminAppsPermissionsList)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminAppsPermissionsList.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminAppsPermissionsList.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Revoke an entity's access to an app that has its permission type set to named_entities
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.remove`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.remove/post(adminAppsPermissionsRemove)`.
+    public enum AdminAppsPermissionsRemove {
+        public static let id: Swift.String = "adminAppsPermissionsRemove"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminAppsPermissionsRemove.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminAppsPermissionsRemove.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminAppsPermissionsRemove.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Encoded ID of the app.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String
+                    /// List of user IDs whose named_entities access will be revoked.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/requestBody/json/user_ids`.
+                    public var userIds: [Swift.String]?
+                    /// List of encoded usergroup IDs.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/requestBody/json/usergroup_ids`.
+                    public var usergroupIds: [Swift.String]?
+                    /// List of encoded channel IDs to remove from the channel restriction list. Interpretation depends on the app's channel_restriction_mode, which is configured via the
+                    /// admin.apps.permissions.set method.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/requestBody/json/channel_ids`.
+                    public var channelIds: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId: Encoded ID of the app.
+                    ///   - userIds: List of user IDs whose named_entities access will be revoked.
+                    ///   - usergroupIds: List of encoded usergroup IDs.
+                    ///   - channelIds: List of encoded channel IDs to remove from the channel restriction list. Interpretation depends on the app's channel_restriction_mode, which is configured via
+                    /// the admin.apps.permissions.set method.
+                    public init(
+                        appId: Swift.String,
+                        userIds: [Swift.String]? = nil,
+                        usergroupIds: [Swift.String]? = nil,
+                        channelIds: [Swift.String]? = nil,
+                    ) {
+                        self.appId = appId
+                        self.userIds = userIds
+                        self.usergroupIds = usergroupIds
+                        self.channelIds = channelIds
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                        case userIds = "user_ids"
+                        case usergroupIds = "usergroup_ids"
+                        case channelIds = "channel_ids"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminAppsPermissionsRemove.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminAppsPermissionsRemove.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminAppsPermissionsRemove.Input.Headers = .init(),
+                body: Operations.AdminAppsPermissionsRemove.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.remove/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminAppsPermissionsRemoveResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminAppsPermissionsRemoveResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminAppsPermissionsRemove.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminAppsPermissionsRemove.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.apps.permissions.remove/post(adminAppsPermissionsRemove)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminAppsPermissionsRemove.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminAppsPermissionsRemove.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Set the permission type for who can access an app
+    ///
+    /// - Remark: HTTP `POST /admin.apps.permissions.set`.
+    /// - Remark: Generated from `#/paths//admin.apps.permissions.set/post(adminAppsPermissionsSet)`.
+    public enum AdminAppsPermissionsSet {
+        public static let id: Swift.String = "adminAppsPermissionsSet"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminAppsPermissionsSet.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminAppsPermissionsSet.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminAppsPermissionsSet.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Encoded ID of the app.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String
+                    /// The type of permission that defines who can access the app.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody/json/permission_type`.
+                    public var permissionType: Swift.String
+                    /// List of user IDs to allow for named_entities visibility.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody/json/user_ids`.
+                    public var userIds: [Swift.String]?
+                    /// List of encoded usergroup IDs the permission applies to. With named_entities the listed groups may access the app; with named_entities_exclude they may not.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody/json/usergroup_ids`.
+                    public var usergroupIds: [Swift.String]?
+                    /// The mode that defines where the app can be used in channels.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody/json/channel_restriction_mode`.
+                    public var channelRestrictionMode: Swift.String?
+                    /// List of encoded channel IDs for channel restrictions. Semantics depend on channel_restriction_mode: allowlist for specific_channels, exclusion list for all_channels_except.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody/json/channel_ids`.
+                    public var channelIds: [Swift.String]?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId: Encoded ID of the app.
+                    ///   - permissionType: The type of permission that defines who can access the app.
+                    ///   - userIds: List of user IDs to allow for named_entities visibility.
+                    ///   - usergroupIds: List of encoded usergroup IDs the permission applies to. With named_entities the listed groups may access the app; with named_entities_exclude they may not.
+                    ///   - channelRestrictionMode: The mode that defines where the app can be used in channels.
+                    ///   - channelIds: List of encoded channel IDs for channel restrictions. Semantics depend on channel_restriction_mode: allowlist for specific_channels, exclusion list for
+                    /// all_channels_except.
+                    public init(
+                        appId: Swift.String,
+                        permissionType: Swift.String,
+                        userIds: [Swift.String]? = nil,
+                        usergroupIds: [Swift.String]? = nil,
+                        channelRestrictionMode: Swift.String? = nil,
+                        channelIds: [Swift.String]? = nil,
+                    ) {
+                        self.appId = appId
+                        self.permissionType = permissionType
+                        self.userIds = userIds
+                        self.usergroupIds = usergroupIds
+                        self.channelRestrictionMode = channelRestrictionMode
+                        self.channelIds = channelIds
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                        case permissionType = "permission_type"
+                        case userIds = "user_ids"
+                        case usergroupIds = "usergroup_ids"
+                        case channelRestrictionMode = "channel_restriction_mode"
+                        case channelIds = "channel_ids"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminAppsPermissionsSet.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminAppsPermissionsSet.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminAppsPermissionsSet.Input.Headers = .init(),
+                body: Operations.AdminAppsPermissionsSet.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.apps.permissions.set/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminAppsPermissionsSetResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminAppsPermissionsSetResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminAppsPermissionsSet.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminAppsPermissionsSet.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.apps.permissions.set/post(adminAppsPermissionsSet)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminAppsPermissionsSet.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminAppsPermissionsSet.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
     /// Cancel app request for team
     ///
     /// - Remark: HTTP `POST /admin.apps.requests.cancel`.

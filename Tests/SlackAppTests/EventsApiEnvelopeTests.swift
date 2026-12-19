@@ -60,6 +60,29 @@ struct EventsApiEnvelopeTests {
     }
 
     @Test
+    func `app-level managed app deletion decodes without authorizations`() throws {
+        let json = """
+        {
+          "team_id": "T123",
+          "api_app_id": "A111",
+          "event": {"type": "managed_app_deleted", "app_id": "A222", "event_ts": "1757550000.000100"},
+          "type": "event_callback",
+          "event_id": "Ev123",
+          "event_time": 1757550000
+        }
+        """
+        let envelope = try JSONDecoder().decode(EventsApiEnvelope<Event>.self, from: Data(json.utf8))
+        #expect(envelope.apiAppId == "A111")
+        #expect(envelope.authorizations == nil)
+        guard case let .managedAppDeleted(event) = envelope.event else {
+            Issue.record("Expected managed app deletion")
+            return
+        }
+        #expect(event.appId == "A222")
+        #expect(event.eventTs == "1757550000.000100")
+    }
+
+    @Test
     func `optional fields may be absent`() throws {
         let json = """
         {

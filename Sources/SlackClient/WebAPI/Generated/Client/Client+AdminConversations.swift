@@ -290,6 +290,145 @@ extension Client {
         )
     }
 
+    /// Exclude channels from Slack AI in bulk.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.bulkSetExcludeFromSlackAi`.
+    /// - Remark: Generated from `#/paths//admin.conversations.bulkSetExcludeFromSlackAi/post(adminConversationsBulkSetExcludeFromSlackAi)`.
+    func adminConversationsBulkSetExcludeFromSlackAi(_ input: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input) async throws -> Operations.AdminConversationsBulkSetExcludeFromSlackAi
+        .Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminConversationsBulkSetExcludeFromSlackAi.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.conversations.bulkSetExcludeFromSlackAi",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminConversationsBulkSetExcludeFromSlackAiResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Set properties on channels in bulk.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.bulkSetProperties`.
+    /// - Remark: Generated from `#/paths//admin.conversations.bulkSetProperties/post(adminConversationsBulkSetProperties)`.
+    func adminConversationsBulkSetProperties(_ input: Operations.AdminConversationsBulkSetProperties.Input) async throws -> Operations.AdminConversationsBulkSetProperties.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminConversationsBulkSetProperties.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.conversations.bulkSetProperties",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminConversationsBulkSetProperties.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminConversationsBulkSetPropertiesResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
     /// Convert a public channel to a private channel.
     ///
     /// - Remark: HTTP `POST /admin.conversations.convertToPrivate`.
@@ -1028,6 +1167,75 @@ extension Client {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
                             Components.Schemas.AdminConversationsInviteResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Remove multiple users from a conversation. Admin version of conversations.kick with support for bulk user removal.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.kick`.
+    /// - Remark: Generated from `#/paths//admin.conversations.kick/post(adminConversationsKick)`.
+    func adminConversationsKick(_ input: Operations.AdminConversationsKick.Input) async throws -> Operations.AdminConversationsKick.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminConversationsKick.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.conversations.kick",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminConversationsKick.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminConversationsKickResponse.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)

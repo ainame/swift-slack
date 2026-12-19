@@ -1175,6 +1175,7 @@ public struct StaticSelect: InputElementConvertible, ActionElementConvertible, S
     private var initialOption: Option?
     private var confirm: ConfirmationDialog?
     private var focusOnLoad: Bool?
+    private var showSearchInput: Bool?
     private var placeholder: Text?
 
     public init() {}
@@ -1236,6 +1237,12 @@ public struct StaticSelect: InputElementConvertible, ActionElementConvertible, S
         return copy
     }
 
+    public func showSearchInput(_ show: Bool = true) -> StaticSelect {
+        var copy = self
+        copy.showSearchInput = show
+        return copy
+    }
+
     public func asInputElement() -> InputElementType {
         .staticSelect(StaticSelectElement(
             options: options?.map { $0.render() },
@@ -1245,6 +1252,7 @@ public struct StaticSelect: InputElementConvertible, ActionElementConvertible, S
             confirm: confirm?.render(),
             focusOnLoad: focusOnLoad,
             placeholder: placeholder?.render(),
+            showSearchInput: showSearchInput,
         ))
     }
 
@@ -1257,6 +1265,7 @@ public struct StaticSelect: InputElementConvertible, ActionElementConvertible, S
             confirm: confirm?.render(),
             focusOnLoad: focusOnLoad,
             placeholder: placeholder?.render(),
+            showSearchInput: showSearchInput,
         ))
     }
 
@@ -1269,6 +1278,7 @@ public struct StaticSelect: InputElementConvertible, ActionElementConvertible, S
             confirm: confirm?.render(),
             focusOnLoad: focusOnLoad,
             placeholder: placeholder?.render(),
+            showSearchInput: showSearchInput,
         ))
     }
 }

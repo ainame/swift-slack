@@ -15,6 +15,37 @@ struct UpstreamBlockTests {
         #expect(try JSONDecoder().decode(Block.self, from: encoded) == block)
     }
 
+    @Test func `new rich text reference elements preserve fields`() throws {
+        let examples = [
+            #"{"type":"citation","details":{"citation_type":"file","file_id":"F123"},"from_llm":true,"index":1,"is_slack_url":false,"text":"Source"}"#,
+            #"{"type":"file","file_id":"F123","is_skill_invocation":true,"style":{"bold":true},"text":"File"}"#,
+            #"{"type":"list_record","file_id":"F123","record_id":"Rec123","view_id":"V123","text":"Record"}"#,
+            #"{"type":"salesforce_data_field","salesforce_record_id":"R123","salesforce_field_api_name":"Name","salesforce_include_field_label":true}"#,
+            #"{"type":"tag","color":"green","text":"Ready","style":{"italic":true}}"#,
+        ]
+        for example in examples {
+            let data = Data(example.utf8)
+            let element = try JSONDecoder().decode(RichTextContentElement.self, from: data)
+            if case .unknown = element {
+                Issue.record("Expected a typed rich text element")
+            }
+            let encoded = try JSONEncoder().encode(element)
+            let original = try #require(JSONSerialization.jsonObject(with: data) as? NSDictionary)
+            let result = try #require(JSONSerialization.jsonObject(with: encoded) as? NSDictionary)
+            #expect(original == result)
+        }
+    }
+
+    @Test func `static select preserves search input preference`() throws {
+        let data = Data(#"{"type":"static_select","show_search_input":false}"#.utf8)
+        let element = try JSONDecoder().decode(StaticSelectElement.self, from: data)
+        #expect(element.showSearchInput == false)
+        let encoded = try JSONEncoder().encode(element)
+        let result = try #require(JSONSerialization.jsonObject(with: encoded) as? NSDictionary)
+        #expect(result["show_search_input"] as? Bool == false)
+        #expect(StaticSelectElement().showSearchInput == nil)
+    }
+
     @Test func `nested container and task card`() throws {
         let richText = RichTextBlock(elements: [])
         let task = try TaskCardBlock(

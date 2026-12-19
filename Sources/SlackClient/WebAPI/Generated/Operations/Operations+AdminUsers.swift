@@ -173,6 +173,326 @@ extension Operations {
         }
     }
 
+    /// Pause access across the organization for up to 1,000 frontline members. Success means the request was queued, not that all updates have completed.
+    ///
+    /// - Remark: HTTP `POST /admin.users.access.pause`.
+    /// - Remark: Generated from `#/paths//admin.users.access.pause/post(adminUsersAccessPause)`.
+    public enum AdminUsersAccessPause {
+        public static let id: Swift.String = "adminUsersAccessPause"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsersAccessPause.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsersAccessPause.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsersAccessPause.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are returned in invalid_users.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/requestBody/json/user_ids`.
+                    public var userIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    /// Optional explanation for the access change.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/requestBody/json/reason`.
+                    public var reason: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - userIds: IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are returned in invalid_users.
+                    ///   - reason: Optional explanation for the access change.
+                    public init(
+                        userIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        reason: Swift.String? = nil,
+                    ) {
+                        self.userIds = userIds
+                        self.reason = reason
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case userIds = "user_ids"
+                        case reason
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsersAccessPause.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsersAccessPause.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsersAccessPause.Input.Headers = .init(),
+                body: Operations.AdminUsersAccessPause.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsersAccessPauseResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsersAccessPauseResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsersAccessPause.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsersAccessPause.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.users.access.pause/post(adminUsersAccessPause)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsersAccessPause.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsersAccessPause.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Resume access across the organization for up to 1,000 frontline members. Success means the request was queued, not that all updates have completed.
+    ///
+    /// - Remark: HTTP `POST /admin.users.access.resume`.
+    /// - Remark: Generated from `#/paths//admin.users.access.resume/post(adminUsersAccessResume)`.
+    public enum AdminUsersAccessResume {
+        public static let id: Swift.String = "adminUsersAccessResume"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsersAccessResume.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsersAccessResume.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsersAccessResume.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are returned in invalid_users.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/requestBody/json/user_ids`.
+                    public var userIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    /// Optional explanation for the access change.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/requestBody/json/reason`.
+                    public var reason: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - userIds: IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are returned in invalid_users.
+                    ///   - reason: Optional explanation for the access change.
+                    public init(
+                        userIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        reason: Swift.String? = nil,
+                    ) {
+                        self.userIds = userIds
+                        self.reason = reason
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case userIds = "user_ids"
+                        case reason
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsersAccessResume.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsersAccessResume.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsersAccessResume.Input.Headers = .init(),
+                body: Operations.AdminUsersAccessResume.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsersAccessResumeResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsersAccessResumeResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsersAccessResume.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsersAccessResume.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.users.access.resume/post(adminUsersAccessResume)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsersAccessResume.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsersAccessResume.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
     /// Add an Enterprise user to a workspace.
     ///
     /// - Remark: HTTP `POST /admin.users.assign`.
@@ -309,6 +629,156 @@ extension Operations {
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
             public var ok: Operations.AdminUsersAssign.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Deactivate a user from an enterprise organization and all its workspaces.
+    ///
+    /// - Remark: HTTP `POST /admin.users.deactivate`.
+    /// - Remark: Generated from `#/paths//admin.users.deactivate/post(adminUsersDeactivate)`.
+    public enum AdminUsersDeactivate {
+        public static let id: Swift.String = "adminUsersDeactivate"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.users.deactivate/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsersDeactivate.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsersDeactivate.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsersDeactivate.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.users.deactivate/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.users.deactivate/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// The ID of the user to deactivate.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.users.deactivate/POST/requestBody/json/user_id`.
+                    public var userId: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - userId: The ID of the user to deactivate.
+                    public init(userId: Swift.String) {
+                        self.userId = userId
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case userId = "user_id"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.users.deactivate/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsersDeactivate.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsersDeactivate.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsersDeactivate.Input.Headers = .init(),
+                body: Operations.AdminUsersDeactivate.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.users.deactivate/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.users.deactivate/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsersDeactivateResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsersDeactivateResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsersDeactivate.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsersDeactivate.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.users.deactivate/post(adminUsersDeactivate)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsersDeactivate.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsersDeactivate.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):

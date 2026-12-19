@@ -8,6 +8,7 @@ public struct StaticSelectElement: Codable, Hashable, Sendable {
     public let initialOption: OptionObject?
     public let confirm: ConfirmationDialogObject?
     public let focusOnLoad: Bool?
+    public let showSearchInput: Bool?
     public let placeholder: TextObject?
 
     public init(
@@ -18,6 +19,7 @@ public struct StaticSelectElement: Codable, Hashable, Sendable {
         confirm: ConfirmationDialogObject? = nil,
         focusOnLoad: Bool? = nil,
         placeholder: TextObject? = nil,
+        showSearchInput: Bool? = nil,
     ) {
         type = "static_select"
         self.options = options
@@ -27,6 +29,7 @@ public struct StaticSelectElement: Codable, Hashable, Sendable {
         self.confirm = confirm
         self.focusOnLoad = focusOnLoad
         self.placeholder = placeholder
+        self.showSearchInput = showSearchInput
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -38,5 +41,6 @@ public struct StaticSelectElement: Codable, Hashable, Sendable {
         case confirm
         case focusOnLoad = "focus_on_load"
         case placeholder
+        case showSearchInput = "show_search_input"
     }
 }

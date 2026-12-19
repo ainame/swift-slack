@@ -79,5 +79,54 @@ extension Components.Schemas {
             case responseMetadata = "response_metadata"
         }
     }
+
+    /// - Remark: Generated from `#/components/schemas/AppsManagedTeamAccessRevokeResponse`.
+    public struct AppsManagedTeamAccessRevokeResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AppsManagedTeamAccessRevokeResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AppsManagedTeamAccessRevokeResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedTeamAccessRevokeResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedTeamAccessRevokeResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedTeamAccessRevokeResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedTeamAccessRevokeResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AppsManagedTeamAccessRevokeResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
 }
 #endif

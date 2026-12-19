@@ -13,8 +13,8 @@ import SlackBlockKit
 
 #if WebAPI_Apps
 extension Operations {
-    /// Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app.
-    /// Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
+    /// Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is
+    /// installed: if the app is already installed, this method makes no change and returns the app's current permissions.
     ///
     /// - Remark: HTTP `POST /apps.managed.permissions.set`.
     /// - Remark: Generated from `#/paths//apps.managed.permissions.set/post(appsManagedPermissionsSet)`.
@@ -42,26 +42,48 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/apps.managed.permissions.set/POST/requestBody/json/app_id`.
                     public var appId: Swift.String
-                    /// Who can interact with the app. Use everyone to allow all members, or app_owner to restrict access to the app's owner.
+                    /// Who can interact with the app. Use everyone to allow all members, app_owner to restrict access to the app's owner, or specific_users to allow only the members and user groups
+                    /// you list in user_ids and usergroup_ids.
                     ///
                     /// - Remark: Generated from `#/paths/apps.managed.permissions.set/POST/requestBody/json/permissions`.
                     public var permissions: Swift.String
+                    /// The members who may interact with the app. With specific_users, pass user_ids, usergroup_ids, or both; neither is allowed with any other value. The lists don't include the
+                    /// app's owner unless you list them. user_ids and usergroup_ids together may hold at most 200 entries.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managed.permissions.set/POST/requestBody/json/user_ids`.
+                    public var userIds: [Swift.String]?
+                    /// The user groups whose members may interact with the app. Each must be an org-level or IdP-synced user group in the app's organization. Allowed only with specific_users,
+                    /// alongside or instead of user_ids, and only in Enterprise orgs.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managed.permissions.set/POST/requestBody/json/usergroup_ids`.
+                    public var usergroupIds: [Swift.String]?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - appId: Encoded ID of the managed app to configure.
-                    ///   - permissions: Who can interact with the app. Use everyone to allow all members, or app_owner to restrict access to the app's owner.
+                    ///   - permissions: Who can interact with the app. Use everyone to allow all members, app_owner to restrict access to the app's owner, or specific_users to allow only the members
+                    /// and user groups you list in user_ids and usergroup_ids.
+                    ///   - userIds: The members who may interact with the app. With specific_users, pass user_ids, usergroup_ids, or both; neither is allowed with any other value. The lists don't
+                    /// include the app's owner unless you list them. user_ids and usergroup_ids together may hold at most 200 entries.
+                    ///   - usergroupIds: The user groups whose members may interact with the app. Each must be an org-level or IdP-synced user group in the app's organization. Allowed only with
+                    /// specific_users, alongside or instead of user_ids, and only in Enterprise orgs.
                     public init(
                         appId: Swift.String,
                         permissions: Swift.String,
+                        userIds: [Swift.String]? = nil,
+                        usergroupIds: [Swift.String]? = nil,
                     ) {
                         self.appId = appId
                         self.permissions = permissions
+                        self.userIds = userIds
+                        self.usergroupIds = usergroupIds
                     }
 
                     public enum CodingKeys: String, CodingKey {
                         case appId = "app_id"
                         case permissions
+                        case userIds = "user_ids"
+                        case usergroupIds = "usergroup_ids"
                     }
                 }
 
@@ -126,6 +148,182 @@ extension Operations {
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
             public var ok: Operations.AppsManagedPermissionsSet.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and only the workspace grants named in team_ids are removed.
+    ///
+    /// - Remark: HTTP `POST /apps.managed.teamAccess.revoke`.
+    /// - Remark: Generated from `#/paths//apps.managed.teamAccess.revoke/post(appsManagedTeamAccessRevoke)`.
+    public enum AppsManagedTeamAccessRevoke {
+        public static let id: Swift.String = "appsManagedTeamAccessRevoke"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsManagedTeamAccessRevoke.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsManagedTeamAccessRevoke.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AppsManagedTeamAccessRevoke.Input.Headers
+            /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Encoded ID of the managed app to revoke workspace access from. Must be an app the calling manager app manages.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String
+                    /// The workspaces to revoke the app's access on. Workspace IDs only: an enterprise ID is rejected, so this method can never revoke the app across the whole org, and it never
+                    /// clears the org-wide install or the setting that grants workspaces created later. A workspace the app has no grant on is accepted and ignored, so the same request can safely be
+                    /// sent again.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/requestBody/json/team_ids`.
+                    public var teamIds: [Swift.String]
+                    /// Set to true to also stop the app being granted automatically on workspaces created later. An org-wide apps.managedInstall marks the app for that, and revoking workspaces does
+                    /// not undo it, so an app revoked everywhere otherwise comes back on the next workspace the org creates. Applied before any grant is removed, so a failed request leaves the app's
+                    /// current grants untouched and is safe to retry.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/requestBody/json/exclude_future_workspaces`.
+                    public var excludeFutureWorkspaces: Swift.Bool?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId: Encoded ID of the managed app to revoke workspace access from. Must be an app the calling manager app manages.
+                    ///   - teamIds: The workspaces to revoke the app's access on. Workspace IDs only: an enterprise ID is rejected, so this method can never revoke the app across the whole org, and
+                    /// it never clears the org-wide install or the setting that grants workspaces created later. A workspace the app has no grant on is accepted and ignored, so the same request can
+                    /// safely be sent again.
+                    ///   - excludeFutureWorkspaces: Set to true to also stop the app being granted automatically on workspaces created later. An org-wide apps.managedInstall marks the app for that,
+                    /// and revoking workspaces does not undo it, so an app revoked everywhere otherwise comes back on the next workspace the org creates. Applied before any grant is removed, so a
+                    /// failed request leaves the app's current grants untouched and is safe to retry.
+                    public init(
+                        appId: Swift.String,
+                        teamIds: [Swift.String],
+                        excludeFutureWorkspaces: Swift.Bool? = nil,
+                    ) {
+                        self.appId = appId
+                        self.teamIds = teamIds
+                        self.excludeFutureWorkspaces = excludeFutureWorkspaces
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                        case teamIds = "team_ids"
+                        case excludeFutureWorkspaces = "exclude_future_workspaces"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/requestBody/content/application\/json`.
+                case json(Operations.AppsManagedTeamAccessRevoke.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AppsManagedTeamAccessRevoke.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AppsManagedTeamAccessRevoke.Input.Headers = .init(),
+                body: Operations.AppsManagedTeamAccessRevoke.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/apps.managed.teamAccess.revoke/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AppsManagedTeamAccessRevokeResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AppsManagedTeamAccessRevokeResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AppsManagedTeamAccessRevoke.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AppsManagedTeamAccessRevoke.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//apps.managed.teamAccess.revoke/post(appsManagedTeamAccessRevoke)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AppsManagedTeamAccessRevoke.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AppsManagedTeamAccessRevoke.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):

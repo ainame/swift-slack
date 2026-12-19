@@ -177,6 +177,11 @@ public enum RichTextContentElement: Codable, Hashable, Sendable {
     case messageMention(RichTextMessageMentionElement)
     case workObjectMention(RichTextWorkObjectMentionElement)
     case workflowMention(RichTextWorkflowMentionElement)
+    case citation(RichTextCitationElement)
+    case file(RichTextFileElement)
+    case listRecord(RichTextListRecordElement)
+    case salesforceDataField(RichTextSalesforceDataFieldElement)
+    case tag(RichTextTagElement)
     case unknown(type: String, payload: OpenAPIObjectContainer)
 
     public init(from decoder: Decoder) throws {
@@ -217,6 +222,16 @@ public enum RichTextContentElement: Codable, Hashable, Sendable {
             self = try .workObjectMention(container.decode(RichTextWorkObjectMentionElement.self))
         case "workflow_mention":
             self = try .workflowMention(container.decode(RichTextWorkflowMentionElement.self))
+        case "citation":
+            self = try .citation(container.decode(RichTextCitationElement.self))
+        case "file":
+            self = try .file(container.decode(RichTextFileElement.self))
+        case "list_record":
+            self = try .listRecord(container.decode(RichTextListRecordElement.self))
+        case "salesforce_data_field":
+            self = try .salesforceDataField(container.decode(RichTextSalesforceDataFieldElement.self))
+        case "tag":
+            self = try .tag(container.decode(RichTextTagElement.self))
         default:
             self = try .unknown(type: type, payload: OpenAPIObjectContainer(from: decoder))
         }
@@ -257,6 +272,16 @@ public enum RichTextContentElement: Codable, Hashable, Sendable {
         case let .workObjectMention(value):
             try container.encode(value)
         case let .workflowMention(value):
+            try container.encode(value)
+        case let .citation(value):
+            try container.encode(value)
+        case let .file(value):
+            try container.encode(value)
+        case let .listRecord(value):
+            try container.encode(value)
+        case let .salesforceDataField(value):
+            try container.encode(value)
+        case let .tag(value):
             try container.encode(value)
         case let .unknown(type, payload):
             try container.encode(OpenAPIObjectContainer.unknown(type: type, payload: payload))

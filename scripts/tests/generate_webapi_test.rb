@@ -24,6 +24,24 @@ class GenerateWebapiTest < Minitest::Test
     assert_match(/Skip admin\.apps\.permissions\.set: no java-slack-sdk fixture/, stderr)
   end
 
+  def test_analytics_calendar_date_is_a_string
+    openapi, = build(%w[admin.analytics.channels.activity])
+    props = openapi.dig('paths', 'admin.analytics.channels.activity', 'post', 'requestBody',
+                       'content', 'application/json', 'schema', 'properties')
+    assert_equal 'string', props.dig('date', 'type')
+    assert_equal 'string', props.dig('channel_ids', 'items', 'type')
+  end
+
+  def test_admin_usergroups_users_are_string_arrays
+    openapi, = build(%w[admin.usergroups.addUsers admin.usergroups.removeUsers])
+    %w[admin.usergroups.addUsers admin.usergroups.removeUsers].each do |method|
+      users = openapi.dig('paths', method, 'post', 'requestBody', 'content', 'application/json',
+                          'schema', 'properties', 'users')
+      assert_equal 'array', users['type']
+      assert_equal 'string', users.dig('items', 'type')
+    end
+  end
+
   def test_responses_come_from_java_response_classes
     openapi, = build(%w[api.test oauth.v2.access])
     schemas = openapi.dig('components', 'schemas')

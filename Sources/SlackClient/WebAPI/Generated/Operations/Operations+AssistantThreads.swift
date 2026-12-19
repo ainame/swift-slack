@@ -49,7 +49,7 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/assistant.threads.setStatus/POST/requestBody/json/status`.
                     public var status: Swift.String
-                    /// The list of messages to rotate through as a loading indicator. Maximum of 10 messages.
+                    /// The list of messages to rotate through as a loading indicator. Maximum of 10 messages, each 1 to 50 characters long.
                     ///
                     /// - Remark: Generated from `#/paths/assistant.threads.setStatus/POST/requestBody/json/loading_messages`.
                     public var loadingMessages: OpenAPIRuntime.OpenAPIArrayContainer?
@@ -71,7 +71,7 @@ extension Operations {
                     ///   - channelId: Channel ID containing the assistant thread.
                     ///   - threadTs: Message timestamp of the thread of where to set the status.
                     ///   - status: Status of the specified bot user, e.g., 'is thinking...'. A two minute timeout applies, which will cause the status to be removed if no message has been sent.
-                    ///   - loadingMessages: The list of messages to rotate through as a loading indicator. Maximum of 10 messages.
+                    ///   - loadingMessages: The list of messages to rotate through as a loading indicator. Maximum of 10 messages, each 1 to 50 characters long.
                     ///   - iconEmoji: Emoji to use as the icon for this message. Overrides icon_url.
                     ///   - iconUrl: Image URL to use as the icon for this message.
                     ///   - username: The bot's username to display.

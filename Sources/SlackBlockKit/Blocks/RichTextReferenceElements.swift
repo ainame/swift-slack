@@ -318,3 +318,222 @@ public struct RichTextLimitedStyle: Codable, Hashable, Sendable {
         case unlink
     }
 }
+
+public struct RichTextCitationElement: Codable, Hashable, Sendable {
+    public let type: String
+    public let details: RichTextCitationDetails?
+    public let fromLlm: Bool?
+    public let index: Int?
+    public let isSlackUrl: Bool?
+    public let text: String?
+    public let url: String?
+
+    public init(
+        details: RichTextCitationDetails? = nil,
+        fromLlm: Bool? = nil,
+        index: Int? = nil,
+        isSlackUrl: Bool? = nil,
+        text: String? = nil,
+        url: String? = nil,
+    ) {
+        type = "citation"
+        self.details = details
+        self.fromLlm = fromLlm
+        self.index = index
+        self.isSlackUrl = isSlackUrl
+        self.text = text
+        self.url = url
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case type
+        case details
+        case fromLlm = "from_llm"
+        case index
+        case isSlackUrl = "is_slack_url"
+        case text
+        case url
+    }
+}
+
+public struct RichTextFileElement: Codable, Hashable, Sendable {
+    public let type: String
+    public let fileId: String?
+    public let isSkillInvocation: Bool?
+    public let style: RichTextLimitedStyle?
+    public let text: String?
+    public let url: String?
+
+    public init(
+        fileId: String? = nil,
+        isSkillInvocation: Bool? = nil,
+        style: RichTextLimitedStyle? = nil,
+        text: String? = nil,
+        url: String? = nil,
+    ) {
+        type = "file"
+        self.fileId = fileId
+        self.isSkillInvocation = isSkillInvocation
+        self.style = style
+        self.text = text
+        self.url = url
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case type
+        case fileId = "file_id"
+        case isSkillInvocation = "is_skill_invocation"
+        case style
+        case text
+        case url
+    }
+}
+
+public struct RichTextListRecordElement: Codable, Hashable, Sendable {
+    public let type: String
+    public let fileId: String?
+    public let recordId: String?
+    public let style: RichTextLimitedStyle?
+    public let text: String?
+    public let url: String?
+    public let viewId: String?
+
+    public init(
+        fileId: String? = nil,
+        recordId: String? = nil,
+        style: RichTextLimitedStyle? = nil,
+        text: String? = nil,
+        url: String? = nil,
+        viewId: String? = nil,
+    ) {
+        type = "list_record"
+        self.fileId = fileId
+        self.recordId = recordId
+        self.style = style
+        self.text = text
+        self.url = url
+        self.viewId = viewId
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case type
+        case fileId = "file_id"
+        case recordId = "record_id"
+        case style
+        case text
+        case url
+        case viewId = "view_id"
+    }
+}
+
+public struct RichTextSalesforceDataFieldElement: Codable, Hashable, Sendable {
+    public let type: String
+    public let salesforceFieldApiName: String?
+    public let salesforceFieldLabel: String?
+    public let salesforceIncludeFieldLabel: Bool?
+    public let salesforceRecordId: String?
+    public let style: RichTextLimitedStyle?
+
+    public init(
+        salesforceFieldApiName: String? = nil,
+        salesforceFieldLabel: String? = nil,
+        salesforceIncludeFieldLabel: Bool? = nil,
+        salesforceRecordId: String? = nil,
+        style: RichTextLimitedStyle? = nil,
+    ) {
+        type = "salesforce_data_field"
+        self.salesforceFieldApiName = salesforceFieldApiName
+        self.salesforceFieldLabel = salesforceFieldLabel
+        self.salesforceIncludeFieldLabel = salesforceIncludeFieldLabel
+        self.salesforceRecordId = salesforceRecordId
+        self.style = style
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case type
+        case salesforceFieldApiName = "salesforce_field_api_name"
+        case salesforceFieldLabel = "salesforce_field_label"
+        case salesforceIncludeFieldLabel = "salesforce_include_field_label"
+        case salesforceRecordId = "salesforce_record_id"
+        case style
+    }
+}
+
+public struct RichTextTagElement: Codable, Hashable, Sendable {
+    public let type: String
+    public let color: String?
+    public let style: RichTextLimitedStyle?
+    public let text: String?
+
+    public init(
+        color: String? = nil,
+        style: RichTextLimitedStyle? = nil,
+        text: String? = nil,
+    ) {
+        type = "tag"
+        self.color = color
+        self.style = style
+        self.text = text
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case type
+        case color
+        case style
+        case text
+    }
+}
+
+public struct RichTextCitationDetails: Codable, Hashable, Sendable {
+    public let appIconUrl: String?
+    public let appName: String?
+    public let channel: String?
+    public let citationType: String?
+    public let descriptor: String?
+    public let displayName: String?
+    public let fileId: String?
+    public let memoryId: String?
+    public let messageTs: String?
+    public let snippet: String?
+    public let title: String?
+
+    public init(
+        appIconUrl: String? = nil,
+        appName: String? = nil,
+        channel: String? = nil,
+        citationType: String? = nil,
+        descriptor: String? = nil,
+        displayName: String? = nil,
+        fileId: String? = nil,
+        memoryId: String? = nil,
+        messageTs: String? = nil,
+        snippet: String? = nil,
+        title: String? = nil,
+    ) {
+        self.appIconUrl = appIconUrl
+        self.appName = appName
+        self.channel = channel
+        self.citationType = citationType
+        self.descriptor = descriptor
+        self.displayName = displayName
+        self.fileId = fileId
+        self.memoryId = memoryId
+        self.messageTs = messageTs
+        self.snippet = snippet
+        self.title = title
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case appIconUrl = "app_icon_url"
+        case appName = "app_name"
+        case channel
+        case citationType = "citation_type"
+        case descriptor
+        case displayName = "display_name"
+        case fileId = "file_id"
+        case memoryId = "memory_id"
+        case messageTs = "message_ts"
+        case snippet
+        case title
+    }
+}

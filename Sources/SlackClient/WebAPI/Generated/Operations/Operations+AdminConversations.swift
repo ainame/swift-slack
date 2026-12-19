@@ -623,6 +623,326 @@ extension Operations {
         }
     }
 
+    /// Exclude channels from Slack AI in bulk.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.bulkSetExcludeFromSlackAi`.
+    /// - Remark: Generated from `#/paths//admin.conversations.bulkSetExcludeFromSlackAi/post(adminConversationsBulkSetExcludeFromSlackAi)`.
+    public enum AdminConversationsBulkSetExcludeFromSlackAi {
+        public static let id: Swift.String = "adminConversationsBulkSetExcludeFromSlackAi"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsBulkSetExcludeFromSlackAi.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsBulkSetExcludeFromSlackAi.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// An array of channel IDs to exclude from Slack AI.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/requestBody/json/channel_ids`.
+                    public var channelIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    /// Whether the channels should be excluded from Slack AI.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/requestBody/json/exclude`.
+                    public var exclude: Swift.Bool
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - channelIds: An array of channel IDs to exclude from Slack AI.
+                    ///   - exclude: Whether the channels should be excluded from Slack AI.
+                    public init(
+                        channelIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        exclude: Swift.Bool,
+                    ) {
+                        self.channelIds = channelIds
+                        self.exclude = exclude
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case channelIds = "channel_ids"
+                        case exclude
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input.Headers = .init(),
+                body: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminConversationsBulkSetExcludeFromSlackAiResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminConversationsBulkSetExcludeFromSlackAiResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.conversations.bulkSetExcludeFromSlackAi/post(adminConversationsBulkSetExcludeFromSlackAi)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminConversationsBulkSetExcludeFromSlackAi.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminConversationsBulkSetExcludeFromSlackAi.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Set properties on channels in bulk.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.bulkSetProperties`.
+    /// - Remark: Generated from `#/paths//admin.conversations.bulkSetProperties/post(adminConversationsBulkSetProperties)`.
+    public enum AdminConversationsBulkSetProperties {
+        public static let id: Swift.String = "adminConversationsBulkSetProperties"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsBulkSetProperties.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsBulkSetProperties.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminConversationsBulkSetProperties.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// An array of channel IDs on which to set the property.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/requestBody/json/channel_ids`.
+                    public var channelIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    /// The property for this channel in a key value format. Only one property can be updated at a time.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/requestBody/json/property`.
+                    public var property: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - channelIds: An array of channel IDs on which to set the property.
+                    ///   - property: The property for this channel in a key value format. Only one property can be updated at a time.
+                    public init(
+                        channelIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        property: Swift.String,
+                    ) {
+                        self.channelIds = channelIds
+                        self.property = property
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case channelIds = "channel_ids"
+                        case property
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminConversationsBulkSetProperties.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminConversationsBulkSetProperties.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminConversationsBulkSetProperties.Input.Headers = .init(),
+                body: Operations.AdminConversationsBulkSetProperties.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminConversationsBulkSetPropertiesResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminConversationsBulkSetPropertiesResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminConversationsBulkSetProperties.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminConversationsBulkSetProperties.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.conversations.bulkSetProperties/post(adminConversationsBulkSetProperties)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminConversationsBulkSetProperties.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminConversationsBulkSetProperties.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
     /// Convert a public channel to a private channel.
     ///
     /// - Remark: HTTP `POST /admin.conversations.convertToPrivate`.
@@ -2352,6 +2672,166 @@ extension Operations {
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
             public var ok: Operations.AdminConversationsInvite.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Remove multiple users from a conversation. Admin version of conversations.kick with support for bulk user removal.
+    ///
+    /// - Remark: HTTP `POST /admin.conversations.kick`.
+    /// - Remark: Generated from `#/paths//admin.conversations.kick/post(adminConversationsKick)`.
+    public enum AdminConversationsKick {
+        public static let id: Swift.String = "adminConversationsKick"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsKick.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminConversationsKick.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminConversationsKick.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// ID of conversation to remove users from.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/requestBody/json/channel_id`.
+                    public var channelId: Swift.String
+                    /// The users to remove from the channel.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/requestBody/json/user_ids`.
+                    public var userIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - channelId: ID of conversation to remove users from.
+                    ///   - userIds: The users to remove from the channel.
+                    public init(
+                        channelId: Swift.String,
+                        userIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                    ) {
+                        self.channelId = channelId
+                        self.userIds = userIds
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case channelId = "channel_id"
+                        case userIds = "user_ids"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminConversationsKick.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminConversationsKick.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminConversationsKick.Input.Headers = .init(),
+                body: Operations.AdminConversationsKick.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminConversationsKickResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminConversationsKickResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminConversationsKick.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminConversationsKick.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.conversations.kick/post(adminConversationsKick)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminConversationsKick.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminConversationsKick.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):

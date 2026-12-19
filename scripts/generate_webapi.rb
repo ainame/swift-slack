@@ -48,6 +48,9 @@ UNSUPPORTED_METHODS = [
   /\Aoauth\.access\z/,  # Classic app OAuth; replaced by oauth.v2.access
   /\Aoauth\.token\z/,   # Retired workspace apps; replaced by oauth.v2.access
 
+  # Upload requires a multipart CSV file, which the generated client cannot send.
+  /\Aadmin\.usergroups\.uploadUsers\z/,
+
   # Responses the generator cannot represent
   /\Aadmin\.analytics\.getFile\z/, # Returns a gzip-compressed file, not a JSON body
 ].freeze
@@ -220,8 +223,9 @@ def normalize_type(name, attributes)
   attributes = {} unless attributes.is_a?(Hash)
 
   return 'string' if attributes['type'] == 'enum'
-  return 'object' if attributes['format'] == 'json'
-  return 'string' if attributes['type'] == 'timestamp'
+  return 'object' if attributes['format'] == 'json' && attributes['type'] != 'array'
+  # Analytics endpoints accept a UTC calendar date as a YYYY-MM-DD string.
+  return 'string' if %w[timestamp date].include?(attributes['type'])
 
   # apps.manifest.create requires 'manifest' property as json but the slack-api-ref describes it wrong type
   return 'string' if attributes['type'] == 'manifest object as string'
@@ -248,17 +252,18 @@ end
 
 # The compact slack-api-ref method index drops array item shapes. Use the detailed
 # request definitions where the compact index omits known item shapes.
-def detailed_array_items(path, method_name)
-  return {} unless method_name.match?(/\A(?:slackbot\.(?:skillSets|skills)|admin\.slackbot\.skills|admin\.apps\.mcp\.servers|apps\.user\.connection|entity)\./)
+def detailed_array_items(method_name)
+  return {} unless method_name.match?(/\A(?:slackbot\.(?:skillSets|skills)|admin\.slackbot\.skills|admin\.apps\.mcp\.servers|apps\.user\.connection|entity|admin\.analytics|admin\.apps\.permissions|apps\.managed|functions\.distributions\.permissions|workflows\.triggers\.permissions)\./) ||
+                   method_name.match?(/\A(?:apps\.managedInstall|admin\.usergroups\.(?:addUsers|removeUsers|removeTeams))\z/)
 
-  detailed_path = File.expand_path("../../docs.slack.dev/methods/#{method_name}.json", File.dirname(path))
+  detailed_path = File.join(ROOT_DIR, "vendor/slack-api-ref/docs.slack.dev/methods/#{method_name}.json")
   arguments = JSON.parse(File.read(detailed_path)).dig('args', 'properties')
   arguments.select { |_, attributes| attributes['type'] == 'array' }
            .transform_values { |attributes| request_item_schema(attributes.fetch('items')) }
 end
 
 def request_item_schema(attributes)
-  return { 'type' => 'string' } if %w[user_id subteam_id].include?(attributes['schema'])
+  return { 'type' => 'string' } if %w[user_id subteam_id workspace_id enterprise_id channel channel_or_group_id].include?(attributes['schema'])
 
   schema = attributes.slice('type', 'required')
   schema['description'] = attributes['desc'] if attributes.key?('desc')
@@ -273,7 +278,7 @@ def generate_openapi_path(path, response_model_name)
   json = JSON.parse(File.read(path))
   operation_id = method_name.camelize(separator: '\.')
   method_args = json['args'].is_a?(Hash) ? json['args'] : {}
-  array_items = detailed_array_items(path, method_name)
+  array_items = detailed_array_items(method_name)
   required = []
   request_body_props = method_args.each_with_object({}) do |(name, attributes), props|
     attributes = {} unless attributes.is_a?(Hash)

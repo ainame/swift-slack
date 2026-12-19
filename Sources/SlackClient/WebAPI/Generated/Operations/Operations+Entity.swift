@@ -414,11 +414,14 @@ extension Operations {
             @frozen public enum Body: Sendable, Hashable {
                 /// - Remark: Generated from `#/paths/entity.presentDetails/POST/requestBody/json`.
                 public struct JsonPayload: Codable, Hashable, Sendable {
-                    /// URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID.
+                    /// URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID. With a trigger_id from a Block
+                    /// Kit button that isn't on a work object, external_ref and url name the entity to present; when user_auth_required or error is set, they are the only fields required.
                     ///
                     /// - Remark: Generated from `#/paths/entity.presentDetails/POST/requestBody/json/metadata`.
                     public var metadata: OpenAPIRuntime.OpenAPIObjectContainer?
-                    /// A reference to the original user action that initiated the request.
+                    /// A reference to the original user action that initiated the request. This can be the trigger_id of a click on a Block Kit button that isn't on a work object, from a message or a
+                    /// Block Kit tab in a channel. A successful call uses up such a trigger, so it can't then be passed to another method such as views.open. When the user must authenticate first,
+                    /// the client shows a Refresh link once they have, which sends the app a new entity_details_requested event with its own trigger_id.
                     ///
                     /// - Remark: Generated from `#/paths/entity.presentDetails/POST/requestBody/json/trigger_id`.
                     public var triggerId: Swift.String
@@ -437,8 +440,12 @@ extension Operations {
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
-                    ///   - metadata: URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID.
-                    ///   - triggerId: A reference to the original user action that initiated the request.
+                    ///   - metadata: URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID. With a trigger_id
+                    /// from a Block Kit button that isn't on a work object, external_ref and url name the entity to present; when user_auth_required or error is set, they are the only fields
+                    /// required.
+                    ///   - triggerId: A reference to the original user action that initiated the request. This can be the trigger_id of a click on a Block Kit button that isn't on a work object, from
+                    /// a message or a Block Kit tab in a channel. A successful call uses up such a trigger, so it can't then be passed to another method such as views.open. When the user must
+                    /// authenticate first, the client shows a Refresh link once they have, which sends the app a new entity_details_requested event with its own trigger_id.
                     ///   - userAuthRequired: Set to true (or 1) to indicate that the user must authenticate to view full flexpane data.
                     ///   - userAuthUrl: A custom URL to which users are directed for authentication if required.
                     ///   - error:

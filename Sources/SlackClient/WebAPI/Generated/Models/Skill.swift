@@ -16,6 +16,8 @@ extension Components.Schemas {
     public struct Skill: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/Skill/access`.
         public var access: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/Skill/agent_app_id`.
+        public var agentAppId: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Skill/category`.
         public var category: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Skill/creator_id`.
@@ -103,6 +105,7 @@ extension Components.Schemas {
         ///
         /// - Parameters:
         ///   - access:
+        ///   - agentAppId:
         ///   - category:
         ///   - creatorId:
         ///   - customCategoryId:
@@ -124,6 +127,7 @@ extension Components.Schemas {
         ///   - visibility:
         public init(
             access: Swift.String? = nil,
+            agentAppId: Swift.String? = nil,
             category: Swift.String? = nil,
             creatorId: Swift.String? = nil,
             customCategoryId: Swift.String? = nil,
@@ -145,6 +149,7 @@ extension Components.Schemas {
             visibility: Swift.String? = nil,
         ) {
             self.access = access
+            self.agentAppId = agentAppId
             self.category = category
             self.creatorId = creatorId
             self.customCategoryId = customCategoryId
@@ -168,6 +173,7 @@ extension Components.Schemas {
 
         public enum CodingKeys: String, CodingKey {
             case access
+            case agentAppId = "agent_app_id"
             case category
             case creatorId = "creator_id"
             case customCategoryId = "custom_category_id"

@@ -349,6 +349,493 @@ extension Operations {
         }
     }
 
+    /// Add members to an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.addUsers`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.addUsers/post(adminUsergroupsAddUsers)`.
+    public enum AdminUsergroupsAddUsers {
+        public static let id: Swift.String = "adminUsergroupsAddUsers"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.usergroups.addUsers/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsAddUsers.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsAddUsers.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsergroupsAddUsers.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.usergroups.addUsers/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.addUsers/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// ID of the usergroup to add users to.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.addUsers/POST/requestBody/json/id`.
+                    public var id: Swift.String
+                    /// The encoded user IDs to add to the usergroup, provided as a JSON array or a comma-separated string.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.addUsers/POST/requestBody/json/users`.
+                    public var users: [Swift.String]
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - id: ID of the usergroup to add users to.
+                    ///   - users: The encoded user IDs to add to the usergroup, provided as a JSON array or a comma-separated string.
+                    public init(
+                        id: Swift.String,
+                        users: [Swift.String],
+                    ) {
+                        self.id = id
+                        self.users = users
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case id
+                        case users
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.usergroups.addUsers/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsergroupsAddUsers.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsergroupsAddUsers.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsergroupsAddUsers.Input.Headers = .init(),
+                body: Operations.AdminUsergroupsAddUsers.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.addUsers/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.usergroups.addUsers/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsergroupsAddUsersResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsergroupsAddUsersResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsergroupsAddUsers.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsergroupsAddUsers.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.usergroups.addUsers/post(adminUsergroupsAddUsers)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsergroupsAddUsers.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsergroupsAddUsers.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Create a new organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.create`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.create/post(adminUsergroupsCreate)`.
+    public enum AdminUsergroupsCreate {
+        public static let id: Swift.String = "adminUsergroupsCreate"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsCreate.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsCreate.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsergroupsCreate.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// Unique name for the usergroup.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/requestBody/json/name`.
+                    public var name: Swift.String
+                    /// Optional handle used to mention the usergroup in channel, must be unique.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/requestBody/json/handle`.
+                    public var handle: Swift.String?
+                    /// Optional purpose that describes what the usergroup is about.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/requestBody/json/purpose`.
+                    public var purpose: Swift.String?
+                    /// Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so false is rejected with restricted_action.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/requestBody/json/is_visible`.
+                    public var isVisible: Swift.Bool?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - name: Unique name for the usergroup.
+                    ///   - handle: Optional handle used to mention the usergroup in channel, must be unique.
+                    ///   - purpose: Optional purpose that describes what the usergroup is about.
+                    ///   - isVisible: Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so false is rejected with
+                    /// restricted_action.
+                    public init(
+                        name: Swift.String,
+                        handle: Swift.String? = nil,
+                        purpose: Swift.String? = nil,
+                        isVisible: Swift.Bool? = nil,
+                    ) {
+                        self.name = name
+                        self.handle = handle
+                        self.purpose = purpose
+                        self.isVisible = isVisible
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case name
+                        case handle
+                        case purpose
+                        case isVisible = "is_visible"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsergroupsCreate.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsergroupsCreate.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsergroupsCreate.Input.Headers = .init(),
+                body: Operations.AdminUsergroupsCreate.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.usergroups.create/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsergroupsCreateResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsergroupsCreateResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsergroupsCreate.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsergroupsCreate.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.usergroups.create/post(adminUsergroupsCreate)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsergroupsCreate.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsergroupsCreate.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Fetch an organizational usergroup.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.fetch`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.fetch/post(adminUsergroupsFetch)`.
+    public enum AdminUsergroupsFetch {
+        public static let id: Swift.String = "adminUsergroupsFetch"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.usergroups.fetch/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsFetch.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsFetch.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsergroupsFetch.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.usergroups.fetch/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.fetch/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// ID of the usergroup to fetch.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.fetch/POST/requestBody/json/id`.
+                    public var id: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - id: ID of the usergroup to fetch.
+                    public init(id: Swift.String) {
+                        self.id = id
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case id
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.usergroups.fetch/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsergroupsFetch.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsergroupsFetch.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsergroupsFetch.Input.Headers = .init(),
+                body: Operations.AdminUsergroupsFetch.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.fetch/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.usergroups.fetch/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsergroupsFetchResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsergroupsFetchResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsergroupsFetch.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsergroupsFetch.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.usergroups.fetch/post(adminUsergroupsFetch)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsergroupsFetch.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsergroupsFetch.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
     /// List the channels linked to an org-level IDP group (user group).
     ///
     /// - Remark: HTTP `POST /admin.usergroups.listChannels`.
@@ -629,6 +1116,511 @@ extension Operations {
             /// - Throws: An error if `self` is not `.ok`.
             /// - SeeAlso: `.ok`.
             public var ok: Operations.AdminUsergroupsRemoveChannels.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Remove one or more default workspaces from an organization-wide IDP Group or Admin Group.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.removeTeams`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.removeTeams/post(adminUsergroupsRemoveTeams)`.
+    public enum AdminUsergroupsRemoveTeams {
+        public static let id: Swift.String = "adminUsergroupsRemoveTeams"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.usergroups.removeTeams/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsRemoveTeams.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsRemoveTeams.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsergroupsRemoveTeams.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.usergroups.removeTeams/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.removeTeams/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// An encoded usergroup (IDP Group) ID.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.removeTeams/POST/requestBody/json/usergroup_id`.
+                    public var usergroupId: Swift.String
+                    /// A comma separated list of encoded team (workspace) IDs. Each workspace MUST belong to the organization associated with the token.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.removeTeams/POST/requestBody/json/team_ids`.
+                    public var teamIds: [Swift.String]
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - usergroupId: An encoded usergroup (IDP Group) ID.
+                    ///   - teamIds: A comma separated list of encoded team (workspace) IDs. Each workspace MUST belong to the organization associated with the token.
+                    public init(
+                        usergroupId: Swift.String,
+                        teamIds: [Swift.String],
+                    ) {
+                        self.usergroupId = usergroupId
+                        self.teamIds = teamIds
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case usergroupId = "usergroup_id"
+                        case teamIds = "team_ids"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.usergroups.removeTeams/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsergroupsRemoveTeams.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsergroupsRemoveTeams.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsergroupsRemoveTeams.Input.Headers = .init(),
+                body: Operations.AdminUsergroupsRemoveTeams.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.removeTeams/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.usergroups.removeTeams/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsergroupsRemoveTeamsResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsergroupsRemoveTeamsResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsergroupsRemoveTeams.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsergroupsRemoveTeams.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.usergroups.removeTeams/post(adminUsergroupsRemoveTeams)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsergroupsRemoveTeams.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsergroupsRemoveTeams.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Remove members from an existing organizational usergroup. This method is only available to Enterprise Grid organizations and to Enterprise+ workspaces with Admin API access.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.removeUsers`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.removeUsers/post(adminUsergroupsRemoveUsers)`.
+    public enum AdminUsergroupsRemoveUsers {
+        public static let id: Swift.String = "adminUsergroupsRemoveUsers"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.usergroups.removeUsers/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsRemoveUsers.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsRemoveUsers.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsergroupsRemoveUsers.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.usergroups.removeUsers/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.removeUsers/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// ID of the usergroup to remove users from.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.removeUsers/POST/requestBody/json/id`.
+                    public var id: Swift.String
+                    /// The encoded user IDs to remove from the usergroup, provided as a JSON array or a comma-separated string.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.removeUsers/POST/requestBody/json/users`.
+                    public var users: [Swift.String]
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - id: ID of the usergroup to remove users from.
+                    ///   - users: The encoded user IDs to remove from the usergroup, provided as a JSON array or a comma-separated string.
+                    public init(
+                        id: Swift.String,
+                        users: [Swift.String],
+                    ) {
+                        self.id = id
+                        self.users = users
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case id
+                        case users
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.usergroups.removeUsers/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsergroupsRemoveUsers.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsergroupsRemoveUsers.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsergroupsRemoveUsers.Input.Headers = .init(),
+                body: Operations.AdminUsergroupsRemoveUsers.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.removeUsers/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.usergroups.removeUsers/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsergroupsRemoveUsersResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsergroupsRemoveUsersResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsergroupsRemoveUsers.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsergroupsRemoveUsers.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.usergroups.removeUsers/post(adminUsergroupsRemoveUsers)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsergroupsRemoveUsers.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsergroupsRemoveUsers.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Update one or more properties of an existing organizational usergroup.
+    ///
+    /// - Remark: HTTP `POST /admin.usergroups.update`.
+    /// - Remark: Generated from `#/paths//admin.usergroups.update/post(adminUsergroupsUpdate)`.
+    public enum AdminUsergroupsUpdate {
+        public static let id: Swift.String = "adminUsergroupsUpdate"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsUpdate.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AdminUsergroupsUpdate.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AdminUsergroupsUpdate.Input.Headers
+            /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// ID of the usergroup to update.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/requestBody/json/id`.
+                    public var id: Swift.String
+                    /// The name of the group.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/requestBody/json/name`.
+                    public var name: Swift.String?
+                    /// The handle used for mentioning the group in a channel, must be unique.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/requestBody/json/handle`.
+                    public var handle: Swift.String?
+                    /// The usergroup's purpose or description.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/requestBody/json/description`.
+                    public var description: Swift.String?
+                    /// Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so false is rejected with restricted_action.
+                    ///
+                    /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/requestBody/json/is_visible`.
+                    public var isVisible: Swift.Bool?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - id: ID of the usergroup to update.
+                    ///   - name: The name of the group.
+                    ///   - handle: The handle used for mentioning the group in a channel, must be unique.
+                    ///   - description: The usergroup's purpose or description.
+                    ///   - isVisible: Configure whether or not this usergroup should be visible in the client. On an Enterprise+ workspace usergroups are always visible, so false is rejected with
+                    /// restricted_action.
+                    public init(
+                        id: Swift.String,
+                        name: Swift.String? = nil,
+                        handle: Swift.String? = nil,
+                        description: Swift.String? = nil,
+                        isVisible: Swift.Bool? = nil,
+                    ) {
+                        self.id = id
+                        self.name = name
+                        self.handle = handle
+                        self.description = description
+                        self.isVisible = isVisible
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case id
+                        case name
+                        case handle
+                        case description
+                        case isVisible = "is_visible"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/requestBody/content/application\/json`.
+                case json(Operations.AdminUsergroupsUpdate.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AdminUsergroupsUpdate.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AdminUsergroupsUpdate.Input.Headers = .init(),
+                body: Operations.AdminUsergroupsUpdate.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/admin.usergroups.update/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AdminUsergroupsUpdateResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AdminUsergroupsUpdateResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AdminUsergroupsUpdate.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AdminUsergroupsUpdate.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//admin.usergroups.update/post(adminUsergroupsUpdate)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AdminUsergroupsUpdate.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AdminUsergroupsUpdate.Output.Ok {
                 get throws {
                     switch self {
                     case let .ok(response):

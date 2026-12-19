@@ -150,6 +150,21 @@ struct FormEncodingMiddlewareTests {
         #expect(fields == ["channel_types": "im,mpim", "content_types": "messages,files"])
     }
 
+    @Test func `managed install scope and workspace lists use comma separated values`() async throws {
+        var request = HTTPRequest(method: .post, scheme: "https", authority: "slack.com", path: "/api/apps.managedInstall")
+        request.headerFields[.contentType] = "application/json"
+        let (_, body) = try await FormEncodingMiddleware().intercept(
+            request,
+            body: HTTPBody(Data(#"{"app_id":"A1","team_ids":["T1","T2"],"bot_scopes":["chat:write","files:read"]}"#.utf8)),
+            baseURL: #require(URL(string: "https://slack.com/api")),
+            operationID: "appsManagedInstall",
+            next: { _, body, _ in (HTTPResponse(status: .ok), body) },
+        )
+        let data = try await Data(collecting: #require(body), upTo: .max)
+        let fields = try #require(parseFormBody(String(decoding: data, as: UTF8.self)))
+        #expect(fields == ["app_id": "A1", "team_ids": "T1,T2", "bot_scopes": "chat:write,files:read"])
+    }
+
     private func parseFormBody(_ body: String) -> [String: String]? {
         var fields: [String: String] = [:]
 

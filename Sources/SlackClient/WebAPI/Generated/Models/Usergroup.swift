@@ -18,6 +18,8 @@ extension Components.Schemas {
         public var id: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Usergroup/team_id`.
         public var teamId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/Usergroup/enterprise_id`.
+        public var enterpriseId: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Usergroup/enterprise_subteam_id`.
         public var enterpriseSubteamId: Swift.String?
         /// - Remark: Generated from `#/components/schemas/Usergroup/is_usergroup`.
@@ -81,6 +83,8 @@ extension Components.Schemas {
         public var prefs: Components.Schemas.Usergroup.PrefsPayload?
         /// - Remark: Generated from `#/components/schemas/Usergroup/users`.
         public var users: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/Usergroup/teams`.
+        public var teams: [Swift.String]?
         /// - Remark: Generated from `#/components/schemas/Usergroup/user_count`.
         public var userCount: Swift.Int?
         /// - Remark: Generated from `#/components/schemas/Usergroup/channel_count`.
@@ -98,6 +102,7 @@ extension Components.Schemas {
         /// - Parameters:
         ///   - id:
         ///   - teamId:
+        ///   - enterpriseId:
         ///   - enterpriseSubteamId:
         ///   - isUsergroup:
         ///   - isSubteam:
@@ -117,6 +122,7 @@ extension Components.Schemas {
         ///   - deletedBy:
         ///   - prefs:
         ///   - users:
+        ///   - teams:
         ///   - userCount:
         ///   - channelCount:
         ///   - isVisible:
@@ -126,6 +132,7 @@ extension Components.Schemas {
         public init(
             id: Swift.String? = nil,
             teamId: Swift.String? = nil,
+            enterpriseId: Swift.String? = nil,
             enterpriseSubteamId: Swift.String? = nil,
             isUsergroup: Swift.Bool? = nil,
             isSubteam: Swift.Bool? = nil,
@@ -145,6 +152,7 @@ extension Components.Schemas {
             deletedBy: Swift.String? = nil,
             prefs: Components.Schemas.Usergroup.PrefsPayload? = nil,
             users: [Swift.String]? = nil,
+            teams: [Swift.String]? = nil,
             userCount: Swift.Int? = nil,
             channelCount: Swift.Int? = nil,
             isVisible: Swift.Bool? = nil,
@@ -154,6 +162,7 @@ extension Components.Schemas {
         ) {
             self.id = id
             self.teamId = teamId
+            self.enterpriseId = enterpriseId
             self.enterpriseSubteamId = enterpriseSubteamId
             self.isUsergroup = isUsergroup
             self.isSubteam = isSubteam
@@ -173,6 +182,7 @@ extension Components.Schemas {
             self.deletedBy = deletedBy
             self.prefs = prefs
             self.users = users
+            self.teams = teams
             self.userCount = userCount
             self.channelCount = channelCount
             self.isVisible = isVisible
@@ -184,6 +194,7 @@ extension Components.Schemas {
         public enum CodingKeys: String, CodingKey {
             case id
             case teamId = "team_id"
+            case enterpriseId = "enterprise_id"
             case enterpriseSubteamId = "enterprise_subteam_id"
             case isUsergroup = "is_usergroup"
             case isSubteam = "is_subteam"
@@ -203,6 +214,7 @@ extension Components.Schemas {
             case deletedBy = "deleted_by"
             case prefs
             case users
+            case teams
             case userCount = "user_count"
             case channelCount = "channel_count"
             case isVisible = "is_visible"
