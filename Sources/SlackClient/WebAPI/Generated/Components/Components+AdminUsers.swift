@@ -13,6 +13,170 @@ import SlackBlockKit
 
 #if WebAPI_Admin
 extension Components.Schemas {
+    /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse`.
+    public struct AdminUsersAccessPauseResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/InvalidUsersPayload`.
+        public struct InvalidUsersPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/InvalidUsersPayload/user_id`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/InvalidUsersPayload/reason`.
+            public var reason: Swift.String?
+            /// Creates a new `InvalidUsersPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - userId:
+            ///   - reason:
+            public init(
+                userId: Swift.String? = nil,
+                reason: Swift.String? = nil,
+            ) {
+                self.userId = userId
+                self.reason = reason
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case userId = "user_id"
+                case reason
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/invalid_users`.
+        public typealias InvalidUsersPayload = [Components.Schemas.AdminUsersAccessPauseResponse.InvalidUsersPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessPauseResponse/invalid_users`.
+        public var invalidUsers: Components.Schemas.AdminUsersAccessPauseResponse.InvalidUsersPayload?
+        /// Creates a new `AdminUsersAccessPauseResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        ///   - invalidUsers:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+            invalidUsers: Components.Schemas.AdminUsersAccessPauseResponse.InvalidUsersPayload? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+            self.invalidUsers = invalidUsers
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+            case invalidUsers = "invalid_users"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse`.
+    public struct AdminUsersAccessResumeResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/InvalidUsersPayload`.
+        public struct InvalidUsersPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/InvalidUsersPayload/user_id`.
+            public var userId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/InvalidUsersPayload/reason`.
+            public var reason: Swift.String?
+            /// Creates a new `InvalidUsersPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - userId:
+            ///   - reason:
+            public init(
+                userId: Swift.String? = nil,
+                reason: Swift.String? = nil,
+            ) {
+                self.userId = userId
+                self.reason = reason
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case userId = "user_id"
+                case reason
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/invalid_users`.
+        public typealias InvalidUsersPayload = [Components.Schemas.AdminUsersAccessResumeResponse.InvalidUsersPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AdminUsersAccessResumeResponse/invalid_users`.
+        public var invalidUsers: Components.Schemas.AdminUsersAccessResumeResponse.InvalidUsersPayload?
+        /// Creates a new `AdminUsersAccessResumeResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        ///   - invalidUsers:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+            invalidUsers: Components.Schemas.AdminUsersAccessResumeResponse.InvalidUsersPayload? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+            self.invalidUsers = invalidUsers
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+            case invalidUsers = "invalid_users"
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/AdminUsersAssignResponse`.
     public struct AdminUsersAssignResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/AdminUsersAssignResponse/ok`.
@@ -28,6 +192,55 @@ extension Components.Schemas {
         /// - Remark: Generated from `#/components/schemas/AdminUsersAssignResponse/response_metadata`.
         public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
         /// Creates a new `AdminUsersAssignResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AdminUsersDeactivateResponse`.
+    public struct AdminUsersDeactivateResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AdminUsersDeactivateResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AdminUsersDeactivateResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersDeactivateResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersDeactivateResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersDeactivateResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AdminUsersDeactivateResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AdminUsersDeactivateResponse`.
         ///
         /// - Parameters:
         ///   - ok:

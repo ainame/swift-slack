@@ -83,6 +83,144 @@ extension Client {
         )
     }
 
+    /// Pause access across the organization for up to 1,000 frontline members. Success means the request was queued, not that all updates have completed.
+    ///
+    /// - Remark: HTTP `POST /admin.users.access.pause`.
+    /// - Remark: Generated from `#/paths//admin.users.access.pause/post(adminUsersAccessPause)`.
+    func adminUsersAccessPause(_ input: Operations.AdminUsersAccessPause.Input) async throws -> Operations.AdminUsersAccessPause.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsersAccessPause.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.users.access.pause",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsersAccessPause.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsersAccessPauseResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Resume access across the organization for up to 1,000 frontline members. Success means the request was queued, not that all updates have completed.
+    ///
+    /// - Remark: HTTP `POST /admin.users.access.resume`.
+    /// - Remark: Generated from `#/paths//admin.users.access.resume/post(adminUsersAccessResume)`.
+    func adminUsersAccessResume(_ input: Operations.AdminUsersAccessResume.Input) async throws -> Operations.AdminUsersAccessResume.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsersAccessResume.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.users.access.resume",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsersAccessResume.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsersAccessResumeResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
     /// Add an Enterprise user to a workspace.
     ///
     /// - Remark: HTTP `POST /admin.users.assign`.
@@ -130,6 +268,75 @@ extension Client {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
                             Components.Schemas.AdminUsersAssignResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Deactivate a user from an enterprise organization and all its workspaces.
+    ///
+    /// - Remark: HTTP `POST /admin.users.deactivate`.
+    /// - Remark: Generated from `#/paths//admin.users.deactivate/post(adminUsersDeactivate)`.
+    func adminUsersDeactivate(_ input: Operations.AdminUsersDeactivate.Input) async throws -> Operations.AdminUsersDeactivate.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AdminUsersDeactivate.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/admin.users.deactivate",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AdminUsersDeactivate.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AdminUsersDeactivateResponse.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)

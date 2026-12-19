@@ -13,6 +13,253 @@ import SlackBlockKit
 
 #if WebAPI_Apps
 extension Components.Schemas {
+    /// - Remark: Generated from `#/components/schemas/AppsConnectManagerResponse`.
+    public struct AppsConnectManagerResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AppsConnectManagerResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AppsConnectManagerResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsConnectManagerResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsConnectManagerResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsConnectManagerResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsConnectManagerResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AppsConnectManagerResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AppsDisconnectManagerResponse`.
+    public struct AppsDisconnectManagerResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AppsDisconnectManagerResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AppsDisconnectManagerResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsDisconnectManagerResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsDisconnectManagerResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsDisconnectManagerResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsDisconnectManagerResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AppsDisconnectManagerResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case responseMetadata = "response_metadata"
+        }
+    }
+
+    /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse`.
+    public struct AppsManagedInstallResponse: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/ok`.
+        public var ok: Swift.Bool
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/warning`.
+        public var warning: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/error`.
+        public var error: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/needed`.
+        public var needed: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/provided`.
+        public var provided: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/app_id`.
+        public var appId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/team_id`.
+        public var teamId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/team_ids`.
+        public var teamIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/api_access_tokens`.
+        public struct ApiAccessTokensPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/api_access_tokens/app_level_token`.
+            public var appLevelToken: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/api_access_tokens/bot_access_token`.
+            public var botAccessToken: Swift.String?
+            /// Creates a new `ApiAccessTokensPayload`.
+            ///
+            /// - Parameters:
+            ///   - appLevelToken:
+            ///   - botAccessToken:
+            public init(
+                appLevelToken: Swift.String? = nil,
+                botAccessToken: Swift.String? = nil,
+            ) {
+                self.appLevelToken = appLevelToken
+                self.botAccessToken = botAccessToken
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case appLevelToken = "app_level_token"
+                case botAccessToken = "bot_access_token"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/api_access_tokens`.
+        public var apiAccessTokens: Components.Schemas.AppsManagedInstallResponse.ApiAccessTokensPayload?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/oauth_authorize_url`.
+        public var oauthAuthorizeUrl: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/request_id`.
+        public var requestId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/ErrorsPayload`.
+        public struct ErrorsPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/ErrorsPayload/code`.
+            public var code: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/ErrorsPayload/message`.
+            public var message: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/ErrorsPayload/pointer`.
+            public var pointer: Swift.String?
+            /// Creates a new `ErrorsPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - code:
+            ///   - message:
+            ///   - pointer:
+            public init(
+                code: Swift.String? = nil,
+                message: Swift.String? = nil,
+                pointer: Swift.String? = nil,
+            ) {
+                self.code = code
+                self.message = message
+                self.pointer = pointer
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case code
+                case message
+                case pointer
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/errors`.
+        public typealias ErrorsPayload = [Components.Schemas.AppsManagedInstallResponse.ErrorsPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/errors`.
+        public var errors: Components.Schemas.AppsManagedInstallResponse.ErrorsPayload?
+        /// - Remark: Generated from `#/components/schemas/AppsManagedInstallResponse/response_metadata`.
+        public var responseMetadata: Components.Schemas.ErrorResponseMetadata?
+        /// Creates a new `AppsManagedInstallResponse`.
+        ///
+        /// - Parameters:
+        ///   - ok:
+        ///   - warning:
+        ///   - error:
+        ///   - needed:
+        ///   - provided:
+        ///   - appId:
+        ///   - teamId:
+        ///   - teamIds:
+        ///   - apiAccessTokens:
+        ///   - oauthAuthorizeUrl:
+        ///   - requestId:
+        ///   - errors:
+        ///   - responseMetadata:
+        public init(
+            ok: Swift.Bool,
+            warning: Swift.String? = nil,
+            error: Swift.String? = nil,
+            needed: Swift.String? = nil,
+            provided: Swift.String? = nil,
+            appId: Swift.String? = nil,
+            teamId: Swift.String? = nil,
+            teamIds: [Swift.String]? = nil,
+            apiAccessTokens: Components.Schemas.AppsManagedInstallResponse.ApiAccessTokensPayload? = nil,
+            oauthAuthorizeUrl: Swift.String? = nil,
+            requestId: Swift.String? = nil,
+            errors: Components.Schemas.AppsManagedInstallResponse.ErrorsPayload? = nil,
+            responseMetadata: Components.Schemas.ErrorResponseMetadata? = nil,
+        ) {
+            self.ok = ok
+            self.warning = warning
+            self.error = error
+            self.needed = needed
+            self.provided = provided
+            self.appId = appId
+            self.teamId = teamId
+            self.teamIds = teamIds
+            self.apiAccessTokens = apiAccessTokens
+            self.oauthAuthorizeUrl = oauthAuthorizeUrl
+            self.requestId = requestId
+            self.errors = errors
+            self.responseMetadata = responseMetadata
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case ok
+            case warning
+            case error
+            case needed
+            case provided
+            case appId = "app_id"
+            case teamId = "team_id"
+            case teamIds = "team_ids"
+            case apiAccessTokens = "api_access_tokens"
+            case oauthAuthorizeUrl = "oauth_authorize_url"
+            case requestId = "request_id"
+            case errors
+            case responseMetadata = "response_metadata"
+        }
+    }
+
     /// - Remark: Generated from `#/components/schemas/AppsUninstallResponse`.
     public struct AppsUninstallResponse: Codable, Hashable, Sendable {
         /// - Remark: Generated from `#/components/schemas/AppsUninstallResponse/ok`.

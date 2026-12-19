@@ -13,6 +13,531 @@ import SlackBlockKit
 
 #if WebAPI_Apps
 extension Operations {
+    /// Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected.
+    ///
+    /// - Remark: HTTP `POST /apps.connectManager`.
+    /// - Remark: Generated from `#/paths//apps.connectManager/post(appsConnectManager)`.
+    public enum AppsConnectManager {
+        public static let id: Swift.String = "appsConnectManager"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/apps.connectManager/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsConnectManager.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsConnectManager.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AppsConnectManager.Input.Headers
+            /// - Remark: Generated from `#/paths/apps.connectManager/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.connectManager/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// The ID of the app to connect to the calling manager app.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.connectManager/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId: The ID of the app to connect to the calling manager app.
+                    public init(appId: Swift.String) {
+                        self.appId = appId
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/apps.connectManager/POST/requestBody/content/application\/json`.
+                case json(Operations.AppsConnectManager.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AppsConnectManager.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AppsConnectManager.Input.Headers = .init(),
+                body: Operations.AppsConnectManager.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.connectManager/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/apps.connectManager/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AppsConnectManagerResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AppsConnectManagerResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AppsConnectManager.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AppsConnectManager.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//apps.connectManager/post(appsConnectManager)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AppsConnectManager.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AppsConnectManager.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control.
+    ///
+    /// - Remark: HTTP `POST /apps.disconnectManager`.
+    /// - Remark: Generated from `#/paths//apps.disconnectManager/post(appsDisconnectManager)`.
+    public enum AppsDisconnectManager {
+        public static let id: Swift.String = "appsDisconnectManager"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/apps.disconnectManager/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsDisconnectManager.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsDisconnectManager.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AppsDisconnectManager.Input.Headers
+            /// - Remark: Generated from `#/paths/apps.disconnectManager/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.disconnectManager/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    /// The ID of the managed app to disconnect from its manager.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.disconnectManager/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId: The ID of the managed app to disconnect from its manager.
+                    public init(appId: Swift.String) {
+                        self.appId = appId
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/apps.disconnectManager/POST/requestBody/content/application\/json`.
+                case json(Operations.AppsDisconnectManager.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AppsDisconnectManager.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AppsDisconnectManager.Input.Headers = .init(),
+                body: Operations.AppsDisconnectManager.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.disconnectManager/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/apps.disconnectManager/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AppsDisconnectManagerResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AppsDisconnectManagerResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AppsDisconnectManager.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AppsDisconnectManager.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//apps.disconnectManager/post(appsDisconnectManager)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AppsDisconnectManager.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AppsDisconnectManager.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
+    /// Install a managed app on behalf of a manager app
+    ///
+    /// - Remark: HTTP `POST /apps.managedInstall`.
+    /// - Remark: Generated from `#/paths//apps.managedInstall/post(appsManagedInstall)`.
+    public enum AppsManagedInstall {
+        public static let id: Swift.String = "appsManagedInstall"
+        public struct Input: Sendable, Hashable {
+            /// - Remark: Generated from `#/paths/apps.managedInstall/POST/header`.
+            public struct Headers: Sendable, Hashable {
+                public var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsManagedInstall.AcceptableContentType>]
+                /// Creates a new `Headers`.
+                ///
+                /// - Parameters:
+                ///   - accept:
+                public init(accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsManagedInstall.AcceptableContentType>] = .defaultValues()) {
+                    self.accept = accept
+                }
+            }
+
+            public var headers: Operations.AppsManagedInstall.Input.Headers
+            /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody`.
+            @frozen public enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json`.
+                public struct JsonPayload: Codable, Hashable, Sendable {
+                    ///
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json/app_id`.
+                    public var appId: Swift.String
+                    /// When called with an org token, one can specify a single workspace within that org to create a grant on, or provide the enterprise ID to grant to all workspaces. Mutually
+                    /// exclusive with team_ids. This field will be ignored if the API call is sent using a workspace-level token.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json/team_id`.
+                    public var teamId: Swift.String?
+                    /// When called with an org token, the workspaces within that org to create grants on. Workspace IDs only: unlike team_id, an enterprise ID is rejected, so this argument can never
+                    /// fan the install out to the whole org and never marks the app for future workspaces. Mutually exclusive with team_id. Ignored if the API call is sent using a workspace-level
+                    /// token.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json/team_ids`.
+                    public var teamIds: [Swift.String]?
+                    /// Only applies when the install grants the app to every workspace in the org (an org token with no team_id, or the enterprise ID passed as team_id). By default such an install
+                    /// also marks the app to be granted automatically on workspaces created later. Set to true to grant only the workspaces that exist now, leaving later ones to a subsequent
+                    /// apps.managedInstall call. Ignored when team_id names a single workspace or when team_ids is used, neither of which grants future workspaces.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json/exclude_future_workspaces`.
+                    public var excludeFutureWorkspaces: Swift.Bool?
+                    /// List of bot scopes to request for the managed app. Must be a subset of the app's configured bot scopes. Defaults to all configured bot scopes if omitted.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json/bot_scopes`.
+                    public var botScopes: [Swift.String]?
+                    /// List of user scopes to request for the managed app, for a user token issued to the calling user. Must be a subset of the app's configured user scopes. Defaults to all
+                    /// configured user scopes if omitted. Only for manager apps enabled for user scopes, and only with a user token: rejected with user_scopes_not_allowed_for_bot_token on a bot
+                    /// token.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json/user_scopes`.
+                    public var userScopes: [Swift.String]?
+                    /// Set to true to file an admin approval request for the calling user when the install would return app_approval_request_eligible; returns app_approval_request_pending with
+                    /// request_id instead. Scope and app errors are checked first. User tokens only.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json/request_approval`.
+                    public var requestApproval: Swift.Bool?
+                    /// Reason shown to admins on the request filed by request_approval. Plain text: < and > are rejected. Defaults to one naming the manager app and the user.
+                    ///
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/json/approval_request_reason`.
+                    public var approvalRequestReason: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - appId:
+                    ///   - teamId: When called with an org token, one can specify a single workspace within that org to create a grant on, or provide the enterprise ID to grant to all workspaces.
+                    /// Mutually exclusive with team_ids. This field will be ignored if the API call is sent using a workspace-level token.
+                    ///   - teamIds: When called with an org token, the workspaces within that org to create grants on. Workspace IDs only: unlike team_id, an enterprise ID is rejected, so this
+                    /// argument can never fan the install out to the whole org and never marks the app for future workspaces. Mutually exclusive with team_id. Ignored if the API call is sent using a
+                    /// workspace-level token.
+                    ///   - excludeFutureWorkspaces: Only applies when the install grants the app to every workspace in the org (an org token with no team_id, or the enterprise ID passed as team_id).
+                    /// By default such an install also marks the app to be granted automatically on workspaces created later. Set to true to grant only the workspaces that exist now, leaving later
+                    /// ones to a subsequent apps.managedInstall call. Ignored when team_id names a single workspace or when team_ids is used, neither of which grants future workspaces.
+                    ///   - botScopes: List of bot scopes to request for the managed app. Must be a subset of the app's configured bot scopes. Defaults to all configured bot scopes if omitted.
+                    ///   - userScopes: List of user scopes to request for the managed app, for a user token issued to the calling user. Must be a subset of the app's configured user scopes. Defaults
+                    /// to all configured user scopes if omitted. Only for manager apps enabled for user scopes, and only with a user token: rejected with user_scopes_not_allowed_for_bot_token on a
+                    /// bot token.
+                    ///   - requestApproval: Set to true to file an admin approval request for the calling user when the install would return app_approval_request_eligible; returns
+                    /// app_approval_request_pending with request_id instead. Scope and app errors are checked first. User tokens only.
+                    ///   - approvalRequestReason: Reason shown to admins on the request filed by request_approval. Plain text: < and > are rejected. Defaults to one naming the manager app and the
+                    /// user.
+                    public init(
+                        appId: Swift.String,
+                        teamId: Swift.String? = nil,
+                        teamIds: [Swift.String]? = nil,
+                        excludeFutureWorkspaces: Swift.Bool? = nil,
+                        botScopes: [Swift.String]? = nil,
+                        userScopes: [Swift.String]? = nil,
+                        requestApproval: Swift.Bool? = nil,
+                        approvalRequestReason: Swift.String? = nil,
+                    ) {
+                        self.appId = appId
+                        self.teamId = teamId
+                        self.teamIds = teamIds
+                        self.excludeFutureWorkspaces = excludeFutureWorkspaces
+                        self.botScopes = botScopes
+                        self.userScopes = userScopes
+                        self.requestApproval = requestApproval
+                        self.approvalRequestReason = approvalRequestReason
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case appId = "app_id"
+                        case teamId = "team_id"
+                        case teamIds = "team_ids"
+                        case excludeFutureWorkspaces = "exclude_future_workspaces"
+                        case botScopes = "bot_scopes"
+                        case userScopes = "user_scopes"
+                        case requestApproval = "request_approval"
+                        case approvalRequestReason = "approval_request_reason"
+                    }
+                }
+
+                /// - Remark: Generated from `#/paths/apps.managedInstall/POST/requestBody/content/application\/json`.
+                case json(Operations.AppsManagedInstall.Input.Body.JsonPayload)
+            }
+
+            public var body: Operations.AppsManagedInstall.Input.Body
+            /// Creates a new `Input`.
+            ///
+            /// - Parameters:
+            ///   - headers:
+            ///   - body:
+            public init(
+                headers: Operations.AppsManagedInstall.Input.Headers = .init(),
+                body: Operations.AppsManagedInstall.Input.Body,
+            ) {
+                self.headers = headers
+                self.body = body
+            }
+        }
+
+        @frozen public enum Output: Sendable, Hashable {
+            public struct Ok: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/apps.managedInstall/POST/responses/200/content`.
+                @frozen public enum Body: Sendable, Hashable {
+                    /// - Remark: Generated from `#/paths/apps.managedInstall/POST/responses/200/content/application\/json`.
+                    case json(Components.Schemas.AppsManagedInstallResponse)
+                    /// The associated value of the enum case if `self` is `.json`.
+                    ///
+                    /// - Throws: An error if `self` is not `.json`.
+                    /// - SeeAlso: `.json`.
+                    public var json: Components.Schemas.AppsManagedInstallResponse {
+                        get throws {
+                            switch self {
+                            case let .json(body):
+                                body
+                            }
+                        }
+                    }
+                }
+
+                /// Received HTTP response body
+                public var body: Operations.AppsManagedInstall.Output.Ok.Body
+                /// Creates a new `Ok`.
+                ///
+                /// - Parameters:
+                ///   - body: Received HTTP response body
+                public init(body: Operations.AppsManagedInstall.Output.Ok.Body) {
+                    self.body = body
+                }
+            }
+
+            /// OK
+            ///
+            /// - Remark: Generated from `#/paths//apps.managedInstall/post(appsManagedInstall)/responses/200`.
+            ///
+            /// HTTP response code: `200 ok`.
+            case ok(Operations.AppsManagedInstall.Output.Ok)
+            /// The associated value of the enum case if `self` is `.ok`.
+            ///
+            /// - Throws: An error if `self` is not `.ok`.
+            /// - SeeAlso: `.ok`.
+            public var ok: Operations.AppsManagedInstall.Output.Ok {
+                get throws {
+                    switch self {
+                    case let .ok(response):
+                        response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "ok",
+                            response: self,
+                        )
+                    }
+                }
+            }
+
+            /// Undocumented response.
+            ///
+            /// A response with a code that is not documented in the OpenAPI document.
+            case undocumented(statusCode: Swift.Int, OpenAPIRuntime.UndocumentedPayload)
+        }
+
+        @frozen public enum AcceptableContentType: AcceptableProtocol {
+            case json
+            case other(Swift.String)
+            public init?(rawValue: Swift.String) {
+                switch rawValue.lowercased() {
+                case "application/json":
+                    self = .json
+                default:
+                    self = .other(rawValue)
+                }
+            }
+
+            public var rawValue: Swift.String {
+                switch self {
+                case let .other(string):
+                    string
+                case .json:
+                    "application/json"
+                }
+            }
+
+            public static var allCases: [Self] {
+                [
+                    .json,
+                ]
+            }
+        }
+    }
+
     /// Uninstalls your app from a workspace.
     ///
     /// - Remark: HTTP `POST /apps.uninstall`.

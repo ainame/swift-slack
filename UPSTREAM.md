@@ -3,6 +3,64 @@
 The submodule gitlinks are the generation inputs. Review coverage applies to the
 selected delta, not complete historical parity or live Slack service behavior.
 
+## Review on 2026-12-19
+
+Sync PR: #306.
+
+| Source | Previous commit | Reviewed snapshot |
+| --- | --- | --- |
+| java-slack-sdk | `b90b6143439a5a8ae8f7c6765d35ba00eb11bec4` | `3f6ed8e28636291b10ad4d5aa80bc04d6781aed7` |
+| slack-api-ref | `8014a8656480f4bdbc0fd69af5d4ec6af0ebbdb9` | `ec8cf394958a9adeb9f6accdac360394a8b585c7` |
+
+Both snapshots fast-forward from the pins at `release-2027-01` commit
+`37500bbe`. The base and PR target are `release-2027-01`.
+
+### Implemented
+
+- Generated 43 swift-slack operations with slack-api-ref request definitions and
+  java-slack-sdk response fixtures, including administrator analytics, app
+  permissions, audit anomaly allowlists, bulk channel properties, organization
+  user groups, user access, managed apps and collaborators, function distribution
+  and workflow trigger permissions, and workflow step responses.
+- Added calendar-date string normalization and used detailed slack-api-ref
+  array item definitions for new operation families. The form middleware
+  follows java-slack-sdk's comma-separated form encoding for the applicable
+  new operations and changed request fields. Added the slack-api-ref
+  generate_app_token option to apps.manifest.create.
+- Added three swift-slack event models and dispatch cases from java-slack-sdk
+  unit-test JSON: entity_comments_requested, managed_app_deleted, and
+  user_guest_status_changed. Node SDK event declarations match these shapes.
+  The Slack managed-app deletion event uses a smaller envelope, supported by
+  swift-slack’s existing optional authorization and context fields.
+- Added swift-slack Usergroup enterprise ID and teams, and Skill agent app ID
+  from java-slack-sdk models. Existing response fixtures include updated
+  OAuth enterprise metadata and static select payloads.
+- Added swift-slack static select show_search_input, including the DSL option,
+  and typed rich text citation, file, list record, Salesforce data field, and
+  tag elements, based on java-slack-sdk Block Kit models.
+
+### Reviewed exclusions and coverage gaps
+
+- The java-slack-sdk admin.usergroups.uploadUsers fixture has a slack-api-ref
+  request definition but the actual request is a multipart CSV upload.
+  Excluded the operation until the generated client supports file uploads.
+- The new apps.manifest.create generate_app_token request is exposed, but its
+  documented app_token response is absent from the java-slack-sdk response
+  model and recorded fixture. Typed access to this token requires upstream
+  response evidence.
+- The prior channel analytics and app collaborators gaps are resolved by the
+  slack-api-ref request additions. Other earlier coverage gaps remain.
+- The added Java request fields for admin, agents, apps, chat, conversations,
+  files, Slack Lists, Slackbot, and usergroups are already in the corresponding
+  slack-api-ref requests. The Java files.info page parameter predates this
+  change and the existing swift-slack request uses cursor pagination.
+- Java-specific OAuth cookie handling, redirect page rendering, rate limiting,
+  and its filesUploadV2 convenience helper do not have corresponding Swift
+  implementations. Audit Logs/SCIM changes and Java build/test changes do not
+  affect the supported swift-slack Web API and event schemas.
+- The removed standalone message_locked reference and legacy deprecation
+  metadata do not affect fixture-backed generation.
+
 ## Review on 2026-12-12
 
 Sync PR: #302.

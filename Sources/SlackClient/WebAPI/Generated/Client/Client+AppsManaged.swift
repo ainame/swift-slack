@@ -14,8 +14,8 @@ import HTTPTypes
 import SlackBlockKit
 
 extension Client {
-    /// Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app.
-    /// Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions.
+    /// Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is
+    /// installed: if the app is already installed, this method makes no change and returns the app's current permissions.
     ///
     /// - Remark: HTTP `POST /apps.managed.permissions.set`.
     /// - Remark: Generated from `#/paths//apps.managed.permissions.set/post(appsManagedPermissionsSet)`.
@@ -62,6 +62,75 @@ extension Client {
                     case "application/json":
                         body = try await converter.getResponseBodyAsJSON(
                             Components.Schemas.AppsManagedPermissionsSetResponse.self,
+                            from: responseBody,
+                            transforming: { value in
+                                .json(value)
+                            },
+                        )
+                    default:
+                        preconditionFailure("bestContentType chose an invalid content type.")
+                    }
+                    return .ok(.init(body: body))
+                default:
+                    return .undocumented(
+                        statusCode: response.status.code,
+                        .init(
+                            headerFields: response.headerFields,
+                            body: responseBody,
+                        ),
+                    )
+                }
+            },
+        )
+    }
+
+    /// Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and only the workspace grants named in team_ids are removed.
+    ///
+    /// - Remark: HTTP `POST /apps.managed.teamAccess.revoke`.
+    /// - Remark: Generated from `#/paths//apps.managed.teamAccess.revoke/post(appsManagedTeamAccessRevoke)`.
+    func appsManagedTeamAccessRevoke(_ input: Operations.AppsManagedTeamAccessRevoke.Input) async throws -> Operations.AppsManagedTeamAccessRevoke.Output {
+        try await client.send(
+            input: input,
+            forOperation: Operations.AppsManagedTeamAccessRevoke.id,
+            serializer: { input in
+                let path = try converter.renderedPath(
+                    template: "/apps.managed.teamAccess.revoke",
+                    parameters: [],
+                )
+                var request: HTTPTypes.HTTPRequest = .init(
+                    soar_path: path,
+                    method: .post,
+                )
+                suppressMutabilityWarning(&request)
+                converter.setAcceptHeader(
+                    in: &request.headerFields,
+                    contentTypes: input.headers.accept,
+                )
+                let body: OpenAPIRuntime.HTTPBody? = switch input.body {
+                case let .json(value):
+                    try converter.setRequiredRequestBodyAsJSON(
+                        value,
+                        headerFields: &request.headerFields,
+                        contentType: "application/json; charset=utf-8",
+                    )
+                }
+                return (request, body)
+            },
+            deserializer: { response, responseBody in
+                switch response.status.code {
+                case 200:
+                    let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
+                    let body: Operations.AppsManagedTeamAccessRevoke.Output.Ok.Body
+                    let chosenContentType = try converter.bestContentType(
+                        received: contentType,
+                        options: [
+                            "application/json",
+                        ],
+                    )
+                    switch chosenContentType {
+                    case "application/json":
+                        body = try await converter.getResponseBodyAsJSON(
+                            Components.Schemas.AppsManagedTeamAccessRevokeResponse.self,
                             from: responseBody,
                             transforming: { value in
                                 .json(value)
