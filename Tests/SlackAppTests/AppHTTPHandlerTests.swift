@@ -214,6 +214,36 @@ struct AppHTTPHandlerTests {
         #expect(await tracker.processed)
     }
 
+    #if WebAPI_Chat
+    @Test func `a failed handler is logged without the request it made`() async throws {
+        let recorder = LogRecorder()
+        let router = Router()
+        router.onSlashCommand("/echo") { context, _ in
+            // MockTransport returns no body, so this throws a ClientError that describes the request.
+            try await context.say(text: "private message", channel: "C123")
+        }
+
+        let body = Data(
+            "command=%2Fecho&text=hello&response_url=https%3A%2F%2Fhooks.slack.com%2Fcommands%2F123%2F456&trigger_id=trigger&user_id=U123&user_name=tester&channel_id=C123&channel_name=general&team_id=T123&team_domain=example&is_enterprise_install=false&api_app_id=A123"
+                .utf8,
+        )
+        let request = signedRequest(
+            secret: "secret",
+            method: .post,
+            path: "/slack/events",
+            contentType: "application/x-www-form-urlencoded",
+            body: body,
+            timestamp: currentTimestamp(),
+        )
+        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret", logger: recorder.makeLogger()), router: router)
+
+        let (response, _) = try await app.handle(request.0, body: request.1)
+
+        #expect(response.status == .internalServerError)
+        #expect(await recorder.messages(at: .error) == ["Failed to process Slack HTTP request: ClientError"])
+    }
+    #endif
+
     @Test func `event dispatches handler without ack`() async throws {
         actor Tracker {
             private(set) var text: String?
