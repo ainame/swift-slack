@@ -21,11 +21,18 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 #### Changed
 
-* Socket Mode now runs up to 64 handlers per connection. It can queue 64 additional acknowledged events. Requests without capacity are left unacknowledged and may be retried. SwiftNIO 2.106.0 and swift-websocket 1.6.2 are now required. - #303
+* Socket Mode now runs up to 64 handlers at a time. It can queue 64 additional acknowledged events. Requests without capacity are left unacknowledged and may be retried. SwiftNIO 2.106.0 and swift-websocket 1.6.2 are now required. - #303, #307
 
 #### Fixed
 
 * Socket Mode preserves the current bot credentials across reconnects, assembles fragmented messages up to 1 MiB and omits failed payloads and error descriptions from its logs. - #303
+* Socket Mode reconnects without waiting for running handlers, and a read timeout no longer cancels them - #307
+* `SlackApp.run()` returns after a graceful shutdown in Socket Mode, once running handlers and queued events finish. It previously kept reopening the connection - #307
+
+#### Security
+
+* Fixed a crash in HTTP mode when a request carried a malformed `x-slack-signature` header. Such requests now get `401 Unauthorized` - #307
+* HTTP mode logs only the type of an error that a handler throws. The full description of a failed Web API call included the request, such as the message text - #307
 
 ### Slack API updates
 
