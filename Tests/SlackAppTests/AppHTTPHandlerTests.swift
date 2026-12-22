@@ -41,6 +41,19 @@ struct AppHTTPHandlerTests {
         #expect(responseBody == nil)
     }
 
+    @Test(arguments: ["v0=é", "v0=0é0", "v0=👍", "v0=+f"])
+    func `rejects a signature that is not hexadecimal`(signature: String) throws {
+        let timestamp = currentTimestamp()
+        let headerFields = try HTTPFields([
+            HTTPField(name: #require(HTTPField.Name("x-slack-request-timestamp")), value: timestamp),
+            HTTPField(name: #require(HTTPField.Name("x-slack-signature")), value: signature),
+        ])
+
+        #expect(throws: HTTPRequestVerificationError.invalidSignature) {
+            try HTTPRequestVerifier(signingSecret: "secret").verify(headerFields: headerFields, body: Data())
+        }
+    }
+
     @Test func `url verification returns challenge`() async throws {
         let body = Data(#"{"type":"url_verification","challenge":"abc"}"#.utf8)
         let timestamp = currentTimestamp()
