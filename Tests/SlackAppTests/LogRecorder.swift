@@ -20,12 +20,17 @@ final class LogRecorder: Sendable {
 
     /// Stops recording and returns the warnings logged so far. Call it once per recorder.
     func warnings() async -> [String] {
+        await messages(at: .warning)
+    }
+
+    /// Stops recording and returns the messages logged so far at `level`. Call it once per recorder.
+    func messages(at level: Logger.Level) async -> [String] {
         continuation.finish()
-        var warnings: [String] = []
-        for await entry in stream where entry.level == .warning {
-            warnings.append(entry.message)
+        var messages: [String] = []
+        for await entry in stream where entry.level == level {
+            messages.append(entry.message)
         }
-        return warnings
+        return messages
     }
 
     private struct Handler: LogHandler {
