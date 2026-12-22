@@ -209,7 +209,8 @@ struct AppHTTPHandler {
         do {
             _ = try await router.dispatch(context: .event(context), request: request)
         } catch {
-            logger.error("Failed to process Slack event request: \(String(describing: error))")
+            // Log only the type: a `ClientError` describes the whole request, including message text.
+            logger.error("Failed to process Slack event request: \(type(of: error))")
         }
         return (HTTPResponse(status: .ok), nil)
     }
@@ -254,7 +255,7 @@ struct AppHTTPHandler {
             }
             return (HTTPResponse(status: .internalServerError), nil)
         } catch {
-            logger.error("Failed to process Slack HTTP request: \(String(describing: error))")
+            logger.error("Failed to process Slack HTTP request: \(type(of: error))")
             if let response = await state.response() {
                 return response
             }
