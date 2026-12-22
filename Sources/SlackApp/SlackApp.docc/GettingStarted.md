@@ -24,7 +24,9 @@ The default traits include Socket Mode, Events API payloads, and every Web API g
 
 ## Socket Mode
 
-Each connection runs up to 64 handlers concurrently. It reserves capacity before acknowledging an Events API envelope and can queue up to 64 acknowledged events while handlers are busy. This queue is in memory and does not survive a process restart. Interactions and slash commands require a free handler because the handler chooses the acknowledgement. When a request cannot be admitted, the app logs a warning, skips dispatch and leaves it unacknowledged. Slack may retry or show the user an error. The reader continues processing incoming messages without waiting for a handler to finish.
+The app runs up to 64 handlers concurrently. It reserves capacity before acknowledging an Events API envelope and can queue up to 64 acknowledged events while handlers are busy. This queue is in memory and does not survive a process restart. Interactions and slash commands require a free handler because the handler chooses the acknowledgement. When a request cannot be admitted, the app logs a warning, skips dispatch and leaves it unacknowledged. Slack may retry or show the user an error. The reader continues processing incoming messages without waiting for a handler to finish.
+
+When Slack closes a connection, the app opens the next one without waiting for running handlers, which continue across the reconnection and still count towards the limit. A handler can no longer acknowledge its request once the connection that delivered it has closed. When `run()` is part of a swift-service-lifecycle `ServiceGroup`, a graceful shutdown closes the connection and returns once the running handlers and queued events finish.
 
 The 1 MiB limit applies to the complete WebSocket message, including all fragments.
 
