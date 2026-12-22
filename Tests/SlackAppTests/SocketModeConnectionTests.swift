@@ -30,7 +30,7 @@ struct SocketModeConnectionTests {
         try await withThrowingDiscardingTaskGroup { group in
             let slots = SocketModeHandlerSlots(limit: 2, queueLimit: 100)
             for _ in 0 ..< 100 {
-                let accepted = try await slots.submit(to: &group, acknowledge: {}) { await count.run() }
+                let accepted = try await slots.submit(startWorker: { group.addTask(operation: $0) }, acknowledge: {}) { await count.run() }
                 #expect(accepted)
             }
         }
@@ -52,14 +52,14 @@ struct SocketModeConnectionTests {
         let (gate, release) = AsyncStream<Void>.makeStream()
         try await withThrowingDiscardingTaskGroup { group in
             defer { release.finish() }
-            let started = try await slots.submit(to: &group) {
+            let started = try await slots.submit(startWorker: { group.addTask(operation: $0) }) {
                 for await _ in gate {}
             }
             #expect(started)
-            let interactive = try await slots.submit(to: &group) { Issue.record("Unexpected interaction") }
+            let interactive = try await slots.submit(startWorker: { group.addTask(operation: $0) }) { Issue.record("Unexpected interaction") }
             #expect(!interactive)
             for id in 1 ... 3 {
-                let accepted = try await slots.submit(to: &group, acknowledge: {
+                let accepted = try await slots.submit(startWorker: { group.addTask(operation: $0) }, acknowledge: {
                     await trace.record("ack \(id)")
                 }) {
                     await trace.record("dispatch \(id)")
@@ -77,12 +77,12 @@ struct SocketModeConnectionTests {
         let slots = SocketModeHandlerSlots(limit: 1, queueLimit: 0)
         try await withThrowingDiscardingTaskGroup { group in
             do {
-                _ = try await slots.submit(to: &group, acknowledge: { throw Failure() }) {
+                _ = try await slots.submit(startWorker: { group.addTask(operation: $0) }, acknowledge: { throw Failure() }) {
                     Issue.record("Dispatched after a failed ACK")
                 }
                 Issue.record("Missing ACK failure")
             } catch is Failure {}
-            let accepted = try await slots.submit(to: &group) {}
+            let accepted = try await slots.submit(startWorker: { group.addTask(operation: $0) }) {}
             #expect(accepted)
         }
     }
