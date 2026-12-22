@@ -1,5 +1,6 @@
 #if SocketMode
-/// The reader never waits for a handler. Only automatically acknowledged events can queue.
+/// Limits the handlers of an app across its connections, because a handler can outlive the connection that
+/// delivered its request. The reader never waits for a handler. Only automatically acknowledged events can queue.
 actor SocketModeHandlerSlots {
     typealias Handler = @Sendable () async throws -> Void
 
@@ -17,8 +18,10 @@ actor SocketModeHandlerSlots {
 
     /// Reserve room before suspending for the ACK. A worker can finish during the write,
     /// so choose between starting and queueing only after it succeeds.
+    ///
+    /// `startWorker` receives a worker to run in a new task. The worker runs `operation`, then queued handlers.
     nonisolated func submit(
-        to group: inout ThrowingDiscardingTaskGroup<any Error>,
+        startWorker: (@escaping Handler) -> Void,
         acknowledge: (@Sendable () async throws -> Void)? = nil,
         operation: @escaping Handler,
     ) async throws -> Bool {
@@ -31,7 +34,7 @@ actor SocketModeHandlerSlots {
             throw error
         }
         if await needsWorker(operation) {
-            group.addTask {
+            startWorker {
                 var next: Handler? = operation
                 while let handler = next {
                     try Task.checkCancellation()
