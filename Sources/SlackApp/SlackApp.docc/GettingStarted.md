@@ -28,6 +28,8 @@ The app runs up to 64 handlers concurrently. It reserves capacity before acknowl
 
 When Slack closes a connection, the app opens the next one without waiting for running handlers, which continue across the reconnection and still count towards the limit. A handler can no longer acknowledge its request once the connection that delivered it has closed. When `run()` is part of a swift-service-lifecycle `ServiceGroup`, a graceful shutdown closes the connection and returns once the running handlers and queued events finish.
 
+When a connection fails, for example because the network is down or Slack is unavailable, the app logs a warning and tries again until it succeeds. It waits up to 1 second at first and doubles the wait up to 30 seconds, or longer if Slack asks for it. Two kinds of error still stop the app and are thrown from `run()`: an error before the first connection, and one that retrying cannot fix, such as a revoked app-level token. To handle reconnection yourself, pass `SocketModeOptions` without `autoReconnectWhenDisconnected`.
+
 The 1 MiB limit applies to the complete WebSocket message, including all fragments.
 
 Socket Mode connects to Slack over a WebSocket, so your app doesn't need a public URL. It needs an app-level token with the `connections:write` scope and a bot token. To read them from environment variables or swift-configuration, or to run with `slack run`, see <doc:Configuration>.

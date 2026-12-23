@@ -114,7 +114,9 @@ struct SocketModeConnectionTests {
         do {
             _ = try await slack.openSocketModeConnection()
             Issue.record("Accepted a failed connection")
-        } catch let Slack.Error.genericError(message) {
+        } catch {
+            #expect(!error.isTemporary)
+            guard case let Slack.Error.genericError(message) = error.underlying else { throw error }
             #expect(message == "apps.connections.open failed: \(code)")
         }
         _ = try await slack.client.authTest()
@@ -146,7 +148,8 @@ struct SocketModeConnectionTests {
         do {
             _ = try await slack.openSocketModeConnection()
             Issue.record("Accepted a missing connection URL")
-        } catch let Slack.Error.genericError(message) {
+        } catch {
+            guard case let Slack.Error.genericError(message) = error.underlying else { throw error }
             #expect(message == "apps.connections.open succeeded but returned no connection URL")
         }
     }
