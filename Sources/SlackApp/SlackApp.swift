@@ -16,7 +16,18 @@ public final class SlackApp {
 
     public enum Mode: Sendable {
         #if SocketMode
-        case socketMode(options: SocketModeOptions = [.autoReconnectWhenDisconnected, .recoverFromAppError], logger: Logger? = nil)
+        /// Receives requests over a WebSocket connection.
+        ///
+        /// - Parameters:
+        ///   - options: How the app handles disconnections and handler errors.
+        ///   - pingInterval: How often to ping Slack. A connection that has not answered by the next ping is closed,
+        ///     and replaced with ``SocketModeOptions/autoReconnectWhenDisconnected``. Must be greater than zero.
+        ///   - logger: The logger for handlers. The logger of the `Slack` instance is used when omitted.
+        case socketMode(
+            options: SocketModeOptions = [.autoReconnectWhenDisconnected, .recoverFromAppError],
+            pingInterval: Duration = .seconds(10),
+            logger: Logger? = nil,
+        )
         #endif
         case http(any HTTPServerAdapter)
     }
@@ -60,19 +71,11 @@ public final class SlackApp {
     private let slack: Slack
     private let router: Router.FixedRouter
     private let mode: Mode
-    private let socketModePingInterval: Duration
 
-    public convenience init(slack: Slack, router: Router, mode: Mode) {
-        self.init(slack: slack, router: router, mode: mode, socketModePingInterval: .seconds(10))
-    }
-
-    /// - Parameter socketModePingInterval: How often Socket Mode pings Slack. A connection that has not answered by
-    ///   the next ping is closed.
-    init(slack: Slack, router: Router, mode: Mode, socketModePingInterval: Duration) {
+    public init(slack: Slack, router: Router, mode: Mode) {
         self.slack = slack
         self.router = .init(from: router)
         self.mode = mode
-        self.socketModePingInterval = socketModePingInterval
     }
 
     public convenience init(
@@ -107,8 +110,8 @@ public final class SlackApp {
 
         switch mode {
         #if SocketMode
-        case let .socketMode(options, logger):
-            try await runSocketMode(options: options, appLogger: logger)
+        case let .socketMode(options, pingInterval, logger):
+            try await runSocketMode(options: options, pingInterval: pingInterval, appLogger: logger)
         #endif
         case let .http(adapter):
             try await runHTTP(with: adapter)
@@ -118,13 +121,14 @@ public final class SlackApp {
 
 #if SocketMode
 extension SlackApp {
-    private func runSocketMode(options: SocketModeOptions, appLogger: Logger?) async throws {
+    private func runSocketMode(options: SocketModeOptions, pingInterval: Duration, appLogger: Logger?) async throws {
+        precondition(pingInterval > .zero, "pingInterval must be greater than zero")
         let slack = slack
         let router = router
         let slots = SocketModeHandlerSlots(limit: 64, queueLimit: 64)
         // Without pings, a connection that a network change cut off without closing would look idle forever.
         var configuration = Self.socketModeConfiguration
-        configuration.autoPing = .enabled(timePeriod: socketModePingInterval)
+        configuration.autoPing = .enabled(timePeriod: pingInterval)
         let (workers, continuation) = AsyncStream<SocketModeHandlerSlots.Handler>.makeStream()
 
         // Handlers run in this group rather than in one per connection, so that a handler still running when a
