@@ -29,7 +29,7 @@ struct SocketModeLifecycleTests {
 
         try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand) { server in
             let app = server.makeApp(router: router)
-            try await withThrowingTaskGroup { group in
+            await withThrowingTaskGroup { group in
                 group.addTask { try await app.run() }
                 var connections = server.connections.makeAsyncIterator()
                 #expect(await connections.next() == 1)
@@ -92,6 +92,97 @@ struct SocketModeLifecycleTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func `a connection reset after connecting opens another connection`() async throws {
+        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, resetting: true) { server in
+            await withThrowingTaskGroup { group in
+                group.addTask { try await server.makeApp(router: Self.acknowledgingRouter()).run() }
+                var connections = server.connections.makeAsyncIterator()
+                #expect(await connections.next() == 1)
+                #expect(await connections.next() == 2)
+                group.cancelAll()
+                while await group.nextResult() != nil {}
+            }
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a connection reset stops the app when it does not reconnect`() async throws {
+        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, resetting: true) { server in
+            await #expect(throws: IOError.self) {
+                try await server.makeApp(router: Self.acknowledgingRouter(), options: [.recoverFromAppError]).run()
+            }
+            #expect(await server.transport.opened == 1)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [
+        OpenConnectionTransport.Failure.unreachable,
+        .status(503, body: ""),
+        .status(429, body: ""),
+        .status(200, body: #"{"ok":false,"error":"internal_error"}"#),
+    ])
+    func `a temporary failure to open the next connection is retried`(failure: OpenConnectionTransport.Failure) async throws {
+        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, failures: [2: failure]) { server in
+            await withThrowingTaskGroup { group in
+                group.addTask { try await server.makeApp(router: Self.acknowledgingRouter()).run() }
+                var connections = server.connections.makeAsyncIterator()
+                #expect(await connections.next() == 1)
+                #expect(await connections.next() == 3)
+                group.cancelAll()
+                while await group.nextResult() != nil {}
+            }
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [
+        OpenConnectionTransport.Failure.status(200, body: #"{"ok":false,"error":"invalid_auth"}"#),
+        .status(403, body: ""),
+    ])
+    func `a permanent failure to open the next connection stops the app`(failure: OpenConnectionTransport.Failure) async throws {
+        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, failures: [2: failure]) { server in
+            await #expect(throws: (any Error).self) {
+                try await server.makeApp(router: Self.acknowledgingRouter()).run()
+            }
+            #expect(await server.transport.opened == 2)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `a failure to open the first connection stops the app with the original error`() async throws {
+        let failure = OpenConnectionTransport.Failure.status(200, body: #"{"ok":false,"error":"internal_error"}"#)
+        try await withSocketModeServer(failures: [1: failure]) { server in
+            await #expect(throws: Slack.Error.self) { try await server.makeApp(router: Router()).run() }
+            #expect(await server.transport.opened == 1)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `graceful shutdown ends the wait before the next connection`() async throws {
+        let failure = OpenConnectionTransport.Failure.status(429, body: "", retryAfter: 3600)
+        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, failures: [2: failure]) { server in
+            try await testGracefulShutdown { trigger in
+                try await withThrowingTaskGroup { group in
+                    group.addTask { try await server.makeApp(router: Self.acknowledgingRouter()).run() }
+                    while await server.transport.opened < 2 {
+                        try await Task.sleep(for: .milliseconds(10))
+                    }
+                    // Lets the app get from the failed call into the wait.
+                    try await Task.sleep(for: .milliseconds(200))
+                    trigger.triggerGracefulShutdown()
+                    try await group.waitForAll()
+                }
+            }
+            #expect(await server.transport.opened == 2)
+        }
+    }
+
+    private static func acknowledgingRouter() -> Router {
+        let router = Router()
+        router.onSlashCommand("/slow") { context, _ in try await context.ack() }
+        return router
+    }
+
     private static let slashCommand = """
     {"type":"slash_commands","envelope_id":"E1","accepts_response_payload":true,"payload":{\
     "token":"t","team_id":"T1","team_domain":"d","channel_id":"C1","channel_name":"c","user_id":"U1",\
@@ -118,9 +209,13 @@ private struct SocketModeServer {
 }
 
 /// Starts a WebSocket server on a local port for `body`. The server sends `frame` on the first connection and then
-/// closes it, as Slack does when it refreshes a connection. Later connections stay open.
+/// closes it, as Slack does when it refreshes a connection. With `resetting`, it instead drops the TCP connection once
+/// the app acknowledges the frame. Later connections stay open. `failures` replaces the response to the
+/// `apps.connections.open` calls with those numbers.
 private func withSocketModeServer(
     closingFirstConnectionAfter frame: String? = nil,
+    resetting: Bool = false,
+    failures: [Int: OpenConnectionTransport.Failure] = [:],
     _ body: (SocketModeServer) async throws -> Void,
 ) async throws {
     let (connections, connected) = AsyncStream<Int>.makeStream()
@@ -132,6 +227,7 @@ private func withSocketModeServer(
                 let number = Int(head.uri.dropFirst()) ?? 0
                 try channel.pipeline.syncOperations.addHandler(SocketModeServerHandler(
                     frame: number == 1 ? frame : nil,
+                    resetting: resetting,
                 ))
                 connected.yield(number)
             }
@@ -145,7 +241,10 @@ private func withSocketModeServer(
         .get()
     let port = try #require(listener.localAddress?.port)
     do {
-        try await body(SocketModeServer(connections: connections, transport: OpenConnectionTransport(port: port)))
+        try await body(SocketModeServer(
+            connections: connections,
+            transport: OpenConnectionTransport(port: port, failures: failures),
+        ))
     } catch {
         try? await listener.close()
         throw error
@@ -158,32 +257,51 @@ private final class SocketModeServerHandler: ChannelInboundHandler {
     typealias OutboundOut = WebSocketFrame
 
     private let frame: String?
+    private let resetting: Bool
 
-    init(frame: String?) {
+    init(frame: String?, resetting: Bool) {
         self.frame = frame
+        self.resetting = resetting
     }
 
     func handlerAdded(context: ChannelHandlerContext) {
         guard let frame else { return }
-        context.write(wrapOutboundOut(.init(fin: true, opcode: .text, data: ByteBuffer(string: frame))), promise: nil)
+        context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: .text, data: ByteBuffer(string: frame))), promise: nil)
+        guard !resetting else { return }
         context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: .connectionClose, data: ByteBuffer())), promise: nil)
     }
 
     func channelRead(context: ChannelHandlerContext, data: NIOAny) {
-        guard unwrapInboundIn(data).opcode == .connectionClose else { return }
+        let opcode = unwrapInboundIn(data).opcode
+        if resetting, frame != nil, opcode == .text {
+            // Closing with a zero linger time sends a TCP reset instead of a normal close.
+            let channel = context.channel
+            (channel as? any SocketOptionProvider)?.setSoLinger(linger(l_onoff: 1, l_linger: 0)).whenComplete { _ in
+                channel.close(promise: nil)
+            }
+            return
+        }
+        guard opcode == .connectionClose else { return }
         // The first connection already sent its close frame. A second one is ignored by the client.
         context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: .connectionClose, data: ByteBuffer())), promise: nil)
         context.close(promise: nil)
     }
 }
 
-/// Answers `apps.connections.open` with a new URL on the local server each time.
-private actor OpenConnectionTransport: ClientTransport {
+/// Answers `apps.connections.open` with a new URL on the local server each time, except for the calls in `failures`.
+actor OpenConnectionTransport: ClientTransport {
+    enum Failure: Error {
+        case unreachable
+        case status(Int, body: String, retryAfter: Int? = nil)
+    }
+
     let port: Int
+    let failures: [Int: Failure]
     private(set) var opened = 0
 
-    init(port: Int) {
+    init(port: Int, failures: [Int: Failure] = [:]) {
         self.port = port
+        self.failures = failures
     }
 
     func send(
@@ -194,9 +312,19 @@ private actor OpenConnectionTransport: ClientTransport {
     ) async throws -> (HTTPResponse, HTTPBody?) {
         #expect(operationID == "appsConnectionsOpen")
         opened += 1
-        var response = HTTPResponse(status: .ok)
-        response.headerFields[.contentType] = "application/json"
-        return (response, HTTPBody(#"{"ok":true,"url":"ws://127.0.0.1:\#(port)/\#(opened)"}"#))
+        switch failures[opened] {
+        case .unreachable:
+            throw Failure.unreachable
+        case let .status(code, body, retryAfter):
+            var response = HTTPResponse(status: .init(code: code))
+            response.headerFields[.contentType] = "application/json"
+            response.headerFields[.retryAfter] = retryAfter.map(String.init)
+            return (response, HTTPBody(body))
+        case nil:
+            var response = HTTPResponse(status: .ok)
+            response.headerFields[.contentType] = "application/json"
+            return (response, HTTPBody(#"{"ok":true,"url":"ws://127.0.0.1:\#(port)/\#(opened)"}"#))
+        }
     }
 }
 #endif

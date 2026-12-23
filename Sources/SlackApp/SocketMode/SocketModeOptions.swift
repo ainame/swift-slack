@@ -1,11 +1,16 @@
 public struct SocketModeOptions: OptionSet, RawRepresentable, Sendable {
     /// If enabled, ``SlackApp`` will automatically re-connect when the current connection ends.
+    ///
+    /// After an error, such as a network failure, it waits before each attempt: up to 1 second at first, doubling up
+    /// to 30 seconds, or longer if Slack asks for it. `SlackApp.run()` still throws an error that occurs before the
+    /// first connection, or one that retrying cannot fix, such as a revoked app-level token.
     public static let autoReconnectWhenDisconnected = SocketModeOptions(rawValue: 1 << 0)
 
     /// If enabled, ``SlackApp`` will not propagate app-level errors to the caller and will continue
     /// waiting for the next message automatically.
     ///
-    /// Any errors occured at lower-layer like following categories are not impacted with this and un-handled.
+    /// Errors in lower layers, such as the following, are not affected by this option. See
+    /// ``autoReconnectWhenDisconnected`` for how they are handled.
     ///
     /// * WebSocket library (WSClient)
     /// * Networking failure for WebSocket
