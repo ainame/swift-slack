@@ -22,7 +22,7 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 #### Changed
 
 * Socket Mode now runs up to 64 handlers at a time. It can queue 64 additional acknowledged events. Requests without capacity are left unacknowledged and may be retried. SwiftNIO 2.106.0 and swift-websocket 1.6.2 are now required. - #303, #307
-* With `autoReconnectWhenDisconnected`, Socket Mode now reconnects after any network error and after a temporary failure of `apps.connections.open`, waiting up to 1 second at first and up to 30 seconds after repeated failures. Previously only a read timeout was recovered and other errors stopped the app. Errors before the first connection, and permanent ones such as `invalid_auth`, still stop it - #307
+* With `autoReconnectWhenDisconnected`, Socket Mode now reconnects after any network error and after a temporary failure of `apps.connections.open`, waiting up to 1 second at first and up to 30 seconds after repeated failures. It also pings Slack every 10 seconds to replace a connection that stops answering. Previously only a read timeout was recovered and other errors stopped the app. Errors before the first connection, and permanent ones such as `invalid_auth`, still stop it - #307
 
 #### Fixed
 

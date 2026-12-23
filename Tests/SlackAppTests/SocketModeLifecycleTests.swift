@@ -7,7 +7,7 @@ import NIOPosix
 import NIOWebSocket
 import OpenAPIRuntime
 import ServiceLifecycleTestKit
-import SlackApp
+@testable import SlackApp
 import SlackClient
 import Testing
 
@@ -177,6 +177,24 @@ struct SocketModeLifecycleTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func `a connection that stops answering pings is replaced`() async throws {
+        try await withSocketModeServer(ignoringPingsOnFirstConnection: true) { server in
+            let app = server.makeApp(router: Router(), pingInterval: .milliseconds(500))
+            await withThrowingTaskGroup { group in
+                group.addTask { try await app.run() }
+                var connections = server.connections.makeAsyncIterator()
+                #expect(await connections.next() == 1)
+                #expect(await connections.next() == 2)
+                // The second connection answers, so it stays open for longer than two pings.
+                try? await Task.sleep(for: .milliseconds(1500))
+                #expect(await server.transport.opened == 2)
+                group.cancelAll()
+                while await group.nextResult() != nil {}
+            }
+        }
+    }
+
     private static func acknowledgingRouter() -> Router {
         let router = Router()
         router.onSlashCommand("/slow") { context, _ in try await context.ack() }
@@ -199,11 +217,13 @@ private struct SocketModeServer {
     func makeApp(
         router: Router,
         options: SocketModeOptions = [.autoReconnectWhenDisconnected, .recoverFromAppError],
+        pingInterval: Duration = .seconds(10),
     ) -> SlackApp {
         SlackApp(
             slack: Slack(transport: transport, configuration: .init(appToken: "xapp-test")),
             router: router,
             mode: .socketMode(options: options),
+            socketModePingInterval: pingInterval,
         )
     }
 }
@@ -215,6 +235,7 @@ private struct SocketModeServer {
 private func withSocketModeServer(
     closingFirstConnectionAfter frame: String? = nil,
     resetting: Bool = false,
+    ignoringPingsOnFirstConnection: Bool = false,
     failures: [Int: OpenConnectionTransport.Failure] = [:],
     _ body: (SocketModeServer) async throws -> Void,
 ) async throws {
@@ -228,6 +249,7 @@ private func withSocketModeServer(
                 try channel.pipeline.syncOperations.addHandler(SocketModeServerHandler(
                     frame: number == 1 ? frame : nil,
                     resetting: resetting,
+                    answersPings: number > 1 || !ignoringPingsOnFirstConnection,
                 ))
                 connected.yield(number)
             }
@@ -258,10 +280,12 @@ private final class SocketModeServerHandler: ChannelInboundHandler {
 
     private let frame: String?
     private let resetting: Bool
+    private let answersPings: Bool
 
-    init(frame: String?, resetting: Bool) {
+    init(frame: String?, resetting: Bool, answersPings: Bool) {
         self.frame = frame
         self.resetting = resetting
+        self.answersPings = answersPings
     }
 
     func handlerAdded(context: ChannelHandlerContext) {
@@ -272,8 +296,14 @@ private final class SocketModeServerHandler: ChannelInboundHandler {
     }
 
     func channelRead(context: ChannelHandlerContext, data: NIOAny) {
-        let opcode = unwrapInboundIn(data).opcode
-        if resetting, frame != nil, opcode == .text {
+        let frame = unwrapInboundIn(data)
+        let opcode = frame.opcode
+        if opcode == .ping {
+            guard answersPings else { return }
+            context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: .pong, data: frame.unmaskedData)), promise: nil)
+            return
+        }
+        if resetting, self.frame != nil, opcode == .text {
             // Closing with a zero linger time sends a TCP reset instead of a normal close.
             let channel = context.channel
             (channel as? any SocketOptionProvider)?.setSoLinger(linger(l_onoff: 1, l_linger: 0)).whenComplete { _ in
