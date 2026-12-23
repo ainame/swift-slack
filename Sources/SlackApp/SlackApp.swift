@@ -7,7 +7,6 @@ import SlackClient
 #if SocketMode
 import NIOCore
 import NIOFoundationCompat
-import NIOPosix
 import WSClient
 #endif
 
@@ -123,101 +122,60 @@ public final class SlackApp {
 extension SlackApp {
     private func runSocketMode(options: SocketModeOptions, pingInterval: Duration, appLogger: Logger?) async throws {
         precondition(pingInterval > .zero, "pingInterval must be greater than zero")
-        let slack = slack
-        let router = router
-        let slots = SocketModeHandlerSlots(limit: 64, queueLimit: 64)
-        // Without pings, a connection that a network change cut off without closing would look idle forever.
-        var configuration = Self.socketModeConfiguration
-        configuration.autoPing = .enabled(timePeriod: pingInterval)
-        let (workers, continuation) = AsyncStream<SocketModeHandlerSlots.Handler>.makeStream()
-
-        // Handlers run in this group rather than in one per connection, so that a handler still running when a
-        // connection ends neither delays the next connection nor is cancelled with the old one.
-        try await withThrowingDiscardingTaskGroup { [configuration] group in
-            group.addTask {
-                defer { continuation.finish() }
-                try await Self.runSocketModeConnections(
-                    slack: slack,
-                    router: router,
-                    slots: slots,
-                    startWorker: { continuation.yield($0) },
-                    configuration: configuration,
-                    options: options,
-                    appLogger: appLogger,
-                )
-            }
-            for await worker in workers {
-                group.addTask(operation: worker)
-            }
-        }
-    }
-
-    /// Runs one connection after another until the app stops.
-    private static func runSocketModeConnections(
-        slack: Slack,
-        router: Router.FixedRouter,
-        slots: SocketModeHandlerSlots,
-        startWorker: @escaping @Sendable (@escaping SocketModeHandlerSlots.Handler) -> Void,
-        configuration: WebSocketClientConfiguration,
-        options: SocketModeOptions,
-        appLogger: Logger?,
-    ) async throws {
         let logger = await slack.logger
-        let reconnection = SocketModeReconnection()
 
-        // A graceful shutdown closes the connection. Opening another would only close it again.
-        while !Task.isCancelled, !Task.isShuttingDownGracefully {
-            do {
-                let url = try await slack.openSocketModeConnection()
-                try await runSocketModeConnection(
-                    with: url,
-                    slack: slack,
-                    router: router,
-                    slots: slots,
-                    startWorker: startWorker,
-                    onConnect: { await reconnection.connected() },
-                    configuration: configuration,
-                    options: options,
-                    appLogger: appLogger,
-                )
-                if !options.contains(.autoReconnectWhenDisconnected) {
-                    return
-                }
-            } catch {
-                let underlying = (error as? SocketModeOpenError)?.underlying ?? error
-                guard !Task.isCancelled,
-                      options.contains(.autoReconnectWhenDisconnected),
-                      let delay = await reconnection.delay(after: error) else {
-                    throw underlying
-                }
+        try await withSocketModeHandlerSlots(limit: 64, queueLimit: 64) { [self] slots in
+            let reconnection = SocketModeReconnection()
+            // A graceful shutdown closes the connection. Opening another would only close it again.
+            while !Task.isCancelled, !Task.isShuttingDownGracefully {
+                do {
+                    let url = try await slack.openSocketModeConnection()
+                    try await runSocketModeConnection(
+                        with: url,
+                        slots: slots,
+                        reconnection: reconnection,
+                        pingInterval: pingInterval,
+                        options: options,
+                        appLogger: appLogger,
+                    )
+                    if !options.contains(.autoReconnectWhenDisconnected) {
+                        return
+                    }
+                } catch {
+                    let underlying = (error as? SocketModeOpenError)?.underlying ?? error
+                    guard !Task.isCancelled,
+                          options.contains(.autoReconnectWhenDisconnected),
+                          let delay = await reconnection.delay(after: error) else {
+                        throw underlying
+                    }
 
-                // The description of a failed Web API call includes the request, so log only its type.
-                logger.warning("SocketMode connection failed: \(type(of: underlying)); reconnecting in \(delay)")
-                // A graceful shutdown ends the wait early, and then the loop.
-                try? await cancelWhenGracefulShutdown { try await Task.sleep(for: delay) }
+                    // The description of a failed Web API call includes the request, so log only its type.
+                    logger.warning("SocketMode connection failed: \(type(of: underlying)); reconnecting in \(delay)")
+                    // A graceful shutdown ends the wait early, and then the loop.
+                    try? await cancelWhenGracefulShutdown { try await Task.sleep(for: delay) }
+                }
             }
         }
     }
 
-    private static func runSocketModeConnection(
+    private func runSocketModeConnection(
         with url: String,
-        slack: Slack,
-        router: Router.FixedRouter,
         slots: SocketModeHandlerSlots,
-        startWorker: @escaping @Sendable (@escaping SocketModeHandlerSlots.Handler) -> Void,
-        onConnect: @escaping @Sendable () async -> Void,
-        configuration: WebSocketClientConfiguration,
+        reconnection: SocketModeReconnection,
+        pingInterval: Duration,
         options: SocketModeOptions,
         appLogger: Logger?,
     ) async throws {
+        let router = router
         let client = await slack.client
         let transport = await slack.transport
         let logger = await slack.logger
         let runtimeLogger = appLogger ?? logger
 
+        let configuration = Self.socketModeConfiguration(pingInterval: pingInterval)
         let ws = WebSocketClient(url: url, configuration: configuration, logger: logger) { inbound, outbound, context in
             context.logger.info("SocketMode client connected")
-            await onConnect()
+            await reconnection.connected()
 
             for try await message in inbound.messages(maxSize: Self.socketModeMessageLimit) {
                 guard case let .text(text) = message else { continue }
@@ -246,7 +204,7 @@ extension SlackApp {
                         autoAck = nil
                     }
 
-                    let accepted = try await slots.submit(startWorker: startWorker, acknowledge: autoAck) {
+                    let accepted = try await slots.submit(acknowledge: autoAck) {
                         do {
                             switch request {
                             #if Events
@@ -323,8 +281,9 @@ extension SlackApp {
     /// default rejects ordinary large events; retain a finite 1 MiB bound for incoming frames.
     static let socketModeMessageLimit = 1 << 20
 
-    static var socketModeConfiguration: WebSocketClientConfiguration {
-        .init(maxFrameSize: socketModeMessageLimit)
+    static func socketModeConfiguration(pingInterval: Duration) -> WebSocketClientConfiguration {
+        // Without pings, a connection that a network change cut off without closing would look idle forever.
+        .init(maxFrameSize: socketModeMessageLimit, autoPing: .enabled(timePeriod: pingInterval))
     }
 }
 #endif
