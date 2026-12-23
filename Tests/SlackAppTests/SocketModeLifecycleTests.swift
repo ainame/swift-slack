@@ -27,21 +27,17 @@ struct SocketModeLifecycleTests {
             Issue.record("Acknowledged on a closed connection")
         }
 
-        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand) { server in
+        try await withSocketModeServer(firstConnection: .closesAfterCommand) { server in
             let app = server.makeApp(router: router)
-            await withThrowingTaskGroup { group in
-                group.addTask { try await app.run() }
-                var connections = server.connections.makeAsyncIterator()
-                #expect(await connections.next() == 1)
-                // The handler of the first connection still waits for the gate here.
-                #expect(await connections.next() == 2)
-                release.finish()
-                var results = outcomes.makeAsyncIterator()
-                #expect(await results.next() == false)
-                #expect(await results.next() == false)
-                group.cancelAll()
-                while await group.nextResult() != nil {}
-            }
+            async let _ = app.run()
+            var connections = server.connections.makeAsyncIterator()
+            #expect(await connections.next() == 1)
+            // The handler of the first connection still waits for the gate here.
+            #expect(await connections.next() == 2)
+            release.finish()
+            var results = outcomes.makeAsyncIterator()
+            #expect(await results.next() == false)
+            #expect(await results.next() == false)
         }
     }
 
@@ -68,7 +64,7 @@ struct SocketModeLifecycleTests {
         let router = Router()
         router.onSlashCommand("/slow") { _, _ in throw Failure() }
 
-        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand) { server in
+        try await withSocketModeServer(firstConnection: .closesAfterCommand) { server in
             await #expect(throws: Failure.self) {
                 try await server.makeApp(router: router, options: [.autoReconnectWhenDisconnected]).run()
             }
@@ -77,38 +73,32 @@ struct SocketModeLifecycleTests {
 
     @Test(.timeLimit(.minutes(1)))
     func `the app returns after its handlers finish when it does not reconnect`() async throws {
-        let (outcomes, outcome) = AsyncStream<Bool>.makeStream()
-        let router = Router()
-        router.onSlashCommand("/slow") { _, _ in
-            try await Task.sleep(for: .milliseconds(100))
-            outcome.yield(true)
-        }
-
-        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand) { server in
-            try await server.makeApp(router: router, options: [.recoverFromAppError]).run()
-            outcome.finish()
-            #expect(await outcomes.reduce(0) { count, _ in count + 1 } == 1)
+        try await withSocketModeServer(firstConnection: .closesAfterCommand) { server in
+            try await confirmation { finished in
+                let router = Router()
+                router.onSlashCommand("/slow") { _, _ in
+                    try await Task.sleep(for: .milliseconds(100))
+                    finished()
+                }
+                try await server.makeApp(router: router, options: [.recoverFromAppError]).run()
+            }
             #expect(await server.transport.opened == 1)
         }
     }
 
     @Test(.timeLimit(.minutes(1)))
     func `a connection reset after connecting opens another connection`() async throws {
-        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, resetting: true) { server in
-            await withThrowingTaskGroup { group in
-                group.addTask { try await server.makeApp(router: Self.acknowledgingRouter()).run() }
-                var connections = server.connections.makeAsyncIterator()
-                #expect(await connections.next() == 1)
-                #expect(await connections.next() == 2)
-                group.cancelAll()
-                while await group.nextResult() != nil {}
-            }
+        try await withSocketModeServer(firstConnection: .resetsAfterAcknowledgement) { server in
+            async let _ = server.makeApp(router: Self.acknowledgingRouter()).run()
+            var connections = server.connections.makeAsyncIterator()
+            #expect(await connections.next() == 1)
+            #expect(await connections.next() == 2)
         }
     }
 
     @Test(.timeLimit(.minutes(1)))
     func `a connection reset stops the app when it does not reconnect`() async throws {
-        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, resetting: true) { server in
+        try await withSocketModeServer(firstConnection: .resetsAfterAcknowledgement) { server in
             await #expect(throws: IOError.self) {
                 try await server.makeApp(router: Self.acknowledgingRouter(), options: [.recoverFromAppError]).run()
             }
@@ -123,15 +113,11 @@ struct SocketModeLifecycleTests {
         .status(200, body: #"{"ok":false,"error":"internal_error"}"#),
     ])
     func `a temporary failure to open the next connection is retried`(failure: OpenConnectionTransport.Failure) async throws {
-        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, failures: [2: failure]) { server in
-            await withThrowingTaskGroup { group in
-                group.addTask { try await server.makeApp(router: Self.acknowledgingRouter()).run() }
-                var connections = server.connections.makeAsyncIterator()
-                #expect(await connections.next() == 1)
-                #expect(await connections.next() == 3)
-                group.cancelAll()
-                while await group.nextResult() != nil {}
-            }
+        try await withSocketModeServer(firstConnection: .closesAfterCommand, failures: [2: failure]) { server in
+            async let _ = server.makeApp(router: Self.acknowledgingRouter()).run()
+            var connections = server.connections.makeAsyncIterator()
+            #expect(await connections.next() == 1)
+            #expect(await connections.next() == 3)
         }
     }
 
@@ -140,7 +126,7 @@ struct SocketModeLifecycleTests {
         .status(403, body: ""),
     ])
     func `a permanent failure to open the next connection stops the app`(failure: OpenConnectionTransport.Failure) async throws {
-        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, failures: [2: failure]) { server in
+        try await withSocketModeServer(firstConnection: .closesAfterCommand, failures: [2: failure]) { server in
             await #expect(throws: (any Error).self) {
                 try await server.makeApp(router: Self.acknowledgingRouter()).run()
             }
@@ -160,7 +146,7 @@ struct SocketModeLifecycleTests {
     @Test(.timeLimit(.minutes(1)))
     func `graceful shutdown ends the wait before the next connection`() async throws {
         let failure = OpenConnectionTransport.Failure.status(429, body: "", retryAfter: 3600)
-        try await withSocketModeServer(closingFirstConnectionAfter: Self.slashCommand, failures: [2: failure]) { server in
+        try await withSocketModeServer(firstConnection: .closesAfterCommand, failures: [2: failure]) { server in
             try await testGracefulShutdown { trigger in
                 try await withThrowingTaskGroup { group in
                     group.addTask { try await server.makeApp(router: Self.acknowledgingRouter()).run() }
@@ -179,25 +165,21 @@ struct SocketModeLifecycleTests {
 
     @Test(.timeLimit(.minutes(1)))
     func `a connection that stops answering pings is replaced`() async throws {
-        try await withSocketModeServer(ignoringPingsOnFirstConnection: true) { server in
+        try await withSocketModeServer(firstConnection: .ignoresPings) { server in
             let app = server.makeApp(router: Router(), pingInterval: .milliseconds(500))
-            await withThrowingTaskGroup { group in
-                group.addTask { try await app.run() }
-                var connections = server.connections.makeAsyncIterator()
-                #expect(await connections.next() == 1)
-                #expect(await connections.next() == 2)
-                // The second connection answers, so it stays open for longer than two pings.
-                try? await Task.sleep(for: .milliseconds(1500))
-                #expect(await server.transport.opened == 2)
-                group.cancelAll()
-                while await group.nextResult() != nil {}
-            }
+            async let _ = app.run()
+            var connections = server.connections.makeAsyncIterator()
+            #expect(await connections.next() == 1)
+            #expect(await connections.next() == 2)
+            // The second connection answers, so it stays open for longer than two pings.
+            try? await Task.sleep(for: .milliseconds(1500))
+            #expect(await server.transport.opened == 2)
         }
     }
 
     @Test(.timeLimit(.minutes(1)))
     func `the app returns when a connection stops answering pings and it does not reconnect`() async throws {
-        try await withSocketModeServer(ignoringPingsOnFirstConnection: true) { server in
+        try await withSocketModeServer(firstConnection: .ignoresPings) { server in
             try await server.makeApp(
                 router: Router(),
                 options: [.recoverFromAppError],
@@ -212,14 +194,14 @@ struct SocketModeLifecycleTests {
         router.onSlashCommand("/slow") { context, _ in try await context.ack() }
         return router
     }
-
-    private static let slashCommand = """
-    {"type":"slash_commands","envelope_id":"E1","accepts_response_payload":true,"payload":{\
-    "token":"t","team_id":"T1","team_domain":"d","channel_id":"C1","channel_name":"c","user_id":"U1",\
-    "user_name":"u","command":"/slow","text":"","api_app_id":"A1","is_enterprise_install":"false",\
-    "response_url":"https://hooks.slack.com/commands/1","trigger_id":"1"}}
-    """
 }
+
+private let slashCommand = """
+{"type":"slash_commands","envelope_id":"E1","accepts_response_payload":true,"payload":{\
+"token":"t","team_id":"T1","team_domain":"d","channel_id":"C1","channel_name":"c","user_id":"U1",\
+"user_name":"u","command":"/slow","text":"","api_app_id":"A1","is_enterprise_install":"false",\
+"response_url":"https://hooks.slack.com/commands/1","trigger_id":"1"}}
+"""
 
 private struct SocketModeServer {
     /// The number of each connection, yielded when its WebSocket upgrade completes.
@@ -239,14 +221,20 @@ private struct SocketModeServer {
     }
 }
 
-/// Starts a WebSocket server on a local port for `body`. The server sends `frame` on the first connection and then
-/// closes it, as Slack does when it refreshes a connection. With `resetting`, it instead drops the TCP connection once
-/// the app acknowledges the frame. Later connections stay open. `failures` replaces the response to the
+/// What the server does with the first connection. Later connections stay open and answer pings.
+private enum FirstConnection {
+    case staysOpen
+    /// Sends a slash command and closes, as Slack does when it refreshes a connection.
+    case closesAfterCommand
+    /// Sends a slash command and drops the TCP connection once the app acknowledges it.
+    case resetsAfterAcknowledgement
+    case ignoresPings
+}
+
+/// Starts a WebSocket server on a local port for `body`. `failures` replaces the response to the
 /// `apps.connections.open` calls with those numbers.
 private func withSocketModeServer(
-    closingFirstConnectionAfter frame: String? = nil,
-    resetting: Bool = false,
-    ignoringPingsOnFirstConnection: Bool = false,
+    firstConnection: FirstConnection = .staysOpen,
     failures: [Int: OpenConnectionTransport.Failure] = [:],
     _ body: (SocketModeServer) async throws -> Void,
 ) async throws {
@@ -258,9 +246,7 @@ private func withSocketModeServer(
                 // OpenConnectionTransport puts the number of the connection in the path.
                 let number = Int(head.uri.dropFirst()) ?? 0
                 try channel.pipeline.syncOperations.addHandler(SocketModeServerHandler(
-                    frame: number == 1 ? frame : nil,
-                    resetting: resetting,
-                    answersPings: number > 1 || !ignoringPingsOnFirstConnection,
+                    behavior: number == 1 ? firstConnection : .staysOpen,
                 ))
                 connected.yield(number)
             }
@@ -289,43 +275,42 @@ private final class SocketModeServerHandler: ChannelInboundHandler {
     typealias InboundIn = WebSocketFrame
     typealias OutboundOut = WebSocketFrame
 
-    private let frame: String?
-    private let resetting: Bool
-    private let answersPings: Bool
+    private let behavior: FirstConnection
 
-    init(frame: String?, resetting: Bool, answersPings: Bool) {
-        self.frame = frame
-        self.resetting = resetting
-        self.answersPings = answersPings
+    init(behavior: FirstConnection) {
+        self.behavior = behavior
     }
 
     func handlerAdded(context: ChannelHandlerContext) {
-        guard let frame else { return }
-        context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: .text, data: ByteBuffer(string: frame))), promise: nil)
-        guard !resetting else { return }
-        context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: .connectionClose, data: ByteBuffer())), promise: nil)
+        guard behavior == .closesAfterCommand || behavior == .resetsAfterAcknowledgement else { return }
+        send(.text, ByteBuffer(string: slashCommand), context: context)
+        if behavior == .closesAfterCommand {
+            send(.connectionClose, ByteBuffer(), context: context)
+        }
     }
 
     func channelRead(context: ChannelHandlerContext, data: NIOAny) {
         let frame = unwrapInboundIn(data)
-        let opcode = frame.opcode
-        if opcode == .ping {
-            guard answersPings else { return }
-            context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: .pong, data: frame.unmaskedData)), promise: nil)
-            return
-        }
-        if resetting, self.frame != nil, opcode == .text {
+        switch frame.opcode {
+        case .ping where behavior != .ignoresPings:
+            send(.pong, frame.unmaskedData, context: context)
+        case .text where behavior == .resetsAfterAcknowledgement:
             // Closing with a zero linger time sends a TCP reset instead of a normal close.
             let channel = context.channel
             (channel as? any SocketOptionProvider)?.setSoLinger(linger(l_onoff: 1, l_linger: 0)).whenComplete { _ in
                 channel.close(promise: nil)
             }
-            return
+        case .connectionClose:
+            // The first connection already sent its close frame. A second one is ignored by the client.
+            send(.connectionClose, ByteBuffer(), context: context)
+            context.close(promise: nil)
+        default:
+            break
         }
-        guard opcode == .connectionClose else { return }
-        // The first connection already sent its close frame. A second one is ignored by the client.
-        context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: .connectionClose, data: ByteBuffer())), promise: nil)
-        context.close(promise: nil)
+    }
+
+    private func send(_ opcode: WebSocketOpcode, _ data: ByteBuffer, context: ChannelHandlerContext) {
+        context.writeAndFlush(wrapOutboundOut(.init(fin: true, opcode: opcode, data: data)), promise: nil)
     }
 }
 

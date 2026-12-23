@@ -27,10 +27,9 @@ struct SocketModeConnectionTests {
         }
 
         let count = Count()
-        try await withThrowingDiscardingTaskGroup { group in
-            let slots = SocketModeHandlerSlots(limit: 2, queueLimit: 100)
+        try await withSocketModeHandlerSlots(limit: 2, queueLimit: 100) { slots in
             for _ in 0 ..< 100 {
-                let accepted = try await slots.submit(startWorker: { group.addTask(operation: $0) }, acknowledge: {}) { await count.run() }
+                let accepted = try await slots.submit(acknowledge: {}) { await count.run() }
                 #expect(accepted)
             }
         }
@@ -48,18 +47,17 @@ struct SocketModeConnectionTests {
         }
 
         let trace = Trace()
-        let slots = SocketModeHandlerSlots(limit: 1, queueLimit: 2)
         let (gate, release) = AsyncStream<Void>.makeStream()
-        try await withThrowingDiscardingTaskGroup { group in
+        try await withSocketModeHandlerSlots(limit: 1, queueLimit: 2) { slots in
             defer { release.finish() }
-            let started = try await slots.submit(startWorker: { group.addTask(operation: $0) }) {
+            let started = try await slots.submit {
                 for await _ in gate {}
             }
             #expect(started)
-            let interactive = try await slots.submit(startWorker: { group.addTask(operation: $0) }) { Issue.record("Unexpected interaction") }
+            let interactive = try await slots.submit { Issue.record("Unexpected interaction") }
             #expect(!interactive)
             for id in 1 ... 3 {
-                let accepted = try await slots.submit(startWorker: { group.addTask(operation: $0) }, acknowledge: {
+                let accepted = try await slots.submit(acknowledge: {
                     await trace.record("ack \(id)")
                 }) {
                     await trace.record("dispatch \(id)")
@@ -74,15 +72,14 @@ struct SocketModeConnectionTests {
     @Test
     func `a failed automatic acknowledgement frees its reservation without dispatching`() async throws {
         struct Failure: Error {}
-        let slots = SocketModeHandlerSlots(limit: 1, queueLimit: 0)
-        try await withThrowingDiscardingTaskGroup { group in
+        try await withSocketModeHandlerSlots(limit: 1, queueLimit: 0) { slots in
             do {
-                _ = try await slots.submit(startWorker: { group.addTask(operation: $0) }, acknowledge: { throw Failure() }) {
+                _ = try await slots.submit(acknowledge: { throw Failure() }) {
                     Issue.record("Dispatched after a failed ACK")
                 }
                 Issue.record("Missing ACK failure")
             } catch is Failure {}
-            let accepted = try await slots.submit(startWorker: { group.addTask(operation: $0) }) {}
+            let accepted = try await slots.submit {}
             #expect(accepted)
         }
     }
@@ -93,7 +90,7 @@ struct SocketModeConnectionTests {
         let channel = EmbeddedChannel()
         defer { _ = try? channel.finish() }
         try channel.pipeline.syncOperations.addHandler(ByteToMessageHandler(
-            WebSocketFrameDecoder(maxFrameSize: SlackApp.socketModeConfiguration.maxFrameSize),
+            WebSocketFrameDecoder(maxFrameSize: SlackApp.socketModeConfiguration(pingInterval: .seconds(10)).maxFrameSize),
         ))
         // An unmasked text frame sent by the server, with a 16-bit extended length.
         var bytes = channel.allocator.buffer(capacity: payload.utf8.count + 4)

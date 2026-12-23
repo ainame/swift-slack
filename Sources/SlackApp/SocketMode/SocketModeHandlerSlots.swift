@@ -1,4 +1,26 @@
 #if SocketMode
+/// Runs `body` and the handlers it submits in one task group, and returns when all of them finish.
+///
+/// Handlers run in this group rather than in one per connection, so that a handler still running when a
+/// connection ends neither delays the next connection nor is cancelled with the old one.
+func withSocketModeHandlerSlots(
+    limit: Int,
+    queueLimit: Int,
+    _ body: @escaping @Sendable (SocketModeHandlerSlots) async throws -> Void,
+) async throws {
+    let (workers, continuation) = AsyncStream<SocketModeHandlerSlots.Handler>.makeStream()
+    let slots = SocketModeHandlerSlots(limit: limit, queueLimit: queueLimit) { continuation.yield($0) }
+    try await withThrowingDiscardingTaskGroup { group in
+        group.addTask {
+            defer { continuation.finish() }
+            try await body(slots)
+        }
+        for await worker in workers {
+            group.addTask(operation: worker)
+        }
+    }
+}
+
 /// Limits the handlers of an app across its connections, because a handler can outlive the connection that
 /// delivered its request. The reader never waits for a handler. Only automatically acknowledged events can queue.
 actor SocketModeHandlerSlots {
@@ -6,64 +28,48 @@ actor SocketModeHandlerSlots {
 
     private let limit: Int
     private let queueLimit: Int
+    private let startWorker: @Sendable (@escaping Handler) -> Void
     private var running = 0
     private var reservations = 0
     private var pending: [Handler] = []
 
-    init(limit: Int, queueLimit: Int) {
+    /// `startWorker` receives a worker to run in a new task.
+    init(limit: Int, queueLimit: Int, startWorker: @escaping @Sendable (@escaping Handler) -> Void) {
         precondition(limit > 0 && queueLimit >= 0)
         self.limit = limit
         self.queueLimit = queueLimit
+        self.startWorker = startWorker
     }
 
     /// Reserve room before suspending for the ACK. A worker can finish during the write,
     /// so choose between starting and queueing only after it succeeds.
-    ///
-    /// `startWorker` receives a worker to run in a new task. The worker runs `operation`, then queued handlers.
-    nonisolated func submit(
-        startWorker: (@escaping Handler) -> Void,
+    func submit(
         acknowledge: (@Sendable () async throws -> Void)? = nil,
         operation: @escaping Handler,
     ) async throws -> Bool {
         try Task.checkCancellation()
-        guard await reserve(canQueue: acknowledge != nil) else { return false }
+        let capacity = limit + (acknowledge == nil ? 0 : queueLimit)
+        guard running + reservations + pending.count < capacity else { return false }
         do {
+            reservations += 1
+            defer { reservations -= 1 }
             try await acknowledge?()
-        } catch {
-            await releaseReservation()
-            throw error
         }
-        if await needsWorker(operation) {
-            startWorker {
-                var next: Handler? = operation
-                while let handler = next {
-                    try Task.checkCancellation()
-                    try await handler()
-                    next = await self.nextHandler()
-                }
+
+        guard running < limit else {
+            pending.append(operation)
+            return true
+        }
+        running += 1
+        startWorker {
+            var next: Handler? = operation
+            while let handler = next {
+                try Task.checkCancellation()
+                try await handler()
+                next = await self.nextHandler()
             }
         }
         return true
-    }
-
-    private func reserve(canQueue: Bool) -> Bool {
-        guard running + reservations + pending.count < limit + (canQueue ? queueLimit : 0) else { return false }
-        reservations += 1
-        return true
-    }
-
-    private func releaseReservation() {
-        reservations -= 1
-    }
-
-    private func needsWorker(_ handler: @escaping Handler) -> Bool {
-        releaseReservation()
-        if running < limit {
-            running += 1
-            return true
-        }
-        pending.append(handler)
-        return false
     }
 
     private func nextHandler() -> Handler? {
