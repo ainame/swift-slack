@@ -60,30 +60,11 @@ struct HTTPRequestVerifier {
 }
 
 extension HTTPRequestVerifier {
-    /// Decodes UTF-8 bytes rather than characters: the header comes from an unverified request, and in a value with
-    /// multi-byte characters an index that advances by two characters can pass the end of the string and trap.
+    /// The header comes from an unverified request, so a value with anything but ASCII hexadecimal digits is rejected.
     private static func decodeHex(_ hex: String) -> Foundation.Data? {
-        let digits = Array(hex.utf8)
-        guard digits.count.isMultiple(of: 2) else { return nil }
-
-        var data = Foundation.Data(capacity: digits.count / 2)
-        for index in stride(from: 0, to: digits.count, by: 2) {
-            guard let high = hexValue(digits[index]), let low = hexValue(digits[index + 1]) else { return nil }
-            data.append(high << 4 | low)
-        }
-        return data
-    }
-
-    private static func hexValue(_ digit: UInt8) -> UInt8? {
-        switch digit {
-        case UInt8(ascii: "0") ... UInt8(ascii: "9"):
-            digit - UInt8(ascii: "0")
-        case UInt8(ascii: "a") ... UInt8(ascii: "f"):
-            digit - UInt8(ascii: "a") + 10
-        case UInt8(ascii: "A") ... UInt8(ascii: "F"):
-            digit - UInt8(ascii: "A") + 10
-        default:
-            nil
-        }
+        // `hexDigitValue` alone also accepts full-width digits.
+        let digits = hex.compactMap { $0.isASCII ? $0.hexDigitValue : nil }
+        guard digits.count == hex.count, digits.count.isMultiple(of: 2) else { return nil }
+        return Foundation.Data(stride(from: 0, to: digits.count, by: 2).map { UInt8(digits[$0] << 4 | digits[$0 + 1]) })
     }
 }

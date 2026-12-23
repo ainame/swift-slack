@@ -134,10 +134,6 @@ let package = Package(
                     condition: .when(traits: ["SocketMode", "HummingbirdHTTPAdapter"]),
                 ),
                 .product(
-                    name: "NIOPosix", package: "swift-nio",
-                    condition: .when(traits: ["SocketMode"]),
-                ),
-                .product(
                     name: "WSClient", package: "swift-websocket",
                     condition: .when(traits: ["SocketMode"]),
                 ),
