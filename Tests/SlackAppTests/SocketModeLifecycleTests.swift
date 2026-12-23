@@ -7,7 +7,7 @@ import NIOPosix
 import NIOWebSocket
 import OpenAPIRuntime
 import ServiceLifecycleTestKit
-@testable import SlackApp
+import SlackApp
 import SlackClient
 import Testing
 
@@ -195,6 +195,18 @@ struct SocketModeLifecycleTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func `the app returns when a connection stops answering pings and it does not reconnect`() async throws {
+        try await withSocketModeServer(ignoringPingsOnFirstConnection: true) { server in
+            try await server.makeApp(
+                router: Router(),
+                options: [.recoverFromAppError],
+                pingInterval: .milliseconds(200),
+            ).run()
+            #expect(await server.transport.opened == 1)
+        }
+    }
+
     private static func acknowledgingRouter() -> Router {
         let router = Router()
         router.onSlashCommand("/slow") { context, _ in try await context.ack() }
@@ -222,8 +234,7 @@ private struct SocketModeServer {
         SlackApp(
             slack: Slack(transport: transport, configuration: .init(appToken: "xapp-test")),
             router: router,
-            mode: .socketMode(options: options),
-            socketModePingInterval: pingInterval,
+            mode: .socketMode(options: options, pingInterval: pingInterval),
         )
     }
 }

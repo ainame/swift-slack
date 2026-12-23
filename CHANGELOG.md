@@ -18,11 +18,12 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 
 * Added backpressure to `streamMessage` and `StreamingMessage.Delivery.send`. They pause input consumption at 64 queued chunks and prepare only the next request when draining a backlog. - #304
 * Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It lists what every app must change, then links one page each for model code, interaction handlers, and Block Kit and event code, with reference tables for renamed types and changed properties under model code. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #295
+* Socket Mode pings Slack every 10 seconds and replaces a connection that has not answered by the next ping. Set the interval with `.socketMode(pingInterval:)`. **Swift migration** — Patterns that extract the values of `SlackApp.Mode.socketMode` must add `pingInterval` - #307
 
 #### Changed
 
 * Socket Mode now runs up to 64 handlers at a time. It can queue 64 additional acknowledged events. Requests without capacity are left unacknowledged and may be retried. SwiftNIO 2.106.0 and swift-websocket 1.6.2 are now required. - #303, #307
-* With `autoReconnectWhenDisconnected`, Socket Mode now reconnects after any network error and after a temporary failure of `apps.connections.open`, waiting up to 1 second at first and up to 30 seconds after repeated failures. It also pings Slack every 10 seconds to replace a connection that stops answering. Previously only a read timeout was recovered and other errors stopped the app. Errors before the first connection, and permanent ones such as `invalid_auth`, still stop it - #307
+* With `autoReconnectWhenDisconnected`, Socket Mode now reconnects after any network error and after a temporary failure of `apps.connections.open`, waiting up to 1 second at first and up to 30 seconds after repeated failures. Previously only a read timeout was recovered and other errors stopped the app. Errors before the first connection, and permanent ones such as `invalid_auth`, still stop it - #307
 
 #### Fixed
 
