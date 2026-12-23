@@ -60,11 +60,19 @@ public final class SlackApp {
     private let slack: Slack
     private let router: Router.FixedRouter
     private let mode: Mode
+    private let socketModePingInterval: Duration
 
-    public init(slack: Slack, router: Router, mode: Mode) {
+    public convenience init(slack: Slack, router: Router, mode: Mode) {
+        self.init(slack: slack, router: router, mode: mode, socketModePingInterval: .seconds(10))
+    }
+
+    /// - Parameter socketModePingInterval: How often Socket Mode pings Slack. A connection that has not answered by
+    ///   the next ping is closed.
+    init(slack: Slack, router: Router, mode: Mode, socketModePingInterval: Duration) {
         self.slack = slack
         self.router = .init(from: router)
         self.mode = mode
+        self.socketModePingInterval = socketModePingInterval
     }
 
     public convenience init(
@@ -114,11 +122,14 @@ extension SlackApp {
         let slack = slack
         let router = router
         let slots = SocketModeHandlerSlots(limit: 64, queueLimit: 64)
+        // Without pings, a connection that a network change cut off without closing would look idle forever.
+        var configuration = Self.socketModeConfiguration
+        configuration.autoPing = .enabled(timePeriod: socketModePingInterval)
         let (workers, continuation) = AsyncStream<SocketModeHandlerSlots.Handler>.makeStream()
 
         // Handlers run in this group rather than in one per connection, so that a handler still running when a
         // connection ends neither delays the next connection nor is cancelled with the old one.
-        try await withThrowingDiscardingTaskGroup { group in
+        try await withThrowingDiscardingTaskGroup { [configuration] group in
             group.addTask {
                 defer { continuation.finish() }
                 try await Self.runSocketModeConnections(
@@ -126,6 +137,7 @@ extension SlackApp {
                     router: router,
                     slots: slots,
                     startWorker: { continuation.yield($0) },
+                    configuration: configuration,
                     options: options,
                     appLogger: appLogger,
                 )
@@ -142,6 +154,7 @@ extension SlackApp {
         router: Router.FixedRouter,
         slots: SocketModeHandlerSlots,
         startWorker: @escaping @Sendable (@escaping SocketModeHandlerSlots.Handler) -> Void,
+        configuration: WebSocketClientConfiguration,
         options: SocketModeOptions,
         appLogger: Logger?,
     ) async throws {
@@ -159,6 +172,7 @@ extension SlackApp {
                     slots: slots,
                     startWorker: startWorker,
                     onConnect: { await reconnection.connected() },
+                    configuration: configuration,
                     options: options,
                     appLogger: appLogger,
                 )
@@ -188,6 +202,7 @@ extension SlackApp {
         slots: SocketModeHandlerSlots,
         startWorker: @escaping @Sendable (@escaping SocketModeHandlerSlots.Handler) -> Void,
         onConnect: @escaping @Sendable () async -> Void,
+        configuration: WebSocketClientConfiguration,
         options: SocketModeOptions,
         appLogger: Logger?,
     ) async throws {
@@ -196,7 +211,7 @@ extension SlackApp {
         let logger = await slack.logger
         let runtimeLogger = appLogger ?? logger
 
-        let ws = WebSocketClient(url: url, configuration: Self.socketModeConfiguration, logger: logger) { inbound, outbound, context in
+        let ws = WebSocketClient(url: url, configuration: configuration, logger: logger) { inbound, outbound, context in
             context.logger.info("SocketMode client connected")
             await onConnect()
 
