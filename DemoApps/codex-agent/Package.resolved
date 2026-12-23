@@ -1,5 +1,5 @@
 {
-  "originHash" : "1e3dd764c385c5a1ce5998cc6d9ba2ebf245d6580a28351cbb52f36f5153846e",
+  "originHash" : "b8b4a9981c04ace73d85f0908b85c22d554b6817c5e125b71187a1beb6459c5e",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ainame/swift-codex.git",
       "state" : {
-        "revision" : "02f71b5c2aca7eae0ad85c26f0799fefd1c2bb2a",
-        "version" : "0.162.1"
+        "revision" : "c00f17aaa354ee398a3ebac729b3e1afeec6808d",
+        "version" : "0.174.0"
       }
     },
     {
@@ -159,8 +159,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-nio",
       "state" : {
-        "revision" : "6db9d9abd92ad7399b8a564cafbb87d3507245fa",
-        "version" : "2.104.0"
+        "revision" : "ba59188d8fe2b3ae302e70d8836c62a0d50fc38d",
+        "version" : "2.106.1"
       }
     },
     {
@@ -249,8 +249,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-subprocess.git",
       "state" : {
-        "revision" : "13d087685b95d64d6aac9b94500d347bbe84c39b",
-        "version" : "0.4.0"
+        "revision" : "dda3085728cb1601941269d1a0c152718ea98715",
+        "version" : "1.0.3"
       }
     },
     {
