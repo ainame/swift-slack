@@ -121,26 +121,62 @@ extension SlackApp {
         try await withThrowingDiscardingTaskGroup { group in
             group.addTask {
                 defer { continuation.finish() }
-                // A graceful shutdown closes the connection. Opening another would only close it again.
-                while !Task.isCancelled, !Task.isShuttingDownGracefully {
-                    let url = try await slack.openSocketModeConnection()
-                    try await Self.runSocketModeConnection(
-                        with: url,
-                        slack: slack,
-                        router: router,
-                        slots: slots,
-                        startWorker: { continuation.yield($0) },
-                        options: options,
-                        appLogger: appLogger,
-                    )
-
-                    if !options.contains(.autoReconnectWhenDisconnected) {
-                        break
-                    }
-                }
+                try await Self.runSocketModeConnections(
+                    slack: slack,
+                    router: router,
+                    slots: slots,
+                    startWorker: { continuation.yield($0) },
+                    options: options,
+                    appLogger: appLogger,
+                )
             }
             for await worker in workers {
                 group.addTask(operation: worker)
+            }
+        }
+    }
+
+    /// Runs one connection after another until the app stops.
+    private static func runSocketModeConnections(
+        slack: Slack,
+        router: Router.FixedRouter,
+        slots: SocketModeHandlerSlots,
+        startWorker: @escaping @Sendable (@escaping SocketModeHandlerSlots.Handler) -> Void,
+        options: SocketModeOptions,
+        appLogger: Logger?,
+    ) async throws {
+        let logger = await slack.logger
+        let reconnection = SocketModeReconnection()
+
+        // A graceful shutdown closes the connection. Opening another would only close it again.
+        while !Task.isCancelled, !Task.isShuttingDownGracefully {
+            do {
+                let url = try await slack.openSocketModeConnection()
+                try await runSocketModeConnection(
+                    with: url,
+                    slack: slack,
+                    router: router,
+                    slots: slots,
+                    startWorker: startWorker,
+                    onConnect: { await reconnection.connected() },
+                    options: options,
+                    appLogger: appLogger,
+                )
+                if !options.contains(.autoReconnectWhenDisconnected) {
+                    return
+                }
+            } catch {
+                let underlying = (error as? SocketModeOpenError)?.underlying ?? error
+                guard !Task.isCancelled,
+                      options.contains(.autoReconnectWhenDisconnected),
+                      let delay = await reconnection.delay(after: error) else {
+                    throw underlying
+                }
+
+                // The description of a failed Web API call includes the request, so log only its type.
+                logger.warning("SocketMode connection failed: \(type(of: underlying)); reconnecting in \(delay)")
+                // A graceful shutdown ends the wait early, and then the loop.
+                try? await cancelWhenGracefulShutdown { try await Task.sleep(for: delay) }
             }
         }
     }
@@ -151,6 +187,7 @@ extension SlackApp {
         router: Router.FixedRouter,
         slots: SocketModeHandlerSlots,
         startWorker: @escaping @Sendable (@escaping SocketModeHandlerSlots.Handler) -> Void,
+        onConnect: @escaping @Sendable () async -> Void,
         options: SocketModeOptions,
         appLogger: Logger?,
     ) async throws {
@@ -161,6 +198,7 @@ extension SlackApp {
 
         let ws = WebSocketClient(url: url, configuration: Self.socketModeConfiguration, logger: logger) { inbound, outbound, context in
             context.logger.info("SocketMode client connected")
+            await onConnect()
 
             for try await message in inbound.messages(maxSize: Self.socketModeMessageLimit) {
                 guard case let .text(text) = message else { continue }
@@ -244,17 +282,7 @@ extension SlackApp {
             context.logger.info("SocketMode client disconnected")
         }
 
-        do {
-            try await ws.run()
-        } catch {
-            // Ignore error when we can/should reconnect
-            guard options.contains(.autoReconnectWhenDisconnected),
-                  Self.shouldReconnectSocketMode(after: error) else {
-                throw error
-            }
-
-            logger.warning("SocketMode client timed out while reading; reconnecting")
-        }
+        try await ws.run()
     }
 
     private static func request(from envelope: SocketModeMessageEnvelope) -> Request {
@@ -278,15 +306,6 @@ extension SlackApp {
 
     static var socketModeConfiguration: WebSocketClientConfiguration {
         .init(maxFrameSize: socketModeMessageLimit)
-    }
-
-    static func shouldReconnectSocketMode(after error: any Error) -> Bool {
-        guard let ioError = error as? IOError else {
-            return false
-        }
-        // A read timeout means the current Socket Mode connection stopped producing frames,
-        // so reconnecting is equivalent to recovering from an unexpected disconnect.
-        return ioError.errnoCode == ETIMEDOUT
     }
 }
 #endif
