@@ -12,7 +12,8 @@ public struct BlockSuggestionPayload: InteractivePayloadProtocol, Decodable, Sen
     /// "block_suggestion"
     public let _type: String
     public let enterprise: Enterprise?
-    public let team: Team
+    /// The workspace where the interaction occurred. May be `nil` for organization-installed apps.
+    public let team: Team?
     public let user: User
     public let container: Container
     public let apiAppId: String?

@@ -54,7 +54,7 @@ struct BlockSuggestionPayloadTests {
 
         #expect(payload._type == "block_suggestion")
         #expect(payload.user.id == "EXAMPLE1234")
-        #expect(payload.team.id == "ABC123DEF45")
+        #expect(payload.team?.id == "ABC123DEF45")
         #expect(payload.apiAppId == "APPID6789101")
         #expect(payload.actionId == "ext_select_input")
         #expect(payload.blockId == "ext_select_block")
