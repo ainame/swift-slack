@@ -263,10 +263,26 @@ def detailed_array_items(method_name)
   return {} unless method_name.match?(/\A(?:slackbot\.(?:skillSets|skills)|admin\.slackbot\.skills|admin\.apps\.mcp\.servers|apps\.user\.connection|entity|admin\.analytics|admin\.apps\.permissions|admin\.audit\.anomaly\.allow|admin\.users\.access|apps\.managed|assistant\.search|functions\.distributions\.permissions|workflows\.triggers\.permissions)\./) ||
                    method_name.match?(/\A(?:apps\.managedInstall|admin\.conversations\.(?:bulkSetExcludeFromSlackAi|bulkSetProperties|kick)|admin\.usergroups\.(?:addUsers|removeUsers|removeTeams))\z/)
 
+  detailed_arguments(method_name).select { |_, attributes| attributes['type'] == 'array' }
+                                 .transform_values { |attributes| request_item_schema(attributes.fetch('items')) }
+end
+
+def detailed_arguments(method_name)
   detailed_path = File.join(ROOT_DIR, "vendor/slack-api-ref/docs.slack.dev/methods/#{method_name}.json")
-  arguments = JSON.parse(File.read(detailed_path)).dig('args', 'properties')
-  arguments.select { |_, attributes| attributes['type'] == 'array' }
-           .transform_values { |attributes| request_item_schema(attributes.fetch('items')) }
+  JSON.parse(File.read(detailed_path)).dig('args', 'properties')
+end
+
+# The compact slack-api-ref method index marks methods with traditional paging as `has_paging` instead of
+# listing their `count` and `page` arguments, so take those from the detailed definition. They are integers
+# in java-slack-sdk, although slack-api-ref types them as strings for some methods.
+def paging_arguments(method_name)
+  arguments = detailed_arguments(method_name).slice('count', 'page')
+  raise "#{method_name} has paging, but slack-api-ref documents neither count nor page" if arguments.empty?
+
+  arguments.transform_values do |attributes|
+    default = "Defaults to #{attributes['default']}." if attributes.key?('default')
+    { 'type' => 'integer', 'desc' => [attributes['desc'], default].compact.join(' ') }
+  end
 end
 
 def request_item_schema(attributes)
@@ -294,6 +310,8 @@ def generate_openapi_path(path, response_model_name)
   operation_id = method_name.camelize(separator: '\.')
   method_args = json['args'].is_a?(Hash) ? json['args'] : {}
   method_args = without_unsupported_arguments(method_name, method_args)
+  # Listed arguments come first, so the generated initializers only gain trailing parameters.
+  method_args = method_args.merge(paging_arguments(method_name).except(*method_args.keys)) if json['has_paging']
   array_items = detailed_array_items(method_name)
   required = []
   request_body_props = method_args.each_with_object({}) do |(name, attributes), props|

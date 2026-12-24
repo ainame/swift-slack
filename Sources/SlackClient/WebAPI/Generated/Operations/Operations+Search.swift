@@ -57,6 +57,14 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/search.all/POST/requestBody/json/team_id`.
                     public var teamId: Swift.String?
+                    /// Defaults to 20.
+                    ///
+                    /// - Remark: Generated from `#/paths/search.all/POST/requestBody/json/count`.
+                    public var count: Swift.Int?
+                    /// Defaults to 1.
+                    ///
+                    /// - Remark: Generated from `#/paths/search.all/POST/requestBody/json/page`.
+                    public var page: Swift.Int?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -65,18 +73,24 @@ extension Operations {
                     ///   - sort: Return matches sorted by either score or timestamp.
                     ///   - sortDir: Change sort direction to ascending (asc) or descending (desc).
                     ///   - teamId: encoded team id to search in, required if org token is used.
+                    ///   - count: Defaults to 20.
+                    ///   - page: Defaults to 1.
                     public init(
                         highlight: Swift.Bool? = nil,
                         query: Swift.String,
                         sort: Swift.String? = nil,
                         sortDir: Swift.String? = nil,
                         teamId: Swift.String? = nil,
+                        count: Swift.Int? = nil,
+                        page: Swift.Int? = nil,
                     ) {
                         self.highlight = highlight
                         self.query = query
                         self.sort = sort
                         self.sortDir = sortDir
                         self.teamId = teamId
+                        self.count = count
+                        self.page = page
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -85,6 +99,8 @@ extension Operations {
                         case sort
                         case sortDir = "sort_dir"
                         case teamId = "team_id"
+                        case count
+                        case page
                     }
                 }
 
@@ -241,6 +257,14 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/search.files/POST/requestBody/json/team_id`.
                     public var teamId: Swift.String?
+                    /// Defaults to 20.
+                    ///
+                    /// - Remark: Generated from `#/paths/search.files/POST/requestBody/json/count`.
+                    public var count: Swift.Int?
+                    /// Defaults to 1.
+                    ///
+                    /// - Remark: Generated from `#/paths/search.files/POST/requestBody/json/page`.
+                    public var page: Swift.Int?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -249,18 +273,24 @@ extension Operations {
                     ///   - sort: Return matches sorted by either score or timestamp.
                     ///   - sortDir: Change sort direction to ascending (asc) or descending (desc).
                     ///   - teamId: encoded team id to search in, required if org token is used.
+                    ///   - count: Defaults to 20.
+                    ///   - page: Defaults to 1.
                     public init(
                         highlight: Swift.Bool? = nil,
                         query: Swift.String,
                         sort: Swift.String? = nil,
                         sortDir: Swift.String? = nil,
                         teamId: Swift.String? = nil,
+                        count: Swift.Int? = nil,
+                        page: Swift.Int? = nil,
                     ) {
                         self.highlight = highlight
                         self.query = query
                         self.sort = sort
                         self.sortDir = sortDir
                         self.teamId = teamId
+                        self.count = count
+                        self.page = page
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -269,6 +299,8 @@ extension Operations {
                         case sort
                         case sortDir = "sort_dir"
                         case teamId = "team_id"
+                        case count
+                        case page
                     }
                 }
 
@@ -429,6 +461,14 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/search.messages/POST/requestBody/json/team_id`.
                     public var teamId: Swift.String?
+                    /// Pass the number of results you want per "page". Maximum of `100`. Defaults to 20.
+                    ///
+                    /// - Remark: Generated from `#/paths/search.messages/POST/requestBody/json/count`.
+                    public var count: Swift.Int?
+                    /// Defaults to 1.
+                    ///
+                    /// - Remark: Generated from `#/paths/search.messages/POST/requestBody/json/page`.
+                    public var page: Swift.Int?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -439,6 +479,8 @@ extension Operations {
                     ///   - sort: Return matches sorted by either score or timestamp.
                     ///   - sortDir: Change sort direction to ascending (asc) or descending (desc).
                     ///   - teamId: encoded team id to search in, required if org token is used.
+                    ///   - count: Pass the number of results you want per "page". Maximum of `100`. Defaults to 20.
+                    ///   - page: Defaults to 1.
                     public init(
                         highlight: Swift.Bool? = nil,
                         cursor: Swift.String? = nil,
@@ -446,6 +488,8 @@ extension Operations {
                         sort: Swift.String? = nil,
                         sortDir: Swift.String? = nil,
                         teamId: Swift.String? = nil,
+                        count: Swift.Int? = nil,
+                        page: Swift.Int? = nil,
                     ) {
                         self.highlight = highlight
                         self.cursor = cursor
@@ -453,6 +497,8 @@ extension Operations {
                         self.sort = sort
                         self.sortDir = sortDir
                         self.teamId = teamId
+                        self.count = count
+                        self.page = page
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -462,6 +508,8 @@ extension Operations {
                         case sort
                         case sortDir = "sort_dir"
                         case teamId = "team_id"
+                        case count
+                        case page
                     }
                 }
 

@@ -2392,22 +2392,30 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/conversations.listConnectInvites/POST/requestBody/json/cursor`.
                     public var cursor: Swift.String?
+                    /// Maximum number of invites to return Defaults to 100.
+                    ///
+                    /// - Remark: Generated from `#/paths/conversations.listConnectInvites/POST/requestBody/json/count`.
+                    public var count: Swift.Int?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - teamId: Encoded team id for the workspace to retrieve invites for, required if org token is used.
                     ///   - cursor: Set to next_cursor returned by previous call to list items in subsequent page.
+                    ///   - count: Maximum number of invites to return Defaults to 100.
                     public init(
                         teamId: Swift.String? = nil,
                         cursor: Swift.String? = nil,
+                        count: Swift.Int? = nil,
                     ) {
                         self.teamId = teamId
                         self.cursor = cursor
+                        self.count = count
                     }
 
                     public enum CodingKeys: String, CodingKey {
                         case teamId = "team_id"
                         case cursor
+                        case count
                     }
                 }
 
