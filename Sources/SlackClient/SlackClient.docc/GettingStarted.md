@@ -8,7 +8,7 @@ Add swift-slack and a transport package to your `Package.swift`. This example us
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ainame/swift-slack.git", from: "2027.1.0-beta.7"),
+    .package(url: "https://github.com/ainame/swift-slack.git", from: "2027.1.0-beta.8"),
     .package(url: "https://github.com/swift-server/swift-openapi-async-http-client.git", from: "1.1.0"),
 ],
 ```
