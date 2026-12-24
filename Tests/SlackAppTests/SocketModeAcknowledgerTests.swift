@@ -116,6 +116,50 @@ struct SocketModeAcknowledgerTests {
         #expect(try await dispatchUnknownCommand(to: router) == [#"{"envelope_id":"env-1"}"#])
     }
 
+    @Test func `second acknowledgement throws without being sent`() async throws {
+        let router = Router()
+        router.onSlashCommand("/unknown") { context, _ in
+            try await context.ack()
+            await #expect(throws: Slack.Error.self) {
+                try await context.ack(errors: ["field": "Late"])
+            }
+        }
+
+        #expect(try await dispatchUnknownCommand(to: router) == [#"{"envelope_id":"env-1"}"#])
+    }
+
+    @Test func `only one of several concurrent acknowledgements is sent`() async throws {
+        let router = Router()
+        router.onSlashCommand("/unknown") { context, _ in
+            let succeeded = await withTaskGroup(of: Bool.self) { group in
+                for _ in 0 ..< 10 {
+                    group.addTask { await (try? context.ack()) != nil }
+                }
+                return await group.reduce(into: 0) { $0 += $1 ? 1 : 0 }
+            }
+            #expect(succeeded == 1)
+        }
+
+        #expect(try await dispatchUnknownCommand(to: router) == [#"{"envelope_id":"env-1"}"#])
+    }
+
+    @Test func `acknowledgement is not written again after a failed write`() async throws {
+        struct WriteFailure: Error {}
+        let messages = Messages()
+        let router = Router()
+        router.onSlashCommand("/unknown") { context, _ in
+            await #expect(throws: WriteFailure.self) { try await context.ack() }
+            await #expect(throws: Slack.Error.self) { try await context.ack() }
+        }
+
+        try await dispatchUnknownCommand(to: router, messages: messages) { text in
+            await messages.append(text)
+            throw WriteFailure()
+        }
+
+        #expect(await messages.texts.count == 1)
+    }
+
     @Test func `throwing onUnmatched gets no acknowledgement`() async throws {
         struct Failure: Error {}
         let router = Router()
