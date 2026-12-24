@@ -200,7 +200,7 @@ extension Operations {
                     /// IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are returned in invalid_users.
                     ///
                     /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/requestBody/json/user_ids`.
-                    public var userIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    public var userIds: [Swift.String]
                     /// Optional explanation for the access change.
                     ///
                     /// - Remark: Generated from `#/paths/admin.users.access.pause/POST/requestBody/json/reason`.
@@ -211,7 +211,7 @@ extension Operations {
                     ///   - userIds: IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are returned in invalid_users.
                     ///   - reason: Optional explanation for the access change.
                     public init(
-                        userIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        userIds: [Swift.String],
                         reason: Swift.String? = nil,
                     ) {
                         self.userIds = userIds
@@ -360,7 +360,7 @@ extension Operations {
                     /// IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are returned in invalid_users.
                     ///
                     /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/requestBody/json/user_ids`.
-                    public var userIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    public var userIds: [Swift.String]
                     /// Optional explanation for the access change.
                     ///
                     /// - Remark: Generated from `#/paths/admin.users.access.resume/POST/requestBody/json/reason`.
@@ -371,7 +371,7 @@ extension Operations {
                     ///   - userIds: IDs of frontline members in the authenticated organization. Valid users are queued; rejected IDs are returned in invalid_users.
                     ///   - reason: Optional explanation for the access change.
                     public init(
-                        userIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        userIds: [Swift.String],
                         reason: Swift.String? = nil,
                     ) {
                         self.userIds = userIds

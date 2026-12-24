@@ -111,6 +111,24 @@ class GenerateWebapiTest < Minitest::Test
     assert_equal 'string', properties.call('admin.apps.mcp.servers.permissions.set').dig('user_ids', 'items', 'type')
   end
 
+  def test_recently_added_methods_have_typed_list_arguments
+    expected = {
+      'admin.audit.anomaly.allow.updateItem' => { 'trusted_asns' => 'integer', 'trusted_cidr' => 'string' },
+      'admin.conversations.bulkSetExcludeFromSlackAi' => { 'channel_ids' => 'string' },
+      'admin.conversations.bulkSetProperties' => { 'channel_ids' => 'string' },
+      'admin.conversations.kick' => { 'user_ids' => 'string' },
+      'admin.users.access.pause' => { 'user_ids' => 'string' },
+      'admin.users.access.resume' => { 'user_ids' => 'string' },
+      'assistant.search.context' => { 'channel_types' => 'string', 'content_types' => 'string', 'term_clauses' => 'string' },
+    }
+    openapi, = build(expected.keys)
+    expected.each do |method, arguments|
+      properties = openapi.dig('paths', method, 'post', 'requestBody', 'content', 'application/json', 'schema', 'properties')
+      lists = properties.select { |_, property| property['type'] == 'array' }
+      assert_equal arguments, lists.transform_values { |property| property.dig('items', 'type') }, method
+    end
+  end
+
   def test_unsupported_arguments_are_not_generated
     openapi, = build(%w[apps.manifest.create])
     props = openapi.dig('paths', 'apps.manifest.create', 'post', 'requestBody',

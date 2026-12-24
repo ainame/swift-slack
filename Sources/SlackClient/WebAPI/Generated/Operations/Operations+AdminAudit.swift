@@ -180,19 +180,19 @@ extension Operations {
                     /// allow list of IPv4 addresses using cidr notation in the Enterprise organization configuration.
                     ///
                     /// - Remark: Generated from `#/paths/admin.audit.anomaly.allow.updateItem/POST/requestBody/json/trusted_cidr`.
-                    public var trustedCidr: OpenAPIRuntime.OpenAPIArrayContainer?
+                    public var trustedCidr: [Swift.String]?
                     /// allow list of Autonomous System Numbers (ASN) in the Enterprise organization configuration.
                     ///
                     /// - Remark: Generated from `#/paths/admin.audit.anomaly.allow.updateItem/POST/requestBody/json/trusted_asns`.
-                    public var trustedAsns: OpenAPIRuntime.OpenAPIArrayContainer?
+                    public var trustedAsns: [Swift.Int]?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - trustedCidr: allow list of IPv4 addresses using cidr notation in the Enterprise organization configuration.
                     ///   - trustedAsns: allow list of Autonomous System Numbers (ASN) in the Enterprise organization configuration.
                     public init(
-                        trustedCidr: OpenAPIRuntime.OpenAPIArrayContainer? = nil,
-                        trustedAsns: OpenAPIRuntime.OpenAPIArrayContainer? = nil,
+                        trustedCidr: [Swift.String]? = nil,
+                        trustedAsns: [Swift.Int]? = nil,
                     ) {
                         self.trustedCidr = trustedCidr
                         self.trustedAsns = trustedAsns

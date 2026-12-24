@@ -48,11 +48,11 @@ extension Operations {
                     /// Mix and match channel types by providing a comma-separated list of any combination of public_channel, private_channel, mpim, im.
                     ///
                     /// - Remark: Generated from `#/paths/assistant.search.context/POST/requestBody/json/channel_types`.
-                    public var channelTypes: OpenAPIRuntime.OpenAPIArrayContainer?
+                    public var channelTypes: [Swift.String]?
                     /// Content types to include, a comma-separated list of any combination of messages, files, channels, users.
                     ///
                     /// - Remark: Generated from `#/paths/assistant.search.context/POST/requestBody/json/content_types`.
-                    public var contentTypes: OpenAPIRuntime.OpenAPIArrayContainer?
+                    public var contentTypes: [Swift.String]?
                     /// Whether the results should include bots.
                     ///
                     /// - Remark: Generated from `#/paths/assistant.search.context/POST/requestBody/json/include_bots`.
@@ -104,7 +104,7 @@ extension Operations {
                     /// A list of term clauses. A term clause is a string with search terms. Search results returned will match every term clause specified (i.e., conjunctive normal form).
                     ///
                     /// - Remark: Generated from `#/paths/assistant.search.context/POST/requestBody/json/term_clauses`.
-                    public var termClauses: OpenAPIRuntime.OpenAPIArrayContainer?
+                    public var termClauses: [Swift.String]?
                     /// A string containing only modifiers in the format of modifier:value. Search results returned will match the modifier value. For now modifiers only affect term clauses.
                     ///
                     /// - Remark: Generated from `#/paths/assistant.search.context/POST/requestBody/json/modifiers`.
@@ -145,8 +145,8 @@ extension Operations {
                     public init(
                         query: Swift.String,
                         actionToken: Swift.String? = nil,
-                        channelTypes: OpenAPIRuntime.OpenAPIArrayContainer? = nil,
-                        contentTypes: OpenAPIRuntime.OpenAPIArrayContainer? = nil,
+                        channelTypes: [Swift.String]? = nil,
+                        contentTypes: [Swift.String]? = nil,
                         includeBots: Swift.Bool? = nil,
                         includeDeletedUsers: Swift.Bool? = nil,
                         before: Swift.Int? = nil,
@@ -159,7 +159,7 @@ extension Operations {
                         sortDir: Swift.String? = nil,
                         includeMessageBlocks: Swift.Bool? = nil,
                         highlight: Swift.Bool? = nil,
-                        termClauses: OpenAPIRuntime.OpenAPIArrayContainer? = nil,
+                        termClauses: [Swift.String]? = nil,
                         modifiers: Swift.String? = nil,
                         includeArchivedChannels: Swift.Bool? = nil,
                         disableSemanticSearch: Swift.Bool? = nil,
