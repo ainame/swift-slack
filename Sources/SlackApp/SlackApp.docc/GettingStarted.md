@@ -8,7 +8,7 @@ Add swift-slack to your package and depend on the `SlackKit` product, which incl
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ainame/swift-slack.git", from: "2027.1.0-beta.6"),
+    .package(url: "https://github.com/ainame/swift-slack.git", from: "2027.1.0-beta.7"),
 ],
 targets: [
     .executableTarget(

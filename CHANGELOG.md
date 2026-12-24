@@ -10,6 +10,10 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+## [2027.1.0-beta.7] - 2026-12-24
+
+This beta lets Web API methods with traditional paging, such as `files.list` and `search.messages`, read past the first page. Upgrading from beta 6 needs no code changes.
+
 ### Slack API updates
 
 Changes to the Web API requests generated from slack-api-ref. The upstream snapshots are the same as in 2027.1.0-beta.6.
