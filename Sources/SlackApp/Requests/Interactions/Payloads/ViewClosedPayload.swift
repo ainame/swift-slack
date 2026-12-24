@@ -8,7 +8,8 @@ public struct ViewClosedPayload: InteractivePayloadProtocol, Decodable, Sendable
     /// "view_closed"
     public let _type: String
     public let enterprise: Enterprise?
-    public let team: Team
+    /// The installing workspace, or `nil` for an organization-installed app.
+    public let team: Team?
     public let user: User
     public let apiAppId: String?
     public let view: View

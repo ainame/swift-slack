@@ -222,6 +222,33 @@ struct AppRouterTests {
         #expect(await tracker.value == "second")
     }
 
+    #if SocketMode
+    @Test(arguments: [#""team":null,"#, ""])
+    func `org-installed view closure reaches its handler over Socket Mode without a workspace`(teamField: String) async throws {
+        let data = Data("""
+        {
+          "type": "interactive", "envelope_id": "env-1", "accepts_response_payload": true,
+          "payload": {
+            "type": "view_closed", "user": {"id": "U123"}, "is_cleared": false,
+            "enterprise": {"id": "E123"}, \(teamField)
+            "view": {"type": "modal", "callback_id": "modal", "title": {"type": "plain_text", "text": "Test"}, "blocks": []}
+          }
+        }
+        """.utf8)
+        let envelope = try JSONDecoder().decode(SocketModeMessageEnvelope.self, from: data)
+        guard case let .interactive(interaction) = envelope.payload else {
+            Issue.record("Expected an interactive envelope")
+            return
+        }
+        let router = Router()
+        router.onViewClosed("modal") { _, payload in
+            #expect(payload.team == nil)
+            #expect(payload.enterprise?.id == "E123")
+        }
+        #expect(try await dispatch(router, interaction))
+    }
+    #endif
+
     @Test(arguments: [false, true])
     func `view submission and closed handlers for one callback id both run`(closedFirst: Bool) async throws {
         let tracker = ValueTracker()
