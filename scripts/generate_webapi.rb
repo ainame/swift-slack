@@ -55,6 +55,13 @@ UNSUPPORTED_METHODS = [
   /\Aadmin\.analytics\.getFile\z/, # Returns a gzip-compressed file, not a JSON body
 ].freeze
 
+# Optional slack-api-ref request arguments that are not generated, by method.
+UNSUPPORTED_ARGUMENTS = {
+  # Creates an app-level token that slack-api-ref returns in `app_token`, which java-slack-sdk's response class
+  # and fixture lack, so callers could never read the token. Remove once java-slack-sdk has `app_token`.
+  'apps.manifest.create' => %w[generate_app_token],
+}.freeze
+
 # Events with an upstream fixture that are not generated.
 UNSUPPORTED_EVENTS = [
   /\AResources/,          # Retired workspace apps (resources_added, resources_removed)
@@ -273,11 +280,20 @@ def request_item_schema(attributes)
   schema
 end
 
+def without_unsupported_arguments(method_name, method_args)
+  unsupported = UNSUPPORTED_ARGUMENTS.fetch(method_name, [])
+  stale = unsupported - method_args.keys
+  raise "stale UNSUPPORTED_ARGUMENTS for #{method_name}: #{stale.join(', ')}" unless stale.empty?
+
+  method_args.except(*unsupported)
+end
+
 def generate_openapi_path(path, response_model_name)
   method_name = File.basename(path, '.json')
   json = JSON.parse(File.read(path))
   operation_id = method_name.camelize(separator: '\.')
   method_args = json['args'].is_a?(Hash) ? json['args'] : {}
+  method_args = without_unsupported_arguments(method_name, method_args)
   array_items = detailed_array_items(method_name)
   required = []
   request_body_props = method_args.each_with_object({}) do |(name, attributes), props|
