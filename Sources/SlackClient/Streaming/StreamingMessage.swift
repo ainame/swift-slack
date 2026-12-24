@@ -20,7 +20,7 @@ public enum StreamingMessage {
 
     /// A task shown in a streaming message, sent as a `task_update` chunk.
     ///
-    /// Titles are truncated to 256 characters. Details and output each allow 12,000 characters.
+    /// Titles are limited to 256 UTF-16 code units. Details and output each allow 12,000 UTF-16 code units.
     /// Truncated fields end with an ellipsis.
     public struct TaskUpdate: Sendable, Hashable {
         public var id: String
