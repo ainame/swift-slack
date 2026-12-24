@@ -15,6 +15,7 @@ In app code, `import SlackKit`, which re-exports this module along with `SlackCl
 - <doc:GettingStarted>
 - <doc:Configuration>
 - <doc:InteractionIdentifiers>
+- <doc:CustomSteps>
 - <doc:Examples>
 - <doc:MigrationGuide>
 
@@ -30,6 +31,15 @@ In app code, `import SlackKit`, which re-exports this module along with `SlackCl
 - ``Ack``
 - ``Say``
 - ``Respond``
+
+### Running Custom Steps
+
+- ``SlackFunction``
+- ``Router/onFunction(_:handler:)``
+- ``SlackApp/SlackApp/FunctionContext``
+- ``SlackApp/SlackApp/FunctionResult``
+- ``SlackApp/SlackApp/FunctionExecution``
+- ``SlackApp/SlackApp/Context/function(_:)``
 
 ### HTTP Integration
 
