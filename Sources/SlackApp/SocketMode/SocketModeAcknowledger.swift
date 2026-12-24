@@ -1,6 +1,7 @@
 #if SocketMode
 import Foundation
 import SlackBlockKit
+import SlackClient
 import WSClient
 
 enum SocketModeAcknowledger {
@@ -40,6 +41,9 @@ enum SocketModeAcknowledger {
 
     /// Dispatches an interactive request or a slash command, and sends an empty acknowledgement when no handler
     /// matched and the `onUnmatched(_:)` handler, if any, did not acknowledge it, as HTTP mode does.
+    ///
+    /// Only the first `ack` call writes; later ones throw, as in HTTP mode. A failed write still counts, because it
+    /// may have reached Slack.
     static func dispatch(
         _ request: Request,
         to router: Router.FixedRouter,
@@ -50,7 +54,9 @@ enum SocketModeAcknowledger {
         let state = SocketModeAcknowledgementState()
         let ack = makeAck(envelopeId: envelopeId) { text in
             // Reserve before the write suspends, so the fallback below sees an acknowledgement still in flight.
-            _ = await state.reserve()
+            guard await state.reserve() else {
+                throw Slack.Error.genericError("ack() already called")
+            }
             try await write(text)
         }
         let matched = try await router.dispatch(context: .request(makeContext(ack)), request: request)

@@ -110,7 +110,7 @@ Slack requires an acknowledgement within three seconds of delivering a request. 
 ### Choosing a response
 
 - Events API handlers registered with `onEvent` are acknowledged automatically. They receive an `EventContext`, which has no `ack`.
-- Slash command, interaction, shortcut, and view handlers receive a `Context` and must call `ack()`.
+- Slash command, interaction, shortcut, and view handlers receive a `Context` and must call `ack()`. Call it once per request: another call throws and sends nothing.
 - View submission handlers can acknowledge with `ack(responseAction:view:)` to update or push a view, `ack(responseAction: .clear)` to close every view in the modal stack, or `ack(errors:)` to show validation errors.
 - Block suggestion handlers acknowledge with `ack(options:)` or `ack(optionGroups:)`.
 - Registering another handler of the same kind for the same command, callback ID, or event type replaces the earlier one. `onViewSubmission` and `onViewClosed` can share a callback ID, and `onView` handles only the view payload types that have no type-specific handler.
