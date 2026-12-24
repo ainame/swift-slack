@@ -102,10 +102,15 @@ struct MyHTTPAdapter: HTTPServerAdapter {
 
 ## Handlers and acknowledgements
 
-Slack requires an acknowledgement within three seconds of delivering a request.
+Slack requires an acknowledgement within three seconds of delivering a request. When the acknowledgement reaches Slack depends on the transport.
+
+- In Socket Mode, `ack()` writes the acknowledgement to the connection. Call it before starting slow work. The runtime acknowledges admitted Events API envelopes before dispatch.
+- In HTTP mode, `ack()` stores the response. The server sends it only after the handler finishes. This also applies to the automatic response for Events API requests. Hand slow work to a bounded queue managed by your app and return within three seconds. Otherwise users may see an error or Slack may retry an event even if the work succeeds.
+
+### Choosing a response
 
 - Events API handlers registered with `onEvent` are acknowledged automatically. They receive an `EventContext`, which has no `ack`.
-- Slash command, interaction, shortcut, and view handlers receive a `Context` and must call `ack()`. Acknowledge first, then do slower work.
+- Slash command, interaction, shortcut, and view handlers receive a `Context` and must call `ack()`.
 - View submission handlers can acknowledge with `ack(responseAction:view:)` to update or push a view, `ack(responseAction: .clear)` to close every view in the modal stack, or `ack(errors:)` to show validation errors.
 - Block suggestion handlers acknowledge with `ack(options:)` or `ack(optionGroups:)`.
 - Registering another handler of the same kind for the same command, callback ID, or event type replaces the earlier one. `onViewSubmission` and `onViewClosed` can share a callback ID, and `onView` handles only the view payload types that have no type-specific handler.
