@@ -1,7 +1,10 @@
 import Foundation
 import SlackBlockKit
 
-/// Provides acknowledgment functionality for Slack app interactions.
+/// Acknowledges a Slack interaction or slash command.
+///
+/// Socket Mode writes the acknowledgement when you call it. HTTP mode stores it until the handler
+/// finishes. Return promptly in HTTP mode so the response reaches Slack within three seconds.
 public struct Ack: Sendable {
     private let basicHandler: @Sendable () async throws -> Void
     private let viewHandler: @Sendable (String, View?) async throws -> Void
