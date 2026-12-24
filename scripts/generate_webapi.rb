@@ -260,8 +260,8 @@ end
 # The compact slack-api-ref method index drops array item shapes. Use the detailed
 # request definitions where the compact index omits known item shapes.
 def detailed_array_items(method_name)
-  return {} unless method_name.match?(/\A(?:slackbot\.(?:skillSets|skills)|admin\.slackbot\.skills|admin\.apps\.mcp\.servers|apps\.user\.connection|entity|admin\.analytics|admin\.apps\.permissions|apps\.managed|functions\.distributions\.permissions|workflows\.triggers\.permissions)\./) ||
-                   method_name.match?(/\A(?:apps\.managedInstall|admin\.usergroups\.(?:addUsers|removeUsers|removeTeams))\z/)
+  return {} unless method_name.match?(/\A(?:slackbot\.(?:skillSets|skills)|admin\.slackbot\.skills|admin\.apps\.mcp\.servers|apps\.user\.connection|entity|admin\.analytics|admin\.apps\.permissions|admin\.audit\.anomaly\.allow|admin\.users\.access|apps\.managed|assistant\.search|functions\.distributions\.permissions|workflows\.triggers\.permissions)\./) ||
+                   method_name.match?(/\A(?:apps\.managedInstall|admin\.conversations\.(?:bulkSetExcludeFromSlackAi|bulkSetProperties|kick)|admin\.usergroups\.(?:addUsers|removeUsers|removeTeams))\z/)
 
   detailed_path = File.join(ROOT_DIR, "vendor/slack-api-ref/docs.slack.dev/methods/#{method_name}.json")
   arguments = JSON.parse(File.read(detailed_path)).dig('args', 'properties')
