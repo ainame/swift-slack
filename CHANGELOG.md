@@ -10,11 +10,15 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+## [2027.1.0-beta.8] - 2026-12-24
+
+This beta fixes truncated Web API requests with URLSession and preserves longer streaming task details and output. If you’re upgrading from beta 7, check for duplicate `ack` calls in Socket Mode and unwrap `team` when reading the workspace from an interaction.
+
 ### Library updates
 
 #### Changed
 
-* **BREAKING**: In Socket Mode, a second `ack` for the same request now throws `Slack.Error` and sends nothing, as in HTTP mode. Previously both were sent. Choose the response before acknowledging, and return after an early `ack`; code after a second call no longer runs - #317
+* **BREAKING**: In Socket Mode, a second `ack` for the same request now throws `Slack.Error` and sends nothing, as in HTTP mode. Previously both were sent. Choose the response before acknowledging and return after an early `ack`. A failed Socket Mode write still counts because Slack may have received the response - #317
 
 #### Fixed
 
