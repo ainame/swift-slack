@@ -1,5 +1,6 @@
 #if WebAPI_Chat
 import Foundation
+import Logging
 import OpenAPIRuntime
 import SlackBlockKit
 
@@ -16,6 +17,7 @@ struct WebAPIStreamingTransport: StreamingMessageTransport {
     let recipient: StreamingMessage.Recipient?
     let taskDisplay: StreamingMessage.TaskDisplay
     let sessionStatus: String?
+    let logger: Logger
 
     static let maximumAttempts = 3
 
@@ -37,7 +39,7 @@ struct WebAPIStreamingTransport: StreamingMessageTransport {
                 nil
             }
         }.ok.body.json
-        try Self.check("chat.startStream", ok: response.ok, error: response.error)
+        try check("chat.startStream", ok: response.ok, error: response.error, warning: response.warning, ts: response.ts)
         guard let ts = response.ts else {
             throw StreamingMessage.Error(method: "chat.startStream", code: "missing_ts")
         }
@@ -59,7 +61,7 @@ struct WebAPIStreamingTransport: StreamingMessageTransport {
                 nil
             }
         }.ok.body.json
-        try Self.check("chat.appendStream", ok: response.ok, error: response.error)
+        try check("chat.appendStream", ok: response.ok, error: response.error, warning: response.warning, ts: ts)
     }
 
     func stop(
@@ -84,7 +86,7 @@ struct WebAPIStreamingTransport: StreamingMessageTransport {
                 nil
             }
         }.ok.body.json
-        try Self.check("chat.stopStream", ok: response.ok, error: response.error)
+        try check("chat.stopStream", ok: response.ok, error: response.error, warning: response.warning, ts: ts)
     }
 
     /// Makes a single attempt: a rate-limited answer throws instead of waiting out its `Retry-After`.
@@ -94,7 +96,7 @@ struct WebAPIStreamingTransport: StreamingMessageTransport {
             channel: channel, ts: ts, sessionStatus: sessionStatus,
         ))
         let response = try await client.chatStopStream(body: body).ok.body.json
-        try Self.check("chat.stopStream", ok: response.ok, error: response.error)
+        try check("chat.stopStream", ok: response.ok, error: response.error, warning: response.warning, ts: ts)
     }
 
     /// Repeats `call` while `rateLimited` finds a 429 response, waiting the seconds in its `Retry-After`.
@@ -124,10 +126,21 @@ struct WebAPIStreamingTransport: StreamingMessageTransport {
     }
 
     /// Swift Slack decodes `"ok": false` responses without throwing, so streaming checks them itself.
-    private static func check(_ method: String, ok: Bool, error: String?) throws {
+    private func check(_ method: String, ok: Bool, error: String?, warning: String?, ts: String?) throws {
         guard ok else {
             throw StreamingMessage.Error(method: method, code: error ?? "unknown_error")
         }
+
+        // Slack can accept a call but drop excess tasks or blocks. Never log free-form response text.
+        guard let warning, !warning.isEmpty else { return }
+        var metadata: Logger.Metadata = ["slack.method": "\(method)"]
+        if let ts {
+            metadata["slack.message_ts"] = "\(ts)"
+        }
+        if warning.wholeMatch(of: /[a-z][a-z0-9_]{0,63}/) != nil {
+            metadata["slack.warning"] = "\(warning)"
+        }
+        logger.warning("Slack returned a streaming warning. Some content may have been omitted.", metadata: metadata)
     }
 
     /// Converts parts to the untyped container the generated request bodies take, or `nil` when empty.

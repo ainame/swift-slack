@@ -39,6 +39,7 @@ extension APIProtocol {
             recipient: recipient,
             taskDisplay: taskDisplay,
             sessionStatus: sessionStatus,
+            logger: logger,
         )
         return StreamingMessage.Delivery(sender: StreamingMessageSender(
             transport: transport,
@@ -162,7 +163,7 @@ extension APIProtocol {
     ///   - sessionStatus: The agent session's status after the stream stops, such as `suspended`. Slack
     ///     defaults to `active`.
     ///   - minimumInterval: The shortest time between two calls. `chat.appendStream` is a Tier 4 method.
-    ///   - logger: The logger for a failed cleanup stop. Pass `nil` to use `Logger(label: "Slack")`, which logs
+    ///   - logger: The logger for Slack warnings and failed cleanup stops. Pass `nil` to use `Logger(label: "Slack")`, which logs
     ///     through the backend set with `LoggingSystem.bootstrap`. The logger given to `Slack`'s initializer is
     ///     not used automatically; in a SlackApp handler, pass `context.logger`.
     ///   - isolation: The caller's actor isolation, inherited by default so the sequence is read in its context.

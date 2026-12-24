@@ -142,6 +142,16 @@ Task updates with the same `id` update an existing task. The default `taskDispla
 
 A `.blocks` part travels in order with other parts. The separate `blocks:` parameter supplies up to 50 blocks at the bottom of the finished message, such as feedback controls.
 
+### Limits for one message
+
+[Slack's streaming limits](https://docs.slack.dev/reference/methods/chat.startStream/#limits) apply across the start, append and stop calls for one message. Batching does not reset them. A stream can stay open for ten minutes.
+
+- Slack rejects a call that brings the total markdown over 12,000 characters with `msg_too_long`. The helper propagates this error. To send more text, finish the current message and start another in the same thread.
+- Slack accepts up to 50 distinct tasks and 50 streamed blocks. Updating the same task ID or replacing a block with the same `block_id` does not use another slot. Slack may drop excess tasks or blocks and return a warning. The separate closing `blocks:` allowance is independent.
+- Each task can have up to 50 sources. The helper truncates task details and output to 12,000 characters each and task and plan titles to 256 characters, including the final ellipsis.
+
+When a successful call includes a nonempty `warning`, the helper logs it through `logger:` and continues delivery. The log identifies the method, channel and message timestamp when available. It includes short warning codes and omits free-form warning text.
+
 ### Completion, errors, and cancellation
 
 When the sequence finishes, buffered parts and the closing `blocks` go out with `chat.stopStream`. `sessionStatus:` can set the final agent session status; Slack defaults it to `active`.
@@ -170,7 +180,7 @@ Cancellation does not guarantee a prompt return or a successful stop. `streamMes
 
 ### Batching and rate limits
 
-The library starts with `chat.startStream`, appends with `chat.appendStream`, and closes with `chat.stopStream`. It collects parts while calls are in flight, merging adjacent markdown up to 12,000 characters per chunk and adjacent blocks up to 50 per chunk. Parts of different kinds preserve their order.
+The library starts with `chat.startStream`, appends with `chat.appendStream`, and closes with `chat.stopStream`. It collects parts while calls are in flight, merging adjacent markdown and adjacent block arrays within each request. Parts of different kinds preserve their order.
 
 The sender queues up to 64 chunks after splitting markdown and blocks. When the queue fills, it pauses input consumption until a request frees space. This limit excludes the current input element, in-flight requests and any buffering in your sequence. An unbounded `AsyncStream` can still grow if its producer outpaces delivery. Use `notifySessionStopped()` for immediate stop notification when input consumption is paused.
 
