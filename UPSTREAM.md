@@ -25,8 +25,7 @@ Both snapshots fast-forward from the pins at `release-2027-01` commit
 - Added calendar-date string normalization and used detailed slack-api-ref
   array item definitions for new operation families. The form middleware
   follows java-slack-sdk's comma-separated form encoding for the applicable
-  new operations and changed request fields. Added the slack-api-ref
-  generate_app_token option to apps.manifest.create.
+  new operations and changed request fields.
 - Added three swift-slack event models and dispatch cases from java-slack-sdk
   unit-test JSON: entity_comments_requested, managed_app_deleted, and
   user_guest_status_changed. Node SDK event declarations match these shapes.
@@ -44,10 +43,20 @@ Both snapshots fast-forward from the pins at `release-2027-01` commit
 - The java-slack-sdk admin.usergroups.uploadUsers fixture has a slack-api-ref
   request definition but the actual request is a multipart CSV upload.
   Excluded the operation until the generated client supports file uploads.
-- The new apps.manifest.create generate_app_token request is exposed, but its
-  documented app_token response is absent from the java-slack-sdk response
-  model and recorded fixture. Typed access to this token requires upstream
-  response evidence.
+- slack-api-ref adds a generate_app_token argument to apps.manifest.create that
+  creates an app-level token and returns it in app_token. The java-slack-sdk
+  response model and recorded fixture lack app_token, so callers could not read
+  the token. `UNSUPPORTED_ARGUMENTS` in `scripts/generate_webapi.rb` excludes the
+  argument until java-slack-sdk has the response field.
+- Three new operations are generated without response fields that slack-api-ref
+  documents, because the java-slack-sdk response models and fixtures lack them:
+  - apps.managedInstall: api_access_tokens has only app_level_token and
+    bot_access_token. bot_refresh_token, bot_token_expires_in, user_access_token,
+    user_refresh_token, user_token_expires_in, and the top-level signing_secret
+    are missing, so swift-slack callers cannot read a user token or refresh
+    rotated tokens.
+  - apps.connectManager: signing_secret.
+  - admin.usergroups.update: channel_limit_user_ids.
 - The prior channel analytics and app collaborators gaps are resolved by the
   slack-api-ref request additions. Other earlier coverage gaps remain.
 - The added Java request fields for admin, agents, apps, chat, conversations,
