@@ -594,6 +594,14 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/files.info/POST/requestBody/json/limit`.
                     public var limit: Swift.Int?
+                    /// Defaults to 100.
+                    ///
+                    /// - Remark: Generated from `#/paths/files.info/POST/requestBody/json/count`.
+                    public var count: Swift.Int?
+                    /// Defaults to 1.
+                    ///
+                    /// - Remark: Generated from `#/paths/files.info/POST/requestBody/json/page`.
+                    public var page: Swift.Int?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -602,20 +610,28 @@ extension Operations {
                     /// more details.
                     ///   - file: Specify a file by providing its ID.
                     ///   - limit: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the list hasn't been reached.
+                    ///   - count: Defaults to 100.
+                    ///   - page: Defaults to 1.
                     public init(
                         cursor: Swift.String? = nil,
                         file: Swift.String,
                         limit: Swift.Int? = nil,
+                        count: Swift.Int? = nil,
+                        page: Swift.Int? = nil,
                     ) {
                         self.cursor = cursor
                         self.file = file
                         self.limit = limit
+                        self.count = count
+                        self.page = page
                     }
 
                     public enum CodingKeys: String, CodingKey {
                         case cursor
                         case file
                         case limit
+                        case count
+                        case page
                     }
                 }
 
@@ -780,6 +796,14 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/files.list/POST/requestBody/json/user`.
                     public var user: Swift.String?
+                    /// Defaults to 100.
+                    ///
+                    /// - Remark: Generated from `#/paths/files.list/POST/requestBody/json/count`.
+                    public var count: Swift.Int?
+                    /// Defaults to 1.
+                    ///
+                    /// - Remark: Generated from `#/paths/files.list/POST/requestBody/json/page`.
+                    public var page: Swift.Int?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -791,6 +815,8 @@ extension Operations {
                     ///   - types: Filter files by type (see below). You can pass multiple values in the types argument, like types=spaces,snippets.The default value is all, which does not filter the
                     /// list.
                     ///   - user: Filter files created by a single user.
+                    ///   - count: Defaults to 100.
+                    ///   - page: Defaults to 1.
                     public init(
                         channel: Swift.String? = nil,
                         showFilesHiddenByLimit: Swift.Bool? = nil,
@@ -799,6 +825,8 @@ extension Operations {
                         tsTo: Swift.String? = nil,
                         types: Swift.String? = nil,
                         user: Swift.String? = nil,
+                        count: Swift.Int? = nil,
+                        page: Swift.Int? = nil,
                     ) {
                         self.channel = channel
                         self.showFilesHiddenByLimit = showFilesHiddenByLimit
@@ -807,6 +835,8 @@ extension Operations {
                         self.tsTo = tsTo
                         self.types = types
                         self.user = user
+                        self.count = count
+                        self.page = page
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -817,6 +847,8 @@ extension Operations {
                         case tsTo = "ts_to"
                         case types
                         case user
+                        case count
+                        case page
                     }
                 }
 

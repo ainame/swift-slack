@@ -129,6 +129,25 @@ class GenerateWebapiTest < Minitest::Test
     end
   end
 
+  def test_traditional_paging_arguments_are_integers
+    openapi, = build(%w[files.list team.integrationLogs conversations.listConnectInvites users.list])
+    paging = openapi.fetch('paths').transform_values do |path|
+      path.dig('post', 'requestBody', 'content', 'application/json', 'schema', 'properties')
+          .slice('count', 'page').transform_values { |property| property['type'] }
+    end
+
+    assert_equal({ 'count' => 'integer', 'page' => 'integer' }, paging['files.list'])
+    # slack-api-ref types these as strings.
+    assert_equal({ 'count' => 'integer', 'page' => 'integer' }, paging['team.integrationLogs'])
+    assert_equal({ 'count' => 'integer' }, paging['conversations.listConnectInvites'])
+    assert_empty paging['users.list']
+  end
+
+  def test_paging_without_documented_arguments_fails
+    error = assert_raises(RuntimeError) { paging_arguments('users.list') }
+    assert_match(/users\.list has paging/, error.message)
+  end
+
   def test_unsupported_arguments_are_not_generated
     openapi, = build(%w[apps.manifest.create])
     props = openapi.dig('paths', 'apps.manifest.create', 'post', 'requestBody',

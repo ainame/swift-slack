@@ -410,6 +410,14 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/reactions.list/POST/requestBody/json/team_id`.
                     public var teamId: Swift.String?
+                    /// Defaults to 100.
+                    ///
+                    /// - Remark: Generated from `#/paths/reactions.list/POST/requestBody/json/count`.
+                    public var count: Swift.Int?
+                    /// Defaults to 1.
+                    ///
+                    /// - Remark: Generated from `#/paths/reactions.list/POST/requestBody/json/page`.
+                    public var page: Swift.Int?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -419,18 +427,24 @@ extension Operations {
                     /// pagination is mandatory: the default value simply fetches the first "page" of the collection. See pagination for more details.
                     ///   - limit: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the list hasn't been reached.
                     ///   - teamId: encoded team id to list reactions in, required if org token is used.
+                    ///   - count: Defaults to 100.
+                    ///   - page: Defaults to 1.
                     public init(
                         user: Swift.String? = nil,
                         full: Swift.Bool? = nil,
                         cursor: Swift.String? = nil,
                         limit: Swift.Int? = nil,
                         teamId: Swift.String? = nil,
+                        count: Swift.Int? = nil,
+                        page: Swift.Int? = nil,
                     ) {
                         self.user = user
                         self.full = full
                         self.cursor = cursor
                         self.limit = limit
                         self.teamId = teamId
+                        self.count = count
+                        self.page = page
                     }
 
                     public enum CodingKeys: String, CodingKey {
@@ -439,6 +453,8 @@ extension Operations {
                         case cursor
                         case limit
                         case teamId = "team_id"
+                        case count
+                        case page
                     }
                 }
 
