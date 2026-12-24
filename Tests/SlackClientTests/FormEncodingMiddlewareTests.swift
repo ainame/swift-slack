@@ -94,6 +94,28 @@ struct FormEncodingMiddlewareTests {
     }
 
     @Test
+    func `encodes the first page of a paged method as numbers`() async throws {
+        let payload = Operations.FilesList.Input.Body.JsonPayload(channel: "C1", count: 100, page: 1)
+        var request = HTTPRequest(
+            method: .post,
+            scheme: "https",
+            authority: "slack.com",
+            path: "/api/files.list",
+        )
+        request.headerFields[.contentType] = "application/json"
+        let (_, body) = try await FormEncodingMiddleware().intercept(
+            request,
+            body: HTTPBody(JSONEncoder().encode(payload)),
+            baseURL: #require(URL(string: "https://slack.com/api")),
+            operationID: Operations.FilesList.id,
+            next: { _, body, _ in (HTTPResponse(status: .ok), body) },
+        )
+        let data = try await Data(collecting: #require(body), upTo: .max)
+        let fields = try #require(parseFormBody(String(decoding: data, as: UTF8.self)))
+        #expect(fields == ["channel": "C1", "count": "100", "page": "1"])
+    }
+
+    @Test
     func `encodes admin Slackbot skill ID lists as comma-separated form values`() async throws {
         let payload = Operations.AdminSlackbotSkillsPublish.Input.Body.JsonPayload(skillIds: ["SK1", "SK2"])
         var request = HTTPRequest(
