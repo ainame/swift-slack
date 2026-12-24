@@ -5,6 +5,9 @@ import SlackBlockKit
 ///
 /// Socket Mode writes the acknowledgement when you call it. HTTP mode stores it until the handler
 /// finishes. Return promptly in HTTP mode so the response reaches Slack within three seconds.
+///
+/// Acknowledge each request once. Another call throws in both modes and sends nothing, even if the first one failed
+/// to reach Slack.
 public struct Ack: Sendable {
     private let basicHandler: @Sendable () async throws -> Void
     private let viewHandler: @Sendable (String, View?) async throws -> Void
