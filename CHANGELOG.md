@@ -57,6 +57,10 @@ Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, syn
 * Added static select search-input control, including the Block Kit DSL, and rich text citation, file, list record, Salesforce data field, and tag elements. **Swift migration** — Handle the new cases in exhaustive switches over `RichTextContentElement` - #306
 * Added enterprise ID and teams to the generated swift-slack `Usergroup` model and agent app ID to `Skill` - #306
 
+#### Changed
+
+* **BREAKING**: The `channelTypes`, `contentTypes` and `termClauses` arguments of `assistant.search.context` are now `[String]`. Pass the array directly instead of wrapping it in `OpenAPIArrayContainer` - #309
+
 ### Maintenance
 
 * Added `make test-e2e-release` to verify live Slack event delivery over Socket Mode and signed HTTP before publishing a release. See [the setup guide](Tests/LiveSlack.md) for sandbox configuration. - #305
