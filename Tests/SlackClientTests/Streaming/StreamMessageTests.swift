@@ -444,16 +444,29 @@ struct StreamMessageTests {
         }
     }
 
+    @Test(arguments: [300, 12000, 12001])
+    func `task details and output preserve up to 12000 characters each`(length: Int) throws {
+        let text = String(repeating: "x", count: length)
+        let container = try #require(try WebAPIStreamingTransport.container(for: [
+            .task(.init(id: "t1", title: "Search", status: .complete, details: text, output: text)),
+        ]))
+        let task = try #require(container.value.first as? [String: (any Sendable)?])
+        let expected = length <= 12000 ? text : String(repeating: "x", count: 11999) + "…"
+        #expect(task["details"] as? String == expected)
+        #expect(task["output"] as? String == expected)
+    }
+
     @Test
-    func `truncates task and plan text to 256 characters`() throws {
+    func `truncates task and plan titles to 256 characters`() throws {
         let long = String(repeating: "a", count: 300)
         let container = try #require(try WebAPIStreamingTransport.container(for: [
-            .task(.init(id: "t1", title: long, status: .error, output: long)),
+            .task(.init(id: "t1", title: long, status: .error)),
             .plan(title: long),
         ]))
         let objects = container.value.compactMap { $0 as? [String: (any Sendable)?] }
-        for (object, key) in [(objects[0], "title"), (objects[0], "output"), (objects[1], "title")] {
-            let value = try #require(object[key] as? String)
+        try #require(objects.count == 2)
+        for object in objects {
+            let value = try #require(object["title"] as? String)
             #expect(value.count == 256)
             #expect(value.hasSuffix("…"))
         }

@@ -145,8 +145,9 @@ struct WebAPIStreamingTransport: StreamingMessageTransport {
 
 /// The JSON object for one part in a `chunks` array.
 private struct Chunk: Encodable {
-    /// Slack limits `task_update` and `plan_update` text fields to 256 characters.
-    static let textFieldLimit = 256
+    private static let titleLimit = 256
+    /// Slack leaves an oversized details or output field out of the rendered task.
+    private static let taskTextLimit = 12000
 
     let part: StreamingMessage.Part
 
@@ -172,10 +173,10 @@ private struct Chunk: Encodable {
         case let .task(task):
             try container.encode("task_update", forKey: .type)
             try container.encode(task.id, forKey: .id)
-            try container.encode(Self.truncated(task.title), forKey: .title)
+            try container.encode(Self.truncated(task.title, to: Self.titleLimit), forKey: .title)
             try container.encode(task.status.rawValue, forKey: .status)
-            try container.encodeIfPresent(task.details.map(Self.truncated), forKey: .details)
-            try container.encodeIfPresent(task.output.map(Self.truncated), forKey: .output)
+            try container.encodeIfPresent(task.details.map { Self.truncated($0, to: Self.taskTextLimit) }, forKey: .details)
+            try container.encodeIfPresent(task.output.map { Self.truncated($0, to: Self.taskTextLimit) }, forKey: .output)
             if let sources = task.sources {
                 var array = container.nestedUnkeyedContainer(forKey: .sources)
                 for source in sources {
@@ -187,15 +188,16 @@ private struct Chunk: Encodable {
             }
         case let .plan(title):
             try container.encode("plan_update", forKey: .type)
-            try container.encode(Self.truncated(title), forKey: .title)
+            try container.encode(Self.truncated(title, to: Self.titleLimit), forKey: .title)
         case let .blocks(blocks):
             try container.encode("blocks", forKey: .type)
             try container.encode(blocks, forKey: .blocks)
         }
     }
 
-    private static func truncated(_ value: String) -> String {
-        value.count > textFieldLimit ? value.prefix(textFieldLimit - 1) + "…" : value
+    private static func truncated(_ value: String, to limit: Int) -> String {
+        let prefix = value.prefix(limit)
+        return prefix.endIndex == value.endIndex ? value : prefix.dropLast() + "…"
     }
 }
 #endif

@@ -20,7 +20,8 @@ public enum StreamingMessage {
 
     /// A task shown in a streaming message, sent as a `task_update` chunk.
     ///
-    /// Slack limits each text field to 256 characters, so longer values are truncated with an ellipsis.
+    /// Titles are truncated to 256 characters. Details and output each allow 12,000 characters.
+    /// Truncated fields end with an ellipsis.
     public struct TaskUpdate: Sendable, Hashable {
         public var id: String
         public var title: String
