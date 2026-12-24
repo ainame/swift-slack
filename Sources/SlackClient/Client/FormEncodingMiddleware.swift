@@ -8,27 +8,35 @@ struct FormEncodingMiddleware: ClientMiddleware {
         charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~",
     )
 
-    // These lists use comma-separated form values in java-slack-sdk.
+    // These lists use comma-separated form values in java-slack-sdk. Other lists that it joins stay JSON arrays,
+    // which Slack's Node SDK sends, unless Slack documents the comma-separated form. Never join free text, such as
+    // the `loading_messages` of `assistant.threads.setStatus`: the text can contain commas.
     private static let commaSeparatedFields: [String: Set<String>] = [
         "adminAnalyticsChannelsActivity": ["channel_ids"],
         "adminAnalyticsMembersActivity": ["member_types", "user_ids"],
         "adminAnalyticsMembersMetadata": ["member_types"],
-        "adminAppsConfigLookup": ["rich_link_preview_types"],
+        "adminAppsConfigLookup": ["app_ids", "rich_link_preview_types"],
         "adminAppsMcpServersPermissionsSet": ["user_ids", "usergroup_ids"],
         "adminAppsPermissionsAdd": ["user_ids", "usergroup_ids", "channel_ids"],
         "adminAppsPermissionsRemove": ["user_ids", "usergroup_ids", "channel_ids"],
         "adminAppsPermissionsSet": ["user_ids", "usergroup_ids", "channel_ids"],
         "adminConversationsBulkSetExcludeFromSlackAi": ["channel_ids"],
         "adminConversationsBulkSetProperties": ["channel_ids"],
+        "adminConversationsInvite": ["user_ids"],
         "adminConversationsKick": ["user_ids"],
-        "adminConversationsSearch": ["connected_team_ids"],
+        "adminConversationsSearch": ["connected_team_ids", "search_channel_types", "team_ids"],
+        "adminConversationsSetTeams": ["target_team_ids"],
+        "adminFunctionsList": ["app_ids"],
         "adminSlackbotSkillsList": ["creator_ids"],
         "adminSlackbotSkillsPublish": ["skill_ids"],
         "adminSlackbotSkillsSetAutoEnabled": ["usergroup_ids"],
         "adminSlackbotSkillsUnpublish": ["skill_ids"],
+        "adminUsergroupsAddChannels": ["channel_ids"],
+        "adminUsergroupsAddTeams": ["team_ids"],
         "adminUsergroupsAddUsers": ["users"],
-        "adminUsergroupsRemoveUsers": ["users"],
+        "adminUsergroupsRemoveChannels": ["channel_ids"],
         "adminUsergroupsRemoveTeams": ["team_ids"],
+        "adminUsergroupsRemoveUsers": ["users"],
         "adminUsersAccessPause": ["user_ids"],
         "adminUsersAccessResume": ["user_ids"],
         "adminWorkflowsSearch": ["collaborator_ids", "step_function_ids"],
@@ -39,11 +47,12 @@ struct FormEncodingMiddleware: ClientMiddleware {
         "functionsDistributionsPermissionsAdd": ["user_ids"],
         "functionsDistributionsPermissionsRemove": ["user_ids"],
         "functionsDistributionsPermissionsSet": ["user_ids", "team_ids", "org_ids"],
+        "migrationExchange": ["users"],
         "slackbotSkillSetsItemsAdd": ["skill_ids"],
         "slackbotSkillSetsItemsRemove": ["skill_ids"],
-        "usergroupsCreate": ["additional_channels"],
-        "usergroupsUpdate": ["additional_channels"],
-        "usergroupsUsersUpdate": ["additional_channels"],
+        "usergroupsCreate": ["additional_channels", "channels"],
+        "usergroupsUpdate": ["additional_channels", "channels"],
+        "usergroupsUsersUpdate": ["additional_channels", "users"],
         "workflowsTriggersPermissionsAdd": ["user_ids", "channel_ids", "team_ids", "org_ids"],
         "workflowsTriggersPermissionsRemove": ["user_ids", "channel_ids", "team_ids", "org_ids"],
         "workflowsTriggersPermissionsSet": ["user_ids", "channel_ids", "team_ids", "org_ids"],
@@ -82,7 +91,12 @@ struct FormEncodingMiddleware: ClientMiddleware {
         }
 
         // Convert to form-urlencoded
-        let formData = try convertJSONToForm(jsonObject, commaSeparatedFields: Self.commaSeparatedFields[operationID] ?? [])
+        var commaSeparatedFields = Self.commaSeparatedFields[operationID] ?? []
+        if operationID == "usergroupsUsersUpdate", (jsonObject["users"] as? [Any])?.isEmpty == true {
+            // java-slack-sdk sends an empty member list as `[]` instead of an empty string.
+            commaSeparatedFields.remove("users")
+        }
+        let formData = try convertJSONToForm(jsonObject, commaSeparatedFields: commaSeparatedFields)
         let formBody = HTTPBody(Data(formData.utf8))
 
         // Update request headers
