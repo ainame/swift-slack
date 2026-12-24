@@ -10,6 +10,10 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+## [2027.1.0-beta.6] - 2026-12-24
+
+This beta improves Socket Mode reconnection and shutdown, bounds streaming backlogs, and fixes an HTTP signature validation crash. It also adds 69 Web API methods, events and Block Kit layouts. If you’re upgrading from beta 5, check the migration notes for Socket Mode, assistant search, custom Web API clients and exhaustive switches.
+
 ### Library updates
 
 Changes to swift-slack's own runtime, client, platform and toolchain support.
@@ -17,11 +21,11 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 #### Added
 
 * Added backpressure to `streamMessage` and `StreamingMessage.Delivery.send`. They pause input consumption at 64 queued chunks and prepare only the next request when draining a backlog. - #304
-* Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It lists what every app must change, then links one page each for model code, interaction handlers, and Block Kit and event code, with reference tables for renamed types and changed properties under model code. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #295
-* Socket Mode pings Slack every 10 seconds and replaces a connection that has not answered by the next ping. Set the interval with `.socketMode(pingInterval:)`. **Swift migration** — Patterns that extract the values of `SlackApp.Mode.socketMode` must add `pingInterval` - #307
+* Added a "Migrating to 2027.1.0" guide to the SlackKit documentation for apps upgrading from 2026.x. It lists what every app must change, then links one page each for model code, interaction handlers, and Block Kit and event code, with reference tables for renamed types and changed properties under model code. It replaces `MIGRATING_TO_JAVA_DERIVED_MODELS.md` - #293, #295
 
 #### Changed
 
+* **BREAKING**: Added `pingInterval` to `SlackApp.Mode.socketMode`. Update patterns such as `.socketMode(let options, let logger)` to `.socketMode(let options, _, let logger)`. Existing calls default to a 10-second interval. Socket Mode closes the connection if Slack has not responded by the next ping - #307
 * Socket Mode now runs up to 64 handlers at a time. It can queue 64 additional acknowledged events. Requests without capacity are left unacknowledged and may be retried. SwiftNIO 2.106.0 and swift-websocket 1.6.2 are now required. - #303, #307
 * With `autoReconnectWhenDisconnected`, Socket Mode now reconnects after any network error and after a temporary failure of `apps.connections.open`, waiting up to 1 second at first and up to 30 seconds after repeated failures. Previously only a read timeout was recovered and other errors stopped the app. Errors before the first connection, and permanent ones such as `invalid_auth`, still stop it - #307
 
@@ -30,7 +34,7 @@ Changes to swift-slack's own runtime, client, platform and toolchain support.
 * Socket Mode preserves the current bot credentials across reconnects, assembles fragmented messages up to 1 MiB and omits failed payloads and error descriptions from its logs. - #303
 * Socket Mode reconnects without waiting for running handlers, and a read timeout no longer cancels them - #307
 * `SlackApp.run()` returns after a graceful shutdown in Socket Mode, once running handlers and queued events finish. It previously kept reopening the connection - #307
-* Encode applicable administrator, managed app, and workflow list arguments as comma-separated form values according to java-slack-sdk - #306
+* Fixed form encoding for administrator, managed app and workflow list arguments that java-slack-sdk sends as comma-separated values - #306
 
 #### Security
 
@@ -52,14 +56,15 @@ Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, syn
 * Added `app_context_changed` and active-view context on swift-slack message and app-home events. **Swift migration** — Handle `.appContextChanged` in exhaustive switches over `Event` - #302
 * Added swift-slack layout grids, data visualizations, rich text canvas and mention elements, and preformatted language support. The Block Kit DSL renders both new blocks. **Swift migration** — Handle the new cases in exhaustive switches over `Block` and `RichTextContentElement` - #302
 * Expanded the swift-slack app manifest model with agent settings, subscriptions, workflows, datastores, custom types, and OAuth settings from java-slack-sdk. Added Code Channel pull request status and set-view list IDs, and channel discoverability in admin search responses - #302
-* Added 43 swift-slack Web API operations covering administrator analytics, permissions, audit anomaly allowlists, bulk channel properties, user groups and access, managed apps and collaborators, function distributions and workflow steps and triggers. Added managed app permission member lists - #306
+* Added 43 swift-slack Web API operations covering administrator analytics, permissions, audit anomaly allowlists, bulk channel properties, user groups and access, managed apps and collaborators, function distributions and workflow steps and triggers. Added managed app permission member lists and typed list arguments for six new admin methods - #306, #309
 * Added three swift-slack events, `entity_comments_requested`, `managed_app_deleted`, and `user_guest_status_changed`. **Swift migration** — Handle the new cases in exhaustive switches over `Event` - #306
 * Added static select search-input control, including the Block Kit DSL, and rich text citation, file, list record, Salesforce data field, and tag elements. **Swift migration** — Handle the new cases in exhaustive switches over `RichTextContentElement` - #306
 * Added enterprise ID and teams to the generated swift-slack `Usergroup` model and agent app ID to `Skill` - #306
 
 #### Changed
 
-* **BREAKING**: The `channelTypes`, `contentTypes` and `termClauses` arguments of `assistant.search.context` are now `[String]`. Pass the array directly instead of wrapping it in `OpenAPIArrayContainer` - #309
+* **BREAKING**: Custom implementations of swift-slack’s `APIProtocol`, including test doubles, must implement the new operations for their enabled Web API traits. The generated `Client` already implements them - #297, #299, #302, #306
+* **BREAKING**: The `channelTypes`, `contentTypes` and `termClauses` arguments of `assistant.search.context` now accept `[String]?` instead of `OpenAPIArrayContainer?`. Pass the array directly - #309
 
 ### Maintenance
 
