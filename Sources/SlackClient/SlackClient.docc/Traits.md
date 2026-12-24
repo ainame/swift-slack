@@ -58,6 +58,7 @@ Each trait enables the operations for one group of Slack Web API methods:
 | `WebAPI_Reactions` | `reactions.*` |
 | `WebAPI_Reminders` | `reminders.*` |
 | `WebAPI_Search` | `search.*` |
+| `WebAPI_Slackbot` | `slackbot.*` |
 | `WebAPI_Stars` | `stars.*` |
 | `WebAPI_Team` | `team.*` |
 | `WebAPI_Todos` | `todos.*` |
