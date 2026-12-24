@@ -4,7 +4,7 @@ Replace the router and acknowledgement APIs that 2027.1.0 removed.
 
 ## Overview
 
-2027.1.0 removes APIs that 2026.x deprecated, and makes `BlockActionsPayload.team` optional. Each removed API has a deprecation warning in 2026.x that names its replacement, so building with the latest 2026.x release first shows every place to change.
+2027.1.0 removes APIs that 2026.x deprecated and makes `team` optional for block actions, view submissions and view closures. Each removed API has a deprecation warning in 2026.x that names its replacement, so building with the latest 2026.x release first shows every place to change.
 
 ## Match actions by action_id
 
@@ -42,9 +42,9 @@ let value = payload.blockActions.first?.value
 
 The misspelled `BlockActionsPaylaod` typealias and `Router.onGlboalShortcut(_:handler:)` are removed. Use `BlockActionsPayload` and `onGlobalShortcut(_:handler:)`.
 
-## Unwrap the team of a block action
+## Unwrap the team of a block action or view interaction
 
-`BlockActionsPayload.team` is optional, because Slack sends `team: null` for button interactions in apps installed on an Enterprise organization. Use optional chaining, or unwrap it where you need workspace information:
+For apps installed on an Enterprise organization, Slack can send `team: null`. The `team` property is now optional on `BlockActionsPayload`, `ViewSubmissionPayload` and `ViewClosedPayload`. Use optional chaining or unwrap the team where you need workspace information.
 
 ```swift
 let teamId = payload.team?.id

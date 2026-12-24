@@ -48,6 +48,7 @@ struct ViewInteractionPayloadTests {
         let payload = try JSONDecoder().decode(ViewSubmissionPayload.self, from: #require(json.data(using: .utf8)))
 
         #expect(payload._type == "view_submission")
+        #expect(payload.team?.id == "T123")
         #expect(payload.enterprise?.id == "E123")
         #expect(payload.apiAppId == "A123")
         #expect(payload.triggerId == "13345224609.738474920.8088930838d88f008e0")
@@ -96,6 +97,7 @@ struct ViewInteractionPayloadTests {
         let payload = try JSONDecoder().decode(ViewClosedPayload.self, from: #require(json.data(using: .utf8)))
 
         #expect(payload._type == "view_closed")
+        #expect(payload.team?.id == "T123")
         #expect(payload.enterprise?.id == "E123")
         #expect(payload.apiAppId == "A123")
         #expect(payload.isEnterpriseInstall == true)

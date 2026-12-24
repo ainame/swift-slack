@@ -568,14 +568,22 @@ struct AppHTTPHandlerTests {
         #expect(await tracker.submitted)
     }
 
-    @Test func `view submission is acknowledged with a clear response action`() async throws {
+    @Test(arguments: [#""team":null,"#, ""])
+    func `org-installed view submission reaches its handler without a workspace`(teamField: String) async throws {
         let router = Router()
-        router.onViewSubmission("feedback_modal") { context, _ in
+        router.onViewSubmission("feedback_modal") { context, payload in
+            #expect(payload.team == nil)
+            #expect(payload.enterprise?.id == "E123")
             try await context.ack(responseAction: .clear)
         }
 
         let payload = """
-        {"type":"view_submission","user":{"id":"U123"},"api_app_id":"A123","token":"legacy-token","trigger_id":"trigger","team":{"id":"T123","domain":"example"},"view":{"id":"V123","team_id":"T123","type":"modal","callback_id":"feedback_modal","title":{"type":"plain_text","text":"Test"},"blocks":[],"state":{"values":{}}}}
+        {
+          "type":"view_submission", "user":{"id":"U123"}, "api_app_id":"A123",
+          "enterprise":{"id":"E123"}, \(teamField)
+          "view":{"id":"V123","team_id":"T123","type":"modal","callback_id":"feedback_modal",
+                  "title":{"type":"plain_text","text":"Test"},"blocks":[],"state":{"values":{}}}
+        }
         """
         let encodedPayload = try #require(payload.addingPercentEncoding(withAllowedCharacters: .alphanumerics))
         let request = signedRequest(
