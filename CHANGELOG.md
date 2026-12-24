@@ -12,8 +12,14 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ### Library updates
 
+#### Changed
+
+* **BREAKING**: In Socket Mode, a second `ack` for the same request now throws `Slack.Error` and sends nothing, as in HTTP mode. Previously both were sent. Choose the response before acknowledging, and return after an early `ack`; code after a second call no longer runs - #317
+
 #### Fixed
 
+* Web API requests now declare the length of the form body they send. With the URLSession transport, messages containing non-ASCII text or Block Kit could be cut off without an error, and shorter requests could time out. The default AsyncHTTPClient transport was not affected - #317
+* Fixed form encoding for 13 more list arguments that Slack documents as comma separated, such as `users` in `usergroups.users.update`, `channels` in `usergroups.create` and `usergroups.update`, and `team_ids` in `admin.conversations.search` - #317
 * Streaming task details and output now retain up to 12,000 UTF-16 code units each. Task and plan titles allow 256 units. Truncation preserves whole characters - #316
 * `streamMessage` and `StreamingMessage.Delivery.send` now log warnings from successful Slack calls, including when Slack drops excess tasks or blocks - #316
 
