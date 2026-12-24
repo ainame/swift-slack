@@ -141,6 +141,7 @@ struct StreamMessageTests {
             recipient: nil,
             taskDisplay: .timeline,
             sessionStatus: nil,
+            logger: .discarding,
         )
         let (sleeps, sleepContinuation) = AsyncStream.makeStream(of: Duration.self)
         var sender = StreamingMessageSender(transport: transport, blocks: nil, minimumInterval: .zero, logger: .discarding)
@@ -444,6 +445,55 @@ struct StreamMessageTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1)), arguments: ["content_dropped", "", "private message text"])
+    func `reports streaming warnings once per successful call without logging free text`(warning: String) async throws {
+        let http = SlackHTTP(warning: warning)
+        let client = await Slack(transport: http).client
+        let log = LogRecorder()
+        let (parts, continuation) = AsyncStream.makeStream(of: Part.self)
+        let sending = Task {
+            try await client.streamMessage(parts, channel: "C1", minimumInterval: .zero, logger: log.logger)
+        }
+        continuation.yield(.markdown("first"))
+        await http.waitForRequests(1)
+        continuation.yield(.markdown("second"))
+        await http.waitForRequests(2)
+        continuation.finish()
+        #expect(try await sending.value == SlackHTTP.ts)
+
+        let entries = await log.entries()
+        if warning.isEmpty {
+            #expect(entries.isEmpty)
+            return
+        }
+        #expect(entries.map { $0.metadata["slack.method"] } == ["chat.startStream", "chat.appendStream", "chat.stopStream"])
+        for entry in entries {
+            #expect(entry.level == .warning)
+            #expect(entry.metadata["slack.channel"] == "C1")
+            #expect(entry.metadata["slack.message_ts"] == SlackHTTP.ts)
+            #expect(entry.metadata["slack.warning"] == (warning == "content_dropped" ? warning : nil))
+            #expect(!String(describing: entry).contains("private message text"))
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: ["chat.appendStream", "chat.stopStream"])
+    func `preserves a stream length error and attempts one empty cleanup stop`(method: String) async throws {
+        let append = method == "chat.appendStream"
+        let http = SlackHTTP(failing: append ? "chatAppendStream" : "chatStopStream", code: "msg_too_long")
+        let client = await Slack(transport: http).client
+        await #expect(throws: StreamingMessage.Error(method: method, code: "msg_too_long")) {
+            if append {
+                try await sendFailingAppend(client, http, logger: .discarding, throughFactory: false)
+            } else {
+                _ = try await client.streamMessage([Part.markdown("first")].async, channel: "C1", minimumInterval: .zero, logger: .discarding)
+            }
+        }
+        let requests = await http.requests
+        #expect(requests.map(\.operationID) == ["chatStartStream", append ? "chatAppendStream" : "chatStopStream", "chatStopStream"])
+        #expect(requests.last?.fields["chunks"] == nil)
+        #expect(requests.last?.fields["blocks"] == nil)
+    }
+
     @Test(arguments: [300, 12000, 12001])
     func `task details and output preserve up to 12000 characters each`(length: Int) throws {
         let text = String(repeating: "x", count: length)
@@ -543,6 +593,7 @@ private func rateLimitedDelivery(
         recipient: nil,
         taskDisplay: .timeline,
         sessionStatus: nil,
+        logger: .discarding,
     )
     var sender = StreamingMessageSender(
         transport: transport,
@@ -611,6 +662,7 @@ private actor SlackHTTP: ClientTransport {
     private(set) var pausedRequestWasCancelled = false
     private var rateLimitedOnce: String?
     private let retryAfter: String
+    private let warning: String?
     private let failing: (operationID: String, code: String)?
     private let throwing: String?
     private let thrownError: URLError
@@ -630,6 +682,7 @@ private actor SlackHTTP: ClientTransport {
     init(
         rateLimitedOnce: String? = nil,
         retryAfter: String = "0",
+        warning: String? = nil,
         failing operationID: String? = nil,
         code: String = "",
         throwing throwingOperationID: String? = nil,
@@ -639,6 +692,7 @@ private actor SlackHTTP: ClientTransport {
     ) {
         self.rateLimitedOnce = rateLimitedOnce
         self.retryAfter = retryAfter
+        self.warning = warning
         failing = operationID.map { ($0, code) }
         throwing = throwingOperationID
         thrownError = error
@@ -696,7 +750,9 @@ private actor SlackHTTP: ClientTransport {
         if let failing, failing.operationID == operationID {
             return Self.json(#"{"ok":false,"error":"\#(failing.code)"}"#)
         }
-        return Self.json(#"{"ok":true,"channel":"C1","ts":"\#(Self.ts)"}"#)
+        var result: [String: Any] = ["ok": true, "channel": "C1", "ts": Self.ts]
+        result["warning"] = warning
+        return try Self.json(String(decoding: JSONSerialization.data(withJSONObject: result), as: UTF8.self))
     }
 
     private static func json(_ body: String) -> (HTTPResponse, HTTPBody?) {

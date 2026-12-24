@@ -36,7 +36,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test
-    func `large finished input preserves text while bounding every request`() async throws {
+    func `batches a large input into bounded requests with a transport that accepts every batch`() async throws {
         let transport = FakeTransport()
         let value = String(repeating: "abc", count: 20000)
         try await makeDelivery(transport).send(AsyncStream { continuation in
