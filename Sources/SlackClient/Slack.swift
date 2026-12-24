@@ -35,6 +35,8 @@ public actor Slack {
     #endif
     package let transport: any ClientTransport
     package let clientConfiguration: Configuration
+    private let serverURL: URL
+    private let middlewares: [any ClientMiddleware]
     var requestMiddleware: RequestMiddlware
     let formEncodingMiddleware: FormEncodingMiddleware
     package let logger: Logger
@@ -47,6 +49,8 @@ public actor Slack {
         configuration: Configuration = .init(),
     ) {
         clientConfiguration = configuration
+        self.serverURL = serverURL
+        self.middlewares = middlewares
         requestMiddleware = RequestMiddlware(configuration: .init(
             token: configuration.token,
             userAgent: configuration.userAgent,
@@ -77,5 +81,17 @@ public actor Slack {
     public func setToken(_ value: String?) async {
         guard let value else { return }
         await requestMiddleware.setToken(value)
+    }
+
+    /// Creates a client that authenticates with `token` and otherwise sends requests like ``client``.
+    ///
+    /// Use it for a token that belongs to one request. ``setToken(_:)`` changes the token of every request in flight.
+    package func makeClient(token: String) -> any APIProtocol {
+        let authentication = RequestMiddlware(configuration: .init(token: token, userAgent: clientConfiguration.userAgent))
+        return Client(
+            serverURL: serverURL,
+            transport: transport,
+            middlewares: middlewares + [formEncodingMiddleware, authentication],
+        )
     }
 }

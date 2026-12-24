@@ -693,7 +693,7 @@ struct AppHTTPHandlerTests {
     }
 }
 
-private func currentTimestamp() -> String {
+func currentTimestamp() -> String {
     String(Int(Date().timeIntervalSince1970))
 }
 
@@ -729,7 +729,7 @@ private func makeSlack(signingSecret: String, logger: Logger? = nil) -> Slack {
     )
 }
 
-private func signedRequest(
+func signedRequest(
     secret: String,
     method: HTTPRequest.Method,
     path: String,

@@ -192,7 +192,7 @@ struct AppHTTPHandler {
         retryNum: Int?,
         retryReason: String?,
     ) async throws -> (response: HTTPResponse, body: Foundation.Data?) {
-        let client = await slack.client
+        let client = await request.client(from: slack)
         let transport = await slack.transport
         let logger = await slack.logger
         let respond = Respond(transport: transport, logger: logger)
@@ -217,7 +217,7 @@ struct AppHTTPHandler {
     #endif
 
     private func dispatchRequest(_ request: Request) async throws -> (response: HTTPResponse, body: Foundation.Data?) {
-        let client = await slack.client
+        let client = await request.client(from: slack)
         let transport = await slack.transport
         let logger = await slack.logger
         let respond = Respond(transport: transport, logger: logger)
@@ -244,6 +244,7 @@ struct AppHTTPHandler {
                     try await state.storeJSON(jsonEncoder.encode(response))
                 },
             ),
+            functionExecution: request.functionExecution,
         )
         do {
             let matched = try await router.dispatch(context: .request(context), request: request)
