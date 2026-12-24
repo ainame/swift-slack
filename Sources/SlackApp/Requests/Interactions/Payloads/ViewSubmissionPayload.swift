@@ -8,7 +8,7 @@ public struct ViewSubmissionPayload: InteractivePayloadProtocol, Decodable, Send
     /// "view_submission"
     public let _type: String
     public let enterprise: Enterprise?
-    /// The installing workspace, or `nil` for an organization-installed app.
+    /// The workspace where the interaction occurred. May be `nil` for organization-installed apps.
     public let team: Team?
     public let user: User
     public let apiAppId: String?

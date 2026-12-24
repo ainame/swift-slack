@@ -14,7 +14,7 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 #### Fixed
 
-* Streaming task details and output now retain up to 12,000 characters each. Task and plan titles still use the 256-character limit - #316
+* Streaming task details and output now retain up to 12,000 UTF-16 code units each. Task and plan titles allow 256 units. Truncation preserves whole characters - #316
 * `streamMessage` and `StreamingMessage.Delivery.send` now log warnings from successful Slack calls, including when Slack drops excess tasks or blocks - #316
 
 ### Slack API updates
@@ -23,7 +23,7 @@ The upstream java-slack-sdk and slack-api-ref snapshots are unchanged from 2027.
 
 #### Fixed
 
-* **BREAKING**: swift-slack now routes modal submissions and closures for organization-installed apps when Slack sends a null or missing workspace. `ViewSubmissionPayload.team` and `ViewClosedPayload.team` are now optional. Use `payload.team?.id` or unwrap the team - #316
+* **BREAKING**: swift-slack now accepts a null or missing workspace on modal submissions, modal closures, external select suggestions and shortcuts. The `team` property is now optional on `ViewSubmissionPayload`, `ViewClosedPayload`, `BlockSuggestionPayload`, `GlobalShortcutPayload` and `MessageShortcutPayload`. Use `payload.team?.id` or unwrap the team - #316
 
 ## [2027.1.0-beta.7] - 2026-12-24
 

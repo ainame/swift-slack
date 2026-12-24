@@ -8,7 +8,8 @@ public struct GlobalShortcutPayload: InteractivePayloadProtocol, Decodable, Send
     public let callbackId: String?
     public let triggerId: String
     public let user: User
-    public let team: Team
+    /// The workspace where the interaction occurred. May be `nil` for organization-installed apps.
+    public let team: Team?
 
     private enum CodingKeys: String, CodingKey {
         case _type = "type"

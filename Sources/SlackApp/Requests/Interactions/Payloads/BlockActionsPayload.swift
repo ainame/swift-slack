@@ -9,7 +9,7 @@ public struct BlockActionsPayload: InteractivePayloadProtocol, Decodable, Sendab
     public let _type: String
     public let triggerId: String?
     public let user: User
-    /// The installing workspace, or `nil` for an organization-installed app.
+    /// The workspace where the interaction occurred. May be `nil` for organization-installed apps.
     public let team: Team?
     public let enterprise: Enterprise?
     public let container: Container
