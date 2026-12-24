@@ -111,6 +111,18 @@ class GenerateWebapiTest < Minitest::Test
     assert_equal 'string', properties.call('admin.apps.mcp.servers.permissions.set').dig('user_ids', 'items', 'type')
   end
 
+  def test_unsupported_arguments_are_not_generated
+    openapi, = build(%w[apps.manifest.create])
+    props = openapi.dig('paths', 'apps.manifest.create', 'post', 'requestBody',
+                        'content', 'application/json', 'schema', 'properties')
+    assert_equal %w[manifest team_id], props.keys.sort
+  end
+
+  def test_stale_unsupported_arguments_fail
+    error = assert_raises(RuntimeError) { without_unsupported_arguments('apps.manifest.create', { 'manifest' => {} }) }
+    assert_match(/generate_app_token/, error.message)
+  end
+
   def test_reads_utf8_sources_under_a_non_utf8_locale
     Dir.mktmpdir do |directory|
       path = File.join(directory, 'api.test.json')
