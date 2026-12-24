@@ -208,6 +208,46 @@ struct FormEncodingMiddlewareTests {
         #expect(sent.body == "hello")
     }
 
+    @Test(arguments: [
+        (Operations.AdminAppsConfigLookup.id, "app_ids"),
+        (Operations.AdminConversationsInvite.id, "user_ids"),
+        (Operations.AdminConversationsSearch.id, "search_channel_types"),
+        (Operations.AdminConversationsSearch.id, "team_ids"),
+        (Operations.AdminConversationsSetTeams.id, "target_team_ids"),
+        (Operations.AdminFunctionsList.id, "app_ids"),
+        (Operations.AdminUsergroupsAddChannels.id, "channel_ids"),
+        (Operations.AdminUsergroupsAddTeams.id, "team_ids"),
+        (Operations.AdminUsergroupsRemoveChannels.id, "channel_ids"),
+        (Operations.MigrationExchange.id, "users"),
+        (Operations.UsergroupsCreate.id, "channels"),
+        (Operations.UsergroupsUpdate.id, "channels"),
+        (Operations.UsergroupsUsersUpdate.id, "users"),
+    ])
+    func `lists that Slack documents as comma separated are joined`(operationID: String, field: String) async throws {
+        #expect(try await formFields(#"{"\#(field)":["A1","B2"]}"#, operationID: operationID) == [field: "A1,B2"])
+    }
+
+    @Test func `an empty user group member list stays a JSON array`() async throws {
+        let fields = try await formFields(#"{"usergroup":"S1","users":[]}"#, operationID: Operations.UsergroupsUsersUpdate.id)
+        #expect(fields == ["usergroup": "S1", "users": "[]"])
+    }
+
+    @Test(arguments: [
+        (Operations.AssistantSearchContext.id, "term_clauses", #"["a","b"]"#),
+        (Operations.AssistantThreadsSetStatus.id, "loading_messages", #"["Reading, then writing","Done"]"#),
+        (Operations.ChatStartStream.id, "chunks", #"[{"text":"hi"}]"#),
+        (Operations.ChatUpdate.id, "file_ids", #"["F1","F2"]"#),
+    ])
+    func `other lists stay JSON arrays`(operationID: String, field: String, value: String) async throws {
+        #expect(try await formFields(#"{"\#(field)":\#(value)}"#, operationID: operationID) == [field: value])
+    }
+
+    private func formFields(_ json: String, operationID: String) async throws -> [String: String]? {
+        var request = HTTPRequest(method: .post, scheme: "https", authority: "slack.com", path: "/api")
+        request.headerFields[.contentType] = "application/json"
+        return try await parseFormBody(intercept(request, body: json, operationID: operationID).body)
+    }
+
     private func intercept(
         _ request: HTTPRequest,
         body: String,
