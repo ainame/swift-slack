@@ -36,54 +36,60 @@ Use two phases. Stop after Phase A unless the release metadata PR has already be
 
 1. Verify repository state and choose a release branch.
    - Run `git status --short --branch`.
-   - Confirm the local base branch starts from `origin/main`. If it does not, update from `origin/main` before changing release metadata.
+   - Start from the refreshed remote base for the target release line, normally `origin/main` or the active release branch for a beta.
    - Create or switch to a release preparation branch such as `codex/release-2026-7-0` unless the user explicitly asks only for local edits.
 2. Inspect release context.
    - Read the current `CHANGELOG.md`.
-   - Inspect commits since the previous tag or release version so the changelog entry matches the actual release scope.
+   - Verify the previous published tag on the target release line against GitHub releases and Git history. For a beta, use the preceding published beta when available, even if GitHub marked it stable. Inspect `git log <previous-tag>..HEAD` and `git diff <previous-tag> HEAD` on the release candidate.
    - Inspect merged PRs since the previous tag with their numbers and URLs, for example with `gh pr list --state merged --search "merged:>=<date>" --json number,title,url,mergedAt`.
    - Check whether the target tag already exists locally or remotely.
    - Check whether a GitHub release for that tag already exists.
-3. Update release-facing files.
+3. Refine the complete `[Unreleased]` section before dating it.
+   - Use the [update-changelog skill](../update-changelog/SKILL.md) across all included PRs. Combine related entries into the final user-visible outcome, retain contributing PR references, and drop superseded or reverted changes. Leave published sections intact.
+   - Check every migration claim against the previous tag’s public swift-slack API and behavior. Inspect generated declarations and handwritten code for missed breaks such as new protocol requirements or changed enum associated values.
+   - If an API was introduced and revised entirely between releases, describe its final form once under Added. Omit migration steps for intermediate signatures. Still flag any impact on previously shipped interfaces, such as new requirements for existing conformers.
+   - Use `**BREAKING**:` with concrete migration steps for incompatibilities affecting released clients. When new enum cases only affect exhaustive switches, use an inline `**Swift migration**` note under Added.
+   - For example, #309 changed the swift-slack assistant search arguments shipped in beta 5, so callers needed migration instructions. The six admin methods introduced in #306 and revised in #309 first shipped in beta 6, so their argument types belonged under Added.
+4. Update release-facing files.
    - Convert the unreleased section into a dated release section, or add a new release section if the changelog format differs.
    - Keep the version string exact and never prepend `v`.
-   - Keep the changelog aligned with the commits expected to be on the tagged `main` commit.
+   - Recheck the notes against the final release candidate if more PRs merge during preparation.
    - Include the PR number in every `CHANGELOG.md` release-note bullet using GitHub-native references such as `- #123`.
    - If one changelog bullet summarizes multiple PRs, include a `#123`-style reference for each PR covered by that bullet.
    - Prefer bare `#123` references over full Markdown links for same-repository PRs.
    - Update the package dependency examples in `README.md` and in the DocC articles under `Sources/*/*.docc` to the new release version. Find them with `git grep -n 'from: "20' -- README.md 'Sources/*.docc/*'`; an article left on an older version may lack the APIs it documents.
    - Keep `AGENTS.md` and this skill aligned with the CalVer policy if the policy changes.
    - Keep `scripts/release.rb` validating `YYYY.M.PATCH` and suggesting the next monthly release counter.
-4. Verify only when needed.
+5. Verify only when needed.
    - If the release changes code, generated artifacts, dependencies, or anything beyond release metadata, run `swift build` and then `swift test`.
    - Keep that order so build failures surface before the slower test pass.
    - If the change is changelog-only or release-metadata-only, verification can be skipped and that should be stated explicitly.
-5. Commit the release metadata on the release preparation branch.
+6. Commit the release metadata on the release preparation branch.
    - Create a dedicated commit such as `Prepare <version> release`.
    - Push the branch and open a PR. Do not push directly to `main`.
 
 ### Phase B: Publish after merge
 
-6. Confirm the release metadata PR is merged.
+7. Confirm the release metadata PR is merged.
    - Do not publish if the release metadata is only on the preparation branch.
    - If the user has not confirmed merge status, verify it with `git fetch origin` and the PR status before continuing.
-7. Publish from `main`.
+8. Publish from `main`.
    - Switch to `main`.
    - Fetch and fast-forward to `origin/main`.
    - Confirm the release metadata commit is present on `main`.
    - Do not create or push a new commit directly on `main`.
-8. Create or correct the tag.
+9. Create or correct the tag.
    - Create an annotated tag named exactly `<version>`.
    - Never use a `v` prefix.
    - If the tag already exists on the wrong commit, move it only after the correct `main` commit exists, then force-push the tag update.
-9. Publish or correct the GitHub release.
+10. Publish or correct the GitHub release.
    - If no release exists, create it from the tag with notes sourced from the new changelog section.
    - If a release already exists, edit it so the notes and tag reference stay aligned with the corrected tag.
    - Inspect `scripts/release.rb` before using it. Use explicit `git` and `gh release` commands instead if the script's generated notes do not match the changelog-sourced release notes for this release.
-10. Re-check final state.
+11. Re-check final state.
    - Confirm `HEAD`, `origin/main`, and `<version>^{}` resolve to the same commit.
    - Confirm the GitHub release URL and whether it is a draft or prerelease.
-11. Point `main`'s README at a published prerelease.
+12. Point `main`'s README at a published prerelease.
    - While a prerelease line such as `2027.1.0-beta.N` is released from a release branch, `main`'s README has a callout that recommends the latest prerelease and links its release page, migration guide and `CHANGELOG.md` at that tag.
    - After publishing a new prerelease, open a PR against `main` that moves every link in the callout to the new tag and updates its requirement notes, such as the minimum Swift or macOS version.
    - Check that each linked path exists in the new tag with `git cat-file -e <version>:<path>`, because files move between prereleases. From the first prerelease after 2027.1.0-beta.5, the migration guide is `Sources/SlackKit/SlackKit.docc/MigratingTo2027.md`, not `MIGRATING_TO_JAVA_DERIVED_MODELS.md`.
