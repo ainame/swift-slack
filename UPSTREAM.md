@@ -334,6 +334,11 @@ Both snapshots are fast-forwards from the pins at
 - java-slack-sdk has response fixtures for `apps.user.connection.bulkUpdate` and
   `requestAuth` without matching slack-api-ref request definitions.
   `apps.user.connection.update` already has both inputs and is generated on the base.
+- slack-api-ref documents `permission_namespace` on the Salesforce MCP servers that
+  `slackbot.skills.*` responses return. The java-slack-sdk Skill model and recorded
+  fixtures lack it, so the swift-slack `Skill` omits it although the create and update
+  requests accept it. `slackbot.skills.update` replaces the whole server list, so
+  callers must supply the namespace again when they send back servers they read.
 - slack-api-ref lists `message.session` without a java-slack-sdk event class or
   recorded payload. The guest-status event and the agent-session title event's
   `enterprise_id` placement still lack the inputs noted below.
