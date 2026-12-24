@@ -10,6 +10,21 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+### Library updates
+
+#### Fixed
+
+* Streaming task details and output now retain up to 12,000 characters each. Task and plan titles still use the 256-character limit - #316
+* `streamMessage` and `StreamingMessage.Delivery.send` now log warnings from successful Slack calls, including when Slack drops excess tasks or blocks - #316
+
+### Slack API updates
+
+The upstream java-slack-sdk and slack-api-ref snapshots are unchanged from 2027.1.0-beta.7.
+
+#### Fixed
+
+* **BREAKING**: swift-slack now routes modal submissions and closures for organization-installed apps when Slack sends a null or missing workspace. `ViewSubmissionPayload.team` and `ViewClosedPayload.team` are now optional. Use `payload.team?.id` or unwrap the team - #316
+
 ## [2027.1.0-beta.7] - 2026-12-24
 
 This beta lets Web API methods with traditional paging, such as `files.list` and `search.messages`, read past the first page. Upgrading from beta 6 needs no code changes.
