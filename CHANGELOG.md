@@ -10,6 +10,14 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+### Slack API updates
+
+Changes to the Web API requests generated from slack-api-ref. The upstream snapshots are the same as in 2027.1.0-beta.6.
+
+#### Added
+
+* Added the `count` and `page` request arguments to the ten Web API methods with traditional paging, taking them from slack-api-ref. `files.list`, `search.all`, `search.files`, `search.messages`, `stars.list` and `team.integrationLogs` can now read past the first page. `conversations.listConnectInvites` has only `count` - #310
+
 ## [2027.1.0-beta.6] - 2026-12-24
 
 This beta improves Socket Mode reconnection and shutdown, bounds streaming backlogs, and fixes an HTTP signature validation crash. It also adds 69 Web API methods, events and Block Kit layouts. If you’re upgrading from beta 5, check the migration notes for Socket Mode, assistant search, custom Web API clients and exhaustive switches.
