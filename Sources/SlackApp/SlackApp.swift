@@ -65,6 +65,8 @@ public final class SlackApp {
         public let respond: Respond
         public let say: Say
         public let ack: Ack
+        /// The custom step that the request originates from, if any.
+        var functionExecution: FunctionExecutionReference?
     }
 
     private let slack: Slack
@@ -167,7 +169,7 @@ extension SlackApp {
         appLogger: Logger?,
     ) async throws {
         let router = router
-        let client = await slack.client
+        let slack = slack
         let transport = await slack.transport
         let logger = await slack.logger
         let runtimeLogger = appLogger ?? logger
@@ -206,6 +208,7 @@ extension SlackApp {
 
                     let accepted = try await slots.submit(acknowledge: autoAck) {
                         do {
+                            let client = await request.client(from: slack)
                             switch request {
                             #if Events
                             case .event:
@@ -232,6 +235,7 @@ extension SlackApp {
                                         respond: Respond(transport: transport, logger: logger),
                                         say: Say(client: client, logger: logger),
                                         ack: ack,
+                                        functionExecution: request.functionExecution,
                                     )
                                 }
                             case .unsupported:
