@@ -1,0 +1,84 @@
+{
+  "type": "function_executed",
+  "function": {
+    "id": "Fn066C7U22JD",
+    "callback_id": "hello",
+    "title": "Hello",
+    "description": "Hello world!",
+    "type": "app",
+    "input_parameters": [
+      {
+        "type": "number",
+        "name": "amount",
+        "description": "How many do you need?",
+        "title": "Amount",
+        "is_required": false,
+        "hint": "How many do you need?",
+        "maximum": 10,
+        "minimum": 1
+      },
+      {
+        "type": "slack#/types/user_id",
+        "name": "user_id",
+        "description": "Who to send it",
+        "title": "User",
+        "is_required": true,
+        "hint": "Select a user in the workspace"
+      },
+      {
+        "type": "string",
+        "name": "message",
+        "description": "Whatever you want to tell",
+        "title": "Message",
+        "is_required": false,
+        "hint": "up to 100 characters",
+        "maxLength": 100,
+        "minLength": 1
+      }
+    ],
+    "output_parameters": [
+      {
+        "type": "number",
+        "name": "amount",
+        "description": "How many do you need?",
+        "title": "Amount",
+        "is_required": false,
+        "hint": "How many do you need?",
+        "maximum": 10,
+        "minimum": 1
+      },
+      {
+        "type": "slack#/types/user_id",
+        "name": "user_id",
+        "description": "Who to send it",
+        "title": "User",
+        "is_required": true,
+        "hint": "Select a user in the workspace"
+      },
+      {
+        "type": "string",
+        "name": "message",
+        "description": "Whatever you want to tell",
+        "title": "Message",
+        "is_required": false,
+        "hint": "up to 100 characters",
+        "maxLength": 100,
+        "minLength": 1
+      }
+    ],
+    "app_id": "A065ZJM410S",
+    "date_created": 1700110468,
+    "date_updated": 1700110470,
+    "date_deleted": 0,
+    "form_enabled": false
+  },
+  "inputs": {
+    "amount": 1,
+    "message": "hey",
+    "user_id": "U03E94MK0"
+  },
+  "function_execution_id": "Fx065S3T3W2K",
+  "workflow_execution_id": "Wx0666KGEUQ2",
+  "event_ts": "1700201360.208558",
+  "bot_access_token": "xwfp-..."
+}

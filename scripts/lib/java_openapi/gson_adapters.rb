@@ -61,7 +61,7 @@ module GsonAdapters
       kind: :untyped, reason: 'Only used inside Block Kit blocks, which SlackBlockKit decodes.'
     ),
     'com.slack.api.model.event.FunctionExecutedEvent.InputValue' => Decision.new(
-      kind: :unsupported, reason: 'function_executed has no upstream fixture and is not generated.'
+      kind: :untyped, reason: 'Slack sends any JSON value; the adapter turns numbers into strings and drops objects.'
     ),
     'com.slack.api.model.Attachment.VideoHtml' => Decision.new(
       kind: :schema, schema: 'AttachmentVideoHtml',

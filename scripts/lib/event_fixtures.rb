@@ -18,8 +18,8 @@ module EventFixtures
 
   # A Java string literal, with escapes.
   JAVA_STRING = /"((?:\\.|[^"\\])*)"/
-  # `String json = "..." + "...";`, the payload an upstream event test deserializes.
-  JAVA_JSON_DECLARATION = /\bString\s+json\s*=\s*((?:#{JAVA_STRING.source}\s*\+?\s*)+);/m
+  # `String json = "..." + "...";`, the payload an upstream event test deserializes. Some tests use a `JSON` field.
+  JAVA_JSON_DECLARATION = /\bString\s+(?:json|JSON)\s*=\s*((?:#{JAVA_STRING.source}\s*\+?\s*)+);/m
 
   module_function
 
@@ -62,7 +62,7 @@ module EventFixtures
           'copy the payload again'
   end
 
-  # The parsed JSON of each `String json = ...;` declaration in a Java source.
+  # The parsed JSON of each `String json = ...;` or `String JSON = ...;` declaration in a Java source.
   def java_json_payloads(source)
     source.scan(JAVA_JSON_DECLARATION).filter_map do |(expression)|
       JSON.parse(expression.scan(JAVA_STRING).map { |(literal)| JSON.parse("\"#{literal}\"") }.join)
