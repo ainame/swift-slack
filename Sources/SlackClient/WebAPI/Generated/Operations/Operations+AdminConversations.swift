@@ -650,7 +650,7 @@ extension Operations {
                     /// An array of channel IDs to exclude from Slack AI.
                     ///
                     /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/requestBody/json/channel_ids`.
-                    public var channelIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    public var channelIds: [Swift.String]
                     /// Whether the channels should be excluded from Slack AI.
                     ///
                     /// - Remark: Generated from `#/paths/admin.conversations.bulkSetExcludeFromSlackAi/POST/requestBody/json/exclude`.
@@ -661,7 +661,7 @@ extension Operations {
                     ///   - channelIds: An array of channel IDs to exclude from Slack AI.
                     ///   - exclude: Whether the channels should be excluded from Slack AI.
                     public init(
-                        channelIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        channelIds: [Swift.String],
                         exclude: Swift.Bool,
                     ) {
                         self.channelIds = channelIds
@@ -810,7 +810,7 @@ extension Operations {
                     /// An array of channel IDs on which to set the property.
                     ///
                     /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/requestBody/json/channel_ids`.
-                    public var channelIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    public var channelIds: [Swift.String]
                     /// The property for this channel in a key value format. Only one property can be updated at a time.
                     ///
                     /// - Remark: Generated from `#/paths/admin.conversations.bulkSetProperties/POST/requestBody/json/property`.
@@ -821,7 +821,7 @@ extension Operations {
                     ///   - channelIds: An array of channel IDs on which to set the property.
                     ///   - property: The property for this channel in a key value format. Only one property can be updated at a time.
                     public init(
-                        channelIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        channelIds: [Swift.String],
                         property: Swift.String,
                     ) {
                         self.channelIds = channelIds
@@ -2751,7 +2751,7 @@ extension Operations {
                     /// The users to remove from the channel.
                     ///
                     /// - Remark: Generated from `#/paths/admin.conversations.kick/POST/requestBody/json/user_ids`.
-                    public var userIds: OpenAPIRuntime.OpenAPIArrayContainer
+                    public var userIds: [Swift.String]
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
@@ -2759,7 +2759,7 @@ extension Operations {
                     ///   - userIds: The users to remove from the channel.
                     public init(
                         channelId: Swift.String,
-                        userIds: OpenAPIRuntime.OpenAPIArrayContainer,
+                        userIds: [Swift.String],
                     ) {
                         self.channelId = channelId
                         self.userIds = userIds
