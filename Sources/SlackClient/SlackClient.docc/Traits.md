@@ -73,7 +73,7 @@ A method is generated only when java-slack-sdk has a recorded response for it, s
 ## Feature Traits
 
 - `SocketMode`: Enables Socket Mode in `SlackApp` and `SlackKit`. It also enables `WebAPI_Apps`, which Socket Mode uses to open connections.
-- `Events`: Enables Events API payload types and `Router.onEvent(_:handler:)` in `SlackApp` and `SlackKit`.
+- `Events`: Enables Events API payload types and `Router.onEvent(_:handler:)` in `SlackApp` and `SlackKit`. With `WebAPI_Functions`, it also enables `Router.onFunction(_:handler:)` for custom steps.
 - `HummingbirdHTTPAdapter`: Enables `HummingbirdAdapter` for serving HTTP apps with Hummingbird. It is not enabled by default.
 - `SwiftConfiguration`: Enables `Slack.Configuration(config:userAgent:)`, which reads the Slack tokens and signing secret from a [swift-configuration](https://github.com/apple/swift-configuration) `ConfigReader`. It adds swift-configuration as a dependency and is not enabled by default.
 
