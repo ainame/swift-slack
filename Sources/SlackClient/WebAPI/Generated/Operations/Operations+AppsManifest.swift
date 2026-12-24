@@ -45,32 +45,22 @@ extension Operations {
                     ///
                     /// - Remark: Generated from `#/paths/apps.manifest.create/POST/requestBody/json/team_id`.
                     public var teamId: Swift.String?
-                    /// Set to true to also return an app-level token for the new app in app_token, so you can receive its events and interactions over Socket Mode. The manifest must set
-                    /// settings.socket_mode_enabled to true, or the call returns socket_mode_not_enabled.
-                    ///
-                    /// - Remark: Generated from `#/paths/apps.manifest.create/POST/requestBody/json/generate_app_token`.
-                    public var generateAppToken: Swift.Bool?
                     /// Creates a new `JsonPayload`.
                     ///
                     /// - Parameters:
                     ///   - manifest: A JSON app manifest encoded as a string. This manifest must use a valid app manifest schema - read our guide to creating one.
                     ///   - teamId: When called with an org token, which specific team to create app on.
-                    ///   - generateAppToken: Set to true to also return an app-level token for the new app in app_token, so you can receive its events and interactions over Socket Mode. The manifest
-                    /// must set settings.socket_mode_enabled to true, or the call returns socket_mode_not_enabled.
                     public init(
                         manifest: OpenAPIRuntime.OpenAPIObjectContainer,
                         teamId: Swift.String? = nil,
-                        generateAppToken: Swift.Bool? = nil,
                     ) {
                         self.manifest = manifest
                         self.teamId = teamId
-                        self.generateAppToken = generateAppToken
                     }
 
                     public enum CodingKeys: String, CodingKey {
                         case manifest
                         case teamId = "team_id"
-                        case generateAppToken = "generate_app_token"
                     }
                 }
 
