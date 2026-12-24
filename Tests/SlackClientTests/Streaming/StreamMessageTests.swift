@@ -445,8 +445,14 @@ struct StreamMessageTests {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)), arguments: ["content_dropped", "", "private message text"])
-    func `reports streaming warnings once per successful call without logging free text`(warning: String) async throws {
+    @Test(.timeLimit(.minutes(1)), arguments: [
+        ("content_dropped", "content_dropped"),
+        ("first_code, second_code", "first_code,second_code"),
+        ("first_code, private message text, second_code", "first_code,second_code"),
+        ("", nil),
+        ("private message text", nil),
+    ] as [(String, String?)])
+    func `reports streaming warnings once per successful call without logging free text`(warning: String, expected: String?) async throws {
         let http = SlackHTTP(warning: warning)
         let client = await Slack(transport: http).client
         let log = LogRecorder()
@@ -471,7 +477,7 @@ struct StreamMessageTests {
             #expect(entry.level == .warning)
             #expect(entry.metadata["slack.channel"] == "C1")
             #expect(entry.metadata["slack.message_ts"] == SlackHTTP.ts)
-            #expect(entry.metadata["slack.warning"] == (warning == "content_dropped" ? warning : nil))
+            #expect(entry.metadata["slack.warning"] == expected)
             #expect(!String(describing: entry).contains("private message text"))
         }
     }
@@ -504,6 +510,17 @@ struct StreamMessageTests {
         let expected = length <= 12000 ? text : String(repeating: "x", count: 11999) + "…"
         #expect(task["details"] as? String == expected)
         #expect(task["output"] as? String == expected)
+    }
+
+    @Test(arguments: ["\r\n", "😀", "e\u{301}"])
+    func `task text respects UTF-16 limits without splitting characters`(pair: String) throws {
+        let exact = String(repeating: pair, count: 6000)
+        let container = try #require(try WebAPIStreamingTransport.container(for: [
+            .task(.init(id: "t1", title: "Search", status: .complete, details: exact, output: exact + "x")),
+        ]))
+        let task = try #require(container.value.first as? [String: (any Sendable)?])
+        #expect(task["details"] as? String == exact)
+        #expect(task["output"] as? String == exact.dropLast() + "…")
     }
 
     @Test
