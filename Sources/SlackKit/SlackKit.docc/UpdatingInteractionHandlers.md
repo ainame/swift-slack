@@ -4,7 +4,7 @@ Replace the router and acknowledgement APIs that 2027.1.0 removed.
 
 ## Overview
 
-2027.1.0 removes APIs that 2026.x deprecated and makes `team` optional for block actions, view submissions and view closures. Each removed API has a deprecation warning in 2026.x that names its replacement, so building with the latest 2026.x release first shows every place to change.
+2027.1.0 removes APIs that 2026.x deprecated and makes `team` optional for block actions, block suggestions, global and message shortcuts, view submissions and view closures. Each removed API has a deprecation warning in 2026.x that names its replacement, so building with the latest 2026.x release first shows every place to change.
 
 ## Match actions by action_id
 
