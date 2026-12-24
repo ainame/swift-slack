@@ -33,6 +33,7 @@ public enum Event: Decodable, Hashable, Sendable {
     case filePublic(FilePublicEvent)
     case fileShared(FileSharedEvent)
     case fileUnshared(FileUnsharedEvent)
+    case functionExecuted(FunctionExecutedEvent)
     case goodbye(GoodbyeEvent)
     case gridMigrationFinished(GridMigrationFinishedEvent)
     case gridMigrationStarted(GridMigrationStartedEvent)
@@ -161,6 +162,7 @@ public enum Event: Decodable, Hashable, Sendable {
         "file_public": { try .filePublic(FilePublicEvent(from: $0)) },
         "file_shared": { try .fileShared(FileSharedEvent(from: $0)) },
         "file_unshared": { try .fileUnshared(FileUnsharedEvent(from: $0)) },
+        "function_executed": { try .functionExecuted(FunctionExecutedEvent(from: $0)) },
         "goodbye": { try .goodbye(GoodbyeEvent(from: $0)) },
         "grid_migration_finished": { try .gridMigrationFinished(GridMigrationFinishedEvent(from: $0)) },
         "grid_migration_started": { try .gridMigrationStarted(GridMigrationStartedEvent(from: $0)) },
@@ -300,6 +302,8 @@ public enum Event: Decodable, Hashable, Sendable {
         case let .fileShared(event):
             event
         case let .fileUnshared(event):
+            event
+        case let .functionExecuted(event):
             event
         case let .goodbye(event):
             event
