@@ -88,6 +88,9 @@ struct FormEncodingMiddleware: ClientMiddleware {
         // Update request headers
         var transformedRequest = request
         transformedRequest.headerFields[.contentType] = "application/x-www-form-urlencoded"
+        // The request carries the JSON body's length. URLSession sends this header as is, so a stale value
+        // truncates a longer form or leaves Slack waiting for the rest of a shorter one.
+        transformedRequest.headerFields[.contentLength] = String(formData.utf8.count)
 
         return (transformedRequest, formBody)
     }

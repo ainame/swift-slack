@@ -187,6 +187,43 @@ struct FormEncodingMiddlewareTests {
         #expect(fields == ["app_id": "A1", "team_ids": "T1,T2", "bot_scopes": "chat:write,files:read"])
     }
 
+    /// The form is shorter than the JSON body for ASCII text, and longer once text is percent-encoded.
+    @Test(arguments: ["hello", "こんにちは世界、デプロイが完了しました"])
+    func `content length matches the form body`(text: String) async throws {
+        let transport = RecordingTransport()
+        let client = await Slack(transport: transport, configuration: .init(token: "xoxb-test")).client
+
+        _ = try await client.chatPostMessage(body: .json(.init(channel: "C1", text: text)))
+
+        let sent = try #require(await transport.requests.first)
+        #expect(sent.request.headerFields[.contentLength] == String(sent.body.count))
+        #expect(parseFormBody(String(decoding: sent.body, as: UTF8.self)) == ["channel": "C1", "text": text])
+    }
+
+    @Test func `leaves a request that is not JSON unchanged`() async throws {
+        var request = HTTPRequest(method: .post, scheme: "https", authority: "slack.com", path: "/api")
+        request.headerFields = [.contentType: "text/plain", .contentLength: "5"]
+        let sent = try await intercept(request, body: "hello", operationID: "test")
+        #expect(sent.request == request)
+        #expect(sent.body == "hello")
+    }
+
+    private func intercept(
+        _ request: HTTPRequest,
+        body: String,
+        operationID: String,
+    ) async throws -> (request: HTTPRequest, body: String) {
+        let transport = RecordingTransport()
+        _ = try await FormEncodingMiddleware().intercept(
+            request,
+            body: HTTPBody(body),
+            baseURL: #require(URL(string: "https://slack.com/api")),
+            operationID: operationID,
+        ) { try await transport.send($0, body: $1, baseURL: $2, operationID: operationID) }
+        let sent = try #require(await transport.requests.first)
+        return (sent.request, String(decoding: sent.body, as: UTF8.self))
+    }
+
     private func parseFormBody(_ body: String) -> [String: String]? {
         var fields: [String: String] = [:]
 
@@ -203,5 +240,19 @@ struct FormEncodingMiddlewareTests {
         }
 
         return fields
+    }
+}
+
+private actor RecordingTransport: ClientTransport {
+    private(set) var requests: [(request: HTTPRequest, body: Data)] = []
+
+    func send(
+        _ request: HTTPRequest,
+        body: HTTPBody?,
+        baseURL _: URL,
+        operationID _: String,
+    ) async throws -> (HTTPResponse, HTTPBody?) {
+        try await requests.append((request, Data(collecting: body ?? HTTPBody(), upTo: .max)))
+        return (HTTPResponse(status: .ok, headerFields: [.contentType: "application/json"]), HTTPBody(#"{"ok":true}"#))
     }
 }
