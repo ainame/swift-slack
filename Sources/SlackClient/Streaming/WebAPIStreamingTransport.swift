@@ -137,8 +137,11 @@ struct WebAPIStreamingTransport: StreamingMessageTransport {
         if let ts {
             metadata["slack.message_ts"] = "\(ts)"
         }
-        if warning.wholeMatch(of: /[a-z][a-z0-9_]{0,63}/) != nil {
-            metadata["slack.warning"] = "\(warning)"
+        let codes = warning.split(separator: ",")
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { $0.wholeMatch(of: /[a-z][a-z0-9_]{0,63}/) != nil }
+        if !codes.isEmpty {
+            metadata["slack.warning"] = .string(codes.joined(separator: ","))
         }
         logger.warning("Slack returned a streaming warning. Some content may have been omitted.", metadata: metadata)
     }
@@ -209,8 +212,12 @@ private struct Chunk: Encodable {
     }
 
     private static func truncated(_ value: String, to limit: Int) -> String {
-        let prefix = value.prefix(limit)
-        return prefix.endIndex == value.endIndex ? value : prefix.dropLast() + "…"
+        // Budget UTF-16 units like markdown batching, but keep whole characters before the ellipsis.
+        let units = value.utf16
+        guard let boundary = units.index(units.startIndex, offsetBy: limit, limitedBy: units.endIndex),
+              boundary != units.endIndex else { return value }
+        let end = value.indices.prefix { $0 < boundary }.last ?? value.startIndex
+        return value[..<end] + "…"
     }
 }
 #endif

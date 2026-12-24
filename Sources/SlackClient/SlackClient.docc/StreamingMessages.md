@@ -146,9 +146,9 @@ A `.blocks` part travels in order with other parts. The separate `blocks:` param
 
 [Slack's streaming limits](https://docs.slack.dev/reference/methods/chat.startStream/#limits) apply across the start, append and stop calls for one message. Batching does not reset them. A stream can stay open for ten minutes.
 
-- Slack rejects a call that brings the total markdown over 12,000 characters with `msg_too_long`. The helper propagates this error. To send more text, finish the current message and start another in the same thread.
+- Slack rejects a call that brings the total markdown over 12,000 characters with `msg_too_long`. Large blocks, tasks or plans can also trigger `msg_too_long`. The helper propagates this error. To send more text, finish the current message and start another in the same thread.
 - Slack accepts up to 50 distinct tasks and 50 streamed blocks. Updating the same task ID or replacing a block with the same `block_id` does not use another slot. Slack may drop excess tasks or blocks and return a warning. The separate closing `blocks:` allowance is independent.
-- Each task can have up to 50 sources. The helper truncates task details and output to 12,000 characters each and task and plan titles to 256 characters, including the final ellipsis.
+- Each task can have up to 50 sources. The helper truncates task details and output to 12,000 characters each and task and plan titles to 256 characters, including the final ellipsis. It counts UTF-16 code units conservatively and keeps whole characters.
 
 When a successful call includes a nonempty `warning`, the helper logs it through `logger:` and continues delivery. The log identifies the method, channel and message timestamp when available. It includes short warning codes and omits free-form warning text.
 
