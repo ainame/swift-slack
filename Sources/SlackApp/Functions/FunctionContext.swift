@@ -60,7 +60,10 @@ extension SlackApp {
                     Inputs.self,
                     from: JSONEncoder().encode(event.inputs?.additionalProperties ?? .init()),
                 )
-                result = switch try await handler(self, inputs) {
+                let returned = try await handler(self, inputs)
+                // A cancelled handler can return normally. Its result may describe the interruption, not the step.
+                try Task.checkCancellation()
+                result = switch returned {
                 case let .complete(outputs): try .complete(.init(encoding: outputs))
                 case let .fail(error): .fail(error: error)
                 case .deferred: .deferred
