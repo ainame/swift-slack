@@ -10,6 +10,22 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+### Library updates
+
+#### Added
+
+* Added custom steps for Workflow Builder. Declare a step's inputs and outputs with `SlackFunction`, and handle it with `Router.onFunction(_:handler:)`, which completes, fails or defers the step from the returned `FunctionResult`. `Context.function(_:)` finishes a deferred step from a button or modal handler. See "Running Custom Steps for Workflow Builder" in the SlackApp documentation - #323
+
+#### Changed
+
+* In handlers for interactions that belong to a custom step, `client` and `say` now use the token Slack issued for that interaction, as Bolt does. Previously they used the app's bot token - #323
+
+### Slack API updates
+
+#### Added
+
+* Added `FunctionExecutedEvent` to swift-slack, generated from the java-slack-sdk model. `function_executed` was previously delivered as `Event.unsupported`. **Swift migration** — Handle `.functionExecuted` in exhaustive switches over `Event` - #323
+
 ## [2027.1.0-beta.8] - 2026-12-24
 
 This beta fixes truncated Web API requests with URLSession and preserves longer streaming task details and output. If you’re upgrading from beta 7, check for duplicate `ack` calls in Socket Mode and unwrap `team` when reading the workspace from an interaction.

@@ -66,7 +66,9 @@ extension Request {
             "slash command \"\(payload.command)\""
         #if Events
         case let .event(envelope):
-            if let event = envelope.event.payload {
+            if case let .functionExecuted(event) = envelope.event, let callbackId = event.function?.callbackId {
+                "event \"\(event._type)\" with callback_id \"\(callbackId)\""
+            } else if let event = envelope.event.payload {
                 "event \"\(event._type)\" (\(Swift.type(of: event)))"
             } else if case let .unsupported(type) = envelope.event {
                 "unsupported event \"\(type)\""
@@ -146,6 +148,7 @@ public class Router {
     #if Events
     private var eventHandler: RequestHandler?
     private var typedEventHandlers: [TypedEventKey: RequestHandler] = [:]
+    private var functionHandlers: [String: RequestHandler] = [:]
     #endif
     private var errorHandler: ErrorHandler?
     private var unmatchedHandler: UnmatchedHandler?
@@ -165,6 +168,7 @@ public class Router {
         #if Events
         private let eventHandler: RequestHandler?
         private let typedEventHandlers: [TypedEventKey: RequestHandler]
+        private let functionHandlers: [String: RequestHandler]
         #endif
         private let errorHandler: ErrorHandler?
         private let unmatchedHandler: UnmatchedHandler?
@@ -182,6 +186,7 @@ public class Router {
             #if Events
             eventHandler = router.eventHandler
             typedEventHandlers = router.typedEventHandlers
+            functionHandlers = router.functionHandlers
             #endif
             errorHandler = router.errorHandler
             unmatchedHandler = router.unmatchedHandler
@@ -230,7 +235,7 @@ public class Router {
                 slashCommandHandlers[payload.command]
             #if Events
             case let .event(payload):
-                typedEventHandler(for: payload) ?? eventHandler
+                functionHandler(for: payload) ?? typedEventHandler(for: payload) ?? eventHandler
             #endif
             case .unsupported:
                 nil
@@ -298,6 +303,12 @@ public class Router {
         }
 
         #if Events
+        private func functionHandler(for payload: EventsApiEnvelope<Event>) -> RequestHandler? {
+            guard case let .functionExecuted(event) = payload.event,
+                  let callbackId = event.function?.callbackId else { return nil }
+            return functionHandlers[callbackId]
+        }
+
         private func typedEventHandler(for payload: EventsApiEnvelope<Event>) -> RequestHandler? {
             guard let event = payload.event.payload else { return nil }
             return typedEventHandlers[TypedEventKey(typeName: String(reflecting: Swift.type(of: event)))]
@@ -507,6 +518,47 @@ public class Router {
                 return
             }
             try await handler(context, payload, event)
+        }
+    }
+    #endif
+
+    #if Events && WebAPI_Functions
+    /// Registers a handler that runs a custom step for Workflow Builder, like Bolt's `app.function(...)`.
+    ///
+    /// Slack sends `function_executed` when a workflow reaches the step whose `callback_id` in the app manifest is
+    /// ``SlackFunction/callbackId``. The handler receives the step's inputs and returns how the step ended:
+    ///
+    /// ```swift
+    /// router.onFunction(CreateTicket.self) { context, inputs in
+    ///     guard !inputs.title.isEmpty else { return .fail(error: "Enter a title.") }
+    ///     let id = try await createTicket(title: inputs.title)
+    ///     return .complete(.init(ticketId: id))
+    /// }
+    /// ```
+    ///
+    /// Return ``SlackApp/FunctionResult/deferred`` when a later interaction finishes the step, and finish it there
+    /// with ``SlackApp/Context/function(_:)``.
+    ///
+    /// If the inputs do not decode or the handler throws, swift-slack fails the step with a general message and
+    /// passes the error to ``onError(_:)``. A cancelled handler leaves the step open.
+    ///
+    /// The handler takes precedence over ``onEvent(_:handler:)`` for ``FunctionExecutedEvent`` and over
+    /// ``onEvent(_:)``. Slack can deliver an event more than once, so use ``SlackApp/FunctionContext/executionId`` to
+    /// recognize a step you already handled, and return ``SlackApp/FunctionResult/deferred`` for it.
+    public func onFunction<F: SlackFunction>(
+        _: F.Type,
+        handler: @escaping @Sendable (SlackApp.FunctionContext, F.Inputs) async throws -> SlackApp.FunctionResult<F.Outputs>,
+    ) {
+        let callbackId = F.callbackId
+        functionHandlers[callbackId] = { context, request in
+            guard let context = context.eventContext,
+                  case let .event(envelope) = request,
+                  case let .functionExecuted(event) = envelope.event,
+                  event.function?.callbackId == callbackId else {
+                return
+            }
+            let functionContext = try SlackApp.FunctionContext(context: context, envelope: envelope, event: event)
+            try await functionContext.run(handler)
         }
     }
     #endif

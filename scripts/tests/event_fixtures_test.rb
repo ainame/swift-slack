@@ -60,6 +60,11 @@ class EventFixturesTest < Minitest::Test
     assert_equal [{ 'type' => 'foo', 'names' => ['a"b'] }], EventFixtures.java_json_payloads(JAVA_TEST)
   end
 
+  def test_java_json_payloads_reads_a_json_field
+    source = JAVA_TEST.sub('String json', 'String JSON')
+    assert_equal [{ 'type' => 'foo', 'names' => ['a"b'] }], EventFixtures.java_json_payloads(source)
+  end
+
   def test_payload_must_equal_the_unit_test_json
     write('event_fixtures/FooPayload.json', '{"type": "other"}')
     assert_invalid(/FooPayload\.json differs from every `String json` payload in .*FooEventTest\.java/)
@@ -85,7 +90,7 @@ class EventFixturesTest < Minitest::Test
   end
 
   def test_repository_payloads_match_their_upstream_unit_tests
-    assert_equal %w[AgentSessionStopped AgentSessionTitleChanged AppContextChanged EntityCommentsRequested ManagedAppDeleted UserConnection UserConnectionStatusRequested UserGuestStatusChanged],
+    assert_equal %w[AgentSessionStopped AgentSessionTitleChanged AppContextChanged EntityCommentsRequested FunctionExecuted ManagedAppDeleted UserConnection UserConnectionStatusRequested UserGuestStatusChanged],
                  EventFixtures.local_paths.map { File.basename(_1, '.json').delete_suffix('Payload') }
   end
 end

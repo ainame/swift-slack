@@ -107,6 +107,14 @@ class TypeOverridesTest < Minitest::Test
     assert_match(/`Foo\.count` is declared `String`, but recorded responses send integers\./, result['description'])
   end
 
+  def test_a_note_replaces_the_claim_about_recorded_responses
+    owner, field = owner_and_field
+    noted = overrides(entry(note: 'the manifest accepts decimals'))
+    result = noted.apply({ 'type' => 'string' }, owner, field, 'count')
+
+    assert_match(/declared `String`, but the manifest accepts decimals\.\z/, result['description'])
+  end
+
   def test_apply_untyped_replaces_with_empty_schema_plus_metadata
     owner, field = owner_and_field
     result = overrides(entry(type: 'untyped')).apply({ 'type' => 'string' }, owner, field, 'count')

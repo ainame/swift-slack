@@ -25,3 +25,5 @@ ManagedAppDeleted:
   java_test: slack-api-model/src/test/java/test_locally/api/model/event/ManagedAppDeletedEventTest.java
 UserGuestStatusChanged:
   java_test: slack-api-model/src/test/java/test_locally/api/model/event/UserGuestStatusChangedEventTest.java
+FunctionExecuted:
+  java_test: slack-api-model/src/test/java/test_locally/api/model/event/FunctionExecutedEventTest.java
