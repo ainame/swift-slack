@@ -90,6 +90,21 @@ struct CustomStepTests {
         #expect(await api.calls.isEmpty)
     }
 
+    @Test(arguments: [true, false])
+    func `a cancelled handler that returns a result leaves the step open`(completes: Bool) async throws {
+        let api = RecordingTransport()
+        let router = Router()
+        router.onFunction(CreateTicket.self) { _, _ in
+            withUnsafeCurrentTask { $0?.cancel() }
+            return completes ? .complete(.init(ticketId: "T-1")) : .fail(error: "Interrupted")
+        }
+
+        // A task of its own, so that the cancellation does not reach the test.
+        try await Task { try await deliverStep(to: router, api: api) }.value
+
+        #expect(await api.calls.isEmpty)
+    }
+
     @Test func `a rejected completion reaches onError and is not reported as a failed step`() async throws {
         let api = RecordingTransport(response: #"{"ok": false, "error": "function_execution_not_found"}"#)
         let errors = Recorder<String>()
@@ -162,6 +177,66 @@ struct CustomStepTests {
         #expect(call.form["outputs"] == #"{"ticket_id":"T-2"}"#)
     }
 
+    #if WebAPI_Views
+    @Test func `a button of a step opens a modal with its interactivity pointer and finishes the step`() async throws {
+        let api = RecordingTransport()
+        let router = Router()
+        router.onAction("open_ticket_form") { context, payload in
+            try await context.ack()
+            // Slack sends no trigger_id for the button of a step.
+            #expect(payload.triggerId == nil)
+            _ = try await context.client.viewsOpen(body: .json(.init(
+                triggerId: payload.triggerId ?? payload.interactivity?.interactivityPointer,
+                view: .modal(.init(title: "New ticket", blocks: [])),
+            )))
+            try await context.function(CreateTicket.self).complete(.init(ticketId: "T-3"))
+        }
+
+        let response = try await deliverInteraction(stepButtonClick, to: makeHandler(router, api))
+
+        #expect(response.status == .ok)
+        let calls = await api.calls
+        #expect(calls.map(\.operation) == ["viewsOpen", "functionsCompleteSuccess"])
+        #expect(calls.map(\.authorization) == [["Bearer xwfp-button"], ["Bearer xwfp-button"]])
+        #expect(calls.first?.form["trigger_id"] == "111.222.333")
+        #expect(calls.last?.form["function_execution_id"] == "Fx3")
+    }
+    #endif
+
+    @Test(.timeLimit(.minutes(1)))
+    func `overlapping requests on one client each use their own token`() async throws {
+        let api = RecordingTransport()
+        let allRunning = Barrier(count: 3)
+        let router = Router()
+        router.onFunction(CreateTicket.self) { context, _ in
+            await allRunning.wait()
+            try await context.say(text: context.executionId, channel: "C1")
+            return .complete(.init(ticketId: context.executionId))
+        }
+        router.onViewSubmission("ticket_form") { context, _ in
+            await allRunning.wait()
+            try await context.ack()
+            try await context.say(text: "app", channel: "C1")
+        }
+
+        let handler = makeHandler(router, api)
+        async let first: Void = deliverStep(to: handler, executionId: "FxA", token: "xwfp-a")
+        async let second: Void = deliverStep(to: handler, executionId: "FxB", token: "xwfp-b")
+        async let ordinary = deliverSubmission(to: handler, step: nil)
+        _ = try await (first, second, ordinary)
+
+        let calls = await api.calls
+        #expect(calls.count == 5)
+        for call in calls {
+            let expected = switch call.form["text"] ?? call.form["function_execution_id"] {
+            case "FxA": "Bearer xwfp-a"
+            case "FxB": "Bearer xwfp-b"
+            default: "Bearer xoxb-app"
+            }
+            #expect(call.authorization == [expected])
+        }
+    }
+
     @Test(arguments: ["other_step", nil])
     func `a request from another step or none cannot finish the step`(step: String?) async throws {
         let api = RecordingTransport()
@@ -199,6 +274,26 @@ private actor Recorder<Value: Sendable> {
 
     func append(_ value: Value) {
         values.append(value)
+    }
+}
+
+/// Holds its callers until `count` of them have arrived.
+private actor Barrier {
+    private var remaining: Int
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    init(count: Int) {
+        remaining = count
+    }
+
+    func wait() async {
+        remaining -= 1
+        guard remaining > 0 else {
+            waiting.forEach { $0.resume() }
+            waiting = []
+            return
+        }
+        await withCheckedContinuation { waiting.append($0) }
     }
 }
 
@@ -241,8 +336,12 @@ extension Collection {
     }
 }
 
-private func deliver(_ body: String, contentType: String, to router: Router, api: RecordingTransport) async throws -> HTTPResponse {
+private func makeHandler(_ router: Router, _ api: RecordingTransport) -> AppHTTPHandler {
     let slack = Slack(transport: api, configuration: .init(token: "xoxb-app", signingSecret: "secret"))
+    return AppHTTPHandler(slack: slack, router: router)
+}
+
+private func deliver(_ body: String, contentType: String, to handler: AppHTTPHandler) async throws -> HTTPResponse {
     let (request, body) = signedRequest(
         secret: "secret",
         method: .post,
@@ -251,7 +350,7 @@ private func deliver(_ body: String, contentType: String, to router: Router, api
         body: Data(body.utf8),
         timestamp: currentTimestamp(),
     )
-    return try await AppHTTPHandler(slack: slack, router: router).handle(request, body: body).response
+    return try await handler.handle(request, body: body).response
 }
 
 private func deliverStep(
@@ -261,6 +360,16 @@ private func deliverStep(
     inputs: String = #"{"title": "hey", "amount": 2}"#,
     token: String? = "xwfp-step",
 ) async throws {
+    try await deliverStep(to: makeHandler(router, api), callbackId: callbackId, inputs: inputs, token: token)
+}
+
+private func deliverStep(
+    to handler: AppHTTPHandler,
+    callbackId: String = "create_ticket",
+    inputs: String = #"{"title": "hey", "amount": 2}"#,
+    executionId: String = "Fx1",
+    token: String?,
+) async throws {
     let tokenField = token.map { #", "bot_access_token": "\#($0)""# } ?? ""
     let response = try await deliver("""
     {
@@ -269,18 +378,22 @@ private func deliverStep(
         "type": "function_executed",
         "function": { "id": "Fn1", "callback_id": "\(callbackId)" },
         "inputs": \(inputs),
-        "function_execution_id": "Fx1"\(tokenField)
+        "function_execution_id": "\(executionId)"\(tokenField)
       }
     }
-    """, contentType: "application/json", to: router, api: api)
+    """, contentType: "application/json", to: handler)
     #expect(response.status == .ok)
 }
 
 private func deliverSubmission(to router: Router, api: RecordingTransport, step: String?) async throws -> HTTPResponse {
+    try await deliverSubmission(to: makeHandler(router, api), step: step)
+}
+
+private func deliverSubmission(to handler: AppHTTPHandler, step: String?) async throws -> HTTPResponse {
     let stepFields = step.map {
         #""function_data": { "execution_id": "Fx2", "function": { "callback_id": "\#($0)" } }, "bot_access_token": "xwfp-view","#
     } ?? ""
-    let json = """
+    return try await deliverInteraction("""
     {
       "type": "view_submission", \(stepFields)
       "user": { "id": "U123" }, "team": { "id": "T123", "domain": "example" }, "api_app_id": "A123",
@@ -289,8 +402,47 @@ private func deliverSubmission(to router: Router, api: RecordingTransport, step:
         "title": { "type": "plain_text", "text": "Test" }, "blocks": [], "state": { "values": {} }
       }
     }
-    """
-    let payload = try #require(json.addingPercentEncoding(withAllowedCharacters: .alphanumerics))
-    return try await deliver("payload=\(payload)", contentType: "application/x-www-form-urlencoded", to: router, api: api)
+    """, to: handler)
 }
+
+private func deliverInteraction(_ json: String, to handler: AppHTTPHandler) async throws -> HTTPResponse {
+    let payload = try #require(json.addingPercentEncoding(withAllowedCharacters: .alphanumerics))
+    return try await deliver("payload=\(payload)", contentType: "application/x-www-form-urlencoded", to: handler)
+}
+
+/// Follows the `block_actions` payload in java-slack-sdk's `RemoteFunctionTest`, which has an interactivity pointer
+/// and no `trigger_id` or `response_url`.
+private let stepButtonClick = """
+{
+  "type": "block_actions",
+  "team": { "id": "T123", "domain": "example" },
+  "user": { "id": "U123", "name": "user", "team_id": "T123" },
+  "channel": { "id": "D123", "name": "directmessage" },
+  "message": {
+    "bot_id": "B123", "type": "message", "text": "hey!", "user": "U456", "ts": "1700615389.639759", "app_id": "A123",
+    "blocks": [{
+      "type": "actions", "block_id": "b",
+      "elements": [{
+        "type": "button", "action_id": "open_ticket_form", "value": "clicked",
+        "text": { "type": "plain_text", "text": "Add details", "emoji": true }
+      }]
+    }],
+    "team": "T123"
+  },
+  "container": { "type": "message", "message_ts": "1700615389.639759", "channel_id": "D123", "is_ephemeral": false },
+  "actions": [{
+    "block_id": "b", "action_id": "open_ticket_form", "type": "button", "value": "clicked",
+    "text": { "type": "plain_text", "text": "Add details", "emoji": true }, "action_ts": "1700615393.797628"
+  }],
+  "api_app_id": "A123",
+  "state": { "values": {} },
+  "bot_access_token": "xwfp-button",
+  "function_data": {
+    "execution_id": "Fx3", "function": { "callback_id": "create_ticket" }, "inputs": { "title": "hey", "amount": 1 }
+  },
+  "interactivity": {
+    "interactor": { "secret": "secret", "id": "U123" }, "interactivity_pointer": "111.222.333"
+  }
+}
+"""
 #endif
