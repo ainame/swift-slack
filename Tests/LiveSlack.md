@@ -40,6 +40,77 @@ to check bot authentication and receipt of a decoded Slack hello without
 posting. Even this check opens a real connection that can receive events.
 Run `make test-e2e SLACK_E2E_MODE=socket` to exercise event delivery.
 
+## Custom step
+
+Run `make test-e2e SLACK_E2E_MODE=step` to run a custom step in a real workflow over Socket Mode.
+Besides the two Socket Mode variables, it needs `SLACK_E2E_STEP_WEBHOOK_URL`, the URL of a webhook
+trigger. Anyone with that URL can start the workflow, so store it like a credential. The channel
+variable is not used, and `make test-e2e-release` does not run this mode.
+
+Set up the Socket Mode app once in a sandbox that supports workflows:
+
+1. Merge the following into the app's manifest, preserving its other settings. Bot events are a
+   list, so add `function_executed` to the events that are already there.
+
+   ```json
+   {
+     "settings": {
+       "org_deploy_enabled": true,
+       "function_runtime": "remote",
+       "event_subscriptions": { "bot_events": ["function_executed"] }
+     },
+     "functions": {
+       "swift_slack_e2e": {
+         "title": "swift-slack live test",
+         "description": "Returns its inputs with run and score increased",
+         "input_parameters": {
+           "marker": { "type": "string", "title": "Marker", "description": "Identifies the test run", "is_required": true, "name": "marker" },
+           "run": { "type": "integer", "title": "Run", "description": "Counts the runs of the step", "is_required": true, "name": "run" },
+           "score": { "type": "number", "title": "Score", "description": "Number with decimal limits", "minimum": 0.5, "maximum": 26.2, "is_required": true, "name": "score" }
+         },
+         "output_parameters": {
+           "marker": { "type": "string", "title": "Marker", "description": "Identifies the test run", "is_required": true, "name": "marker" },
+           "run": { "type": "integer", "title": "Run", "description": "Counts the runs of the step", "is_required": true, "name": "run" },
+           "score": { "type": "number", "title": "Score", "description": "Number with decimal limits", "is_required": true, "name": "score" }
+         }
+       }
+     },
+     "workflows": {
+       "swift_slack_e2e_workflow": {
+         "title": "swift-slack live test",
+         "description": "Runs the live test step twice",
+         "input_parameters": {
+           "marker": { "type": "string", "title": "Marker", "description": "", "is_required": true, "name": "marker" }
+         },
+         "steps": [
+           {
+             "id": "0",
+             "function_id": "#/functions/swift_slack_e2e",
+             "inputs": { "marker": "{{inputs.marker}}", "run": 1, "score": 13.1 }
+           },
+           {
+             "id": "1",
+             "function_id": "#/functions/swift_slack_e2e",
+             "inputs": { "marker": "{{steps.0.marker}}", "run": "{{steps.0.run}}", "score": "{{steps.0.score}}" }
+           }
+         ]
+       }
+     }
+   }
+   ```
+
+2. Save this as `webhook.json` outside the checkout, and create the trigger from a Slack CLI project
+   linked to the app with `slack trigger create --trigger-def webhook.json`. The command prints the URL.
+
+   ```json
+   {
+     "type": "webhook",
+     "name": "swift-slack live test",
+     "workflow": "#/workflows/swift_slack_e2e_workflow",
+     "inputs": { "marker": { "value": "{{data.marker}}" } }
+   }
+   ```
+
 ## Signed HTTP
 
 Leave Socket Mode disabled. Export both HTTP variables above. Start a tunnel to the dedicated loopback listener
@@ -73,13 +144,18 @@ callback if the URL changes.
 
 ## What a pass means
 
-Every mode calls Slack's `auth.test`. The two delivery modes post one UUID
+Every mode calls Slack's `auth.test`. The `socket` and `http` modes post one UUID
 marker using the receiving bot's `chat.postMessage`. The Swift router must
 receive a message with the matching channel, text and Slack timestamp.
 The test calls `chat.delete` after delivery or cancellation of the event
 wait. Inspect the test channel for leftovers if interrupted. The 45-second
 deadline starts after compilation. A timeout can indicate a missing event
 subscription, a competing connection, or an unreachable callback URL.
+
+The `step` mode posts no message. The workflow runs the step twice and passes the outputs of the
+first run to the second, so a pass means that Slack delivered `function_executed`, accepted the
+completion and passed the outputs on. It does not cover buttons, modals or `fail(error:)`.
+`slack platform activity` shows how Slack recorded the run.
 
 A delivery pass checks the handler, including HTTP signature verification
 in HTTP mode. It does not establish whether Slack received the acknowledgement
