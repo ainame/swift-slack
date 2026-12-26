@@ -44,10 +44,14 @@ extension Components.Schemas {
                 public var isRequired: Swift.Bool?
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/InputParametersPayload/hint`.
                 public var hint: Swift.String?
+                /// Type differs from java-slack-sdk: `FunctionExecutedEvent.FunctionParameter.maximum` is declared `Integer`, but the app manifest accepts decimal bounds.
+                ///
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/InputParametersPayload/maximum`.
-                public var maximum: Swift.Int?
+                public var maximum: Swift.Double?
+                /// Type differs from java-slack-sdk: `FunctionExecutedEvent.FunctionParameter.minimum` is declared `Integer`, but the app manifest accepts decimal bounds.
+                ///
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/InputParametersPayload/minimum`.
-                public var minimum: Swift.Int?
+                public var minimum: Swift.Double?
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/InputParametersPayload/maxLength`.
                 public var maxLength: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/InputParametersPayload/minLength`.
@@ -61,8 +65,8 @@ extension Components.Schemas {
                 ///   - title:
                 ///   - isRequired:
                 ///   - hint:
-                ///   - maximum:
-                ///   - minimum:
+                ///   - maximum: Type differs from java-slack-sdk: `FunctionExecutedEvent.FunctionParameter.maximum` is declared `Integer`, but the app manifest accepts decimal bounds.
+                ///   - minimum: Type differs from java-slack-sdk: `FunctionExecutedEvent.FunctionParameter.minimum` is declared `Integer`, but the app manifest accepts decimal bounds.
                 ///   - maxLength:
                 ///   - minLength:
                 public init(
@@ -72,8 +76,8 @@ extension Components.Schemas {
                     title: Swift.String? = nil,
                     isRequired: Swift.Bool? = nil,
                     hint: Swift.String? = nil,
-                    maximum: Swift.Int? = nil,
-                    minimum: Swift.Int? = nil,
+                    maximum: Swift.Double? = nil,
+                    minimum: Swift.Double? = nil,
                     maxLength: Swift.Int? = nil,
                     minLength: Swift.Int? = nil,
                 ) {
@@ -121,10 +125,14 @@ extension Components.Schemas {
                 public var isRequired: Swift.Bool?
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/OutputParametersPayload/hint`.
                 public var hint: Swift.String?
+                /// Type differs from java-slack-sdk: `FunctionExecutedEvent.FunctionParameter.maximum` is declared `Integer`, but the app manifest accepts decimal bounds.
+                ///
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/OutputParametersPayload/maximum`.
-                public var maximum: Swift.Int?
+                public var maximum: Swift.Double?
+                /// Type differs from java-slack-sdk: `FunctionExecutedEvent.FunctionParameter.minimum` is declared `Integer`, but the app manifest accepts decimal bounds.
+                ///
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/OutputParametersPayload/minimum`.
-                public var minimum: Swift.Int?
+                public var minimum: Swift.Double?
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/OutputParametersPayload/maxLength`.
                 public var maxLength: Swift.Int?
                 /// - Remark: Generated from `#/components/schemas/FunctionExecutedEvent/function/OutputParametersPayload/minLength`.
@@ -138,8 +146,8 @@ extension Components.Schemas {
                 ///   - title:
                 ///   - isRequired:
                 ///   - hint:
-                ///   - maximum:
-                ///   - minimum:
+                ///   - maximum: Type differs from java-slack-sdk: `FunctionExecutedEvent.FunctionParameter.maximum` is declared `Integer`, but the app manifest accepts decimal bounds.
+                ///   - minimum: Type differs from java-slack-sdk: `FunctionExecutedEvent.FunctionParameter.minimum` is declared `Integer`, but the app manifest accepts decimal bounds.
                 ///   - maxLength:
                 ///   - minLength:
                 public init(
@@ -149,8 +157,8 @@ extension Components.Schemas {
                     title: Swift.String? = nil,
                     isRequired: Swift.Bool? = nil,
                     hint: Swift.String? = nil,
-                    maximum: Swift.Int? = nil,
-                    minimum: Swift.Int? = nil,
+                    maximum: Swift.Double? = nil,
+                    minimum: Swift.Double? = nil,
                     maxLength: Swift.Int? = nil,
                     minLength: Swift.Int? = nil,
                 ) {

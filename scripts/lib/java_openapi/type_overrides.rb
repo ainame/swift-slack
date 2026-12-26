@@ -19,7 +19,7 @@ class TypeOverrides
     'untyped' => 'values of another type', 'schema' => 'values of another shape'
   }.freeze
 
-  Entry = Struct.new(:key, :type, :schema, :java_type, :added, :reason, :evidence, keyword_init: true) do
+  Entry = Struct.new(:key, :type, :schema, :java_type, :added, :reason, :evidence, :note, keyword_init: true) do
     def fqn = key.split('#', 2).first
     def json_key = key.split('#', 2).last
   end
@@ -33,7 +33,7 @@ class TypeOverrides
     @entries = entries.to_h do |key, attributes|
       [key, Entry.new(key: key, type: attributes['type'], schema: attributes['schema'],
                       java_type: attributes['java_type'].to_s.delete(' '), added: attributes['added'] == true,
-                      reason: attributes['reason'],
+                      reason: attributes['reason'], note: attributes['note'],
                       evidence: Array(attributes['evidence']))]
     end
     @entries.each_value { |entry| validate_entry_shape(entry) }
@@ -75,7 +75,7 @@ class TypeOverrides
     @applied << entry.key
 
     description = "Type differs from java-slack-sdk: `#{owner.nested_name}.#{field.name}` is declared " \
-                  "`#{entry.java_type}`, but recorded responses send #{NOUNS.fetch(entry.type)}."
+                  "`#{entry.java_type}`, but #{entry.note || "recorded responses send #{NOUNS.fetch(entry.type)}"}."
     replacement =
       case entry.type
       when 'untyped' then {}
