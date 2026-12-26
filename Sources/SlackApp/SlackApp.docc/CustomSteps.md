@@ -52,13 +52,13 @@ If the inputs don't decode or the handler throws, swift-slack fails the step wit
 
 Return ``SlackApp/SlackApp/FunctionResult/deferred`` when the step waits for a person. Slack links the interactions with a message that the step posted, and with a modal opened from it, to the step. Get the step with ``SlackApp/SlackApp/Context/function(_:)`` in their handlers.
 
-`function_executed` has no `trigger_id`, so the step's handler can't open a modal itself. Post a button first, and open the modal when someone clicks it.
+`function_executed` has no `trigger_id`, so the step's handler can't open a modal itself. Post a button first, and open the modal when someone clicks it. The click on a step's button has an interactivity pointer instead of a `trigger_id`, and `views.open` accepts it in the same argument.
 
 ```swift
 import SlackBlockKitDSL
 
 router.onFunction(CreateTicket.self) { context, inputs in
-    try await context.say(
+    let posted = try await context.say(
         text: "Add details for \(inputs.title)",
         channel: inputs.approver,
         blocks: [
@@ -67,6 +67,10 @@ router.onFunction(CreateTicket.self) { context, inputs in
             }.render(),
         ]
     )
+    // Without the button, nobody could finish the step.
+    guard posted else {
+        return .fail(error: "The app could not send the request for details.")
+    }
     return .deferred
 }
 
@@ -82,9 +86,16 @@ router.onAction("open_ticket_form") { context, payload in
     .submit(Text("Create"))
     .callbackId("ticket_form")
 
-    _ = try await context.client.viewsOpen(
-        body: .json(.init(triggerId: payload.triggerId, view: form.asView()))
-    )
+    let response = try await context.client.viewsOpen(
+        body: .json(.init(
+            triggerId: payload.triggerId ?? payload.interactivity?.interactivityPointer,
+            view: form.asView()
+        ))
+    ).ok.body.json
+    if !response.ok {
+        // The button is still there, so the person can click it again.
+        context.logger.error("Opening the ticket form failed: \(response.error ?? "unknown error")")
+    }
 }
 
 router.onViewSubmission("ticket_form") { context, payload in
