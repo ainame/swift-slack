@@ -1,4 +1,4 @@
-#if SocketMode && Events && WebAPI_Chat && WebAPI_Auth && HummingbirdHTTPAdapter
+#if SocketMode && Events && WebAPI_Chat && WebAPI_Auth && WebAPI_Functions && HummingbirdHTTPAdapter
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
@@ -12,7 +12,24 @@ import Testing
 struct LiveSlackTests {
     private enum Failure: Error {
         case missing(String)
-        case transport, configuration, authentication, serverStopped, timeout, post, delivery, cleanup
+        case transport, configuration, authentication, serverStopped, timeout, post, delivery, cleanup, webhook
+    }
+
+    /// The workflow in Tests/LiveSlack.md runs this step twice and passes the outputs of the first run to the second.
+    private enum LiveStep: SlackFunction {
+        static let callbackId = "swift_slack_e2e"
+
+        struct Inputs: Decodable {
+            let marker: String
+            let run: Int
+            let score: Double
+        }
+
+        struct Outputs: Encodable {
+            let marker: String
+            let run: Int
+            let score: Double
+        }
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.environment["SLACK_E2E_MODE"] != nil))
@@ -30,7 +47,7 @@ struct LiveSlackTests {
         let mode: SlackApp.Mode
         let configuration: Slack.Configuration
         switch selection {
-        case "hello", "socket":
+        case "hello", "socket", "step":
             configuration = try .init(
                 appToken: required("SLACK_E2E_APP_TOKEN"),
                 token: required("SLACK_E2E_SOCKET_BOT_TOKEN"),
@@ -45,8 +62,11 @@ struct LiveSlackTests {
         default: throw Failure.configuration
         }
         let channel = try ["socket", "http"].contains(selection) ? required("SLACK_E2E_CHANNEL") : ""
+        let webhook = try selection == "step" ? URL(string: required("SLACK_E2E_STEP_WEBHOOK_URL")) : nil
+        if selection == "step", webhook == nil { throw Failure.configuration }
         let marker = "swift-slack-e2e-\(UUID())"
         let (events, received) = AsyncStream<String>.makeStream()
+        let (steps, finalStep) = AsyncStream<Bool>.makeStream()
         let (clients, prepared) = AsyncStream<Slack>.makeStream()
         let (hellos, hello) = AsyncStream<Void>.makeStream()
         let logger = Logger(label: "SlackAppE2ETests") { _ in SocketHelloHandler(hello: hello) }
@@ -64,6 +84,11 @@ struct LiveSlackTests {
                     if event.channel == channel, event.text == marker, let ts = event.ts {
                         received.yield(ts)
                     }
+                }
+                router.onFunction(LiveStep.self) { _, inputs in
+                    guard inputs.marker == marker else { return .deferred }
+                    if inputs.run > 1 { finalStep.yield(inputs.run == 2 && inputs.score == 13.6) }
+                    return .complete(.init(marker: inputs.marker, run: inputs.run + 1, score: inputs.score + 0.5))
                 }
                 let app = SlackApp(configuration: configuration, router: router, mode: mode, logger: logger)
                 try await app.run { slack in
@@ -98,6 +123,19 @@ struct LiveSlackTests {
                     guard await challenge.next() != nil else { throw CancellationError() }
                     // Let Hummingbird flush the response before cancelling the server.
                     try await Task.sleep(for: .seconds(1))
+                    return
+                }
+                if let webhook {
+                    var request = URLRequest(url: webhook)
+                    request.httpMethod = "POST"
+                    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+                    request.httpBody = try JSONEncoder().encode(["marker": marker])
+                    let (_, response) = try await URLSession.shared.data(for: request)
+                    guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw Failure.webhook }
+                    var iterator = steps.makeAsyncIterator()
+                    guard await iterator.next() == true else { throw Failure.delivery }
+                    // Let the second run report its result before cancelling the app.
+                    try await Task.sleep(for: .seconds(2))
                     return
                 }
                 let client = await slack.client
