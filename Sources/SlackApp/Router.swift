@@ -544,7 +544,7 @@ public class Router {
     ///
     /// The handler takes precedence over ``onEvent(_:handler:)`` for ``FunctionExecutedEvent`` and over
     /// ``onEvent(_:)``. Slack can deliver an event more than once, so use ``SlackApp/FunctionContext/executionId`` to
-    /// skip work that a step has already done.
+    /// recognize a step you already handled, and return ``SlackApp/FunctionResult/deferred`` for it.
     public func onFunction<F: SlackFunction>(
         _: F.Type,
         handler: @escaping @Sendable (SlackApp.FunctionContext, F.Inputs) async throws -> SlackApp.FunctionResult<F.Outputs>,

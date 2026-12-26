@@ -11,7 +11,8 @@ extension SlackApp {
         case complete(Outputs)
         /// The step failed. `error` is the message that Slack records for the failure.
         case fail(error: String)
-        /// The step stays in progress until a later interaction finishes it with ``SlackApp/Context/function(_:)``.
+        /// swift-slack reports nothing. The step stays in progress until a later interaction finishes it with
+        /// ``SlackApp/Context/function(_:)``. Also return this for a repeated delivery of a step you already handled.
         case deferred
     }
 
@@ -69,7 +70,7 @@ extension SlackApp {
                 case .deferred: .deferred
                 }
             } catch {
-                if !(error is CancellationError), !Task.isCancelled {
+                if !Task.isCancelled {
                     do {
                         try await execution.fail(error: "The app could not complete this step.")
                     } catch {
