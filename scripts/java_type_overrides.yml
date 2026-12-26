@@ -6,6 +6,8 @@
 #      (vendor/java-slack-sdk/json-logs/samples/{api,events}/*.json) contradict the Java declaration, typically
 #      because Gson coerces (a JSON number into a Java String, ...) while Swift's JSONDecoder does not.
 #      scripts/scan_fixture_mismatches.rb finds them mechanically and fails while a mismatch has no entry here.
+#      An upstream java-slack-sdk unit test counts too when it holds the contradicting value and no fixture records
+#      the field; such an entry has a `note`.
 #   3. Mismatches seen only in the upstream slack-api-ref docs examples are ignored: Java's type stays.
 #
 # Key:       <Java FQN of the declaring class>#<JSON key>   (nested classes: Outer.Inner)
@@ -14,6 +16,7 @@
 # java_type: the Java declaration, for the generated doc comment and checked against the source
 # reason:    why the Java type is wrong
 # evidence:  fixtures (json-logs/samples/api/<method>.json) recording the contradicting values
+# note:      replaces "recorded responses send ..." in the generated doc comment when no fixture is the evidence
 # added:     true for a field the Java class does not declare (with `type: schema` and no java_type)
 # Generation fails if a key names a class or field that no longer exists, or java_type no longer matches.
 
@@ -297,3 +300,21 @@ com.slack.api.model.admin.AppActivity.TriggerConfig#trigger_type_app_id:
   java_type: String
   reason: Recorded trigger configuration uses a JSON integer.
   evidence: [admin.apps.activities.list]
+
+# ---- Bounds of a custom step's number parameters
+com.slack.api.model.event.FunctionExecutedEvent.FunctionParameter#minimum:
+  type: number
+  java_type: Integer
+  reason: >-
+    The bound comes from the app manifest, where it can be a decimal: java-slack-sdk's
+    AppManifest.WorkflowParameterProperty declares it BigDecimal. An Integer would drop the whole event.
+  note: the app manifest accepts decimal bounds
+  evidence: [slack-api-model/src/test/java/test_locally/api/model/AppManifestTest.java]
+com.slack.api.model.event.FunctionExecutedEvent.FunctionParameter#maximum:
+  type: number
+  java_type: Integer
+  reason: >-
+    The bound comes from the app manifest, where it can be a decimal: java-slack-sdk's
+    AppManifest.WorkflowParameterProperty declares it BigDecimal. An Integer would drop the whole event.
+  note: the app manifest accepts decimal bounds
+  evidence: [slack-api-model/src/test/java/test_locally/api/model/AppManifestTest.java]
