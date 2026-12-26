@@ -26,6 +26,23 @@ struct CustomStepTests {
         #expect(call.form["outputs"] == #"{"ticket_id":"T-1"}"#)
     }
 
+    @Test func `runs a step whose number parameter has decimal bounds`() async throws {
+        let api = RecordingTransport()
+        let router = Router()
+        router.onFunction(CreateTicket.self) { context, _ in
+            let parameter = context.event.function?.inputParameters?.first
+            #expect(parameter?.minimum == 0.5)
+            #expect(parameter?.maximum == 26.2)
+            return .complete(.init(ticketId: "T-1"))
+        }
+
+        try await deliverStep(to: router, api: api, parameters: """
+        [{ "type": "number", "name": "amount", "title": "Amount", "is_required": false, "minimum": 0.5, "maximum": 26.2 }]
+        """)
+
+        #expect(await api.calls.map(\.operation) == ["functionsCompleteSuccess"])
+    }
+
     @Test func `reports a returned failure`() async throws {
         let api = RecordingTransport()
         let router = Router()
@@ -80,23 +97,25 @@ struct CustomStepTests {
         #expect(await errors.values == ["SecretError"])
     }
 
-    @Test func `cancellation leaves the step open`() async throws {
+    @Test func `cancellation of work inside the handler fails the step`() async throws {
         let api = RecordingTransport()
         let router = Router()
+        // The task that runs the handler is not cancelled here.
         router.onFunction(CreateTicket.self) { _, _ in throw CancellationError() }
 
         try await deliverStep(to: router, api: api)
 
-        #expect(await api.calls.isEmpty)
+        #expect(await api.calls.map(\.operation) == ["functionsCompleteError"])
     }
 
-    @Test(arguments: [true, false])
-    func `a cancelled handler that returns a result leaves the step open`(completes: Bool) async throws {
+    @Test(arguments: [.complete(.init(ticketId: "T-1")), .fail(error: "Interrupted"), nil] as [SlackApp.FunctionResult<CreateTicket.Outputs>?])
+    private func `a cancelled handler leaves the step open`(result: SlackApp.FunctionResult<CreateTicket.Outputs>?) async throws {
         let api = RecordingTransport()
         let router = Router()
         router.onFunction(CreateTicket.self) { _, _ in
             withUnsafeCurrentTask { $0?.cancel() }
-            return completes ? .complete(.init(ticketId: "T-1")) : .fail(error: "Interrupted")
+            guard let result else { throw CancellationError() }
+            return result
         }
 
         // A task of its own, so that the cancellation does not reach the test.
@@ -358,15 +377,23 @@ private func deliverStep(
     api: RecordingTransport,
     callbackId: String = "create_ticket",
     inputs: String = #"{"title": "hey", "amount": 2}"#,
+    parameters: String = "[]",
     token: String? = "xwfp-step",
 ) async throws {
-    try await deliverStep(to: makeHandler(router, api), callbackId: callbackId, inputs: inputs, token: token)
+    try await deliverStep(
+        to: makeHandler(router, api),
+        callbackId: callbackId,
+        inputs: inputs,
+        parameters: parameters,
+        token: token,
+    )
 }
 
 private func deliverStep(
     to handler: AppHTTPHandler,
     callbackId: String = "create_ticket",
     inputs: String = #"{"title": "hey", "amount": 2}"#,
+    parameters: String = "[]",
     executionId: String = "Fx1",
     token: String?,
 ) async throws {
@@ -376,7 +403,7 @@ private func deliverStep(
       "team_id": "T123", "api_app_id": "A123", "type": "event_callback", "event_id": "Ev123", "event_time": 123,
       "event": {
         "type": "function_executed",
-        "function": { "id": "Fn1", "callback_id": "\(callbackId)" },
+        "function": { "id": "Fn1", "callback_id": "\(callbackId)", "input_parameters": \(parameters) },
         "inputs": \(inputs),
         "function_execution_id": "\(executionId)"\(tokenField)
       }
