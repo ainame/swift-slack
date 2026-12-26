@@ -6,7 +6,14 @@ Declare a step with typed inputs and outputs, and finish it from its handler or 
 
 People add your app's custom steps to their workflows in Workflow Builder. When a workflow reaches one, Slack sends the `function_executed` event, and ``Router/onFunction(_:handler:)`` runs the handler you registered for the step.
 
-Before you start, declare the step under `functions` in the app manifest, and subscribe the app to the `function_executed` event. Handling steps needs the `Events` and `WebAPI_Functions` traits, which are enabled by default.
+Before you start, configure the app in its settings or manifest:
+
+- Declare the step under `functions`.
+- Subscribe the app to the `function_executed` event.
+- In a manifest that you edit yourself, set `function_runtime` to `remote` under `settings`. Slack sets it for you when you add the step on the app's Workflow Steps page.
+- Turn on interactivity if a button or a modal finishes the step.
+
+Handling steps needs the `Events` and `WebAPI_Functions` traits, which are enabled by default.
 
 ## Declare and handle a step
 
@@ -102,21 +109,28 @@ router.onViewSubmission("ticket_form") { context, payload in
     try await context.ack()
 
     let step = try context.function(CreateTicket.self)
+    let title = payload.functionData?.inputs?.value["title"] as? String ?? ""
     let details = payload.view.state?["details_block", "details"]?.value ?? ""
-    let id = try await TicketService.create(title: details)
+    let id: String
+    do {
+        id = try await TicketService.create(title: title, details: details)
+    } catch {
+        try await step.fail(error: "The ticket could not be created.")
+        throw error
+    }
     try await step.complete(.init(ticketId: id))
 }
 ```
 
-A deferred step stays in progress until your app completes or fails it, so also handle the ways a person can back out, such as a cancel button.
+A deferred step stays in progress until your app completes or fails it. swift-slack fails a step for you only when its `onFunction` handler throws, so call `fail(error:)` yourself when an interaction can't finish the step. Also handle the ways a person can back out, such as a cancel button.
 
 ## Tokens
 
-Slack issues a token for each step and for each interaction that belongs to it. In their handlers, `client` and `say` use that token instead of your app's bot token, as Bolt does. Slack revokes the step's token when the step finishes, or after 15 minutes, so use the context of the interaction in its handler rather than one you kept from the step.
+Slack issues a token for each step and for each interaction that belongs to it. In their handlers, `client` and `say` use that token instead of your app's bot token, as Bolt does. Slack revokes the step's token when the step finishes, or after 15 minutes, so use the context of the interaction in its handler rather than one you kept from the step. Make other calls with `client` or `say`, such as updating the message with the button, before you finish the step.
 
 ## Repeated deliveries
 
-Slack can deliver the same event more than once. In HTTP mode it does so when your app takes longer than three seconds to respond, and swift-slack responds after the handler finishes. ``SlackApp/SlackApp/FunctionContext/executionId`` is the same for each delivery, so record it with the work you do, and skip a step that you have already handled.
+Slack can deliver the same event more than once. In HTTP mode it does so when your app takes longer than three seconds to respond, and swift-slack responds after the handler finishes. ``SlackApp/SlackApp/FunctionContext/executionId`` is the same for each delivery, so record it with the work you do. For a step that you have already handled, return ``SlackApp/SlackApp/FunctionResult/deferred``, which reports nothing to Slack.
 
 ## Slack documentation
 
