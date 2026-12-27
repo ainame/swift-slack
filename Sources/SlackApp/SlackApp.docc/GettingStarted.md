@@ -105,13 +105,28 @@ struct MyHTTPAdapter: HTTPServerAdapter {
 Slack requires an acknowledgement within three seconds of delivering a request. Otherwise users may see an error or Slack may deliver an event again, even if the work succeeds. The handler can keep working after the acknowledgement, so call `ack()` before starting slow work.
 
 - In Socket Mode, `ack()` writes the acknowledgement to the connection. The runtime acknowledges admitted Events API envelopes before dispatch.
-- In HTTP mode, `ack()` makes the response available to the server at once, and the handler continues without waiting for it to be sent. A successful call does not confirm that Slack received it. The runtime responds to Events API requests without waiting for their handlers.
+- In HTTP mode, by default, `ack()` makes the response available to the server at once, and the handler continues without waiting for it to be sent. A successful call does not confirm that Slack received it. The runtime responds to Events API requests without waiting for their handlers.
 
 ### Handlers in HTTP mode
 
 Handlers run in tasks that belong to the app rather than to the HTTP request, so they continue when the request ends, and task-local values that your server sets for the request don't reach them. The app does not limit how many run at once; limit expensive work yourself.
 
-When the server stops, `run()` returns once the running handlers finish. If a server of your own still passes on events, interactions or slash commands after it stopped, they get a `503` response. An event that was answered but not yet handled is lost if the process ends, because Slack does not deliver it again. For the same reason, don't use HTTP mode on a platform that suspends the process once it has responded, such as AWS Lambda.
+When the server stops, `run()` returns once the running handlers finish. If a server of your own still passes on events, interactions or slash commands after it stopped, they get a `503` response. By default, an event that was answered but not yet handled is lost if the process ends, because Slack does not deliver it again.
+
+### Respond after the handler finishes
+
+Set `processBeforeResponse` to run the handler to its end before responding to Slack, like `processBeforeResponse` in Bolt for JavaScript and `process_before_response` in Bolt for Python:
+
+```swift
+mode: .http(adapter, processBeforeResponse: true)
+```
+
+Use it when the work has to be done before Slack gets a response:
+
+- The platform suspends the process once it has responded, such as AWS Lambda. You still need an `HTTPServerAdapter` for that platform.
+- Slack should deliver an event again if your app could not store it. When a handler throws, Slack gets a `500` response, even if the handler or `onError` called `ack()`.
+
+The whole handler then has to finish within three seconds, including the code after `ack()`. The app does not wait for work that the handler starts in a `Task` of its own. Socket Mode has no such option.
 
 ### Choosing a response
 
