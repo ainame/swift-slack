@@ -7,9 +7,11 @@ import SlackClient
 func run(
     _ router: Router,
     slack: Slack = Slack(transport: MockTransport(), configuration: .init(token: "xoxb-test", signingSecret: "secret")),
+    processBeforeResponse: Bool = false,
     serve: @escaping @Sendable (@escaping HTTPServerHandler) async throws -> Void,
 ) async throws {
-    try await SlackApp(slack: slack, router: router, mode: .http(ClosureAdapter(serve: serve))).run()
+    let mode = SlackApp.Mode.http(ClosureAdapter(serve: serve), processBeforeResponse: processBeforeResponse)
+    try await SlackApp(slack: slack, router: router, mode: mode).run()
 }
 
 struct ClosureAdapter: HTTPServerAdapter {

@@ -468,6 +468,10 @@ public class Router {
         }
     }
 
+    /// Registers a handler for errors that other handlers throw.
+    ///
+    /// It can call `ack()` for a request that was not acknowledged before the error. In HTTP mode with
+    /// `processBeforeResponse`, that `ack()` has no effect: Slack gets a 500.
     public func onError(_ handler: @escaping ErrorHandler) {
         errorHandler = handler
     }
@@ -482,8 +486,9 @@ public class Router {
     /// A slash command or an interactive request arrives with a ``DispatchContext/request(_:)`` context, whose
     /// `ack` the handler may call before it returns. If the handler returns without acknowledging, swift-slack
     /// sends an empty acknowledgement, as it does when no handler matches. If it throws, the error goes to the
-    /// ``onError(_:)`` handler and the request fails as it does when a matched handler throws, like Bolt: HTTP
-    /// mode responds with `500` unless the handler has acknowledged, and Socket Mode sends no acknowledgement.
+    /// ``onError(_:)`` handler and the request fails as it does when a matched handler throws, like Bolt. In HTTP
+    /// mode, Slack gets a `500` unless either handler has acknowledged, or always with `processBeforeResponse`. Socket
+    /// Mode sends no acknowledgement of its own.
     ///
     /// ```swift
     /// router.onUnmatched { context, request in

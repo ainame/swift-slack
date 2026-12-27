@@ -28,7 +28,15 @@ public final class SlackApp {
             logger: Logger? = nil,
         )
         #endif
-        case http(any HTTPServerAdapter)
+        /// Receives requests over HTTP.
+        ///
+        /// - Parameters:
+        ///   - adapter: The server that receives the requests.
+        ///   - processBeforeResponse: Whether to run the handler to its end before responding to Slack. `ack()` then only
+        ///     decides the response, which is sent when the handler returns, so the whole handler has to finish within
+        ///     three seconds. If the handler throws, Slack gets a 500, even after an `ack()`. Work that the handler
+        ///     starts in a `Task` of its own is not waited for. Bolt for JavaScript and Python have the same option.
+        case http(_ adapter: any HTTPServerAdapter, processBeforeResponse: Bool = false)
     }
 
     public struct EventContext: Sendable {
@@ -37,7 +45,8 @@ public final class SlackApp {
         public let respond: Respond
         public let say: Say
         /// How many times Slack has retried delivering this event, or `nil` for the first delivery.
-        /// Slack retries when the app did not acknowledge the event in time; check this to skip duplicate work.
+        /// Slack retries when the app did not acknowledge the event in time or, with `processBeforeResponse`, when the
+        /// handler threw. The first delivery may not have been handled, so check the event ID before you skip a retry.
         public let retryNum: Int?
         /// Why Slack retried this event, such as `http_timeout`, or `nil` for the first delivery.
         public let retryReason: String?
@@ -114,8 +123,8 @@ public final class SlackApp {
         case let .socketMode(options, pingInterval, logger):
             try await runSocketMode(options: options, pingInterval: pingInterval, appLogger: logger)
         #endif
-        case let .http(adapter):
-            try await runHTTP(with: adapter)
+        case let .http(adapter, processBeforeResponse):
+            try await runHTTP(with: adapter, processBeforeResponse: processBeforeResponse)
         }
     }
 }
@@ -293,8 +302,8 @@ extension SlackApp {
 #endif
 
 extension SlackApp {
-    private func runHTTP(with adapter: any HTTPServerAdapter) async throws {
-        try await AppHTTPHandler(slack: slack, router: router).run(with: adapter)
+    private func runHTTP(with adapter: any HTTPServerAdapter, processBeforeResponse: Bool) async throws {
+        try await AppHTTPHandler(slack: slack, router: router, processBeforeResponse: processBeforeResponse).run(with: adapter)
     }
 }
 

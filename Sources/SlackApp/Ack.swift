@@ -5,7 +5,8 @@ import SlackBlockKit
 ///
 /// Slack expects the acknowledgement within three seconds. Call this before starting slow work; the handler can
 /// continue afterwards. Socket Mode writes the acknowledgement to the connection. HTTP mode makes the response available
-/// to the server without waiting for it to be sent, so a successful call does not confirm that Slack received it.
+/// to the server without waiting for it to be sent, so a successful call does not confirm that Slack received it. With
+/// `processBeforeResponse`, HTTP mode holds the response until the handler ends, and sends a 500 instead if it throws.
 ///
 /// Acknowledge each request once. If encoding fails, you can try again. Once HTTP mode has the response
 /// or Socket Mode starts writing it, further calls throw and send nothing. A failed Socket Mode write
