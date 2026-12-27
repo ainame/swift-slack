@@ -61,11 +61,16 @@ actor SocketModeHandlerSlots {
             return true
         }
         running += 1
+        // Cancellation only goes from a parent task to its children, never back up. Errors do go up.
+        // So each handler gets a child task of its own. Without it, a handler that cancels its own task would cancel
+        // this worker, and `checkCancellation()` would throw before the next queued event.
         startWorker {
             var next: Handler? = operation
             while let handler = next {
                 try Task.checkCancellation()
-                try await handler()
+                try await withThrowingDiscardingTaskGroup { group in
+                    group.addTask(operation: handler)
+                }
                 next = await self.nextHandler()
             }
         }
