@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, 'release-*' ]
 
 jobs:
   # Default traits enable everything, so the test job cannot catch code that is missing its
