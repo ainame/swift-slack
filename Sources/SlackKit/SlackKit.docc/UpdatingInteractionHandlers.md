@@ -76,7 +76,7 @@ router.onViewSubmission("signup") { context, payload in
 
 In 2026.x, HTTP mode responded to Slack after the handler finished, even if it called `ack()` first. The response is now ready right away for an event, and when the handler calls `ack()` for a slash command or interaction. The handler continues in a task that belongs to the app, so slow work in an event handler or after `ack()` no longer delays the response. Commands and interactions still have to call `ack()` within three seconds. Most apps need no changes. Check yours if:
 
-- It runs on a platform that suspends the process once it has responded, such as AWS Lambda. Handlers may not finish there, so don't use HTTP mode on it.
+- It runs on a platform that suspends the process once it has responded, such as AWS Lambda. Handlers may not finish there, so pass `processBeforeResponse: true` to `.http` to respond after the handler finishes.
 - Its handlers read task-local values that the server sets for each request. They no longer reach handlers.
 - It limits open requests to limit how many handlers run. Limit the work itself instead.
 - It has its own `HTTPServerAdapter`. `run(handler:)` has to return only when the server stops: the app then answers later events, interactions and slash commands with a `503`.

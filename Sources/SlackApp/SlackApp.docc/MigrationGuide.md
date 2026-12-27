@@ -76,8 +76,8 @@ try await app.run()
 
 `SlackApp` acknowledges Events API requests the way Bolt does:
 
-- `onEvent` handlers are acknowledged automatically and don't receive `ack`. In both modes, Slack gets the acknowledgement without waiting for the handler.
-- Slash command, interaction, shortcut, and view handlers still call `ack()` explicitly. In HTTP mode, the response becomes available to the server when they do, and the handler can continue.
+- `onEvent` handlers are acknowledged automatically and don't receive `ack`. By default, Slack gets the acknowledgement without waiting for the handler in both modes.
+- Slash command, interaction, shortcut, and view handlers still call `ack()` explicitly. In HTTP mode, by default, the response becomes available to the server at that point, and the handler can continue.
 - Registering another handler of the same kind for the same command, callback ID, or event type replaces the earlier one. `onViewSubmission` and `onViewClosed` can share a callback ID, and `onView` handles only the view payload types that have no type-specific handler.
 
 ## ServiceLifecycle
