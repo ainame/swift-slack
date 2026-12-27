@@ -130,7 +130,7 @@ Slack issues a token for each step and for each interaction that belongs to it. 
 
 ## Repeated deliveries
 
-Slack can deliver the same event more than once. In HTTP mode it does so when your app takes longer than three seconds to respond, and swift-slack responds after the handler finishes. ``SlackApp/SlackApp/FunctionContext/executionId`` is the same for each delivery, so record it with the work you do. For a step that you have already handled, return ``SlackApp/SlackApp/FunctionResult/deferred``, which reports nothing to Slack.
+Slack can deliver the same event more than once. It does so when it has not received a response within three seconds, for example because of a network problem. ``SlackApp/SlackApp/FunctionContext/executionId`` is the same for each delivery, so record it with the work you do. For a step that you have already handled, return ``SlackApp/SlackApp/FunctionResult/deferred``, which reports nothing to Slack.
 
 ## Slack documentation
 
