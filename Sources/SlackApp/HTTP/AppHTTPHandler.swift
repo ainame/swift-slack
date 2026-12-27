@@ -4,32 +4,49 @@ import Logging
 import SlackBlockKit
 import SlackClient
 
-/// The response to an interaction or slash command, sent once: by the first acknowledgement, or when the handler
-/// ends without one.
+/// The response to an event, interaction or slash command, sent once: the first acknowledgement, or a 500 when the
+/// handler ends without one. With `processBeforeResponse`, the acknowledgement is held until the handler ends, and a 500
+/// replaces it if the handler throws.
 private actor HTTPReply {
     typealias Response = (response: HTTPResponse, body: Foundation.Data?)
 
+    private let processBeforeResponse: Bool
+    private var heldResponse: Response?
     private var isSent = false
     /// Carries the one response to the request's task. Either side can come first: the stream keeps a response until
     /// `response()` asks for it.
     private let (responses, continuation) = AsyncStream<Response>.makeStream()
 
+    init(processBeforeResponse: Bool) {
+        self.processBeforeResponse = processBeforeResponse
+    }
+
     /// Succeeds even when the request has stopped waiting, so that the handler can go on with its work.
     func acknowledge(json: Foundation.Data? = nil) throws {
-        guard !isSent else {
+        guard !isSent, heldResponse == nil else {
             throw Slack.Error.genericError("ack() already called")
         }
         var response = HTTPResponse(status: .ok)
         if json != nil {
             response.headerFields[.contentType] = "application/json"
         }
-        send((response, json))
+        if processBeforeResponse {
+            heldResponse = (response, json)
+        } else {
+            send((response, json))
+        }
     }
 
-    /// Sends `status` unless the handler has acknowledged the request.
-    func sendIfNeeded(_ status: HTTPResponse.Status) {
+    /// Sends the held acknowledgement, or a 500 if there was no acknowledgement, unless a response has been sent.
+    func sendIfNeeded() {
         guard !isSent else { return }
-        send((HTTPResponse(status: status), nil))
+        send(heldResponse ?? (HTTPResponse(status: .internalServerError), nil))
+    }
+
+    /// Sends a 500 in place of a held acknowledgement, unless a response has been sent.
+    func sendErrorIfNeeded() {
+        guard !isSent else { return }
+        send((HTTPResponse(status: .internalServerError), nil))
     }
 
     private func send(_ response: Response) {
@@ -89,14 +106,16 @@ struct AppHTTPHandler {
 
     private let slack: Slack
     private let router: Router.FixedRouter
+    private let processBeforeResponse: Bool
     private let operations: AsyncStream<Operation>
     private let continuation: AsyncStream<Operation>.Continuation
     private let jsonDecoder = JSONDecoder()
     private let jsonEncoder = JSONEncoder()
 
-    init(slack: Slack, router: Router.FixedRouter) {
+    init(slack: Slack, router: Router.FixedRouter, processBeforeResponse: Bool = false) {
         self.slack = slack
         self.router = router
+        self.processBeforeResponse = processBeforeResponse
         (operations, continuation) = AsyncStream.makeStream()
     }
 
@@ -192,7 +211,7 @@ struct AppHTTPHandler {
                 logger.warning("Ignoring malformed Slack event_callback request after successful signature verification")
                 return (HTTPResponse(status: .ok), nil)
             }
-            return await dispatchEvent(
+            return try await dispatchEvent(
                 .event(payload),
                 retryNum: request.headerFields[Self.retryNumField].flatMap { Int($0) },
                 retryReason: request.headerFields[Self.retryReasonField],
@@ -229,13 +248,13 @@ struct AppHTTPHandler {
     }
 
     #if Events
-    /// Responds without waiting for the handler, because Slack delivers an event again if it gets no response within
-    /// three seconds.
+    /// Acknowledges the event itself, because event handlers have no `ack()`. By default, this responds without waiting for
+    /// the handler, so that a slow one doesn't make Slack deliver the event again.
     private func dispatchEvent(
         _ request: Request,
         retryNum: Int?,
         retryReason: String?,
-    ) async -> (response: HTTPResponse, body: Foundation.Data?) {
+    ) async throws -> (response: HTTPResponse, body: Foundation.Data?) {
         let client = await request.client(from: slack)
         let transport = await slack.transport
         let logger = await slack.logger
@@ -250,26 +269,30 @@ struct AppHTTPHandler {
             retryNum: retryNum,
             retryReason: retryReason,
         )
+        let reply = HTTPReply(processBeforeResponse: processBeforeResponse)
+        try await reply.acknowledge()
         let accepted = enqueue {
             do {
                 _ = try await router.dispatch(context: .event(context), request: request)
+                await reply.sendIfNeeded()
             } catch {
                 // Log only the type: a `ClientError` describes the whole request, including message text.
                 logger.error("Failed to process Slack event request: \(type(of: error))")
+                await reply.sendErrorIfNeeded()
             }
         }
-        return accepted ? (HTTPResponse(status: .ok), nil) : rejectRequest(logger: logger)
+        return accepted ? try await reply.response() : rejectRequest(logger: logger)
     }
     #endif
 
-    /// Responds as soon as the handler acknowledges the request, or when it ends without doing so.
+    /// By default, responds when the handler acknowledges the request, or when it ends without doing so.
     private func dispatchRequest(_ request: Request) async throws -> (response: HTTPResponse, body: Foundation.Data?) {
         let client = await request.client(from: slack)
         let transport = await slack.transport
         let logger = await slack.logger
         let respond = Respond(transport: transport, logger: logger)
         let say = Say(client: client, logger: logger)
-        let reply = HTTPReply()
+        let reply = HTTPReply(processBeforeResponse: processBeforeResponse)
         let context = SlackApp.Context(
             client: client,
             logger: logger,
@@ -296,12 +319,14 @@ struct AppHTTPHandler {
         let accepted = enqueue {
             do {
                 let matched = try await router.dispatch(context: .request(context), request: request)
-                // Sends nothing if `ack()` was called. Otherwise, a matched handler forgot to call it, which is an error,
-                // while a request that no handler matched gets an empty 200.
-                await reply.sendIfNeeded(matched ? .internalServerError : .ok)
+                if !matched {
+                    // Acknowledge a request that no handler matched. This throws if `onUnmatched` already did.
+                    try? await reply.acknowledge()
+                }
+                await reply.sendIfNeeded()
             } catch {
                 logger.error("Failed to process Slack HTTP request: \(type(of: error))")
-                await reply.sendIfNeeded(.internalServerError)
+                await reply.sendErrorIfNeeded()
             }
         }
         return accepted ? try await reply.response() : rejectRequest(logger: logger)
