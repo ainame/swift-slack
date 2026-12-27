@@ -102,10 +102,16 @@ struct MyHTTPAdapter: HTTPServerAdapter {
 
 ## Handlers and acknowledgements
 
-Slack requires an acknowledgement within three seconds of delivering a request. When the acknowledgement reaches Slack depends on the transport.
+Slack requires an acknowledgement within three seconds of delivering a request. Otherwise users may see an error or Slack may deliver an event again, even if the work succeeds. The handler can keep working after the acknowledgement, so call `ack()` before starting slow work.
 
-- In Socket Mode, `ack()` writes the acknowledgement to the connection. Call it before starting slow work. The runtime acknowledges admitted Events API envelopes before dispatch.
-- In HTTP mode, `ack()` stores the response. The server sends it only after the handler finishes. This also applies to the automatic response for Events API requests. Hand slow work to a bounded queue managed by your app and return within three seconds. Otherwise users may see an error or Slack may retry an event even if the work succeeds.
+- In Socket Mode, `ack()` writes the acknowledgement to the connection. The runtime acknowledges admitted Events API envelopes before dispatch.
+- In HTTP mode, `ack()` makes the response available to the server at once, and the handler continues without waiting for it to be sent. A successful call does not confirm that Slack received it. The runtime responds to Events API requests without waiting for their handlers.
+
+### Handlers in HTTP mode
+
+Handlers run in tasks that belong to the app rather than to the HTTP request, so they continue when the request ends, and task-local values that your server sets for the request don't reach them. The app does not limit how many run at once; limit expensive work yourself.
+
+When the server stops, `run()` returns once the running handlers finish. If a server of your own still passes on events, interactions or slash commands after it stopped, they get a `503` response. An event that was answered but not yet handled is lost if the process ends, because Slack does not deliver it again. For the same reason, don't use HTTP mode on a platform that suspends the process once it has responded, such as AWS Lambda.
 
 ### Choosing a response
 
