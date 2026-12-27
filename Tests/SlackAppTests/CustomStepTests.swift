@@ -6,7 +6,7 @@ import OpenAPIRuntime
 import SlackClient
 import Testing
 
-/// Delivers requests through `AppHTTPHandler` and checks the Web API requests that a custom step makes.
+/// Delivers requests over HTTP and checks the Web API requests that a custom step makes.
 struct CustomStepTests {
     @Test func `completes the step with typed outputs and its own token`() async throws {
         let api = RecordingTransport()
@@ -211,7 +211,7 @@ struct CustomStepTests {
             try await context.function(CreateTicket.self).complete(.init(ticketId: "T-3"))
         }
 
-        let response = try await deliverInteraction(stepButtonClick, to: makeHandler(router, api))
+        let response = try await deliverInteraction(stepButtonClick, to: makeTestClient(router, api))
 
         #expect(response.status == .ok)
         let calls = await api.calls
@@ -238,11 +238,13 @@ struct CustomStepTests {
             try await context.say(text: "app", channel: "C1")
         }
 
-        let handler = makeHandler(router, api)
-        async let first: Void = deliverStep(to: handler, executionId: "FxA", token: "xwfp-a")
-        async let second: Void = deliverStep(to: handler, executionId: "FxB", token: "xwfp-b")
-        async let ordinary = deliverSubmission(to: handler, step: nil)
-        _ = try await (first, second, ordinary)
+        try await run(router, slack: makeSlack(api)) { handle in
+            let client = HTTPTestClient(runningApp: handle)
+            async let first: Void = deliverStep(to: client, executionId: "FxA", token: "xwfp-a")
+            async let second: Void = deliverStep(to: client, executionId: "FxB", token: "xwfp-b")
+            async let ordinary = deliverSubmission(to: client, step: nil)
+            _ = try await (first, second, ordinary)
+        }
 
         let calls = await api.calls
         #expect(calls.count == 5)
@@ -355,12 +357,15 @@ extension Collection {
     }
 }
 
-private func makeHandler(_ router: Router, _ api: RecordingTransport) -> AppHTTPHandler {
-    let slack = Slack(transport: api, configuration: .init(token: "xoxb-app", signingSecret: "secret"))
-    return AppHTTPHandler(slack: slack, router: router)
+private func makeTestClient(_ router: Router, _ api: RecordingTransport) -> HTTPTestClient {
+    HTTPTestClient(waitingForHandlersOf: makeSlack(api), router: router)
 }
 
-private func deliver(_ body: String, contentType: String, to handler: AppHTTPHandler) async throws -> HTTPResponse {
+private func makeSlack(_ api: RecordingTransport) -> Slack {
+    Slack(transport: api, configuration: .init(token: "xoxb-app", signingSecret: "secret"))
+}
+
+private func deliver(_ body: String, contentType: String, to handler: HTTPTestClient) async throws -> HTTPResponse {
     let (request, body) = signedRequest(
         secret: "secret",
         method: .post,
@@ -381,7 +386,7 @@ private func deliverStep(
     token: String? = "xwfp-step",
 ) async throws {
     try await deliverStep(
-        to: makeHandler(router, api),
+        to: makeTestClient(router, api),
         callbackId: callbackId,
         inputs: inputs,
         parameters: parameters,
@@ -390,7 +395,7 @@ private func deliverStep(
 }
 
 private func deliverStep(
-    to handler: AppHTTPHandler,
+    to handler: HTTPTestClient,
     callbackId: String = "create_ticket",
     inputs: String = #"{"title": "hey", "amount": 2}"#,
     parameters: String = "[]",
@@ -413,10 +418,10 @@ private func deliverStep(
 }
 
 private func deliverSubmission(to router: Router, api: RecordingTransport, step: String?) async throws -> HTTPResponse {
-    try await deliverSubmission(to: makeHandler(router, api), step: step)
+    try await deliverSubmission(to: makeTestClient(router, api), step: step)
 }
 
-private func deliverSubmission(to handler: AppHTTPHandler, step: String?) async throws -> HTTPResponse {
+private func deliverSubmission(to handler: HTTPTestClient, step: String?) async throws -> HTTPResponse {
     let stepFields = step.map {
         #""function_data": { "execution_id": "Fx2", "function": { "callback_id": "\#($0)" } }, "bot_access_token": "xwfp-view","#
     } ?? ""
@@ -432,7 +437,7 @@ private func deliverSubmission(to handler: AppHTTPHandler, step: String?) async 
     """, to: handler)
 }
 
-private func deliverInteraction(_ json: String, to handler: AppHTTPHandler) async throws -> HTTPResponse {
+private func deliverInteraction(_ json: String, to handler: HTTPTestClient) async throws -> HTTPResponse {
     let payload = try #require(json.addingPercentEncoding(withAllowedCharacters: .alphanumerics))
     return try await deliver("payload=\(payload)", contentType: "application/x-www-form-urlencoded", to: handler)
 }

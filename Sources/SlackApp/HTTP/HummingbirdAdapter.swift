@@ -8,6 +8,8 @@ import NIOFoundationCompat
 public struct HummingbirdAdapter: HTTPServerAdapter {
     private let hostname: String
     private let port: Int
+    /// Receives the port once the server listens, for tests that let the system choose one.
+    var onServerRunning: @Sendable (Int?) -> Void = { _ in }
 
     public init(hostname: String = "0.0.0.0", port: Int = 8080) {
         self.hostname = hostname
@@ -41,6 +43,7 @@ public struct HummingbirdAdapter: HTTPServerAdapter {
         let app = Application(
             router: router,
             configuration: .init(address: .hostname(hostname, port: port)),
+            onServerRunning: { [onServerRunning] in onServerRunning($0.localAddress?.port) },
         )
         try await app.run()
     }

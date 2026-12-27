@@ -3,10 +3,11 @@ import SlackBlockKit
 
 /// Acknowledges a Slack interaction or slash command.
 ///
-/// Socket Mode writes the acknowledgement when you call it. HTTP mode stores it until the handler
-/// finishes. Return promptly in HTTP mode so the response reaches Slack within three seconds.
+/// Slack expects the acknowledgement within three seconds. Call this before starting slow work; the handler can
+/// continue afterwards. Socket Mode writes the acknowledgement to the connection. HTTP mode makes the response available
+/// to the server without waiting for it to be sent, so a successful call does not confirm that Slack received it.
 ///
-/// Acknowledge each request once. If encoding fails, you can try again. Once HTTP mode stores the response
+/// Acknowledge each request once. If encoding fails, you can try again. Once HTTP mode has the response
 /// or Socket Mode starts writing it, further calls throw and send nothing. A failed Socket Mode write
 /// still counts because Slack may have received the response.
 public struct Ack: Sendable {

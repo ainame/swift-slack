@@ -1,50 +1,61 @@
 import Foundation
 import HTTPTypes
+import Logging
 import SlackBlockKit
 import SlackClient
 
-private actor HTTPAcknowledgmentState {
-    private enum StoredResponse {
-        case empty
-        case json(Foundation.Data)
-    }
+/// The response to an interaction or slash command, sent once: by the first acknowledgement, or when the handler
+/// ends without one.
+private actor HTTPReply {
+    typealias Response = (response: HTTPResponse, body: Foundation.Data?)
 
-    private var storedResponse: StoredResponse?
+    private var isSent = false
+    /// Carries the one response to the request's task. Either side can come first: the stream keeps a response until
+    /// `response()` asks for it.
+    private let (responses, continuation) = AsyncStream<Response>.makeStream()
 
-    func storeEmptyIfNeeded() throws {
-        try store(.empty)
-    }
-
-    func storeJSON(_ data: Foundation.Data) throws {
-        try store(.json(data))
-    }
-
-    private func store(_ response: StoredResponse) throws {
-        guard storedResponse == nil else {
+    /// Succeeds even when the request has stopped waiting, so that the handler can go on with its work.
+    func acknowledge(json: Foundation.Data? = nil) throws {
+        guard !isSent else {
             throw Slack.Error.genericError("ack() already called")
         }
-        storedResponse = response
+        var response = HTTPResponse(status: .ok)
+        if json != nil {
+            response.headerFields[.contentType] = "application/json"
+        }
+        send((response, json))
     }
 
-    func response() -> (response: HTTPResponse, body: Foundation.Data?)? {
-        switch storedResponse {
-        case .empty:
-            (HTTPResponse(status: .ok), nil)
-        case let .json(data):
-            (
-                HTTPResponse(
-                    status: .ok,
-                    headerFields: HTTPFields([HTTPField(name: .contentType, value: "application/json")]),
-                ),
-                data,
-            )
-        case nil:
-            nil
+    /// Sends `status` unless the handler has acknowledged the request.
+    func sendIfNeeded(_ status: HTTPResponse.Status) {
+        guard !isSent else { return }
+        send((HTTPResponse(status: status), nil))
+    }
+
+    private func send(_ response: Response) {
+        isSent = true
+        continuation.yield(response)
+        continuation.finish()
+    }
+
+    /// Waits for the response. Call it once. Throws `CancellationError` if the request's task is cancelled while there
+    /// is no response yet.
+    nonisolated func response() async throws -> Response {
+        for await response in responses {
+            return response
         }
+        throw CancellationError()
     }
 }
 
+/// Responds to the requests of an HTTP app, and runs its handlers. Create one for each run of the server.
+///
+/// The adapter calls `handle` for each request. A handler may go on after its request has been answered, so it can't
+/// run in the request's task. `handle` wraps it in an operation and sends it through `operations` to `run`, which
+/// runs it in the app's task group.
 struct AppHTTPHandler {
+    typealias Operation = @Sendable () async -> Void
+
     /// Headers that Slack adds when it retries an Events API request.
     private static let retryNumField = HTTPField.Name("X-Slack-Retry-Num")!
     private static let retryReasonField = HTTPField.Name("X-Slack-Retry-Reason")!
@@ -78,19 +89,49 @@ struct AppHTTPHandler {
 
     private let slack: Slack
     private let router: Router.FixedRouter
+    private let operations: AsyncStream<Operation>
+    private let continuation: AsyncStream<Operation>.Continuation
     private let jsonDecoder = JSONDecoder()
     private let jsonEncoder = JSONEncoder()
 
     init(slack: Slack, router: Router.FixedRouter) {
         self.slack = slack
         self.router = router
+        (operations, continuation) = AsyncStream.makeStream()
     }
 
-    init(slack: Slack, router: Router) {
-        self.init(slack: slack, router: .init(from: router))
+    /// Serves requests through `adapter`, and returns when the server and every operation have finished. If the server
+    /// throws, cancels the operations that are still running.
+    func run(with adapter: any HTTPServerAdapter) async throws {
+        try await withTaskCancellationHandler {
+            try await withThrowingDiscardingTaskGroup { group in
+                group.addTask {
+                    defer { continuation.finish() }
+                    try await adapter.run(handler: handle)
+                }
+                // Run every operation, even after a cancellation, because a request may be waiting for its result. The
+                // stream still delivers what it has buffered, and `addTask` works in a cancelled group.
+                for await operation in operations {
+                    group.addTask { await operation() }
+                }
+            }
+        } onCancel: {
+            // Refuse new operations at once, so that Slack gets a 503 and delivers events again. The loop above notices a
+            // cancellation only while it waits.
+            continuation.finish()
+        }
     }
 
-    func handle(_ request: HTTPRequest, body: Foundation.Data) async throws -> (response: HTTPResponse, body: Foundation.Data?) {
+    /// Hands `operation` to `run`. Returns `false` if the app no longer accepts work.
+    func enqueue(_ operation: @escaping Operation) -> Bool {
+        if case .enqueued = continuation.yield(operation) {
+            true
+        } else {
+            false
+        }
+    }
+
+    private func handle(_ request: HTTPRequest, body: Foundation.Data) async throws -> (response: HTTPResponse, body: Foundation.Data?) {
         let logger = await slack.logger
 
         let configuration = await slack.clientConfiguration
@@ -144,17 +185,18 @@ struct AppHTTPHandler {
             )
         case "event_callback":
             #if Events
+            let payload: EventsApiEnvelope<Event>
             do {
-                let payload = try jsonDecoder.decode(EventsApiEnvelope<Event>.self, from: body)
-                return try await dispatchEvent(
-                    .event(payload),
-                    retryNum: request.headerFields[Self.retryNumField].flatMap { Int($0) },
-                    retryReason: request.headerFields[Self.retryReasonField],
-                )
+                payload = try jsonDecoder.decode(EventsApiEnvelope<Event>.self, from: body)
             } catch {
                 logger.warning("Ignoring malformed Slack event_callback request after successful signature verification")
                 return (HTTPResponse(status: .ok), nil)
             }
+            return await dispatchEvent(
+                .event(payload),
+                retryNum: request.headerFields[Self.retryNumField].flatMap { Int($0) },
+                retryReason: request.headerFields[Self.retryReasonField],
+            )
             #else
             return (HTTPResponse(status: .notImplemented), nil)
             #endif
@@ -187,11 +229,13 @@ struct AppHTTPHandler {
     }
 
     #if Events
+    /// Responds without waiting for the handler, because Slack delivers an event again if it gets no response within
+    /// three seconds.
     private func dispatchEvent(
         _ request: Request,
         retryNum: Int?,
         retryReason: String?,
-    ) async throws -> (response: HTTPResponse, body: Foundation.Data?) {
+    ) async -> (response: HTTPResponse, body: Foundation.Data?) {
         let client = await request.client(from: slack)
         let transport = await slack.transport
         let logger = await slack.logger
@@ -206,23 +250,26 @@ struct AppHTTPHandler {
             retryNum: retryNum,
             retryReason: retryReason,
         )
-        do {
-            _ = try await router.dispatch(context: .event(context), request: request)
-        } catch {
-            // Log only the type: a `ClientError` describes the whole request, including message text.
-            logger.error("Failed to process Slack event request: \(type(of: error))")
+        let accepted = enqueue {
+            do {
+                _ = try await router.dispatch(context: .event(context), request: request)
+            } catch {
+                // Log only the type: a `ClientError` describes the whole request, including message text.
+                logger.error("Failed to process Slack event request: \(type(of: error))")
+            }
         }
-        return (HTTPResponse(status: .ok), nil)
+        return accepted ? (HTTPResponse(status: .ok), nil) : rejectRequest(logger: logger)
     }
     #endif
 
+    /// Responds as soon as the handler acknowledges the request, or when it ends without doing so.
     private func dispatchRequest(_ request: Request) async throws -> (response: HTTPResponse, body: Foundation.Data?) {
         let client = await request.client(from: slack)
         let transport = await slack.transport
         let logger = await slack.logger
         let respond = Respond(transport: transport, logger: logger)
         let say = Say(client: client, logger: logger)
-        let state = HTTPAcknowledgmentState()
+        let reply = HTTPReply()
         let context = SlackApp.Context(
             client: client,
             logger: logger,
@@ -230,38 +277,40 @@ struct AppHTTPHandler {
             say: say,
             ack: Ack(
                 basicHandler: {
-                    try await state.storeEmptyIfNeeded()
+                    try await reply.acknowledge()
                 },
                 viewHandler: { responseAction, view in
                     let data = try jsonEncoder.encode(ViewAckPayload(responseAction: responseAction, view: view))
-                    try await state.storeJSON(data)
+                    try await reply.acknowledge(json: data)
                 },
                 errorHandler: { errors in
                     let data = try jsonEncoder.encode(ErrorAckPayload(responseAction: "errors", errors: errors))
-                    try await state.storeJSON(data)
+                    try await reply.acknowledge(json: data)
                 },
                 optionsHandler: { response in
-                    try await state.storeJSON(jsonEncoder.encode(response))
+                    try await reply.acknowledge(json: jsonEncoder.encode(response))
                 },
             ),
             functionExecution: request.functionExecution,
         )
-        do {
-            let matched = try await router.dispatch(context: .request(context), request: request)
-            if let response = await state.response() {
-                return response
+        let accepted = enqueue {
+            do {
+                let matched = try await router.dispatch(context: .request(context), request: request)
+                // Sends nothing if `ack()` was called. Otherwise, a matched handler forgot to call it, which is an error,
+                // while a request that no handler matched gets an empty 200.
+                await reply.sendIfNeeded(matched ? .internalServerError : .ok)
+            } catch {
+                logger.error("Failed to process Slack HTTP request: \(type(of: error))")
+                await reply.sendIfNeeded(.internalServerError)
             }
-            if !matched {
-                return (HTTPResponse(status: .ok), nil)
-            }
-            return (HTTPResponse(status: .internalServerError), nil)
-        } catch {
-            logger.error("Failed to process Slack HTTP request: \(type(of: error))")
-            if let response = await state.response() {
-                return response
-            }
-            return (HTTPResponse(status: .internalServerError), nil)
         }
+        return accepted ? try await reply.response() : rejectRequest(logger: logger)
+    }
+
+    /// Responds with a 503 when the app no longer accepts work.
+    private func rejectRequest(logger: Logger) -> (response: HTTPResponse, body: Foundation.Data?) {
+        logger.warning("Rejected Slack HTTP request because the app is shutting down")
+        return (HTTPResponse(status: .serviceUnavailable), nil)
     }
 
     private func contentType(of headers: HTTPFields) -> String? {

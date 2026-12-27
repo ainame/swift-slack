@@ -294,8 +294,7 @@ extension SlackApp {
 
 extension SlackApp {
     private func runHTTP(with adapter: any HTTPServerAdapter) async throws {
-        let handler = AppHTTPHandler(slack: slack, router: router)
-        try await adapter.run(handler: handler.handle)
+        try await AppHTTPHandler(slack: slack, router: router).run(with: adapter)
     }
 }
 
