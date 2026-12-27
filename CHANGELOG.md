@@ -19,6 +19,7 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 #### Changed
 
 * In handlers for interactions that belong to a custom step, `client` and `say` now use the token Slack issued for that interaction, as Bolt does. Previously they used the app's bot token - #323
+* **BREAKING**: In HTTP mode, the response to Slack no longer waits for the handler to finish. It is ready right away for an event, and when the handler calls `ack()` for a slash command or interaction. Previously, a handler that took longer than three seconds showed the user an error, or ran again when Slack delivered the event again. Most apps need no code changes, and code that moved slow work out of a handler only to respond in time is no longer needed. Handlers now run in the app's own tasks: task-local values of the HTTP request don't reach them, `run()` waits for them after the server stops, and an answered event is lost if the process ends before its handler finishes. Limiting open requests no longer limits running handlers. An `HTTPServerAdapter` has to stay in `run(handler:)` for as long as it serves requests. HTTP mode no longer suits platforms that suspend the process once it has responded, such as AWS Lambda - #325
 
 #### Fixed
 
