@@ -69,6 +69,28 @@ struct SocketModeConnectionTests {
         #expect(await trace.entries == ["ack 1", "ack 2", "dispatch 1", "dispatch 2"])
     }
 
+    @Test(.timeLimit(.minutes(1)))
+    func `a handler that cancels its own task leaves queued events running`() async throws {
+        let (gate, release) = AsyncStream<Void>.makeStream()
+        let (dispatched, continuation) = AsyncStream<Int>.makeStream()
+        try await withSocketModeHandlerSlots(limit: 1, queueLimit: 2) { slots in
+            _ = try await slots.submit {
+                for await _ in gate {}
+                withUnsafeCurrentTask { $0?.cancel() }
+            }
+            for id in 1 ... 2 {
+                let accepted = try await slots.submit(acknowledge: {}) {
+                    #expect(!Task.isCancelled)
+                    continuation.yield(id)
+                }
+                #expect(accepted)
+            }
+            release.finish()
+        }
+        continuation.finish()
+        #expect(await dispatched.reduce(into: []) { $0.append($1) } == [1, 2])
+    }
+
     @Test
     func `a failed automatic acknowledgement frees its reservation without dispatching`() async throws {
         struct Failure: Error {}
