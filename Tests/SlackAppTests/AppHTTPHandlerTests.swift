@@ -20,7 +20,7 @@ struct AppHTTPHandlerTests {
     }
 
     @Test func `rejects invalid signature`() async throws {
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: Router())
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: Router())
         let timestamp = currentTimestamp()
         let (response, responseBody) = try await app.handle(
             HTTPRequest(
@@ -65,7 +65,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: Router())
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: Router())
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -85,7 +85,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: Router())
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: Router())
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -104,7 +104,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: Router())
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: Router())
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -123,95 +123,12 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: Router())
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: Router())
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
         #expect(response.status == .ok)
         #expect(responseBody == nil)
-    }
-
-    @Test func `event returns after handler completes`() async throws {
-        actor Tracker {
-            private(set) var processed = false
-
-            func markProcessed() {
-                processed = true
-            }
-        }
-
-        let tracker = Tracker()
-        let router = Router()
-        router.onEvent(MessageEvent.self) { _, _, _ in
-            try? await Task.sleep(for: .milliseconds(200))
-            await tracker.markProcessed()
-        }
-
-        let body = Data(
-            #"{"team_id":"T123","api_app_id":"A123","event":{"type":"message","channel":"C123","channel_type":"channel","event_ts":"123","team":"T123","text":"hello","ts":"123","user":"U123"},"type":"event_callback","event_id":"Ev123","event_time":123}"#
-                .utf8,
-        )
-        let timestamp = currentTimestamp()
-        let request = signedRequest(
-            secret: "secret",
-            method: .post,
-            path: "/slack/events",
-            contentType: "application/json",
-            body: body,
-            timestamp: timestamp,
-        )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
-
-        let started = ContinuousClock.now
-        let (response, responseBody) = try await app.handle(request.0, body: request.1)
-        let elapsed = started.duration(to: .now)
-
-        #expect(response.status == .ok)
-        #expect(responseBody == nil)
-        #expect(elapsed >= .milliseconds(200))
-        #expect(await tracker.processed)
-    }
-
-    @Test func `interactive returns after handler completes`() async throws {
-        actor Tracker {
-            private(set) var processed = false
-
-            func markProcessed() {
-                processed = true
-            }
-        }
-
-        let tracker = Tracker()
-        let router = Router()
-        router.onSlashCommand("/echo") { context, _ in
-            try await context.ack()
-            try? await Task.sleep(for: .milliseconds(200))
-            await tracker.markProcessed()
-        }
-
-        let body = Data(
-            "command=%2Fecho&text=hello+world&response_url=https%3A%2F%2Fhooks.slack.com%2Fcommands%2F123%2F456&trigger_id=trigger&user_id=U123&user_name=tester&channel_id=C123&channel_name=general&team_id=T123&team_domain=example&is_enterprise_install=false&api_app_id=A123"
-                .utf8,
-        )
-        let timestamp = currentTimestamp()
-        let request = signedRequest(
-            secret: "secret",
-            method: .post,
-            path: "/slack/events",
-            contentType: "application/x-www-form-urlencoded",
-            body: body,
-            timestamp: timestamp,
-        )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
-
-        let started = ContinuousClock.now
-        let (response, responseBody) = try await app.handle(request.0, body: request.1)
-        let elapsed = started.duration(to: .now)
-
-        #expect(response.status == .ok)
-        #expect(responseBody == nil)
-        #expect(elapsed >= .milliseconds(200))
-        #expect(await tracker.processed)
     }
 
     #if WebAPI_Chat
@@ -235,7 +152,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: currentTimestamp(),
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret", logger: recorder.makeLogger()), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret", logger: recorder.makeLogger()), router: router)
 
         let (response, _) = try await app.handle(request.0, body: request.1)
 
@@ -272,7 +189,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
         #expect(response.status == .ok)
@@ -319,7 +236,7 @@ struct AppHTTPHandlerTests {
             timestamp: currentTimestamp(),
             headerFields: headerFields,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
         _ = try await app.handle(request.0, body: request.1)
 
         let retry = try #require(await tracker.retry)
@@ -342,7 +259,7 @@ struct AppHTTPHandlerTests {
             timestamp: timestamp,
         )
         let logs = LogRecorder()
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret", logger: logs.makeLogger()), router: Router())
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret", logger: logs.makeLogger()), router: Router())
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -359,7 +276,7 @@ struct AppHTTPHandlerTests {
             try await context.ack(options: [OptionObject(text: TextObject(type: .plainText, text: "Ann"), value: "U1")])
         }
         let logs = LogRecorder()
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret", logger: logs.makeLogger()), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret", logger: logs.makeLogger()), router: router)
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -374,7 +291,7 @@ struct AppHTTPHandlerTests {
         let request = signedUnknownSlashCommandRequest()
         let router = Router()
         router.onUnmatched { _, _ in throw Failure() }
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -386,7 +303,7 @@ struct AppHTTPHandlerTests {
         let request = signedUnknownSlashCommandRequest()
         let router = Router()
         router.onUnmatched { _, _ in }
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -439,7 +356,7 @@ struct AppHTTPHandlerTests {
             try await context.ack()
             await tracker.setActionId(payload.blockActions.first?.actionId)
         }
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -467,7 +384,7 @@ struct AppHTTPHandlerTests {
             try await context.ack()
         }
         let logs = LogRecorder()
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret", logger: logs.makeLogger()), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret", logger: logs.makeLogger()), router: router)
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -484,7 +401,7 @@ struct AppHTTPHandlerTests {
                 OptionObject(text: TextObject(type: .plainText, text: payload.value), value: "U2"),
             ])
         }
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
         let request = try signedBlockSuggestionRequest(value: "Bo")
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
@@ -510,7 +427,7 @@ struct AppHTTPHandlerTests {
                 ),
             ])
         }
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
         let request = try signedBlockSuggestionRequest(value: "")
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
@@ -560,7 +477,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
 
         let (response, _) = try await app.handle(request.0, body: request.1)
 
@@ -594,7 +511,7 @@ struct AppHTTPHandlerTests {
             body: Data("payload=\(encodedPayload)".utf8),
             timestamp: currentTimestamp(),
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -623,7 +540,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
 
         let (response, responseBody) = try await app.handle(request.0, body: request.1)
 
@@ -648,7 +565,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
 
         let (response, _) = try await app.handle(request.0, body: request.1)
 
@@ -684,7 +601,7 @@ struct AppHTTPHandlerTests {
             body: body,
             timestamp: timestamp,
         )
-        let app = AppHTTPHandler(slack: makeSlack(signingSecret: "secret"), router: router)
+        let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: router)
 
         let (response, _) = try await app.handle(request.0, body: request.1)
 
