@@ -77,8 +77,8 @@ actor TurnRouter {
         self.logger = logger
     }
 
-    /// Routes and answers `message` in a task, and returns at once: in HTTP mode, swift-slack answers the event
-    /// request only after the handler returns, and Slack retries events that take longer than three seconds.
+    /// Routes and answers `message` in a task, and returns at once: in Socket Mode, a running handler counts towards
+    /// the app's limit of 64, and a turn can take minutes.
     @discardableResult
     nonisolated func start(_ message: IncomingMessage, client: any APIProtocol) -> Task<Void, Never> {
         // Registered before the task starts, so a stop that arrives first still finds it.

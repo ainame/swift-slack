@@ -6,7 +6,10 @@ Replace the router and acknowledgement APIs that 2027.1.0 removed.
 
 2027.1.0 removes APIs that 2026.x deprecated and makes `team` optional for block actions, block suggestions, global and message shortcuts, view submissions and view closures. Each removed API has a deprecation warning in 2026.x that names its replacement, so building with the latest 2026.x release first shows every place to change.
 
-One change has no compiler error: in Socket Mode, acknowledging a request twice now throws. See <doc:UpdatingInteractionHandlers#Acknowledge-each-request-once>.
+Two changes have no compiler error:
+
+- In Socket Mode, acknowledging a request twice now throws. See <doc:UpdatingInteractionHandlers#Acknowledge-each-request-once>.
+- In HTTP mode, Slack gets its response before the handler finishes. See <doc:UpdatingInteractionHandlers#Check-what-relies-on-the-HTTP-response>.
 
 ## Match actions by action_id
 
@@ -68,6 +71,17 @@ router.onViewSubmission("signup") { context, payload in
     try await context.ack()
 }
 ```
+
+## Check what relies on the HTTP response
+
+In 2026.x, HTTP mode responded to Slack after the handler finished, even if it called `ack()` first. The response is now ready right away for an event, and when the handler calls `ack()` for a slash command or interaction. The handler continues in a task that belongs to the app, so slow work in an event handler or after `ack()` no longer delays the response. Commands and interactions still have to call `ack()` within three seconds. Most apps need no changes. Check yours if:
+
+- It runs on a platform that suspends the process once it has responded, such as AWS Lambda. Handlers may not finish there, so don't use HTTP mode on it.
+- Its handlers read task-local values that the server sets for each request. They no longer reach handlers.
+- It limits open requests to limit how many handlers run. Limit the work itself instead.
+- It has its own `HTTPServerAdapter`. `run(handler:)` has to return only when the server stops: the app then answers later events, interactions and slash commands with a `503`.
+
+An event that was answered is lost if the process ends before its handler finishes, because Slack does not deliver it again. `SlackApp.run()` waits for running handlers after the server stops, so shut the app down gracefully.
 
 ## Unwrap the workspace for an interaction
 
