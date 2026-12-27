@@ -20,6 +20,10 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 * In handlers for interactions that belong to a custom step, `client` and `say` now use the token Slack issued for that interaction, as Bolt does. Previously they used the app's bot token - #323
 
+#### Fixed
+
+* Fixed a Socket Mode handler's cancellation of its own task carrying over to the next queued event, which stopped the app and dropped the queued events. This affected 2027.1.0-beta.6 to beta.8 - #324
+
 ### Slack API updates
 
 #### Added
