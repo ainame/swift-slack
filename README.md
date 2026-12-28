@@ -97,7 +97,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/ainame/swift-slack.git",
-            from: "2027.1.0-beta.8"
+            from: "2027.1.0-beta.9"
         )
     ],
     targets: [
@@ -247,7 +247,7 @@ The default package traits include the Web API, events, and Socket Mode. For sma
 ```swift
 .package(
     url: "https://github.com/ainame/swift-slack.git",
-    from: "2027.1.0-beta.8",
+    from: "2027.1.0-beta.9",
     traits: ["SocketMode", "Events", "WebAPI_Chat", "WebAPI_Views"]
 )
 ```

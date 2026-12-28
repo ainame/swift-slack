@@ -10,6 +10,10 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+## [2027.1.0-beta.9] - 2026-12-28
+
+This beta adds custom steps for Workflow Builder. In HTTP mode, Slack now gets its response without waiting for the handler to finish, so slow work no longer causes errors or repeated events. If you’re upgrading an HTTP app from beta 8, check whether it relies on the old timing, and set `processBeforeResponse` if Slack should still get its response after the handler. In Socket Mode, this beta fixes queued events being dropped when a handler cancels its own task.
+
 ### Library updates
 
 #### Added
@@ -27,6 +31,8 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 * Fixed a Socket Mode handler's cancellation of its own task carrying over to the next queued event, which stopped the app and dropped the queued events. This affected 2027.1.0-beta.6 to beta.8 - #324
 
 ### Slack API updates
+
+The upstream java-slack-sdk and slack-api-ref snapshots are unchanged from 2027.1.0-beta.8.
 
 #### Added
 
