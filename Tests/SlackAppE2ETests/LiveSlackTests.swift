@@ -33,7 +33,7 @@ struct LiveSlackTests {
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.environment["SLACK_E2E_MODE"] != nil))
-    func liveDelivery() async throws {
+    func `live delivery`() async throws {
         let env = ProcessInfo.processInfo.environment
         func required(_ key: String) throws -> String {
             guard let value = env[key]?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else {
@@ -63,7 +63,9 @@ struct LiveSlackTests {
         }
         let channel = try ["socket", "http"].contains(selection) ? required("SLACK_E2E_CHANNEL") : ""
         let webhook = try selection == "step" ? URL(string: required("SLACK_E2E_STEP_WEBHOOK_URL")) : nil
-        if selection == "step", webhook == nil { throw Failure.configuration }
+        if selection == "step", webhook == nil {
+            throw Failure.configuration
+        }
         let marker = "swift-slack-e2e-\(UUID())"
         let (events, received) = AsyncStream<String>.makeStream()
         let (steps, finalStep) = AsyncStream<Bool>.makeStream()
@@ -87,7 +89,9 @@ struct LiveSlackTests {
                 }
                 router.onFunction(LiveStep.self) { _, inputs in
                     guard inputs.marker == marker else { return .deferred }
-                    if inputs.run > 1 { finalStep.yield(inputs.run == 2 && inputs.score == 13.6) }
+                    if inputs.run > 1 {
+                        finalStep.yield(inputs.run == 2 && inputs.score == 13.6)
+                    }
                     return .complete(.init(marker: inputs.marker, run: inputs.run + 1, score: inputs.score + 0.5))
                 }
                 let app = SlackApp(configuration: configuration, router: router, mode: mode, logger: logger)
@@ -113,11 +117,15 @@ struct LiveSlackTests {
                     while true {
                         try Task.checkCancellation()
                         if let (_, response) = try? await URLSession.shared.data(from: url),
-                           (response as? HTTPURLResponse)?.statusCode == 200 { break }
+                           (response as? HTTPURLResponse)?.statusCode == 200 {
+                            break
+                        }
                         try await Task.sleep(for: .milliseconds(100))
                     }
                 }
-                if selection == "hello" { return }
+                if selection == "hello" {
+                    return
+                }
                 if selection == "verify" {
                     var challenge = challenges.makeAsyncIterator()
                     guard await challenge.next() != nil else { throw CancellationError() }
