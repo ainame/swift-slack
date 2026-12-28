@@ -52,7 +52,7 @@ struct LiveSlackTests {
                 appToken: required("SLACK_E2E_APP_TOKEN"),
                 token: required("SLACK_E2E_SOCKET_BOT_TOKEN"),
             )
-            mode = .socketMode(options: [])
+            mode = .socketMode(configuration: .init(autoReconnectWhenDisconnected: false, recoverFromAppError: false))
         case "http", "verify":
             configuration = try .init(
                 token: required("SLACK_E2E_HTTP_BOT_TOKEN"),

@@ -41,6 +41,38 @@ struct SocketModeLifecycleTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1)), arguments: [1, 2])
+    func `the app runs no more handlers at a time than its limit`(maxConcurrentHandlers: Int) async throws {
+        let (gate, release) = AsyncStream<Void>.makeStream()
+        let (handled, handler) = AsyncStream<Void>.makeStream()
+        let router = Router()
+        router.onSlashCommand("/slow") { _, _ in
+            for await _ in gate {}
+            handler.yield()
+        }
+
+        try await withSocketModeServer(
+            firstConnection: .closesAfterCommand,
+            messages: [slashCommand, slashCommand],
+        ) { server in
+            let app = server.makeApp(router: router, configuration: .init(maxConcurrentHandlers: maxConcurrentHandlers))
+            try await testGracefulShutdown { trigger in
+                try await withThrowingTaskGroup { group in
+                    group.addTask { try await app.run() }
+                    var connections = server.connections.makeAsyncIterator()
+                    #expect(await connections.next() == 1)
+                    // The app has read both commands once it opens the next connection.
+                    #expect(await connections.next() == 2)
+                    release.finish()
+                    trigger.triggerGracefulShutdown()
+                    try await group.waitForAll()
+                }
+            }
+        }
+        handler.finish()
+        #expect(await handled.reduce(0) { count, _ in count + 1 } == maxConcurrentHandlers)
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func `graceful shutdown closes the connection without opening another`() async throws {
         try await withSocketModeServer { server in
@@ -66,7 +98,7 @@ struct SocketModeLifecycleTests {
 
         try await withSocketModeServer(firstConnection: .closesAfterCommand) { server in
             await #expect(throws: Failure.self) {
-                try await server.makeApp(router: router, options: [.autoReconnectWhenDisconnected]).run()
+                try await server.makeApp(router: router, configuration: .init(recoverFromAppError: false)).run()
             }
         }
     }
@@ -80,7 +112,7 @@ struct SocketModeLifecycleTests {
                     try await Task.sleep(for: .milliseconds(100))
                     finished()
                 }
-                try await server.makeApp(router: router, options: [.recoverFromAppError]).run()
+                try await server.makeApp(router: router, configuration: .init(autoReconnectWhenDisconnected: false)).run()
             }
             #expect(await server.transport.opened == 1)
         }
@@ -100,7 +132,7 @@ struct SocketModeLifecycleTests {
     func `a connection reset stops the app when it does not reconnect`() async throws {
         try await withSocketModeServer(firstConnection: .resetsAfterAcknowledgement) { server in
             await #expect(throws: IOError.self) {
-                try await server.makeApp(router: Self.acknowledgingRouter(), options: [.recoverFromAppError]).run()
+                try await server.makeApp(router: Self.acknowledgingRouter(), configuration: .init(autoReconnectWhenDisconnected: false)).run()
             }
             #expect(await server.transport.opened == 1)
         }
@@ -166,7 +198,7 @@ struct SocketModeLifecycleTests {
     @Test(.timeLimit(.minutes(1)))
     func `a connection that stops answering pings is replaced`() async throws {
         try await withSocketModeServer(firstConnection: .ignoresPings) { server in
-            let app = server.makeApp(router: Router(), pingInterval: .milliseconds(500))
+            let app = server.makeApp(router: Router(), configuration: .init(pingInterval: .milliseconds(500)))
             async let _ = app.run()
             var connections = server.connections.makeAsyncIterator()
             #expect(await connections.next() == 1)
@@ -180,11 +212,13 @@ struct SocketModeLifecycleTests {
     @Test(.timeLimit(.minutes(1)))
     func `the app returns when a connection stops answering pings and it does not reconnect`() async throws {
         try await withSocketModeServer(firstConnection: .ignoresPings) { server in
-            try await server.makeApp(
+            let app = server.makeApp(
                 router: Router(),
-                options: [.recoverFromAppError],
-                pingInterval: .milliseconds(200),
-            ).run()
+                configuration: .init(autoReconnectWhenDisconnected: false, pingInterval: .milliseconds(200)),
+            )
+            let elapsed = try await ContinuousClock().measure { try await app.run() }
+            // The default interval would take at least 10 seconds.
+            #expect(elapsed < .seconds(10))
             #expect(await server.transport.opened == 1)
         }
     }
@@ -199,8 +233,8 @@ struct SocketModeLifecycleTests {
             try await context.function(TicketStep.self).complete(.init(id: "hey"))
         }
 
-        try await withSocketModeServer(firstConnection: .closesAfterAcknowledgement, message: message) { server in
-            try await server.makeApp(router: router, options: [.recoverFromAppError]).run()
+        try await withSocketModeServer(firstConnection: .closesAfterAcknowledgement, messages: [message]) { server in
+            try await server.makeApp(router: router, configuration: .init(autoReconnectWhenDisconnected: false)).run()
             #expect(await server.transport.stepAuthorizations == ["Bearer xwfp-step"])
         }
     }
@@ -249,15 +283,11 @@ private struct SocketModeServer {
     let connections: AsyncStream<Int>
     let transport: OpenConnectionTransport
 
-    func makeApp(
-        router: Router,
-        options: SocketModeOptions = [.autoReconnectWhenDisconnected, .recoverFromAppError],
-        pingInterval: Duration = .seconds(10),
-    ) -> SlackApp {
+    func makeApp(router: Router, configuration: SocketModeConfiguration = .init()) -> SlackApp {
         SlackApp(
             slack: Slack(transport: transport, configuration: .init(appToken: "xapp-test")),
             router: router,
-            mode: .socketMode(options: options, pingInterval: pingInterval),
+            mode: .socketMode(configuration: configuration),
         )
     }
 }
@@ -265,20 +295,20 @@ private struct SocketModeServer {
 /// What the server does with the first connection. Later connections stay open and answer pings.
 private enum FirstConnection {
     case staysOpen
-    /// Sends the message and closes, as Slack does when it refreshes a connection.
+    /// Sends the messages and closes, as Slack does when it refreshes a connection.
     case closesAfterCommand
-    /// Sends the message and closes once the app acknowledges it.
+    /// Sends the messages and closes once the app acknowledges one.
     case closesAfterAcknowledgement
-    /// Sends the message and drops the TCP connection once the app acknowledges it.
+    /// Sends the messages and drops the TCP connection once the app acknowledges one.
     case resetsAfterAcknowledgement
     case ignoresPings
 }
 
-/// Starts a WebSocket server on a local port for `body`. The first connection sends `message`. `failures` replaces the response to the
+/// Starts a WebSocket server on a local port for `body`. The first connection sends `messages`. `failures` replaces the response to the
 /// `apps.connections.open` calls with those numbers.
 private func withSocketModeServer(
     firstConnection: FirstConnection = .staysOpen,
-    message: String = slashCommand,
+    messages: [String] = [slashCommand],
     failures: [Int: OpenConnectionTransport.Failure] = [:],
     _ body: (SocketModeServer) async throws -> Void,
 ) async throws {
@@ -291,7 +321,7 @@ private func withSocketModeServer(
                 let number = Int(head.uri.dropFirst()) ?? 0
                 try channel.pipeline.syncOperations.addHandler(SocketModeServerHandler(
                     behavior: number == 1 ? firstConnection : .staysOpen,
-                    message: message,
+                    messages: messages,
                 ))
                 connected.yield(number)
             }
@@ -321,16 +351,18 @@ private final class SocketModeServerHandler: ChannelInboundHandler {
     typealias OutboundOut = WebSocketFrame
 
     private let behavior: FirstConnection
-    private let message: String
+    private let messages: [String]
 
-    init(behavior: FirstConnection, message: String) {
+    init(behavior: FirstConnection, messages: [String]) {
         self.behavior = behavior
-        self.message = message
+        self.messages = messages
     }
 
     func handlerAdded(context: ChannelHandlerContext) {
         guard behavior != .staysOpen, behavior != .ignoresPings else { return }
-        send(.text, ByteBuffer(string: message), context: context)
+        for message in messages {
+            send(.text, ByteBuffer(string: message), context: context)
+        }
         if behavior == .closesAfterCommand {
             send(.connectionClose, ByteBuffer(), context: context)
         }

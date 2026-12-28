@@ -22,6 +22,7 @@ In app code, `import SlackKit`, which re-exports this module along with `SlackCl
 ### Running an App
 
 - ``SlackApp/SlackApp``
+- ``SocketModeConfiguration``
 - ``Router``
 
 ### Handling Requests
