@@ -120,7 +120,7 @@ struct HTTPProcessBeforeResponseTests {
         onResponse: @escaping @Sendable () async -> Void = {},
     ) async throws -> (status: HTTPResponse.Status, body: Data?) {
         let (responses, continuation) = AsyncStream<(status: HTTPResponse.Status, body: Data?)>.makeStream()
-        try await run(router, processBeforeResponse: true) { handle in
+        try await run(router, configuration: .init(processBeforeResponse: true)) { handle in
             let (response, body) = try await handle(request.0, request.1)
             await onResponse()
             continuation.yield((response.status, body))

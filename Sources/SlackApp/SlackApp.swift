@@ -26,11 +26,9 @@ public final class SlackApp {
         ///
         /// - Parameters:
         ///   - adapter: The server that receives the requests.
-        ///   - processBeforeResponse: Whether to run the handler to its end before responding to Slack. `ack()` then only
-        ///     decides the response, which is sent when the handler returns, so the whole handler has to finish within
-        ///     three seconds. If the handler throws, Slack gets a 500, even after an `ack()`. Work that the handler
-        ///     starts in a `Task` of its own is not waited for. Bolt for JavaScript and Python have the same option.
-        case http(_ adapter: any HTTPServerAdapter, processBeforeResponse: Bool = false)
+        ///   - configuration: How the app responds to Slack.
+        ///   - logger: The logger for handlers. The logger of the `Slack` instance is used when omitted.
+        case http(_ adapter: any HTTPServerAdapter, configuration: HTTPModeConfiguration = .init(), logger: Logger? = nil)
     }
 
     public struct EventContext: Sendable {
@@ -117,8 +115,8 @@ public final class SlackApp {
         case let .socketMode(configuration, logger):
             try await runSocketMode(configuration: configuration, appLogger: logger)
         #endif
-        case let .http(adapter, processBeforeResponse):
-            try await runHTTP(with: adapter, processBeforeResponse: processBeforeResponse)
+        case let .http(adapter, configuration, logger):
+            try await runHTTP(with: adapter, configuration: configuration, appLogger: logger)
         }
     }
 }
@@ -295,8 +293,8 @@ extension SlackApp {
 #endif
 
 extension SlackApp {
-    private func runHTTP(with adapter: any HTTPServerAdapter, processBeforeResponse: Bool) async throws {
-        try await AppHTTPHandler(slack: slack, router: router, processBeforeResponse: processBeforeResponse).run(with: adapter)
+    private func runHTTP(with adapter: any HTTPServerAdapter, configuration: HTTPModeConfiguration, appLogger: Logger?) async throws {
+        try await AppHTTPHandler(slack: slack, router: router, configuration: configuration, appLogger: appLogger).run(with: adapter)
     }
 }
 
