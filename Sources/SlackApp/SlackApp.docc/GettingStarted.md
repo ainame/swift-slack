@@ -87,7 +87,7 @@ let app = SlackApp(
 try await app.run()
 ```
 
-To use another server framework, implement `HTTPServerAdapter` and pass it to `.http(_:)`:
+To use another server framework, implement `HTTPServerAdapter` and pass it to `.http`:
 
 ```swift
 import SlackKit
@@ -115,10 +115,10 @@ When the server stops, `run()` returns once the running handlers finish. If a se
 
 ### Respond after the handler finishes
 
-Set `processBeforeResponse` to run the handler to its end before responding to Slack, like `processBeforeResponse` in Bolt for JavaScript and `process_before_response` in Bolt for Python:
+Set `processBeforeResponse` in ``HTTPModeConfiguration`` to run the handler to its end before responding to Slack, like `processBeforeResponse` in Bolt for JavaScript and `process_before_response` in Bolt for Python:
 
 ```swift
-mode: .http(adapter, processBeforeResponse: true)
+mode: .http(adapter, configuration: .init(processBeforeResponse: true))
 ```
 
 Use it when the work has to be done before Slack gets a response:

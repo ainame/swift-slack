@@ -106,16 +106,18 @@ struct AppHTTPHandler {
 
     private let slack: Slack
     private let router: Router.FixedRouter
-    private let processBeforeResponse: Bool
+    private let modeConfiguration: HTTPModeConfiguration
+    private let appLogger: Logger?
     private let operations: AsyncStream<Operation>
     private let continuation: AsyncStream<Operation>.Continuation
     private let jsonDecoder = JSONDecoder()
     private let jsonEncoder = JSONEncoder()
 
-    init(slack: Slack, router: Router.FixedRouter, processBeforeResponse: Bool = false) {
+    init(slack: Slack, router: Router.FixedRouter, configuration: HTTPModeConfiguration = .init(), appLogger: Logger? = nil) {
         self.slack = slack
         self.router = router
-        self.processBeforeResponse = processBeforeResponse
+        modeConfiguration = configuration
+        self.appLogger = appLogger
         (operations, continuation) = AsyncStream.makeStream()
     }
 
@@ -222,7 +224,7 @@ struct AppHTTPHandler {
         case "app_rate_limited":
             return (HTTPResponse(status: .ok), nil)
         default:
-            logger.warning("Ignoring unsupported Slack JSON request type: \(envelope.type)")
+            (appLogger ?? logger).warning("Ignoring unsupported Slack JSON request type: \(envelope.type)")
             return (HTTPResponse(status: .ok), nil)
         }
     }
@@ -258,18 +260,19 @@ struct AppHTTPHandler {
         let client = await request.client(from: slack)
         let transport = await slack.transport
         let logger = await slack.logger
+        let runtimeLogger = appLogger ?? logger
         let respond = Respond(transport: transport, logger: logger)
         let say = Say(client: client, logger: logger)
 
         let context = SlackApp.EventContext(
             client: client,
-            logger: logger,
+            logger: runtimeLogger,
             respond: respond,
             say: say,
             retryNum: retryNum,
             retryReason: retryReason,
         )
-        let reply = HTTPReply(processBeforeResponse: processBeforeResponse)
+        let reply = HTTPReply(processBeforeResponse: modeConfiguration.processBeforeResponse)
         try await reply.acknowledge()
         let accepted = enqueue {
             do {
@@ -277,11 +280,11 @@ struct AppHTTPHandler {
                 await reply.sendIfNeeded()
             } catch {
                 // Log only the type: a `ClientError` describes the whole request, including message text.
-                logger.error("Failed to process Slack event request: \(type(of: error))")
+                runtimeLogger.error("Failed to process Slack event request: \(type(of: error))")
                 await reply.sendErrorIfNeeded()
             }
         }
-        return accepted ? try await reply.response() : rejectRequest(logger: logger)
+        return accepted ? try await reply.response() : rejectRequest(logger: runtimeLogger)
     }
     #endif
 
@@ -290,12 +293,13 @@ struct AppHTTPHandler {
         let client = await request.client(from: slack)
         let transport = await slack.transport
         let logger = await slack.logger
+        let runtimeLogger = appLogger ?? logger
         let respond = Respond(transport: transport, logger: logger)
         let say = Say(client: client, logger: logger)
-        let reply = HTTPReply(processBeforeResponse: processBeforeResponse)
+        let reply = HTTPReply(processBeforeResponse: modeConfiguration.processBeforeResponse)
         let context = SlackApp.Context(
             client: client,
-            logger: logger,
+            logger: runtimeLogger,
             respond: respond,
             say: say,
             ack: Ack(
@@ -325,11 +329,11 @@ struct AppHTTPHandler {
                 }
                 await reply.sendIfNeeded()
             } catch {
-                logger.error("Failed to process Slack HTTP request: \(type(of: error))")
+                runtimeLogger.error("Failed to process Slack HTTP request: \(type(of: error))")
                 await reply.sendErrorIfNeeded()
             }
         }
-        return accepted ? try await reply.response() : rejectRequest(logger: logger)
+        return accepted ? try await reply.response() : rejectRequest(logger: runtimeLogger)
     }
 
     /// Responds with a 503 when the app no longer accepts work.
