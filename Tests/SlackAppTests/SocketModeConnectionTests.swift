@@ -92,6 +92,23 @@ struct SocketModeConnectionTests {
     }
 
     @Test
+    func `the default configuration keeps its values`() {
+        let configuration = SocketModeConfiguration()
+        #expect(configuration.autoReconnectWhenDisconnected)
+        #expect(configuration.recoverFromAppError)
+        #expect(configuration.pingInterval == .seconds(10))
+        #expect(configuration.maxConcurrentHandlers == 64)
+    }
+
+    @Test
+    func `the largest limit accepts events`() async throws {
+        try await withSocketModeHandlerSlots(limit: .max, queueLimit: 64) { slots in
+            let accepted = try await slots.submit(acknowledge: {}) {}
+            #expect(accepted)
+        }
+    }
+
+    @Test
     func `a failed automatic acknowledgement frees its reservation without dispatching`() async throws {
         struct Failure: Error {}
         try await withSocketModeHandlerSlots(limit: 1, queueLimit: 0) { slots in
@@ -112,7 +129,7 @@ struct SocketModeConnectionTests {
         let channel = EmbeddedChannel()
         defer { _ = try? channel.finish() }
         try channel.pipeline.syncOperations.addHandler(ByteToMessageHandler(
-            WebSocketFrameDecoder(maxFrameSize: SlackApp.socketModeConfiguration(pingInterval: .seconds(10)).maxFrameSize),
+            WebSocketFrameDecoder(maxFrameSize: SlackApp.webSocketConfiguration(pingInterval: .seconds(10)).maxFrameSize),
         ))
         // An unmasked text frame sent by the server, with a 16-bit extended length.
         var bytes = channel.allocator.buffer(capacity: payload.utf8.count + 4)

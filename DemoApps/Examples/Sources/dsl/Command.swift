@@ -328,7 +328,7 @@ struct Command {
                 token: token,
             ),
             router: router,
-            mode: .socketMode(options: []),
+            mode: .socketMode(configuration: .init(autoReconnectWhenDisconnected: false, recoverFromAppError: false)),
         )
         try await app.run()
     }

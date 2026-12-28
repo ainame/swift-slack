@@ -18,15 +18,9 @@ public final class SlackApp {
         /// Receives requests over a WebSocket connection.
         ///
         /// - Parameters:
-        ///   - options: How the app handles disconnections and handler errors.
-        ///   - pingInterval: How often to ping Slack. A connection that has not answered by the next ping is closed,
-        ///     and replaced with ``SocketModeOptions/autoReconnectWhenDisconnected``. Must be greater than zero.
+        ///   - configuration: How the app handles disconnections, handler errors and load.
         ///   - logger: The logger for handlers. The logger of the `Slack` instance is used when omitted.
-        case socketMode(
-            options: SocketModeOptions = [.autoReconnectWhenDisconnected, .recoverFromAppError],
-            pingInterval: Duration = .seconds(10),
-            logger: Logger? = nil,
-        )
+        case socketMode(configuration: SocketModeConfiguration = .init(), logger: Logger? = nil)
         #endif
         /// Receives requests over HTTP.
         ///
@@ -120,8 +114,8 @@ public final class SlackApp {
 
         switch mode {
         #if SocketMode
-        case let .socketMode(options, pingInterval, logger):
-            try await runSocketMode(options: options, pingInterval: pingInterval, appLogger: logger)
+        case let .socketMode(configuration, logger):
+            try await runSocketMode(configuration: configuration, appLogger: logger)
         #endif
         case let .http(adapter, processBeforeResponse):
             try await runHTTP(with: adapter, processBeforeResponse: processBeforeResponse)
@@ -131,11 +125,12 @@ public final class SlackApp {
 
 #if SocketMode
 extension SlackApp {
-    private func runSocketMode(options: SocketModeOptions, pingInterval: Duration, appLogger: Logger?) async throws {
-        precondition(pingInterval > .zero, "pingInterval must be greater than zero")
+    private func runSocketMode(configuration: SocketModeConfiguration, appLogger: Logger?) async throws {
+        precondition(configuration.pingInterval > .zero, "pingInterval must be greater than zero")
+        precondition(configuration.maxConcurrentHandlers > 0, "maxConcurrentHandlers must be greater than zero")
         let logger = await slack.logger
 
-        try await withSocketModeHandlerSlots(limit: 64, queueLimit: 64) { [self] slots in
+        try await withSocketModeHandlerSlots(limit: configuration.maxConcurrentHandlers, queueLimit: 64) { [self] slots in
             let reconnection = SocketModeReconnection()
             // A graceful shutdown closes the connection. Opening another would only close it again.
             while !Task.isCancelled, !Task.isShuttingDownGracefully {
@@ -145,17 +140,16 @@ extension SlackApp {
                         with: url,
                         slots: slots,
                         reconnection: reconnection,
-                        pingInterval: pingInterval,
-                        options: options,
+                        configuration: configuration,
                         appLogger: appLogger,
                     )
-                    if !options.contains(.autoReconnectWhenDisconnected) {
+                    if !configuration.autoReconnectWhenDisconnected {
                         return
                     }
                 } catch {
                     let underlying = (error as? SocketModeOpenError)?.underlying ?? error
                     guard !Task.isCancelled,
-                          options.contains(.autoReconnectWhenDisconnected),
+                          configuration.autoReconnectWhenDisconnected,
                           let delay = await reconnection.delay(after: error) else {
                         throw underlying
                     }
@@ -173,8 +167,7 @@ extension SlackApp {
         with url: String,
         slots: SocketModeHandlerSlots,
         reconnection: SocketModeReconnection,
-        pingInterval: Duration,
-        options: SocketModeOptions,
+        configuration: SocketModeConfiguration,
         appLogger: Logger?,
     ) async throws {
         let router = router
@@ -183,8 +176,8 @@ extension SlackApp {
         let logger = await slack.logger
         let runtimeLogger = appLogger ?? logger
 
-        let configuration = Self.socketModeConfiguration(pingInterval: pingInterval)
-        let ws = WebSocketClient(url: url, configuration: configuration, logger: logger) { inbound, outbound, context in
+        let webSocketConfiguration = Self.webSocketConfiguration(pingInterval: configuration.pingInterval)
+        let ws = WebSocketClient(url: url, configuration: webSocketConfiguration, logger: logger) { inbound, outbound, context in
             context.logger.info("SocketMode client connected")
             await reconnection.connected()
 
@@ -252,7 +245,7 @@ extension SlackApp {
                             }
                         } catch {
                             runtimeLogger.error("Socket Mode handler failed: \(type(of: error))")
-                            if !options.contains(.recoverFromAppError) {
+                            if !configuration.recoverFromAppError {
                                 throw error
                             }
                         }
@@ -263,7 +256,7 @@ extension SlackApp {
                 } catch {
                     try Task.checkCancellation()
                     runtimeLogger.error("Socket Mode acknowledgement failed: \(type(of: error))")
-                    if !options.contains(.recoverFromAppError) {
+                    if !configuration.recoverFromAppError {
                         throw error
                     }
                 }
@@ -294,7 +287,7 @@ extension SlackApp {
     /// default rejects ordinary large events; retain a finite 1 MiB bound for incoming frames.
     static let socketModeMessageLimit = 1 << 20
 
-    static func socketModeConfiguration(pingInterval: Duration) -> WebSocketClientConfiguration {
+    static func webSocketConfiguration(pingInterval: Duration) -> WebSocketClientConfiguration {
         // Without pings, a connection that a network change cut off without closing would look idle forever.
         .init(maxFrameSize: socketModeMessageLimit, autoPing: .enabled(timePeriod: pingInterval))
     }
