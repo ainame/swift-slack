@@ -1,5 +1,6 @@
 import Foundation
 import HTTPTypes
+import Logging
 @testable import SlackApp
 import SlackClient
 
@@ -7,10 +8,11 @@ import SlackClient
 func run(
     _ router: Router,
     slack: Slack = Slack(transport: MockTransport(), configuration: .init(token: "xoxb-test", signingSecret: "secret")),
-    processBeforeResponse: Bool = false,
+    configuration: HTTPModeConfiguration = .init(),
+    logger: Logger? = nil,
     serve: @escaping @Sendable (@escaping HTTPServerHandler) async throws -> Void,
 ) async throws {
-    let mode = SlackApp.Mode.http(ClosureAdapter(serve: serve), processBeforeResponse: processBeforeResponse)
+    let mode = SlackApp.Mode.http(ClosureAdapter(serve: serve), configuration: configuration, logger: logger)
     try await SlackApp(slack: slack, router: router, mode: mode).run()
 }
 

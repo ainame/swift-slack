@@ -19,6 +19,62 @@ struct AppHTTPHandlerTests {
         withExtendedLifetime(app) {}
     }
 
+    @Test func `the logger of the mode is used for handlers`() async throws {
+        struct Failure: Error {}
+        let logs = LogRecorder()
+        let router = Router()
+        router.onSlashCommand("/echo") { context, _ in
+            context.logger.error("Handling the command")
+            throw Failure()
+        }
+        var expected = ["Handling the command", "Failed to process Slack HTTP request: Failure"]
+        #if Events
+        router.onEvent(MessageEvent.self) { context, _, _ in
+            context.logger.error("Handling the event")
+            throw Failure()
+        }
+        expected += ["Handling the event", "Failed to process Slack event request: Failure"]
+        #endif
+
+        try await run(router, logger: logs.makeLogger()) { handle in
+            let (request, body) = SignedRequest.slashCommand()
+            _ = try await handle(request, body)
+        }
+        #if Events
+        // A second app, because an event is answered before its handler runs.
+        try await run(router, logger: logs.makeLogger()) { handle in
+            let (request, body) = SignedRequest.messageEvent()
+            _ = try await handle(request, body)
+        }
+        #endif
+        #expect(await logs.messages(at: .error) == expected)
+    }
+
+    @Test func `the logger of the mode is used for unsupported requests and not for verification`() async throws {
+        let modeLogs = LogRecorder()
+        let slackLogs = LogRecorder()
+        let slack = Slack(
+            transport: MockTransport(),
+            logger: slackLogs.makeLogger(),
+            configuration: .init(token: "xoxb-test", signingSecret: "secret"),
+        )
+        try await run(Router(), slack: slack, logger: modeLogs.makeLogger()) { handle in
+            for secret in ["secret", "wrong"] {
+                let (request, body) = signedRequest(
+                    secret: secret,
+                    method: .post,
+                    path: "/slack/events",
+                    contentType: "application/json",
+                    body: Data(#"{"type":"unknown"}"#.utf8),
+                    timestamp: currentTimestamp(),
+                )
+                _ = try await handle(request, body)
+            }
+        }
+        #expect(await modeLogs.warnings() == ["Ignoring unsupported Slack JSON request type: unknown"])
+        #expect(await slackLogs.warnings() == ["Rejected Slack HTTP request due to failed signature verification"])
+    }
+
     @Test func `rejects invalid signature`() async throws {
         let app = HTTPTestClient(waitingForHandlersOf: makeSlack(signingSecret: "secret"), router: Router())
         let timestamp = currentTimestamp()
