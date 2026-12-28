@@ -48,8 +48,9 @@ actor SocketModeHandlerSlots {
         operation: @escaping Handler,
     ) async throws -> Bool {
         try Task.checkCancellation()
-        let capacity = limit + (acknowledge == nil ? 0 : queueLimit)
-        guard running + reservations + pending.count < capacity else { return false }
+        let queueCapacity = acknowledge == nil ? 0 : queueLimit
+        // Adding to `limit` instead would overflow when it is `Int.max`.
+        guard running + reservations + pending.count - queueCapacity < limit else { return false }
         do {
             reservations += 1
             defer { reservations -= 1 }
