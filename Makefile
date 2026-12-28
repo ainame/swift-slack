@@ -41,9 +41,10 @@ test-e2e-release:
 		  "$${SLACK_E2E_SIGNING_SECRET:?Missing SLACK_E2E_SIGNING_SECRET}"
 	$(MAKE) test-e2e SLACK_E2E_MODE=socket
 	$(MAKE) test-e2e SLACK_E2E_MODE=http
+	$(MAKE) test-e2e SLACK_E2E_MODE=http-retry
 
 test-e2e:
-	@case "$$SLACK_E2E_MODE" in hello|socket|step|verify|http) ;; *) echo "Set SLACK_E2E_MODE to hello, socket, step, verify or http" >&2; exit 2 ;; esac
+	@case "$$SLACK_E2E_MODE" in hello|socket|step|verify|http|http-retry) ;; *) echo "Set SLACK_E2E_MODE to hello, socket, step, verify, http or http-retry" >&2; exit 2 ;; esac
 	swift test --traits default,HummingbirdHTTPAdapter --filter SlackAppE2ETests
 
 test-scripts: tree-sitter-java

@@ -27,8 +27,8 @@ repository root before publishing.
 make test-e2e-release
 ```
 
-This checks for all five variables, then runs Socket Mode and HTTP in
-sequence, stopping on failure. It creates no tags or releases. The
+This checks for all five variables, then runs the `socket`, `http` and
+`http-retry` modes in sequence, stopping on failure. It creates no tags or releases. The
 `SlackAppE2ETests` target ignores ordinary Slack credentials. Leave
 `SLACK_E2E_MODE` unset outside individual test commands. The default
 `swift test` build excludes the live tests.
@@ -138,7 +138,15 @@ settings:
       - message.groups
 ```
 
-Run `make test-e2e SLACK_E2E_MODE=http` to test actual delivery. Remove the temporary
+Run `make test-e2e SLACK_E2E_MODE=http` to test actual delivery.
+
+Run `make test-e2e SLACK_E2E_MODE=http-retry` to test when HTTP mode responds.
+It runs an app twice, with `processBeforeResponse` off and on. Each run posts
+two messages. The first delivery of one takes the handler six seconds, longer
+than the three seconds Slack waits, and the handler throws on the first
+delivery of the other. This takes about half a minute.
+
+Remove the temporary
 callback or delete the test app before stopping the tunnel. Reconfigure the
 callback if the URL changes.
 
@@ -157,6 +165,15 @@ first run to the second, so a pass means that Slack delivered `function_executed
 completion and passed the outputs on. It does not cover buttons, modals or `fail(error:)`.
 `slack platform activity` shows how Slack recorded the run.
 
-A delivery pass checks the handler, including HTTP signature verification
+The `http-retry` mode posts two messages in each run and deletes them. With
+`processBeforeResponse` off, a pass means that Slack delivered each message
+once, so it accepted the response before the slow handler finished and didn't
+see the error. With it on, a pass means that Slack delivered both again, with
+the reasons `http_timeout` and `http_error`. It watches for five seconds after
+the slow handler finishes, so it covers Slack's first retry but not the later
+ones, which come after one and five minutes. It does not cover slash commands
+or interactions.
+
+A `socket` or `http` pass checks the handler, including HTTP signature verification
 in HTTP mode. It does not establish whether Slack received the acknowledgement
 or retried. Keep these tests out of untrusted pull request jobs.
