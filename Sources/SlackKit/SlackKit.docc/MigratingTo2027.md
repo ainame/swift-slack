@@ -16,10 +16,10 @@ Upgrading from a 2027.1.0 beta? Read the changes since your beta in the [changel
 
 ## Update the parts of your app that need it
 
-After updating the package, build your app. Each page below covers one part of an app; read only the ones your compiler errors point to, and the second one if your app uses HTTP mode. A small bot that calls the Web API, reads responses through property chains and handles events usually needs only the first, and often only its first section.
+After updating the package, build your app. Each page below covers one part of an app; read only the ones your compiler errors point to, and the second one for changes that the compiler can't show. A small bot that calls the Web API, reads responses through property chains and handles events usually needs only the first, and often only its first section.
 
 - <doc:UpdatingModelCode>: your app depended on `SlackModels`, or names Web API and event model types in its own signatures, helpers or tests.
-- <doc:UpdatingInteractionHandlers>: your app uses `onBlockAction`, `payload.actions`, `ack(responseAction: .clear, view:)` or `payload.team`, calls `ack` more than once for a request in Socket Mode, which now throws, or uses HTTP mode, which now responds before a handler finishes.
+- <doc:UpdatingInteractionHandlers>: your app uses `onBlockAction`, `payload.actions`, `ack(responseAction: .clear, view:)` or `payload.team`, calls `ack` more than once for a request in Socket Mode, which now throws, passes `SocketModeOptions`, runs many handlers at a time in Socket Mode, or uses HTTP mode, which now responds before a handler finishes.
 - <doc:UpdatingBlockKitAndEventCode>: your app switches exhaustively over `Block`, `View`, a Block Kit element enum or `Event`.
 
 ## Topics
