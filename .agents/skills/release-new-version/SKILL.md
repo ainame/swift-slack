@@ -40,12 +40,13 @@ Use two phases. Stop after Phase A unless the release metadata PR has already be
    - Create or switch to a release preparation branch such as `codex/release-2026-7-0` unless the user explicitly asks only for local edits.
 2. Inspect release context.
    - Read the current `CHANGELOG.md`.
-   - Verify the previous published tag on the target release line against GitHub releases and Git history. For a beta, use the preceding published beta when available, even if GitHub marked it stable. Inspect `git log <previous-tag>..HEAD` and `git diff <previous-tag> HEAD` on the release candidate.
+   - Verify the previous published tag on the target release line against GitHub releases and Git history. For a beta, use the preceding published beta when available, even if GitHub marked it stable. For a final release, use the previous final release, not the last beta. Inspect `git log <previous-tag>..HEAD` and `git diff <previous-tag> HEAD` on the release candidate.
    - Inspect merged PRs since the previous tag with their numbers and URLs, for example with `gh pr list --state merged --search "merged:>=<date>" --json number,title,url,mergedAt`.
    - Check whether the target tag already exists locally or remotely.
    - Check whether a GitHub release for that tag already exists.
 3. Refine the complete `[Unreleased]` section before dating it.
    - Use the [update-changelog skill](../update-changelog/SKILL.md) across all included PRs. Combine related entries into the final user-visible outcome, retain contributing PR references, and drop superseded or reverted changes. Leave published sections intact.
+   - For a final release that follows betas, consolidate the beta sections and any later `[Unreleased]` entries into the complete net change since the previous final release. Drop what later betas reverted, and give migration steps from the previous final release. Then check that every lasting change in the beta sections is covered. `AGENTS.md` explains why.
    - Check every migration claim against the previous tag’s public swift-slack API and behavior. Inspect generated declarations and handwritten code for missed breaks such as new protocol requirements or changed enum associated values.
    - If an API was introduced and revised entirely between releases, describe its final form once under Added. Omit migration steps for intermediate signatures. Still flag any impact on previously shipped interfaces, such as new requirements for existing conformers.
    - Use `**BREAKING**:` with concrete migration steps for incompatibilities affecting released clients. When new enum cases only affect exhaustive switches, use an inline `**Swift migration**` note under Added.
