@@ -414,6 +414,47 @@ struct AppRouterTests {
         #expect(await tracker.value == "broad")
     }
 
+    @Test func `global and message shortcuts sharing a callback id reach their own handlers`() async throws {
+        let tracker = ValueTracker()
+        let router = Router()
+        router.onInteractive { _, _ in await tracker.set("broad") }
+        router.onGlobalShortcut("translate") { _, payload in
+            await tracker.set("global:\(payload._type)")
+        }
+        router.onMessageShortcut("translate") { _, payload in
+            await tracker.set("message:\(payload._type):\(payload.channel.id ?? ""):\(payload.message.text ?? "")")
+        }
+
+        #expect(try await dispatch(router, makeGlobalShortcutEnvelope(callbackId: "translate")))
+        #expect(await tracker.value == "global:shortcut")
+
+        #expect(try await dispatch(router, makeMessageShortcutEnvelope(callbackId: "translate")))
+        #expect(await tracker.value == "message:message_action:C123:hello")
+    }
+
+    @Test func `shortcut without a handler for its type and callback id falls back to onInteractive`() async throws {
+        let tracker = ValueTracker()
+        let router = Router()
+        router.onGlobalShortcut("global") { _, _ in await tracker.set("global") }
+        router.onMessageShortcut("message") { _, _ in await tracker.set("message") }
+
+        // Each callback ID is registered only for the other type of shortcut.
+        let envelopes = try [
+            makeGlobalShortcutEnvelope(callbackId: "message"),
+            makeMessageShortcutEnvelope(callbackId: "global"),
+        ]
+        for envelope in envelopes {
+            #expect(try await !dispatch(router, envelope))
+        }
+        #expect(await tracker.value == nil)
+
+        router.onInteractive { _, envelope in await tracker.set("broad:\(envelope.body._type)") }
+        #expect(try await dispatch(router, envelopes[0]))
+        #expect(await tracker.value == "broad:shortcut")
+        #expect(try await dispatch(router, envelopes[1]))
+        #expect(await tracker.value == "broad:message_action")
+    }
+
     @Test func `unmatched requests log a warning naming the type and ID`() async throws {
         let cases: [(request: Request, warning: String)] = try [
             (
@@ -755,6 +796,35 @@ private func makeBlockActionEnvelope(
         """.data(using: .utf8),
     )
     return try JSONDecoder().decode(InteractiveEnvelope.self, from: bodyData)
+}
+
+private func makeGlobalShortcutEnvelope(callbackId: String) throws -> InteractiveEnvelope {
+    let json = """
+    {
+      "type": "shortcut",
+      "callback_id": "\(callbackId)",
+      "trigger_id": "13345224609.738474920.8088930838d88f008e0",
+      "user": { "id": "U123" },
+      "team": { "id": "T123", "domain": "example" }
+    }
+    """
+    return try JSONDecoder().decode(InteractiveEnvelope.self, from: Data(json.utf8))
+}
+
+private func makeMessageShortcutEnvelope(callbackId: String) throws -> InteractiveEnvelope {
+    let json = """
+    {
+      "type": "message_action",
+      "callback_id": "\(callbackId)",
+      "trigger_id": "13345224609.738474920.8088930838d88f008e0",
+      "response_url": "https://hooks.slack.com/app/T123/456/abc",
+      "user": { "id": "U123" },
+      "team": { "id": "T123", "domain": "example" },
+      "channel": { "id": "C123", "name": "general" },
+      "message": { "type": "message", "user": "U456", "ts": "1234567890.123456", "text": "hello" }
+    }
+    """
+    return try JSONDecoder().decode(InteractiveEnvelope.self, from: Data(json.utf8))
 }
 
 private func makeViewSubmissionEnvelope(callbackId: String?) throws -> InteractiveEnvelope {
