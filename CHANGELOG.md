@@ -10,6 +10,92 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+swift-slack 2027.1.0 generates its Web API responses and events from Slack's Java SDK, so they decode reliably and include fields that recorded samples lacked. It adds APIs for agents, message streaming, custom steps for Workflow Builder, and 97 Web API methods, and makes Socket Mode and HTTP mode more dependable. These notes cover the notable changes since 2026.10.2; the beta sections of the [changelog](https://github.com/ainame/swift-slack/blob/main/CHANGELOG.md) record how it got there.
+
+**Upgrading from 2026.x:** follow [Migrating to 2027.x](https://ainame.github.io/swift-slack/documentation/slackkit/migratingto2027). To have a coding agent do it, use the [migration prompt](https://ainame.github.io/swift-slack/documentation/slackkit/migratingto2027prompt).
+
+Require `from: "2027.1.0"`, because SwiftPM does not resolve a 2027 release from a `2026.x` requirement. The macOS minimum is now 15, and the Swift minimum stays 6.2. Most bots only need to replace the `SlackModels` product and `import SlackModels` with `SlackKit`. Some changes have no compiler error, so check [the list](https://ainame.github.io/swift-slack/documentation/slackkit/migratingto2027#Check-the-changes-without-a-compiler-error) even if your app builds.
+
+### Library updates
+
+#### Added
+
+* Added `streamMessage` under `WebAPI_Chat` to stream any `AsyncSequence` of markdown, task updates, plans and Block Kit chunks into a message, with batching, backpressure, rate-limit retries and closing blocks. `makeStreamingMessage(channel:...)` controls the delivery of one message, including when Slack ends the session - #250, #255, #273, #274, #275, #304, #316
+* Added custom steps for Workflow Builder. Declare a step's inputs and outputs with `SlackFunction`, and handle it with `Router.onFunction(_:handler:)` - #323
+* Added typed `CodeChannel` helpers for the properties, commands and views of Slack Code channels - #255, #297, #302
+* Added `Router.onUnmatched(_:)` to handle requests that no handler matches - #285
+* Added `Slack.Configuration.fromEnvironment(userAgent:)`, which reads the variables that `slack run` sets, and `Slack.Configuration(config:userAgent:)` for swift-configuration under the new `SwiftConfiguration` trait, which is off by default - #290
+* Added `SocketModeConfiguration.maxConcurrentHandlers` and `pingInterval` - #307, #329
+* Added `processBeforeResponse` to HTTP mode, as in Bolt for JavaScript and Python, to respond to Slack after the handler finishes, and `logger` to give handlers their own logger - #327, #329
+* Added a "Migrating to 2027.x" guide to the SlackKit documentation, with a list of the changes that have no compiler error and a prompt for coding agents - #293, #295, #332
+* Added the organization, installation and authorizations of an event to `EventsApiEnvelope`, and `retryNum` and `retryReason` to `SlackApp.EventContext` - #246
+
+#### Changed
+
+* **BREAKING**: Raised the macOS minimum from 14 to 15, which swift-configuration requires. Raise your app's deployment target - #290
+* **BREAKING**: In HTTP mode, the response to Slack no longer waits for the handler to finish. It is ready right away for an event, and when the handler calls `ack()` for a slash command or interaction. On platforms that suspend the process once it has responded, such as AWS Lambda, set `processBeforeResponse`. Unlike in 2026.x, Slack then gets a 500 if a handler throws, even after `ack()`, and delivers an event again - #325, #327
+* **BREAKING**: In Socket Mode, a second `ack` for the same request now throws `Slack.Error` and sends nothing, as in HTTP mode. Choose the response before acknowledging and return after an early `ack` - #317
+* **BREAKING**: Socket Mode now runs up to 64 handlers at a time instead of any number. While all of them are busy, interactions and slash commands are not acknowledged, up to 64 events are acknowledged and wait in memory, and further events are left for Slack to deliver again. Raise `maxConcurrentHandlers` when handlers run for a long time - #303, #307, #329
+* **BREAKING**: `SocketModeConfiguration` replaces the `SocketModeOptions` flags, and `.socketMode` takes it as `configuration` instead of `options`. Both flags are now properties, still on by default. Patterns over `SlackApp.Mode` need `case let .socketMode(configuration, logger)` and `case let .http(adapter, _, _)` - #327, #329
+* In handlers for interactions that belong to a custom step, `client` and `say` now use the token Slack issued for that interaction, as Bolt does. Previously they used the app's bot token - #323
+* With `autoReconnectWhenDisconnected`, Socket Mode now reconnects after any network error and after a temporary failure of `apps.connections.open`, with increasing delays. Previously only a read timeout was recovered and other errors ended `SlackApp.run()` - #307
+* Raised the minimum versions of swift-openapi-runtime to 1.13.0, SwiftNIO to 2.106.0 and swift-websocket to 1.6.2 - #241, #303
+
+#### Removed
+
+* **BREAKING**: Removed the `SlackModels` module. Its shared models, such as `User`, `Message`, `File` and `Conversation`, are now `Components.Schemas` types in `SlackClient` with top-level aliases of the same name. Drop the product and replace `import SlackModels` with `import SlackKit`, or `import SlackClient` outside apps - #230
+* **BREAKING**: Removed the APIs that 2026.10.2 deprecated. Use `onAction(_:blockId:handler:)` instead of `Router.onBlockAction(_:handler:)`, `BlockActionsPayload.blockActions` instead of `actions`, `ack(responseAction: .clear)` instead of `ack(responseAction: .clear, view:)`, and the correct spellings `BlockActionsPayload` and `onGlobalShortcut(_:handler:)` - #232, #233
+
+#### Fixed
+
+* **BREAKING**: swift-slack now accepts a null or missing workspace in interactions, which Slack sends for apps installed on an organization. `team` is now optional on `BlockActionsPayload`, `BlockSuggestionPayload`, `GlobalShortcutPayload`, `MessageShortcutPayload`, `ViewSubmissionPayload` and `ViewClosedPayload`. Use `payload.team?.id` or unwrap it - #255, #316
+* Web API requests now declare the length of the form body they send. With the URLSession transport, messages containing non-ASCII text or Block Kit could be cut off without an error, and shorter requests could time out - #317
+* Fixed form encoding for list arguments that Slack expects as comma-separated values, such as `users` in `usergroups.users.update`, and for numeric values of 0 and 1, which were sent as booleans - #282, #306, #317
+* Socket Mode now accepts messages up to 1 MiB, including fragmented ones, instead of rejecting large events at 16 KiB, keeps running handlers across reconnects, and reports Slack's connection error instead of a missing URL - #255, #303, #307
+* `SlackApp.run()` returns after a graceful shutdown in Socket Mode, once running handlers and queued events finish. It previously kept reopening the connection - #307
+* Fixed building with the `Events` trait disabled - #247
+
+#### Security
+
+* Fixed a crash in HTTP mode when a request carried a malformed `x-slack-signature` header. Such requests now get `401 Unauthorized` - #307
+* Logs no longer include the contents of failed Socket Mode payloads or, in either mode, the full description of an error that a handler throws, which could include message text. Register `Router.onError(_:)` to log the details you need - #303, #307
+
+### Slack API updates
+
+Changes that follow the upstream java-slack-sdk and slack-api-ref snapshots, synced in #282 (2026-11-14), #284 (2026-11-21), #297 (2026-12-01), #299 (2026-12-05), #302 (2026-12-12), and #306 (2026-12-19).
+
+#### Added
+
+* Added 97 Web API methods, including `agents.conversations.*`, `assistant.search.*`, Slackbot skills and skill sets, personal to-dos, work objects, managed apps, and administrator analytics, MCP servers, user groups and access. When you select traits yourself, enable `WebAPI_Slackbot` and `WebAPI_Todos` for the methods in those new groups - #243, #282, #284, #297, #299, #302, #306, #309
+* Added the `count` and `page` request arguments to methods with traditional paging, such as `files.list` and `search.messages`, which could not read past the first page - #310
+* Added nine events: `agent_session_stopped`, `agent_session_title_changed`, `app_context_changed`, `entity_comments_requested`, `function_executed`, `managed_app_deleted`, `user_connection`, `user_connection_status_requested` and `user_guest_status_changed`. They previously arrived as `Event.unsupported`, so code that matches `.unsupported` by their type no longer runs. **Swift migration** — Handle the new cases in exhaustive switches over `Event` - #245, #282, #302, #306, #323
+* Added the alert, authentication provider, card, carousel, context actions, data table, data visualization, layout, plan and table blocks, workflow button, feedback button, icon button and URL input elements, and 12 rich text elements, such as canvases, citations, files and mentions. **Swift migration** — Handle the new cases in exhaustive switches over `Block`, `RichTextContentElement` and the element enums - #230, #265, #282, #299, #302, #306
+* Added request arguments to existing methods, such as `includeFolders` for `bookmarks.list`, `viewId` for `slackLists.items.list`, `includeArchived` for `slackLists.download.get`, and options for tabbing a new canvas into a channel and checking a workspace's Slackbot availability - #282, #299
+* Added fields to models, such as agent settings, workflows and OAuth settings in the app manifest, the active view on message and App Home events, the enterprise and teams of a `Usergroup`, and file, conversation and team metadata - #282, #284, #299, #302, #306
+* The Block Kit enums and `View` gained `.unknown(type:payload:)`. A block or element type that SlackBlockKit does not model now decodes as `.unknown` instead of failing the whole response or event. **Swift migration** — Handle `.unknown` in exhaustive switches over `Block`, `View` and the element enums - #230
+* Added options to existing Block Kit elements, such as `MultiStaticSelectElement.optionGroups`, `TimePickerElement.timezone`, a search input for static selects, and Slackbot prompts and user visibility for buttons - #230, #282, #306
+
+#### Changed
+
+* **BREAKING**: Web API response and event types are now generated from java-slack-sdk's model classes instead of being inferred from single recorded samples. They gain fields that the samples lacked, adding 131 top-level properties to the 268 existing responses, and every generated property is optional except `ok` on responses and `_type` on events. Some shared models have new names, such as `Conversation` for `Channel`, and objects that java-slack-sdk declares inside a response or event are nested types. Memberwise initializer arguments follow java-slack-sdk's field order - #230
+* **BREAKING**: `MultiStaticSelectElement.options` is now optional, because a menu can have `optionGroups` instead. Unwrap it - #230
+* **BREAKING**: Custom implementations of `APIProtocol`, including test doubles, must implement the new methods for their enabled Web API traits. The generated `Client` already does - #243, #282, #284, #297, #299, #302, #306
+
+#### Fixed
+
+* Fixed response decoding failures and dropped fields, such as `bots.info`, the missing `ResponseMetadata.nextCursor` for cursor pagination, `File` image sizes typed as `String`, and Slack Lists rows and message cells - #230, #282, #284
+* **BREAKING**: `ConversationFilterObject`, `DispatchActionConfigurationObject` and `TriggerObject` now use Slack's snake_case keys. Slack ignored the previous keys, so settings such as `excludeBotUsers` and `triggerActionsOn` now take effect. Remove the ones you don't want - #230
+
+### Maintenance
+
+* Web API and event schemas are generated from java-slack-sdk's Java sources, parsed with tree-sitter. `make check-fixtures` decodes the fixture of every generated method and event and runs in CI. Node.js and quicktype are no longer needed; run `bundle install` before `make generate` - #172, #230
+* Events that java-slack-sdk models but has not recorded can be generated from the payload of their upstream unit test. Generation fails when a copy drifts or once upstream records the event - #245
+* Fixed `make generate` and `make test-scripts` failing in shells without a UTF-8 locale - #176
+* `make doc` builds combined documentation, so articles can link to the documentation of other modules - #296
+* Sped up `make generate` from about 125 to about 28 seconds by splitting generated Web API files by API namespace - #242
+* Added `make test-e2e-release` to verify live Slack event delivery over Socket Mode and signed HTTP before publishing a release. See [the setup guide](https://github.com/ainame/swift-slack/blob/main/Tests/LiveSlack.md) - #305
+* Added the `DemoApps/codex-agent` demo, a Slack agent that answers with Codex and streams its replies - #248, #249, #250, #255
+
 ## [2027.1.0-beta.9] - 2026-12-28
 
 This beta adds custom steps for Workflow Builder and lets apps change how many Socket Mode handlers run at a time. HTTP mode now responds to events right away, and to commands and interactions when the handler calls `ack()`, instead of waiting for the handler to finish. If your HTTP app relies on the old timing, set `processBeforeResponse`. In Socket Mode, a handler that cancels its own task no longer makes the app drop queued events. If you’re upgrading from beta 8, update code that passes `options` or `pingInterval` to `.socketMode`, or that reads the values of a `SlackApp.Mode`.
@@ -839,3 +925,5 @@ This is a follow-up to 2026.10.0, which stopped tracking `Package.resolved`. It 
 - Comprehensive Ruby-based code generation pipeline
 - Conditional compilation support for modular trait selection
 - Examples and documentation
+
+[Unreleased]: https://github.com/ainame/swift-slack/compare/2027.1.0-beta.9...HEAD
