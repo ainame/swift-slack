@@ -10,6 +10,8 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+## [2027.1.0] - 2027-01-01
+
 swift-slack 2027.1.0 generates its Web API responses and events from Slack's Java SDK, so they decode reliably and include fields that recorded samples lacked. It adds APIs for agents, message streaming, custom steps for Workflow Builder, and 97 Web API methods, and makes Socket Mode and HTTP mode more dependable. These notes cover the notable changes since 2026.10.2; the beta sections of the [changelog](https://github.com/ainame/swift-slack/blob/main/CHANGELOG.md) record how it got there.
 
 **Upgrading from 2026.x:** follow [Migrating to 2027.x](https://ainame.github.io/swift-slack/documentation/slackkit/migratingto2027). To have a coding agent do it, use the [migration prompt](https://ainame.github.io/swift-slack/documentation/slackkit/migratingto2027prompt).
@@ -926,4 +928,5 @@ This is a follow-up to 2026.10.0, which stopped tracking `Package.resolved`. It 
 - Conditional compilation support for modular trait selection
 - Examples and documentation
 
-[Unreleased]: https://github.com/ainame/swift-slack/compare/2027.1.0-beta.9...HEAD
+[Unreleased]: https://github.com/ainame/swift-slack/compare/2027.1.0...HEAD
+[2027.1.0]: https://github.com/ainame/swift-slack/compare/2026.10.2...2027.1.0
