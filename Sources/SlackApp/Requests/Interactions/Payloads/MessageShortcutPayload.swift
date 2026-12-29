@@ -3,7 +3,7 @@ import SlackClient
 
 /// https://docs.slack.dev/reference/interaction-payloads/shortcuts-interaction-payload
 public struct MessageShortcutPayload: InteractivePayloadProtocol, Decodable, Sendable {
-    /// "shortcut"
+    /// "message_action"
     public let _type: String
     public let callbackId: String?
     public let triggerId: String
