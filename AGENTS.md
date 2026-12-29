@@ -79,5 +79,6 @@ Keep exceptions explicit, one per field or type, and backed by upstream java-sla
 - `PATCH` is the release counter within a month, not a SemVer compatibility signal. Start at `0` each month and increment it for additional releases that month.
 - Release tags never use a `v` prefix.
 - Prepare release metadata on a branch, rename the `[Unreleased]` `CHANGELOG.md` section to the dated release section, and merge it through a PR. Release notes come from that exact changelog section; use bare PR references such as `#123`.
+- The changelog section of a final release describes the complete net change since the previous final release, not since its last beta, and says how to migrate from each breaking change or change in behavior. Leave the beta sections as published. Users skip them, and so does the migration prompt in `Sources/SlackKit/SlackKit.docc/MigratingTo2027Prompt.md`, so a change recorded only in a beta section is missed.
 - Publish only after the preparation PR is merged and local `main` is clean and exactly matches `origin/main`.
 - `ruby scripts/release.rb YYYY.M.PATCH --yes` is a publication command: it builds, tests, creates and pushes the annotated tag, and creates a draft GitHub release with the version's `CHANGELOG.md` section as its notes. Publishing the draft is a separate step. Never run it from a topic branch or as part of release preparation.
