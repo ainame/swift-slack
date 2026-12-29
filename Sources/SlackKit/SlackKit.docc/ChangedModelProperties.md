@@ -15,6 +15,8 @@ Most properties keep their name and type. The ones below changed because 2027.1.
 | `WorkflowStepOutput.type` | `type` | `_type` |
 | `AppRequest.message` | `Message?` | `String?` |
 | `Field.alt` (attachment fields) | `String?` | removed; `Field` has `title`, `value` and `short` |
+| `ConversationsKickResponse.errors`, `AdminFunctionsPermissionsLookupResponse.errors` | `Errors?` | `OpenAPIValueContainer?` |
+| `ReactionsGetResponse._type` | `String` | `String?` |
 | `ResponseMetadata.warnings` | `[OpenAPIValueContainer]?` | `[String]?` |
 | `File.attachments` | `[OpenAPIValueContainer]?` | `[Attachment]?` |
 | `Attachment.videoHtml` | `String?` | `AttachmentVideoHtml?` (see below) |

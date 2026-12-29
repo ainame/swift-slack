@@ -16,6 +16,16 @@ Typed Web API, Bolt-style routing, and a SwiftUI-style Block Kit DSL.
 
 [Get started](#get-started) · [Examples](#examples) · [Documentation](https://ainame.github.io/swift-slack/documentation) · [Releases](https://github.com/ainame/swift-slack/releases)
 
+> [!TIP]
+> **Upgrading from 2026.x?** The 2027 releases have breaking changes, and some of them change what a running app does without a compiler error. See [Migrating to 2027.x](Sources/SlackKit/SlackKit.docc/MigratingTo2027.md).
+>
+> **A coding agent can do it for you.** In your app's directory, paste the [migration prompt](Sources/SlackKit/SlackKit.docc/MigratingTo2027Prompt.md) into an agent such as Claude Code or Codex, or give it the URL:
+>
+> ```text
+> Fetch this URL with curl and follow the prompt in it to migrate this app:
+> https://raw.githubusercontent.com/ainame/swift-slack/main/Sources/SlackKit/SlackKit.docc/MigratingTo2027Prompt.md
+> ```
+
 ```swift
 import SlackKit
 
@@ -97,7 +107,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/ainame/swift-slack.git",
-            from: "2027.1.0-beta.9"
+            from: "2027.1.0"
         )
     ],
     targets: [
@@ -247,7 +257,7 @@ The default package traits include the Web API, events, and Socket Mode. For sma
 ```swift
 .package(
     url: "https://github.com/ainame/swift-slack.git",
-    from: "2027.1.0-beta.9",
+    from: "2027.1.0",
     traits: ["SocketMode", "Events", "WebAPI_Chat", "WebAPI_Views"]
 )
 ```
@@ -261,7 +271,7 @@ Events API handlers are acknowledged automatically. Slash commands, block action
 - [Package traits](Sources/SlackClient/SlackClient.docc/Traits.md): choose the APIs and integrations your app needs.
 - [API documentation](https://ainame.github.io/swift-slack/documentation): explore the package's modules and types.
 - [Migration guide](Sources/SlackApp/SlackApp.docc/MigrationGuide.md): upgrade from 0.5.x to `SlackApp`.
-- [Migrating to 2027.1.0](Sources/SlackKit/SlackKit.docc/MigratingTo2027.md): upgrade apps from 2026.x, including the new models, removed APIs and new enum cases.
+- [Migrating to 2027.x](Sources/SlackKit/SlackKit.docc/MigratingTo2027.md): upgrade apps from 2026.x, including the new models, removed APIs and changes in behavior.
 
 ## Develop with the Slack CLI
 
