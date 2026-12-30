@@ -83,6 +83,9 @@ struct AppRouterTests {
     }
 
     @Test(arguments: [
+        (AppDeletedEvent.self, "app_deleted"),
+        (AppInstalledEvent.self, "app_installed"),
+        (AppUninstalledTeamEvent.self, "app_uninstalled_team"),
         (AssistantThreadContextChangedEvent.self, "assistant_thread_context_changed"),
         (AssistantThreadStartedEvent.self, "assistant_thread_started"),
         (EntityDetailsRequestedEvent.self, "entity_details_requested"),

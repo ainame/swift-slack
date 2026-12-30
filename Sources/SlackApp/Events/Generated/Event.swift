@@ -6,11 +6,14 @@ public enum Event: Decodable, Hashable, Sendable {
     case agentSessionStopped(AgentSessionStoppedEvent)
     case agentSessionTitleChanged(AgentSessionTitleChangedEvent)
     case appContextChanged(AppContextChangedEvent)
+    case appDeleted(AppDeletedEvent)
     case appHomeOpened(AppHomeOpenedEvent)
+    case appInstalled(AppInstalledEvent)
     case appMention(AppMentionEvent)
     case appRateLimited(AppRateLimitedEvent)
     case appRequested(AppRequestedEvent)
     case appUninstalled(AppUninstalledEvent)
+    case appUninstalledTeam(AppUninstalledTeamEvent)
     case assistantThreadContextChanged(AssistantThreadContextChangedEvent)
     case assistantThreadStarted(AssistantThreadStartedEvent)
     case callRejected(CallRejectedEvent)
@@ -145,11 +148,14 @@ public enum Event: Decodable, Hashable, Sendable {
         "agent_session_stopped": { try .agentSessionStopped(AgentSessionStoppedEvent(from: $0)) },
         "agent_session_title_changed": { try .agentSessionTitleChanged(AgentSessionTitleChangedEvent(from: $0)) },
         "app_context_changed": { try .appContextChanged(AppContextChangedEvent(from: $0)) },
+        "app_deleted": { try .appDeleted(AppDeletedEvent(from: $0)) },
         "app_home_opened": { try .appHomeOpened(AppHomeOpenedEvent(from: $0)) },
+        "app_installed": { try .appInstalled(AppInstalledEvent(from: $0)) },
         "app_mention": { try .appMention(AppMentionEvent(from: $0)) },
         "app_rate_limited": { try .appRateLimited(AppRateLimitedEvent(from: $0)) },
         "app_requested": { try .appRequested(AppRequestedEvent(from: $0)) },
         "app_uninstalled": { try .appUninstalled(AppUninstalledEvent(from: $0)) },
+        "app_uninstalled_team": { try .appUninstalledTeam(AppUninstalledTeamEvent(from: $0)) },
         "assistant_thread_context_changed": { try .assistantThreadContextChanged(AssistantThreadContextChangedEvent(from: $0)) },
         "assistant_thread_started": { try .assistantThreadStarted(AssistantThreadStartedEvent(from: $0)) },
         "call_rejected": { try .callRejected(CallRejectedEvent(from: $0)) },
@@ -269,7 +275,11 @@ public enum Event: Decodable, Hashable, Sendable {
             event
         case let .appContextChanged(event):
             event
+        case let .appDeleted(event):
+            event
         case let .appHomeOpened(event):
+            event
+        case let .appInstalled(event):
             event
         case let .appMention(event):
             event
@@ -278,6 +288,8 @@ public enum Event: Decodable, Hashable, Sendable {
         case let .appRequested(event):
             event
         case let .appUninstalled(event):
+            event
+        case let .appUninstalledTeam(event):
             event
         case let .assistantThreadContextChanged(event):
             event
