@@ -134,8 +134,14 @@ extension CodeChannel.View {
                 agentContentHash: agentContentHash,
                 name: name,
             )
-        case let .list(listId, name):
-            .init(channelId: channelId, _type: "list", listId: listId, name: name)
+        case let .list(listId, accessLevel, name):
+            .init(
+                channelId: channelId,
+                _type: "list",
+                listId: listId,
+                accessLevel: accessLevel?.rawValue,
+                name: name,
+            )
         case let .pullRequest(key, url, name):
             .init(channelId: channelId, _type: "pull_request", viewKey: key, prUrl: url, name: name)
         }
