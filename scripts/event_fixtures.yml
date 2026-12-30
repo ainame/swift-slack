@@ -7,6 +7,9 @@
 # Key:       <Name> of scripts/event_fixtures/<Name>Payload.json; the Java event class is <Name>Event
 # java_test: the upstream unit test, relative to vendor/java-slack-sdk, whose `String json` holds the payload or
 #            whose `buildPayload(...)` wraps it in an Events API envelope
+# docs:      instead of java_test, the event's page in Slack's reference, whose example event is copied (without
+#            the Events API envelope). Only for an event that no upstream test covers, when the java-slack-sdk
+#            class, the example and the node-slack-sdk type agree on every key; nothing re-checks the copy.
 #
 # Generation fails if a payload no longer equals its unit test's JSON, if an entry and a payload file do
 # not pair up, or once upstream records the event itself: then delete the entry and the payload.
@@ -49,3 +52,9 @@ AssistantThreadStarted:
   java_test: bolt/src/test/java/test_locally/app/EventAssistantTest.java
 AssistantThreadContextChanged:
   java_test: bolt/src/test/java/test_locally/app/EventAssistantTest.java
+AppDeleted:
+  docs: https://docs.slack.dev/reference/events/app_deleted
+AppInstalled:
+  docs: https://docs.slack.dev/reference/events/app_installed
+AppUninstalledTeam:
+  docs: https://docs.slack.dev/reference/events/app_uninstalled_team

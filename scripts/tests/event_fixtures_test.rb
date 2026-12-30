@@ -103,6 +103,25 @@ class EventFixturesTest < Minitest::Test
     assert_invalid(/upstream unit test .*Missing\.java does not exist/)
   end
 
+  def test_payload_may_come_from_the_event_reference
+    write('event_fixtures.yml', "Foo:\n  docs: https://docs.slack.dev/reference/events/foo\n")
+    assert_equal %w[BarPayload.json FooPayload.json], paths
+  end
+
+  def test_docs_must_be_the_reference_page_of_the_payload
+    ['https://docs.slack.dev/reference/events/bar', 'https://example.com/foo'].each do |url|
+      write('event_fixtures.yml', "Foo:\n  docs: #{url}\n")
+      assert_invalid(%r{Foo has docs #{url}, but its payload belongs to https://docs\.slack\.dev/reference/events/foo})
+    end
+  end
+
+  def test_entry_needs_exactly_one_source
+    ["Foo:\n", "Foo:\n  java_test: FooEventTest.java\n  docs: https://docs.slack.dev/reference/events/foo\n"].each do |entry|
+      write('event_fixtures.yml', entry)
+      assert_invalid(/Foo needs either java_test or docs/)
+    end
+  end
+
   def test_entries_and_payloads_must_pair_up
     write('event_fixtures/BazPayload.json', '{}')
     assert_invalid(/payloads without an event_fixtures\.yml entry: Baz/)
@@ -117,9 +136,9 @@ class EventFixturesTest < Minitest::Test
     assert_invalid(/now records FooPayload\.json: delete .*FooPayload\.json and its event_fixtures\.yml entry/)
   end
 
-  def test_repository_payloads_match_their_upstream_unit_tests
+  def test_repository_payloads_match_their_sources
     assert_equal %w[
-      AgentSessionStopped AgentSessionTitleChanged AppContextChanged AssistantThreadContextChanged
+      AgentSessionStopped AgentSessionTitleChanged AppContextChanged AppDeleted AppInstalled AppUninstalledTeam AssistantThreadContextChanged
       AssistantThreadStarted EntityCommentsRequested EntityDetailsRequested FunctionExecuted ManagedAppDeleted
       MessageMetadataDeleted MessageMetadataPosted MessageMetadataUpdated SharedChannelInviteAccepted
       SharedChannelInviteApproved SharedChannelInviteDeclined SharedChannelInviteReceived UserConnection

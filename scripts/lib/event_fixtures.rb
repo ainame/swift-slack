@@ -10,11 +10,17 @@ require 'yaml'
 # A downstream payload is a verbatim copy of the JSON that an upstream unit test deserializes into the event
 # class, and generation fails unless it still equals that JSON. It also fails when an entry and its payload file do
 # not pair up, and when upstream records the event itself, so that the downstream copy is deleted.
+#
+# A few payloads come from Slack's event reference instead (`docs`), because no upstream test has one. Nothing
+# here can compare those with the page, so only the page's address and the payload's `type` are checked.
 module EventFixtures
   ROOT_DIR = File.expand_path('../..', __dir__)
   SDK_DIR = File.join(ROOT_DIR, 'vendor/java-slack-sdk')
   MANIFEST_PATH = File.join(ROOT_DIR, 'scripts/event_fixtures.yml')
   LOCAL_DIR = File.join(ROOT_DIR, 'scripts/event_fixtures')
+
+  # Slack's reference page of an event, by the event's `type`.
+  DOCS_URL = 'https://docs.slack.dev/reference/events/'
 
   # A Java string literal, with escapes.
   JAVA_STRING = /"((?:\\.|[^"\\])*)"/
@@ -49,10 +55,18 @@ module EventFixtures
 
     entries.sort.map do |name, attributes|
       path = files[name] or raise "event_fixtures.yml lists #{name}, but #{relative(local_dir)}/#{name}Payload.json is missing"
-      java_test = attributes&.fetch('java_test', nil) or raise "event_fixtures.yml: #{name} has no java_test"
-      verify_copy(path, File.join(sdk_dir, java_test))
+      verify_source(name, path, attributes || {}, sdk_dir)
       path
     end
+  end
+
+  def verify_source(name, path, attributes, sdk_dir)
+    java_test, docs = attributes.values_at('java_test', 'docs')
+    raise "event_fixtures.yml: #{name} needs either java_test or docs" unless [java_test, docs].one?
+    return verify_copy(path, File.join(sdk_dir, java_test)) if java_test
+
+    expected = "#{DOCS_URL}#{JSON.parse(File.read(path))['type']}"
+    raise "event_fixtures.yml: #{name} has docs #{docs}, but its payload belongs to #{expected}" unless docs == expected
   end
 
   def verify_copy(path, java_test_path)
