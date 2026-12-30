@@ -60,10 +60,11 @@ The new blocks and elements have their own types: `AlertBlock`, `AuthProviderBlo
 
 ## Events
 
-`Event` gained 19 cases. Exhaustive `switch` statements over `Event` need them or `default`:
+`Event` gained 22 cases. Exhaustive `switch` statements over `Event` need them or `default`:
 
 - `.agentSessionStopped` and `.agentSessionTitleChanged`
 - `.userConnection` and `.userConnectionStatusRequested`
+- `.appInstalled`, `.appDeleted` and `.appUninstalledTeam`
 - `.assistantThreadStarted` and `.assistantThreadContextChanged`
 - `.messageMetadataPosted`, `.messageMetadataUpdated` and `.messageMetadataDeleted`
 - `.sharedChannelInviteReceived`, `.sharedChannelInviteAccepted`, `.sharedChannelInviteApproved` and `.sharedChannelInviteDeclined`

@@ -33,7 +33,7 @@ These change what a running app does even if it builds without changes. Each aff
 - **Logs name only the type of an error that a handler throws.** Look for apps without `onError(_:)`, and alerts on messages such as `App Level Error`. See <doc:UpdatingInteractionHandlers#Log-the-details-of-handler-errors>.
 - **Interactions of a custom step use the step's token.** Look for handlers of buttons, menus and modals that belong to a Workflow Builder step. See <doc:UpdatingInteractionHandlers#Check-the-token-in-custom-step-interactions>.
 - **Some Block Kit settings that Slack ignored now take effect.** Look for `ConversationFilterObject`, `DispatchActionConfigurationObject` and `TriggerObject`, and for `.filter(` and `.dispatchActionConfig(` in the DSL. See <doc:UpdatingBlockKitAndEventCode#Check-the-settings-that-now-take-effect>.
-- **19 events are no longer `Event.unsupported`.** Look for code that matches `.unsupported` by event type. See <doc:UpdatingBlockKitAndEventCode#Events>.
+- **22 events are no longer `Event.unsupported`.** Look for code that matches `.unsupported` by event type. See <doc:UpdatingBlockKitAndEventCode#Events>.
 
 The list covers changes since 2026.10.2. If your app uses an earlier version, also read the [changelog](https://github.com/ainame/swift-slack/blob/main/CHANGELOG.md) from that version up to 2026.10.2.
 
