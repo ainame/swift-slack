@@ -60,11 +60,14 @@ The new blocks and elements have their own types: `AlertBlock`, `AuthProviderBlo
 
 ## Events
 
-`Event` gained nine cases. Exhaustive `switch` statements over `Event` need them or `default`:
+`Event` gained 19 cases. Exhaustive `switch` statements over `Event` need them or `default`:
 
 - `.agentSessionStopped` and `.agentSessionTitleChanged`
 - `.userConnection` and `.userConnectionStatusRequested`
-- `.appContextChanged`, `.entityCommentsRequested`, `.functionExecuted`, `.managedAppDeleted` and `.userGuestStatusChanged`
+- `.assistantThreadStarted` and `.assistantThreadContextChanged`
+- `.messageMetadataPosted`, `.messageMetadataUpdated` and `.messageMetadataDeleted`
+- `.sharedChannelInviteReceived`, `.sharedChannelInviteAccepted`, `.sharedChannelInviteApproved` and `.sharedChannelInviteDeclined`
+- `.appContextChanged`, `.entityCommentsRequested`, `.entityDetailsRequested`, `.functionExecuted`, `.managedAppDeleted` and `.userGuestStatusChanged`
 
 Handlers registered with `router.onEvent(_:)` for a type are unaffected.
 
