@@ -7,8 +7,8 @@ require 'yaml'
 # json-logs/samples/events/<Name>Payload.json, plus the downstream payloads in scripts/event_fixtures/ for
 # events that java-slack-sdk models but has not recorded (scripts/event_fixtures.yml).
 #
-# A downstream payload is a verbatim copy of the JSON that the event class's upstream unit test deserializes,
-# and generation fails unless it still equals that JSON. It also fails when an entry and its payload file do
+# A downstream payload is a verbatim copy of the JSON that an upstream unit test deserializes into the event
+# class, and generation fails unless it still equals that JSON. It also fails when an entry and its payload file do
 # not pair up, and when upstream records the event itself, so that the downstream copy is deleted.
 module EventFixtures
   ROOT_DIR = File.expand_path('../..', __dir__)
@@ -18,8 +18,11 @@ module EventFixtures
 
   # A Java string literal, with escapes.
   JAVA_STRING = /"((?:\\.|[^"\\])*)"/
-  # `String json = "..." + "...";`, the payload an upstream event test deserializes. Some tests use a `JSON` field.
-  JAVA_JSON_DECLARATION = /\bString\s+(?:json|JSON)\s*=\s*((?:#{JAVA_STRING.source}\s*\+?\s*)+);/m
+  # What may separate the literals of a concatenation: `+`, whitespace and end-of-line comments.
+  JAVA_CONCATENATION = %r{(?:[\s+]|//[^\n]*\n)*}
+  # The payload an upstream test deserializes: `String json = "..." + "...";`, a `JSON` field, or the event that
+  # a Bolt app test wraps in an Events API envelope and dispatches, `buildPayload("..." + "...")`.
+  JAVA_JSON_PAYLOAD = /(?:\bString\s+(?:json|JSON)\s*=|\bbuildPayload\()\s*((?:#{JAVA_STRING.source}#{JAVA_CONCATENATION.source})+)[;)]/
 
   module_function
 
@@ -58,15 +61,25 @@ module EventFixtures
     payloads = java_json_payloads(File.read(java_test_path))
     return if payloads.include?(JSON.parse(File.read(path)))
 
-    raise "#{relative(path)} differs from every `String json` payload in #{relative(java_test_path)}; " \
+    raise "#{relative(path)} differs from every payload in #{relative(java_test_path)}; " \
           'copy the payload again'
   end
 
-  # The parsed JSON of each `String json = ...;` or `String JSON = ...;` declaration in a Java source.
+  # The parsed JSON of each payload in a Java test source (JAVA_JSON_PAYLOAD).
   def java_json_payloads(source)
-    source.scan(JAVA_JSON_DECLARATION).filter_map do |(expression)|
-      JSON.parse(expression.scan(JAVA_STRING).map { |(literal)| JSON.parse("\"#{literal}\"") }.join)
-    rescue JSON::ParserError
+    source.scan(JAVA_JSON_PAYLOAD).filter_map do |(expression)|
+      parse_java_json(expression.scan(JAVA_STRING).map { |(literal)| JSON.parse("\"#{literal}\"") }.join)
+    end
+  end
+
+  # Gson also reads unquoted keys and single-quoted strings, and some upstream tests use them. YAML's flow
+  # syntax covers both, so it reads the text that is not strict JSON.
+  def parse_java_json(text)
+    JSON.parse(text)
+  rescue JSON::ParserError
+    begin
+      YAML.safe_load(text)
+    rescue Psych::Exception
       nil
     end
   end

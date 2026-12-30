@@ -65,9 +65,37 @@ class EventFixturesTest < Minitest::Test
     assert_equal [{ 'type' => 'foo', 'names' => ['a"b'] }], EventFixtures.java_json_payloads(source)
   end
 
+  def test_java_json_payloads_reads_events_that_a_bolt_app_test_dispatches
+    source = <<~'JAVA'
+      String started = buildPayload("{\n" +
+              "  \"type\": \"foo_started\"\n" +
+              "}");
+      String changed = buildPayload("{\"type\": \"foo_changed\"}");
+      String buildPayload(String event) {
+          return "{\"event\": " + event + "}";
+      }
+    JAVA
+    assert_equal [{ 'type' => 'foo_started' }, { 'type' => 'foo_changed' }], EventFixtures.java_json_payloads(source)
+  end
+
+  def test_java_json_payloads_reads_lenient_gson_syntax
+    source = <<~'JAVA'
+      String json = "{\n" + //
+              "    type: 'foo',\n" + //
+              "    link: { url: 'https://example.com', ts: '1.20' }\n" + //
+              "  }";
+    JAVA
+    assert_equal [{ 'type' => 'foo', 'link' => { 'url' => 'https://example.com', 'ts' => '1.20' } }],
+                 EventFixtures.java_json_payloads(source)
+  end
+
+  def test_java_json_payloads_skips_text_that_is_not_json
+    assert_empty EventFixtures.java_json_payloads('String json = "{\"type\": ";')
+  end
+
   def test_payload_must_equal_the_unit_test_json
     write('event_fixtures/FooPayload.json', '{"type": "other"}')
-    assert_invalid(/FooPayload\.json differs from every `String json` payload in .*FooEventTest\.java/)
+    assert_invalid(/FooPayload\.json differs from every payload in .*FooEventTest\.java/)
   end
 
   def test_unit_test_must_exist
