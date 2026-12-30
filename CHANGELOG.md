@@ -22,7 +22,7 @@ Require `from: "2027.1.0"`, because SwiftPM does not resolve a 2027 release from
 
 * Added `streamMessage` under `WebAPI_Chat` to stream any `AsyncSequence` of markdown, task updates, plans and Block Kit chunks into a message, with batching, backpressure, rate-limit retries and closing blocks. `makeStreamingMessage(channel:...)` controls the delivery of one message, including when Slack ends the session - #250, #255, #273, #274, #275, #304, #316
 * Added custom steps for Workflow Builder. Declare a step's inputs and outputs with `SlackFunction`, and handle it with `Router.onFunction(_:handler:)` - #323
-* Added typed `CodeChannel` helpers for the properties, commands and views of Slack Code channels - #255, #297, #302
+* Added typed `CodeChannel` helpers for the properties, commands and views of Slack Code channels - #255, #297, #302, #334
 * Added `Router.onUnmatched(_:)` to handle requests that no handler matches - #285
 * Added `Slack.Configuration.fromEnvironment(userAgent:)`, which reads the variables that `slack run` sets, and `Slack.Configuration(config:userAgent:)` for swift-configuration under the new `SwiftConfiguration` trait, which is off by default - #290
 * Added `SocketModeConfiguration.maxConcurrentHandlers` and `pingInterval` - #307, #329
