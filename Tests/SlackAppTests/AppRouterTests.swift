@@ -82,6 +82,46 @@ struct AppRouterTests {
         #expect(await tracker.text == "hello")
     }
 
+    @Test(arguments: [
+        (AssistantThreadContextChangedEvent.self, "assistant_thread_context_changed"),
+        (AssistantThreadStartedEvent.self, "assistant_thread_started"),
+        (EntityDetailsRequestedEvent.self, "entity_details_requested"),
+        (MessageMetadataDeletedEvent.self, "message_metadata_deleted"),
+        (MessageMetadataPostedEvent.self, "message_metadata_posted"),
+        (MessageMetadataUpdatedEvent.self, "message_metadata_updated"),
+        (SharedChannelInviteAcceptedEvent.self, "shared_channel_invite_accepted"),
+        (SharedChannelInviteApprovedEvent.self, "shared_channel_invite_approved"),
+        (SharedChannelInviteDeclinedEvent.self, "shared_channel_invite_declined"),
+        (SharedChannelInviteReceivedEvent.self, "shared_channel_invite_received"),
+    ] as [(any SlackEvent.Type, String)])
+    func `event reaches the handler of its own type`(eventType: any SlackEvent.Type, name: String) async throws {
+        let tracker = ValueTracker()
+        let router = Router()
+        router.onEvent { _, _ in await tracker.set("broad") }
+        func register(_ type: (some SlackEvent).Type) {
+            router.onEvent(type) { _, _, event in await tracker.set(event._type) }
+        }
+        register(eventType)
+
+        let json = """
+        {
+          "team_id": "T123",
+          "api_app_id": "A123",
+          "event": {"type": "\(name)"},
+          "type": "event_callback",
+          "event_id": "Ev123",
+          "event_time": 123
+        }
+        """
+        let envelope = try JSONDecoder().decode(EventsApiEnvelope<Event>.self, from: Data(json.utf8))
+        try await Router.FixedRouter(from: router).dispatch(
+            context: .event(makeEventContext()),
+            request: .event(envelope),
+        )
+
+        #expect(await tracker.value == name)
+    }
+
     @Test func `broad event dispatch uses last handler`() async throws {
         actor Tracker {
             private(set) var value: String?

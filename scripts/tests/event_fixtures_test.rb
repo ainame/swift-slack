@@ -118,7 +118,13 @@ class EventFixturesTest < Minitest::Test
   end
 
   def test_repository_payloads_match_their_upstream_unit_tests
-    assert_equal %w[AgentSessionStopped AgentSessionTitleChanged AppContextChanged EntityCommentsRequested FunctionExecuted ManagedAppDeleted UserConnection UserConnectionStatusRequested UserGuestStatusChanged],
+    assert_equal %w[
+      AgentSessionStopped AgentSessionTitleChanged AppContextChanged AssistantThreadContextChanged
+      AssistantThreadStarted EntityCommentsRequested EntityDetailsRequested FunctionExecuted ManagedAppDeleted
+      MessageMetadataDeleted MessageMetadataPosted MessageMetadataUpdated SharedChannelInviteAccepted
+      SharedChannelInviteApproved SharedChannelInviteDeclined SharedChannelInviteReceived UserConnection
+      UserConnectionStatusRequested UserGuestStatusChanged
+    ],
                  EventFixtures.local_paths.map { File.basename(_1, '.json').delete_suffix('Payload') }
   end
 end
