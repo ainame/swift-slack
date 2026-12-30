@@ -1,0 +1,19 @@
+{
+  "type": "entity_details_requested",
+  "user": "U014KLZE350",
+  "trigger_id": "1285887690115.1156727510051.43015732ffe3fc75a3e8e22ad7562efe",
+  "user_locale": "en-US",
+  "entity_url": "https://myappdomain.com/id/123",
+  "external_ref": {
+    "id": "myappdomain_incident_id_05"
+  },
+  "link": {
+    "url": "https://myappdomain.com",
+    "domain": "myappdomain.com"
+  },
+  "app_unfurl_url": "https://myappdomain.com/id/123?myquery=param",
+  "channel": "C123ABC456",
+  "message_ts": "1759856283.212899",
+  "thread_ts": "1759856283.212899",
+  "event_ts": "1759880869.953553"
+}

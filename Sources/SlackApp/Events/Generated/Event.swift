@@ -11,6 +11,8 @@ public enum Event: Decodable, Hashable, Sendable {
     case appRateLimited(AppRateLimitedEvent)
     case appRequested(AppRequestedEvent)
     case appUninstalled(AppUninstalledEvent)
+    case assistantThreadContextChanged(AssistantThreadContextChangedEvent)
+    case assistantThreadStarted(AssistantThreadStartedEvent)
     case callRejected(CallRejectedEvent)
     case channelArchive(ChannelArchiveEvent)
     case channelCreated(ChannelCreatedEvent)
@@ -27,6 +29,7 @@ public enum Event: Decodable, Hashable, Sendable {
     case emailDomainChanged(EmailDomainChangedEvent)
     case emojiChanged(EmojiChangedEvent)
     case entityCommentsRequested(EntityCommentsRequestedEvent)
+    case entityDetailsRequested(EntityDetailsRequestedEvent)
     case fileChange(FileChangeEvent)
     case fileCreated(FileCreatedEvent)
     case fileDeleted(FileDeletedEvent)
@@ -70,6 +73,9 @@ public enum Event: Decodable, Hashable, Sendable {
     case messageFileShare(MessageFileShareEvent)
     case messageGroupTopic(MessageGroupTopicEvent)
     case messageMe(MessageMeEvent)
+    case messageMetadataDeleted(MessageMetadataDeletedEvent)
+    case messageMetadataPosted(MessageMetadataPostedEvent)
+    case messageMetadataUpdated(MessageMetadataUpdatedEvent)
     case messageReplied(MessageRepliedEvent)
     case messageThreadBroadcast(MessageThreadBroadcastEvent)
     case pinAdded(PinAddedEvent)
@@ -78,6 +84,10 @@ public enum Event: Decodable, Hashable, Sendable {
     case reactionRemoved(ReactionRemovedEvent)
     case scopeDenied(ScopeDeniedEvent)
     case scopeGranted(ScopeGrantedEvent)
+    case sharedChannelInviteAccepted(SharedChannelInviteAcceptedEvent)
+    case sharedChannelInviteApproved(SharedChannelInviteApprovedEvent)
+    case sharedChannelInviteDeclined(SharedChannelInviteDeclinedEvent)
+    case sharedChannelInviteReceived(SharedChannelInviteReceivedEvent)
     case starAdded(StarAddedEvent)
     case starRemoved(StarRemovedEvent)
     case subteamCreated(SubteamCreatedEvent)
@@ -140,6 +150,8 @@ public enum Event: Decodable, Hashable, Sendable {
         "app_rate_limited": { try .appRateLimited(AppRateLimitedEvent(from: $0)) },
         "app_requested": { try .appRequested(AppRequestedEvent(from: $0)) },
         "app_uninstalled": { try .appUninstalled(AppUninstalledEvent(from: $0)) },
+        "assistant_thread_context_changed": { try .assistantThreadContextChanged(AssistantThreadContextChangedEvent(from: $0)) },
+        "assistant_thread_started": { try .assistantThreadStarted(AssistantThreadStartedEvent(from: $0)) },
         "call_rejected": { try .callRejected(CallRejectedEvent(from: $0)) },
         "channel_archive": { try .channelArchive(ChannelArchiveEvent(from: $0)) },
         "channel_created": { try .channelCreated(ChannelCreatedEvent(from: $0)) },
@@ -156,6 +168,7 @@ public enum Event: Decodable, Hashable, Sendable {
         "email_domain_changed": { try .emailDomainChanged(EmailDomainChangedEvent(from: $0)) },
         "emoji_changed": { try .emojiChanged(EmojiChangedEvent(from: $0)) },
         "entity_comments_requested": { try .entityCommentsRequested(EntityCommentsRequestedEvent(from: $0)) },
+        "entity_details_requested": { try .entityDetailsRequested(EntityDetailsRequestedEvent(from: $0)) },
         "file_change": { try .fileChange(FileChangeEvent(from: $0)) },
         "file_created": { try .fileCreated(FileCreatedEvent(from: $0)) },
         "file_deleted": { try .fileDeleted(FileDeletedEvent(from: $0)) },
@@ -183,12 +196,19 @@ public enum Event: Decodable, Hashable, Sendable {
         "managed_app_deleted": { try .managedAppDeleted(ManagedAppDeletedEvent(from: $0)) },
         "member_joined_channel": { try .memberJoinedChannel(MemberJoinedChannelEvent(from: $0)) },
         "member_left_channel": { try .memberLeftChannel(MemberLeftChannelEvent(from: $0)) },
+        "message_metadata_deleted": { try .messageMetadataDeleted(MessageMetadataDeletedEvent(from: $0)) },
+        "message_metadata_posted": { try .messageMetadataPosted(MessageMetadataPostedEvent(from: $0)) },
+        "message_metadata_updated": { try .messageMetadataUpdated(MessageMetadataUpdatedEvent(from: $0)) },
         "pin_added": { try .pinAdded(PinAddedEvent(from: $0)) },
         "pin_removed": { try .pinRemoved(PinRemovedEvent(from: $0)) },
         "reaction_added": { try .reactionAdded(ReactionAddedEvent(from: $0)) },
         "reaction_removed": { try .reactionRemoved(ReactionRemovedEvent(from: $0)) },
         "scope_denied": { try .scopeDenied(ScopeDeniedEvent(from: $0)) },
         "scope_granted": { try .scopeGranted(ScopeGrantedEvent(from: $0)) },
+        "shared_channel_invite_accepted": { try .sharedChannelInviteAccepted(SharedChannelInviteAcceptedEvent(from: $0)) },
+        "shared_channel_invite_approved": { try .sharedChannelInviteApproved(SharedChannelInviteApprovedEvent(from: $0)) },
+        "shared_channel_invite_declined": { try .sharedChannelInviteDeclined(SharedChannelInviteDeclinedEvent(from: $0)) },
+        "shared_channel_invite_received": { try .sharedChannelInviteReceived(SharedChannelInviteReceivedEvent(from: $0)) },
         "star_added": { try .starAdded(StarAddedEvent(from: $0)) },
         "star_removed": { try .starRemoved(StarRemovedEvent(from: $0)) },
         "subteam_created": { try .subteamCreated(SubteamCreatedEvent(from: $0)) },
@@ -259,6 +279,10 @@ public enum Event: Decodable, Hashable, Sendable {
             event
         case let .appUninstalled(event):
             event
+        case let .assistantThreadContextChanged(event):
+            event
+        case let .assistantThreadStarted(event):
+            event
         case let .callRejected(event):
             event
         case let .channelArchive(event):
@@ -290,6 +314,8 @@ public enum Event: Decodable, Hashable, Sendable {
         case let .emojiChanged(event):
             event
         case let .entityCommentsRequested(event):
+            event
+        case let .entityDetailsRequested(event):
             event
         case let .fileChange(event):
             event
@@ -377,6 +403,12 @@ public enum Event: Decodable, Hashable, Sendable {
             event
         case let .messageMe(event):
             event
+        case let .messageMetadataDeleted(event):
+            event
+        case let .messageMetadataPosted(event):
+            event
+        case let .messageMetadataUpdated(event):
+            event
         case let .messageReplied(event):
             event
         case let .messageThreadBroadcast(event):
@@ -392,6 +424,14 @@ public enum Event: Decodable, Hashable, Sendable {
         case let .scopeDenied(event):
             event
         case let .scopeGranted(event):
+            event
+        case let .sharedChannelInviteAccepted(event):
+            event
+        case let .sharedChannelInviteApproved(event):
+            event
+        case let .sharedChannelInviteDeclined(event):
+            event
+        case let .sharedChannelInviteReceived(event):
             event
         case let .starAdded(event):
             event

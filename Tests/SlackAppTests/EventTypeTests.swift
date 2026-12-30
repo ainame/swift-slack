@@ -17,6 +17,26 @@ struct EventTests {
         #expect(connection.triggerId == nil)
     }
 
+    @Test func `message metadata update keeps the free-form event payload readable`() throws {
+        // From java-slack-sdk MessageMetadataUpdatedEventTest, with a nested value and a number added.
+        let data = Data(
+            #"{"type":"message_metadata_updated","channel_id":"C111","message_ts":"1651474122.891839","previous_metadata":{"event_type":"java-sdk-test-example","event_payload":{"state":"initial"}},"metadata":{"event_type":"java-sdk-test-example","event_payload":{"state":"modified","count":2,"owner":{"id":"U111"}}}}"#
+                .utf8,
+        )
+        guard case let .messageMetadataUpdated(event) = try JSONDecoder().decode(Event.self, from: data) else {
+            Issue.record("Expected a message metadata update")
+            return
+        }
+        let metadata = try #require(event.metadata).additionalProperties.value
+        #expect(metadata["event_type"] as? String == "java-sdk-test-example")
+        let payload = try #require(metadata["event_payload"] as? [String: (any Sendable)?])
+        #expect(payload["state"] as? String == "modified")
+        #expect(payload["count"] as? Int == 2)
+        #expect((payload["owner"] as? [String: (any Sendable)?])?["id"] as? String == "U111")
+        let previous = try #require(event.previousMetadata).additionalProperties.value
+        #expect((previous["event_payload"] as? [String: (any Sendable)?])?["state"] as? String == "initial")
+    }
+
     // MARK: - Regular Message Tests
 
     @Test
