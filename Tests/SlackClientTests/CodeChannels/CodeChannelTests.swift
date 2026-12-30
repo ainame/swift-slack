@@ -135,6 +135,10 @@ struct CodeChannelTests {
             ["type": "list", "list_id": "F2"],
         ),
         (
+            .list(listId: "F2", accessLevel: .read, name: "Tasks"),
+            ["type": "list", "list_id": "F2", "access_level": "read", "name": "Tasks"],
+        ),
+        (
             .pullRequest(key: "example/project#42", url: "https://github.com/example/project/pull/42"),
             ["type": "pull_request", "view_key": "example/project#42", "pr_url": "https://github.com/example/project/pull/42"],
         ),

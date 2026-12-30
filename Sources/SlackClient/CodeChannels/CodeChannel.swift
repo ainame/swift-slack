@@ -199,15 +199,18 @@ public enum CodeChannel {
         )
 
         /// A Slack List created by the agent or already shared in the channel.
-        case list(listId: String, name: String? = nil)
+        ///
+        /// For a list the agent did not create, Slack caps `accessLevel` at the agent's own access. A list that
+        /// already has a tab in the channel keeps that tab's access level.
+        case list(listId: String, accessLevel: AccessLevel? = nil, name: String? = nil)
         /// A GitHub pull request. Slack uses `key` as the view's stable identity.
         case pullRequest(key: String, url: String, name: String? = nil)
 
-        /// The access a canvas view grants the channel's members. Slack defaults to `write`.
+        /// The access a canvas or list view grants the channel's members. Slack defaults to `write`.
         public enum AccessLevel: String, Sendable, Hashable {
             case read
             case write
-            /// Members can read and comment but not edit, so the agent remains the canvas's only author.
+            /// Members can read and comment but not edit, so the agent remains a canvas's only author.
             case comment
         }
     }
