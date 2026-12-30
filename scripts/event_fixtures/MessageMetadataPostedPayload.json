@@ -1,0 +1,16 @@
+{
+  "type": "message_metadata_posted",
+  "app_id": "A111",
+  "bot_id": "B111",
+  "user_id": "U111",
+  "team_id": "T111",
+  "channel_id": "C111",
+  "metadata": {
+    "event_type": "java-sdk-test-example",
+    "event_payload": {
+      "state": "initial"
+    }
+  },
+  "message_ts": "1651474122.891839",
+  "event_ts": "1651474122.891839"
+}

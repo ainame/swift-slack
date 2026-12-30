@@ -1,0 +1,10 @@
+{
+  "type": "assistant_thread_context_changed",
+  "assistant_thread": {
+    "user_id": "W222",
+    "context": {"channel_id": "C333", "team_id": "T111", "enterprise_id": "E111"},
+    "channel_id": "D111",
+    "thread_ts": "1726133698.626339"
+  },
+  "event_ts": "1726133698.665188"
+}

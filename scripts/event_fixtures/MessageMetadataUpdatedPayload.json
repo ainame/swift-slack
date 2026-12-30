@@ -1,0 +1,22 @@
+{
+  "type": "message_metadata_updated",
+  "channel_id": "C111",
+  "event_ts": "1651474126.005400",
+  "previous_metadata": {
+    "event_type": "java-sdk-test-example",
+    "event_payload": {
+      "state": "initial"
+    }
+  },
+  "app_id": "A111",
+  "bot_id": "B111",
+  "user_id": "U111",
+  "team_id": "T111",
+  "message_ts": "1651474122.891839",
+  "metadata": {
+    "event_type": "java-sdk-test-example",
+    "event_payload": {
+      "state": "modified"
+    }
+  }
+}
