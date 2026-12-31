@@ -12,11 +12,10 @@ on:
         type: string
 
 jobs:
-  publish:
+  assemble:
     runs-on: ubuntu-26.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      restored: ${{ steps.documentation.outputs.restored }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -52,8 +51,17 @@ jobs:
           name: ${{ inputs.artifact-name }}
           path: docs/swift-slack
 
+  # A job of its own, because deploy-pages sometimes does not find an artifact uploaded just before it
+  # in the same job: https://github.com/actions/deploy-pages/issues/451
+  deploy:
+    if: needs.assemble.outputs.restored == 'true'
+    needs: assemble
+    runs-on: ubuntu-26.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
-        if: steps.documentation.outputs.restored == 'true'
         id: deployment
         uses: actions/deploy-pages@v5
         with:
