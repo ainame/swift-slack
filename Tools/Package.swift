@@ -13,8 +13,8 @@ let package = Package(
         // renovate: datasource=github-release-attachments depName=nicklockwood/SwiftFormat versioning=semver
         .binaryTarget(
             name: "swiftformat",
-            url: "https://github.com/nicklockwood/SwiftFormat/releases/download/0.63.1/swiftformat.artifactbundle.zip",
-            checksum: "7b24a274b64c5510ae618b86da78ca24f64f61f376b5fd825881c4276784c8b7",
+            url: "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.8/swiftformat.artifactbundle.zip",
+            checksum: "f1facdc9efbeb9cad2af7e91836178ca9854f909e86347385b263cd85ab44c3b",
         ),
         // Formats files outside this package, so `make format` grants write access to the
         // repository with `--allow-writing-to-directory` instead of the package directory.
