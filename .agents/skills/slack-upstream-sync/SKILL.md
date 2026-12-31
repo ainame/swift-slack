@@ -68,15 +68,20 @@ For events, compare the Java event classes with java-slack-sdk's recorded
 `json-logs/samples/events` and `scripts/event_fixtures.yml`:
 
 - A new event class without a recorded fixture is generated only through
-  `scripts/event_fixtures.yml`. Copy the payload of its upstream unit test verbatim
-  when that test deserializes a complete payload; otherwise record the event as a
-  coverage gap. Do not build a payload from Slack documentation or other SDKs.
+  `scripts/event_fixtures.yml`. Copy the payload verbatim from an upstream unit
+  test that deserializes a complete payload: a model test, or a Bolt app test that
+  dispatches the event.
+- If no upstream test has one, the example event of its docs.slack.dev reference page
+  may serve as a `docs` entry, only when the Java class, that example and the
+  node-slack-sdk type agree on every key. Otherwise record the event as a coverage
+  gap. Do not build a payload any other way.
 - Cross-check a copied payload against the Slack event reference and the other SDKs'
   types. Record fields that they document but the Java class lacks (for example
   `enterprise_id` on `agent_session_title_changed`) as gaps, not `added` overrides,
   because no recorded payload carries them.
 - Generation fails when a copy drifts from its unit test: copy it again and review the
-  changed fields. It also fails once upstream records the event: delete the copy and
+  changed fields. Nothing re-checks a `docs` copy, so compare it with its page during
+  a sync. Generation also fails once upstream records the event: delete the copy and
   its entry, then review the recorded fixture like any other.
 - When a sync adds cases to an existing public enum such as `Event`, `Block` or
   `CodeChannel.View`, describe the addition under Added and use the inline

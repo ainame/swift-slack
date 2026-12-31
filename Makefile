@@ -23,8 +23,8 @@ format:
 format-generated:
 	$(SWIFTFORMAT) "$(CURDIR)/Sources/SlackClient/WebAPI/Generated" "$(CURDIR)/Sources/SlackApp/Events/Generated" "$(CURDIR)/Tests/SlackClientTests/Generated"
 
-# Decodes every generated method's and event's upstream java-slack-sdk fixture with the generated types and
-# checks the fixtures against the generated schemas (scripts/check_fixtures.rb, scan_fixture_mismatches.rb).
+# Decodes the fixture of every generated method and event (from upstream java-slack-sdk, or listed in
+# scripts/event_fixtures.yml) with the generated types and checks the fixtures against the generated schemas (scripts/check_fixtures.rb, scan_fixture_mismatches.rb).
 check-fixtures: tree-sitter-java
 	bundle exec ruby scripts/generate_webapi.rb > /dev/null
 	bundle exec ruby scripts/scan_fixture_mismatches.rb

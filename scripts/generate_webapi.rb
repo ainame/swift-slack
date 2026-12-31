@@ -7,7 +7,8 @@
 #     (scripts/lib/java_openapi.rb), with the explicit exceptions in scripts/java_type_overrides.yml.
 #   * Only methods and events with an upstream java-slack-sdk fixture are generated, so every generated type
 #     is checked against a recorded payload (scripts/check_fixtures.rb). Events that java-slack-sdk models
-#     but has not recorded use the payload of their upstream unit test instead (scripts/event_fixtures.yml).
+#     but has not recorded use the payload of an upstream unit test, or of Slack's event reference, instead
+#     (scripts/event_fixtures.yml).
 
 require 'fileutils'
 require 'json'
