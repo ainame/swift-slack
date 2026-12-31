@@ -14,7 +14,7 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 #### Added
 
-* Added `SCIMClient` for the SCIM API 2.0, which manages the users and groups of an organization, and `AuditLogsClient` for the Audit Logs API, which reads its audit events. Both are separate from `Slack` because they need a user token of an administrator or owner. The `SCIMAPI` and `AuditLogsAPI` traits, on by default, control them - #352
+* Added `SCIMClient` for the SCIM API 2.0, which manages the users and groups of an organization, and `AuditLogsClient` for the Audit Logs API, which reads its audit events. Both are separate from `Slack` because they need a user token instead of the app's bot token: of an administrator or owner for SCIM, and of an owner of the Enterprise organization for audit logs. The `SCIMAPI` and `AuditLogsAPI` traits, on by default, control them - #352
 
 ### Maintenance
 

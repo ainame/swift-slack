@@ -4,9 +4,9 @@ import OpenAPIRuntime
 
 /// A client for Slack's [Audit Logs API](https://docs.slack.dev/reference/audit-logs-api/).
 ///
-/// The Audit Logs API reads the audit events of an Enterprise organization. It needs a user token with the
-/// `auditlogs:read` scope, not the app's bot token, so it has its own client instead of being part of
-/// ``Slack/client``.
+/// The Audit Logs API reads the audit events of an Enterprise organization. It needs the user token of an owner of
+/// the organization with the `auditlogs:read` scope, not the app's bot token, so it has its own client instead of
+/// being part of ``Slack/client``.
 ///
 /// ```swift
 /// let auditLogs = AuditLogsClient(token: "xoxp-...", transport: AsyncHTTPClientTransport())
