@@ -5,7 +5,8 @@
 # generated types, and fails unless all of them decode.
 #
 #   1. Preprocesses the fixtures (scripts/lib/java_openapi/fixture_placeholders.rb) into .tmp/Fixtures/
-#      api/<method>.json (or <Schema>.json for the APIs in scripts/rest_apis) and events/<EventSchema>.json, using .tmp/WebAPI/openapi.json from `make generate`.
+#      api/<method>.json (api/<Schema>.json for the APIs in scripts/rest_apis) and events/<EventSchema>.json,
+#      using .tmp/WebAPI/openapi.json from `make generate`.
 #   2. Runs the Swift tests that read them: FixtureDecodingTests in SlackClientTests (responses) and
 #      SlackAppTests (events). Without SLACK_FIXTURES_DIR those tests are skipped.
 #
