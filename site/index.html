@@ -142,17 +142,10 @@ router.<span class="f">onEvent</span><span class="p">(</span>AppMentionEvent.<sp
         <svg class="down" viewBox="0 0 342 72" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M82 8V20Q82 32 94 32H248Q260 32 260 20V8M171 32V54"/><path fill="currentColor" d="M158 50L171 70L184 50Z"/></svg>
         <div class="stage white"><img src="logo.svg" width="90" height="72" alt=""><h3>swift-slack</h3></div>
       </div>
-      <p>Every few weeks, an <a href="https://github.com/ainame/swift-slack/blob/main/.agents/skills/slack-upstream-sync/SKILL.md">agent skill</a> runs both and opens a pull request for a person to merge. See the <a href="https://github.com/ainame/swift-slack/blob/main/UPSTREAM.md">sync history</a>.</p>
-      <details>
-        <summary>What isn’t covered</summary>
-        <ul>
-          <li>Two administrator methods that send or return files: <code>admin.analytics.getFile</code> and <code>admin.usergroups.uploadUsers</code>.</li>
-          <li>One event, <a href="https://github.com/ainame/swift-slack/issues/335">tracked in an issue</a>: <code>shared_channel_invite_requested</code></li>
-          <li>Legacy APIs that Slack has replaced, such as <code>channels.*</code> and RTM.</li>
-          <li>Installing one app in many workspaces with OAuth. An app runs with one bot token.</li>
-          <li>The SCIM, Audit Logs and Status APIs, and sending to incoming webhooks.</li>
-        </ul>
-      </details>
+      <p>Every few weeks, an <a href="https://github.com/ainame/swift-slack/blob/main/.agents/skills/slack-upstream-sync/SKILL.md">agent skill</a> runs both and opens a pull request for the maintainer to merge. See the <a href="https://github.com/ainame/swift-slack/blob/main/UPSTREAM.md">sync history</a>.</p>
+      <h3>Found something missing?</h3>
+      <p>If a method, event or field is missing or doesn’t work as you expect, please <a href="https://github.com/ainame/swift-slack/issues/new">open an issue</a>.</p>
+      <p class="small">Not supported today: installing one app in many workspaces with OAuth, sending to incoming webhooks, and the SCIM, Audit Logs and Status APIs.</p>
     </section>
 
     <section id="new">

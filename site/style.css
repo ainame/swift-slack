@@ -84,9 +84,7 @@ section.hero { padding: 3.5rem 0 5rem; }
 .stage.blue { background: var(--blue); }
 .stage.green { background: var(--green); }
 .stage.white { gap: 0.5rem; background: white; }
-details { margin-top: 1.5rem; }
-summary { font-weight: 600; cursor: pointer; }
-details li { margin-top: 0.5rem; max-width: 65ch; }
+#keeps-up > h3 { margin-top: 2.5rem; }
 
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); background: var(--ink); color: white; }
 .split .code { padding: 4.5rem 3rem 4.5rem max(1.5rem, (100vw - 1200px) / 2); }
