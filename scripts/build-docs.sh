@@ -27,3 +27,6 @@ swift package --enable-all-traits --allow-writing-to-directory "${OUTPUT_DIR}" \
     --source-service-base-url https://github.com/ainame/swift-slack/blob/main \
     --checkout-path "$(pwd)" \
     --hosting-base-path "${HOSTING_BASE_PATH}"
+
+# The landing page replaces DocC's root page, which has no content of its own.
+cp site/* "${OUTPUT_DIR}/"

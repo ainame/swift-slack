@@ -6,12 +6,16 @@ on:
     paths:
       - 'Sources/**'
       - 'Package.swift'
+      - 'site/**'
+      - 'scripts/build-docs.sh'
       - '.github/workflows/docc.yml'
   pull_request:
     branches: [main]
     paths:
       - 'Sources/**'
       - 'Package.swift'
+      - 'site/**'
+      - 'scripts/build-docs.sh'
       - '.github/workflows/docc.yml'
   workflow_dispatch:
 
