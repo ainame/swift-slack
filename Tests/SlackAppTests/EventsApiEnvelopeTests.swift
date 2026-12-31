@@ -6,7 +6,7 @@ import Testing
 struct EventsApiEnvelopeTests {
     @Test
     func `org-level install fields decode`() throws {
-        let json = """
+        let json = try #require("""
         {
           "token": "legacy",
           "team_id": "T123",
@@ -37,7 +37,7 @@ struct EventsApiEnvelopeTests {
           ],
           "is_ext_shared_channel": true
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let envelope = try JSONDecoder().decode(EventsApiEnvelope<Event>.self, from: json)
 
@@ -84,7 +84,7 @@ struct EventsApiEnvelopeTests {
 
     @Test
     func `optional fields may be absent`() throws {
-        let json = """
+        let json = try #require("""
         {
           "team_id": "T123",
           "api_app_id": "A123",
@@ -93,7 +93,7 @@ struct EventsApiEnvelopeTests {
           "event_id": "Ev123",
           "event_time": 123
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let envelope = try JSONDecoder().decode(EventsApiEnvelope<Event>.self, from: json)
 

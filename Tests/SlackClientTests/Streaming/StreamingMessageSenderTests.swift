@@ -118,7 +118,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test
-    func `stops the message with the parts so far and rethrows when the input throws`() async throws {
+    func `stops the message with the parts so far and rethrows when the input throws`() async {
         let transport = FakeTransport()
         let parts = AsyncThrowingStream<Part, any Error> { continuation in
             continuation.yield(.markdown("partial"))
@@ -136,7 +136,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test
-    func `posts nothing when the input throws before producing anything`() async throws {
+    func `posts nothing when the input throws before producing anything`() async {
         let transport = FakeTransport()
         let parts = AsyncThrowingStream<Part, any Error> { $0.finish(throwing: InputError()) }
 
@@ -231,7 +231,7 @@ struct StreamingMessageSenderTests {
     func `stops the message without content when a call completes after the sending task is cancelled`(
         method: String,
         path: InputPath,
-    ) async throws {
+    ) async {
         // The paused call completes despite the cancellation, so the sender learns the outcome, including the ts.
         let transport = FakeTransport(pausing: method)
         let input = ManualInput()
@@ -313,7 +313,7 @@ struct StreamingMessageSenderTests {
     @Test(.timeLimit(.minutes(1)), arguments: InputPath.allCases)
     func `stops the message without content when the closing start completes after the sending task is cancelled`(
         path: InputPath,
-    ) async throws {
+    ) async {
         let transport = FakeTransport(pausing: "start")
         let sending = Task {
             try await send(makeDelivery(transport, blocks: blocks), AsyncStream<Part> { $0.finish() }, through: path)
@@ -333,7 +333,7 @@ struct StreamingMessageSenderTests {
     @Test(.timeLimit(.minutes(1)), arguments: InputPath.allCases)
     func `discards the parts buffered during the minimum interval when the sending task is cancelled`(
         path: InputPath,
-    ) async throws {
+    ) async {
         let transport = FakeTransport()
         let input = ManualInput()
         let (sleeps, sleepContinuation) = AsyncStream.makeStream(of: Duration.self)
@@ -364,7 +364,7 @@ struct StreamingMessageSenderTests {
     @Test(.timeLimit(.minutes(1)), arguments: InputPath.allCases)
     func `throws CancellationError when the input finishes because the sending task is cancelled`(
         path: InputPath,
-    ) async throws {
+    ) async {
         // An AsyncStream ends without an error when the task reading it is cancelled.
         let transport = FakeTransport()
         let (parts, continuation) = AsyncStream.makeStream(of: Part.self)
@@ -419,7 +419,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `finishes the start in flight but discards the queued parts when Slack ends the session`() async throws {
+    func `finishes the start in flight but discards the queued parts when Slack ends the session`() async {
         let transport = FakeTransport(holding: "start")
         let (parts, continuation) = AsyncThrowingStream.makeStream(of: Part.self)
         let sending = Task {
@@ -439,7 +439,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `finishes the append in flight and makes no further call when Slack ends the session`() async throws {
+    func `finishes the append in flight and makes no further call when Slack ends the session`() async {
         let transport = FakeTransport(holding: "append")
         let (parts, continuation) = AsyncThrowingStream.makeStream(of: Part.self)
         let sending = Task {
@@ -464,7 +464,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `ignores a call that fails after Slack ends the session and does not stop the message`() async throws {
+    func `ignores a call that fails after Slack ends the session and does not stop the message`() async {
         let transport = FakeTransport(failing: ["append"], holding: "append")
         let (parts, continuation) = AsyncThrowingStream.makeStream(of: Part.self)
         let sending = Task {
@@ -484,7 +484,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `ignores the stop in flight after a failed call when Slack ends the session`() async throws {
+    func `ignores the stop in flight after a failed call when Slack ends the session`() async {
         // The failed append closes the buffer, but the input is still read, so the signal still takes effect.
         let transport = FakeTransport(failing: ["append"], holding: "stopOnce")
         let (parts, continuation) = AsyncThrowingStream.makeStream(of: Part.self)
@@ -506,7 +506,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `does not report a cleanup stop that fails after Slack ends the session`() async throws {
+    func `does not report a cleanup stop that fails after Slack ends the session`() async {
         // The cleanup stop is answered with a failure only once Slack has ended the session.
         let transport = FakeTransport(failing: ["append", "stopOnce"], holding: "stopOnce")
         let log = LogRecorder()
@@ -533,7 +533,7 @@ struct StreamingMessageSenderTests {
     @Test(.timeLimit(.minutes(1)), arguments: InputPath.allCases)
     func `throws SessionStopped instead of the cancellation when Slack ends the session during the cleanup stop`(
         path: InputPath,
-    ) async throws {
+    ) async {
         let transport = FakeTransport(holding: "stopOnce")
         let input = ManualInput()
         await input.yield(.markdown("first"))
@@ -559,7 +559,7 @@ struct StreamingMessageSenderTests {
     @Test(.timeLimit(.minutes(1)), arguments: InputPath.allCases)
     func `makes no cleanup stop when Slack ends the session during a call in a cancelled task`(
         path: InputPath,
-    ) async throws {
+    ) async {
         let transport = FakeTransport(holding: "append")
         let input = ManualInput()
         await input.yield(.markdown("first"))
@@ -577,7 +577,7 @@ struct StreamingMessageSenderTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `stops waiting the minimum interval and discards the queued parts when Slack ends the session`() async throws {
+    func `stops waiting the minimum interval and discards the queued parts when Slack ends the session`() async {
         let transport = FakeTransport()
         let (parts, continuation) = AsyncThrowingStream.makeStream(of: Part.self)
         let (sleeps, sleepContinuation) = AsyncStream.makeStream(of: Duration.self)

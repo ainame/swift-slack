@@ -574,7 +574,7 @@ struct AppRouterTests {
         #expect(await tracker.value == "event")
     }
 
-    @Test func `onUnmatched errors go to onError`() async throws {
+    @Test func `onUnmatched errors go to onError`() async {
         struct Failure: Error {}
         let tracker = ValueTracker()
         let router = Router()

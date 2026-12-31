@@ -194,7 +194,7 @@ struct CodeChannelTests {
         ("agentsConversationsSetCommands", "agents.conversations.setCommands"),
         ("agentsConversationsSetView", "agents.conversations.setView"),
     ])
-    func `throws CodeChannel.Error when Slack answers ok false`(operationID: String, method: String) async throws {
+    func `throws CodeChannel.Error when Slack answers ok false`(operationID: String, method: String) async {
         let http = SlackHTTP(response: #"{"ok":false,"error":"channel_not_found"}"#)
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
 

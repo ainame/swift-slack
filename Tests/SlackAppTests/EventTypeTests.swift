@@ -41,7 +41,7 @@ struct EventTests {
 
     @Test
     func `regular message without subtype`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "channel": "C1234567890",
@@ -49,7 +49,7 @@ struct EventTests {
             "text": "Hello, world!",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)
@@ -68,7 +68,7 @@ struct EventTests {
 
     @Test
     func `bot message`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "subtype": "bot_message",
@@ -77,7 +77,7 @@ struct EventTests {
             "bot_id": "B1234567890",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)
@@ -93,7 +93,7 @@ struct EventTests {
 
     @Test
     func `message changed`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "subtype": "message_changed",
@@ -106,7 +106,7 @@ struct EventTests {
                 "ts": "1234567890.123450"
             }
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)
@@ -121,7 +121,7 @@ struct EventTests {
 
     @Test
     func `channel join message`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "subtype": "channel_join",
@@ -130,7 +130,7 @@ struct EventTests {
             "text": "<@U1234567890> has joined the channel",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)
@@ -147,7 +147,7 @@ struct EventTests {
 
     @Test
     func `unknown subtype`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "subtype": "new_experimental_subtype",
@@ -155,7 +155,7 @@ struct EventTests {
             "text": "Some new message type",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)
@@ -170,7 +170,7 @@ struct EventTests {
 
     @Test
     func `empty subtype`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "subtype": "",
@@ -178,7 +178,7 @@ struct EventTests {
             "text": "Message with empty subtype",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)
@@ -195,7 +195,7 @@ struct EventTests {
 
     @Test
     func `message with null subtype`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "subtype": null,
@@ -203,7 +203,7 @@ struct EventTests {
             "text": "Message with null subtype",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)
@@ -218,7 +218,7 @@ struct EventTests {
 
     @Test
     func `message with invalid subtype type`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "subtype": 123,
@@ -226,7 +226,7 @@ struct EventTests {
             "text": "Message with numeric subtype",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
 
@@ -261,14 +261,14 @@ struct EventTests {
         ]
 
         for (subtype, expectedCase) in subtypeTests {
-            let json = """
+            let json = try #require("""
             {
                 "type": "message",
                 "subtype": "\(subtype)",
                 "channel": "C1234567890",
                 "ts": "1234567890.123456"
             }
-            """.data(using: .utf8)!
+            """.data(using: .utf8))
 
             let decoder = JSONDecoder()
             let eventType = try decoder.decode(Event.self, from: json)
@@ -287,7 +287,7 @@ struct EventTests {
 
     @Test
     func `message payload extraction`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "channel": "C1234567890",
@@ -295,7 +295,7 @@ struct EventTests {
             "text": "Test message",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)
@@ -312,14 +312,14 @@ struct EventTests {
 
     @Test
     func `unsupported payload extraction`() throws {
-        let json = """
+        let json = try #require("""
         {
             "type": "message",
             "subtype": "future_subtype",
             "channel": "C1234567890",
             "ts": "1234567890.123456"
         }
-        """.data(using: .utf8)!
+        """.data(using: .utf8))
 
         let decoder = JSONDecoder()
         let eventType = try decoder.decode(Event.self, from: json)

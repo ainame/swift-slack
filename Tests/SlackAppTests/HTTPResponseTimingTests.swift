@@ -1,11 +1,11 @@
 import Foundation
-#if canImport(FoundationNetworking)
-import FoundationNetworking
-#endif
 import HTTPTypes
 @testable import SlackApp
 import SlackClient
 import Testing
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// Checks through the public API that Slack gets its response while the handler is still working.
 struct HTTPResponseTimingTests {

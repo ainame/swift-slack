@@ -160,7 +160,7 @@ struct SocketModeAcknowledgerTests {
         #expect(await messages.texts.count == 1)
     }
 
-    @Test func `throwing onUnmatched gets no acknowledgement`() async throws {
+    @Test func `throwing onUnmatched gets no acknowledgement`() async {
         struct Failure: Error {}
         let router = Router()
         router.onUnmatched { _, _ in throw Failure() }
