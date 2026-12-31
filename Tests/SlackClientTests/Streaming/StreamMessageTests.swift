@@ -131,7 +131,7 @@ struct StreamMessageTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `stops waiting Retry-After and does not retry when Slack ends the session`() async throws {
+    func `stops waiting Retry-After and does not retry when Slack ends the session`() async {
         let http = SlackHTTP(rateLimitedOnce: "chatStartStream", retryAfter: "3600")
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
         let transport = WebAPIStreamingTransport(
@@ -168,7 +168,7 @@ struct StreamMessageTests {
     @Test(.timeLimit(.minutes(1)), arguments: InputPath.allCases)
     func `making a streaming message sends nothing, and a stop before sending keeps it from starting`(
         path: InputPath,
-    ) async throws {
+    ) async {
         let http = SlackHTTP()
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
         let delivery = makeDelivery(client)
@@ -212,7 +212,7 @@ struct StreamMessageTests {
     @Test(.timeLimit(.minutes(1)), arguments: InputPath.allCases)
     func `a session stop through the delivery ends the closing stop's Retry-After wait after the input finishes`(
         path: InputPath,
-    ) async throws {
+    ) async {
         let http = SlackHTTP(rateLimitedOnce: "chatStopStream", retryAfter: "3600")
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
         let input = ManualInput()
@@ -283,7 +283,7 @@ struct StreamMessageTests {
     func `abandons a request in flight when the sending task is cancelled and stops only a message with a ts`(
         method: String,
         path: InputPath,
-    ) async throws {
+    ) async {
         // The paused request reaches the server, which throws on release like an HTTP client abandoning it.
         let http = SlackHTTP(pausing: method)
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
@@ -318,7 +318,7 @@ struct StreamMessageTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `rethrows URLError.cancelled from a request abandoned on cancellation`() async throws {
+    func `rethrows URLError.cancelled from a request abandoned on cancellation`() async {
         let http = SlackHTTP(pausing: "chatAppendStream", abandonedWith: URLError(.cancelled))
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
         let input = ManualInput()
@@ -341,7 +341,7 @@ struct StreamMessageTests {
     func `ends a Retry-After wait on cancellation without resending its parts`(
         method: String,
         path: InputPath,
-    ) async throws {
+    ) async {
         let http = SlackHTTP(rateLimitedOnce: method, retryAfter: "3600")
         let waits = Waits()
         let delivery = await rateLimitedDelivery(http, waits: waits)
@@ -379,7 +379,7 @@ struct StreamMessageTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `makes the cleanup stop once without waiting when Slack rate limits it`() async throws {
+    func `makes the cleanup stop once without waiting when Slack rate limits it`() async {
         let http = SlackHTTP(rateLimitedOnce: "chatStopStream", retryAfter: "3600", throwing: "chatAppendStream")
         let waits = Waits(blocksFirstWait: false)
         let delivery = await rateLimitedDelivery(http, waits: waits)
@@ -398,7 +398,7 @@ struct StreamMessageTests {
     }
 
     @Test(.timeLimit(.minutes(1)), arguments: [false, true])
-    func `reports a failed cleanup stop to the logger the caller passes`(throughFactory: Bool) async throws {
+    func `reports a failed cleanup stop to the logger the caller passes`(throughFactory: Bool) async {
         let http = SlackHTTP(failing: "chatStopStream", code: "message_not_in_streaming_state", throwing: "chatAppendStream")
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
         let log = LogRecorder(metadata: ["request": "R1"])
@@ -423,7 +423,7 @@ struct StreamMessageTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func `logs the delivery's channel without modifying the caller's logger`() async throws {
+    func `logs the delivery's channel without modifying the caller's logger`() async {
         let http = SlackHTTP(failing: "chatStopStream", code: "message_not_in_streaming_state", throwing: "chatAppendStream")
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
         let log = LogRecorder(metadata: ["slack.channel": "caller"])
@@ -436,7 +436,7 @@ struct StreamMessageTests {
     }
 
     @Test
-    func `throws StreamingMessage.Error when Slack answers ok false`() async throws {
+    func `throws StreamingMessage.Error when Slack answers ok false`() async {
         let http = SlackHTTP(failing: "chatStartStream", code: "not_in_channel")
         let client = await Slack(transport: http, configuration: .init(token: "xoxb-test")).client
 
@@ -483,7 +483,7 @@ struct StreamMessageTests {
     }
 
     @Test(.timeLimit(.minutes(1)), arguments: ["chat.appendStream", "chat.stopStream"])
-    func `preserves a stream length error and attempts one empty cleanup stop`(method: String) async throws {
+    func `preserves a stream length error and attempts one empty cleanup stop`(method: String) async {
         let append = method == "chat.appendStream"
         let http = SlackHTTP(failing: append ? "chatAppendStream" : "chatStopStream", code: "msg_too_long")
         let client = await Slack(transport: http).client
