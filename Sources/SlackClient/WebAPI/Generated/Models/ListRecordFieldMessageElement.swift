@@ -52,10 +52,18 @@ extension Components.Schemas {
 
 extension Components.Schemas.ListRecordFieldMessageElement {
     public var message: Components.Schemas.Message? {
-        if case let .Message(value) = self { value } else { nil }
+        if case let .Message(value) = self {
+            value
+        } else {
+            nil
+        }
     }
 
     public var permalink: Swift.String? {
-        if case let .case2(value) = self { value } else { nil }
+        if case let .case2(value) = self {
+            value
+        } else {
+            nil
+        }
     }
 }

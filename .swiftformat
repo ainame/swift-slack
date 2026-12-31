@@ -23,6 +23,11 @@
 --enable wrap
 --enable wrapArguments
 --enable wrapAttributes
+--enable wrapFunctionBodies
+--enable wrapIfExpressionBodies
+--enable wrapIfStatementBodies
+--enable wrapLoopBodies
+--enable wrapPropertyBodies
 --enable sortImports
 --disable andOperator
 --disable docComments
