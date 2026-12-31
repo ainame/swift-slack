@@ -63,6 +63,7 @@ update:
 
 doc:
 	./scripts/build-docs.sh
+	cp site/* docs/swift-slack/
 
 doc-preview: doc
 	python3 -m http.server 8080 -d docs
