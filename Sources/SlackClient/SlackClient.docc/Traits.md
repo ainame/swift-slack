@@ -70,6 +70,13 @@ Each trait enables the operations for one group of Slack Web API methods:
 
 A method is generated only when java-slack-sdk has a recorded response for it, so a group may not include every method Slack documents.
 
+## Organization API Traits
+
+These traits enable the clients of Slack APIs other than the Web API. See <doc:OrganizationAPIs>.
+
+- `SCIMAPI`: Enables `SCIMClient`, which manages users and groups through the SCIM API.
+- `AuditLogsAPI`: Enables `AuditLogsClient`, which reads audit events through the Audit Logs API.
+
 ## Feature Traits
 
 - `SocketMode`: Enables Socket Mode in `SlackApp` and `SlackKit`. It also enables `WebAPI_Apps`, which Socket Mode uses to open connections.

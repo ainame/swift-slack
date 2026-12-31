@@ -1,0 +1,181 @@
+# The Audit Logs API: https://docs.slack.dev/reference/audit-logs-api/
+# See scripts/lib/rest_apis.rb for the format.
+#
+# Error responses are not declared: Slack answers some of them (such as a missing or invalid token) with an
+# empty body, which a declared JSON body would turn into a decoding error that hides the status code.
+openapi: 3.1.0
+info:
+  title: Audit Logs API
+  version: '1'
+servers:
+  - url: https://api.slack.com/audit/v1
+x-swift-trait: AuditLogsAPI
+x-swift-client: AuditLogsClient
+x-operation-prefix: auditLogs
+x-schema-prefix: AuditLogs
+x-java-fixtures:
+  auditLogsGetLogs: audit/v1/logs
+  auditLogsGetSchemas: audit/v1/schemas
+  auditLogsGetActions: audit/v1/actions
+
+paths:
+  /logs:
+    get:
+      operationId: auditLogsGetLogs
+      summary: Lists audit events of an Enterprise organization, most recent first.
+      description: Requires the user token of an Enterprise organization owner with the `auditlogs:read` scope.
+      parameters:
+        - name: latest
+          in: query
+          description: Unix timestamp of the most recent event to include (inclusive).
+          schema:
+            type: integer
+        - name: oldest
+          in: query
+          description: Unix timestamp of the least recent event to include (inclusive).
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          description: Number of events to return, at most 9999. Slack may return more when events share a timestamp.
+          schema:
+            type: integer
+        - name: action
+          in: query
+          description: Names of the actions to include, at most 30.
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        - name: actor
+          in: query
+          description: ID of the user who initiated the action.
+          schema:
+            type: string
+        - name: entity
+          in: query
+          description: ID of the target entity of the action, such as a channel, workspace, organization or file.
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          description: The `next_cursor` of the previous response's `response_metadata`.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogsResponse'
+  /schemas:
+    get:
+      operationId: auditLogsGetSchemas
+      summary: Lists the kinds of objects that audit events refer to.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogsSchemasResponse'
+  /actions:
+    get:
+      operationId: auditLogsGetActions
+      summary: Lists the actions that audit events report.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLogsActionsResponse'
+
+components:
+  schemas:
+    AuditLogsResponse:
+      x-java-class: com.slack.api.audit.response.LogsResponse
+    AuditLogsEntry:
+      x-java-class: com.slack.api.audit.response.LogsResponse.Entry
+    # `details` has over a hundred fields, whose shapes and names java-slack-sdk does not always match. A field of
+    # another type must not fail the whole page of events, nor an undeclared one disappear.
+    AuditLogsEntryDetails:
+      description: >-
+        The details of an audit event. `typed` is nil when a field has another type than java-slack-sdk declares.
+        `json` always holds everything that Slack sent, including fields that java-slack-sdk does not declare.
+      anyOf:
+        - $ref: '#/components/schemas/AuditLogsDetails'
+        - {}
+      x-swift-accessors: [typed, json]
+    AuditLogsDetails:
+      x-java-class: com.slack.api.audit.response.LogsResponse.Details
+    AuditLogsDetailsActionTimestamp:
+      description: >-
+        When the action happened: a number of microseconds in the anomaly event of Slack's reference, or a string as
+        java-slack-sdk declares it.
+      oneOf:
+        - type: integer
+        - type: string
+      x-swift-accessors: [microseconds, stringValue]
+    AuditLogsSchemasResponse:
+      x-java-class: com.slack.api.audit.response.SchemasResponse
+    AuditLogsActionsResponse:
+      x-java-class: com.slack.api.audit.response.ActionsResponse
+    # Each of these ends with an untyped alternative, so that a value of an unknown shape leaves the other fields
+    # typed. java-slack-sdk's adapters ignore such values too.
+    AuditLogsDetailsChangedValue:
+      description: >-
+        A value before or after a change: a string, an array of strings, or arrays of strings by name
+        (java-slack-sdk GsonAuditLogsDetailsChangedValueFactory).
+      oneOf:
+        - type: string
+        - type: array
+          items:
+            type: string
+        - type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        - {}
+      x-swift-accessors: [stringValue, stringValues, namedStringValues, otherValue]
+    AuditLogsDetailsAction:
+      description: >-
+        The action of an audit event's details: a name, or the resolution and notifications of an app approval
+        rule (java-slack-sdk GsonAuditLogsDetailsActionFactory).
+      oneOf:
+        - type: string
+        - type: object
+          properties:
+            resolution:
+              x-java-class: com.slack.api.audit.response.LogsResponse.AAARuleActionResolution
+            notify:
+              type: array
+              items:
+                x-java-class: com.slack.api.audit.response.LogsResponse.AAARuleActionNotify
+        - {}
+      x-swift-accessors: [stringValue, ruleAction, otherValue]
+    AuditLogsDetailsUserIDs:
+      description: >-
+        User IDs: an array, or a string holding an encoded JSON array
+        (java-slack-sdk GsonAuditLogsDetailsUserIDsFactory).
+      oneOf:
+        - type: array
+          items:
+            type: string
+        - type: string
+        - {}
+      x-swift-accessors: [users, encodedUsers, otherValue]
+    AuditLogsDetailsScopes:
+      description: >-
+        Scopes: an array, or one comma-separated string (java-slack-sdk GsonAuditLogsDetailsScopesFactory).
+      oneOf:
+        - type: array
+          items:
+            type: string
+        - type: string
+        - {}
+      x-swift-accessors: [scopes, commaSeparatedScopes, otherValue]

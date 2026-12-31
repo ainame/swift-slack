@@ -295,18 +295,29 @@ class SchemaBuilderTest < Minitest::Test
   end
 
   def test_handwritten_ref_errors
-    b = builder(handwritten: { 'Bad' => { 'x-java-class' => 'com.nowhere.Gone' } })
+    b = builder(handwritten: { 'Bad' => { 'type' => 'array', 'items' => { 'x-java-class' => 'com.nowhere.Gone' } } })
 
     assert_match(/has no schema Nope/, assert_raises(RuntimeError) { b.handwritten_ref('Nope') }.message)
     assert_match(/unknown x-java-class com\.nowhere\.Gone/, assert_raises(RuntimeError) { b.handwritten_ref('Bad') }.message)
+    assert_raises(RuntimeError) { builder(handwritten: { 'Bad' => { 'x-java-class' => 'com.nowhere.Gone' } }) }
+  end
+
+  def test_handwritten_schema_names_a_java_class
+    java(MODEL, 'Outer', '{ private Inner inner; private List<Inner> all; public static class Inner { private String id; } }')
+    b = builder(handwritten: { 'Named' => { 'x-java-class' => "#{MODEL}.Outer.Inner" } })
+    b.add_root('Outer', root(b, "#{MODEL}.Outer"))
+
+    named = { '$ref' => '#/components/schemas/Named' }
+    assert_equal({ 'inner' => named, 'all' => { 'type' => 'array', 'items' => named } }, b.components.dig('Outer', 'properties'))
+    assert_equal({ 'id' => { 'type' => 'string' } }, b.components.dig('Named', 'properties'))
   end
 
   def test_unsupported_adapter_type_raises
-    java('com.slack.api.audit.response', 'LogsResponse', '{ private UserIDs ids; public static class UserIDs { } }')
+    java(MODEL, 'Pong', '{ private java.time.Instant time; }')
     b = builder
 
     assert_match(/Gson adapter marked unsupported/,
-                 assert_raises(RuntimeError) { b.add_root('LogsResponse', root(b, 'com.slack.api.audit.response.LogsResponse')) }.message)
+                 assert_raises(RuntimeError) { b.add_root('Pong', root(b, "#{MODEL}.Pong")) }.message)
   end
   def test_a_model_class_named_like_a_standard_type_is_not_a_scalar
     java(MODEL, 'Edit', <<~BODY)

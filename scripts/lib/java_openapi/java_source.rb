@@ -28,10 +28,15 @@ module JavaSource
     end
   end
 
+  # A @SerializedName that names a constant (`Schemas.USER`), until ClassIndex#resolve_key_constants resolves it.
+  ConstantName = Struct.new(:type_name, :constant)
+
   # An instance field that Gson serializes. `serialized_name` is the @SerializedName value, if any.
   JavaField = Struct.new(:name, :type, :serialized_name, :alternate_names) do
     # Gson's naming for this SDK: @SerializedName if present, otherwise lowerCamel => lower_snake.
     def json_key
+      raise "unresolved @SerializedName constant for field #{name}" if serialized_name.is_a?(ConstantName)
+
       serialized_name || JavaSource.snake_case(name)
     end
   end
@@ -211,7 +216,7 @@ module JavaSource
       pairs = arguments.select { |node| node.type == :element_value_pair }.to_h do |node|
         [text(node.child_by_field_name('key')), node.child_by_field_name('value')]
       end
-      primary = pairs['value'] || arguments.find { |node| node.type == :string_literal }
+      primary = pairs['value'] || arguments.find { |node| %i[string_literal field_access].include?(node.type) }
       fail_at(annotation, '@SerializedName without a name') unless primary
 
       alternate = pairs['alternate']
@@ -221,7 +226,14 @@ module JavaSource
               when nil then []
               else fail_at(alternate, 'unsupported @SerializedName alternate')
               end
-      [string_value(primary), nodes.map { |node| string_value(node) }]
+      [serialized_name(primary), nodes.map { |node| string_value(node) }]
+    end
+
+    def serialized_name(node)
+      return string_value(node) unless node.type == :field_access
+
+      type_name, _, constant = qualified_name(node).rpartition('.')
+      ConstantName.new(type_name, constant)
     end
 
     # Java string literals in these sources are plain names, which are valid JSON strings.

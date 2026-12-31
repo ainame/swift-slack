@@ -5,7 +5,8 @@
 # generated types, and fails unless all of them decode.
 #
 #   1. Preprocesses the fixtures (scripts/lib/java_openapi/fixture_placeholders.rb) into .tmp/Fixtures/
-#      api/<method>.json and events/<EventSchema>.json, using .tmp/WebAPI/openapi.json from `make generate`.
+#      api/<method>.json (api/<Schema>.json for the APIs in scripts/rest_apis) and events/<EventSchema>.json,
+#      using .tmp/WebAPI/openapi.json from `make generate`.
 #   2. Runs the Swift tests that read them: FixtureDecodingTests in SlackClientTests (responses) and
 #      SlackAppTests (events). Without SLACK_FIXTURES_DIR those tests are skipped.
 #
@@ -15,6 +16,7 @@ require 'fileutils'
 require 'json'
 require_relative 'lib/event_fixtures'
 require_relative 'lib/java_openapi/fixture_placeholders'
+require_relative 'lib/rest_apis'
 
 Encoding.default_external = Encoding::UTF_8
 
@@ -51,11 +53,14 @@ def prepare
   preprocessor = FixturePlaceholders::Preprocessor.new(document)
   FileUtils.rm_rf(OUTPUT_DIR)
 
-  document['paths'].each do |path, item|
+  RESTAPIDocument.web_api_paths(document).each do |path, item|
     method = path.delete_prefix('/')
     schema = item.dig('post', 'responses', '200', 'content', 'application/json', 'schema')
     json = FixturePlaceholders.parse(File.read(File.join(SAMPLES_DIR, "api/#{method}.json")))
     write_fixture(File.join(OUTPUT_DIR, 'api'), method, json, schema, preprocessor)
+  end
+  document.fetch('x-rest-apis').flat_map { |api| RESTAPIDocument.fixtures(api, SAMPLES_DIR) }.each do |name, json|
+    write_fixture(File.join(OUTPUT_DIR, 'api'), name, json, ref(name), preprocessor)
   end
   document.fetch('x-slack-events').each_key do |name|
     json = event_payload(FixturePlaceholders.parse(File.read(event_fixture_path(name))))
@@ -63,7 +68,7 @@ def prepare
   end
 
   counts = preprocessor.counts
-  puts "Prepared #{document['paths'].size} response and #{document['x-slack-events'].size} event fixtures " \
+  puts "Prepared #{Dir.glob(File.join(OUTPUT_DIR, 'api/*.json')).size} response and #{document['x-slack-events'].size} event fixtures " \
        "(#{counts.removed} placeholders removed, #{counts.block_kit} Block Kit placeholders replaced)"
 end
 

@@ -318,3 +318,43 @@ com.slack.api.model.event.FunctionExecutedEvent.FunctionParameter#maximum:
     AppManifest.WorkflowParameterProperty declares it BigDecimal. An Integer would drop the whole event.
   note: the app manifest accepts decimal bounds
   evidence: [slack-api-model/src/test/java/test_locally/api/model/AppManifestTest.java]
+
+# ---- SCIM and Audit Logs
+com.slack.api.scim2.model.User.SlackGuest#channels:
+  type: schema
+  schema:
+    type: array
+    items:
+      type: object
+      properties:
+        value:
+          type: string
+        display:
+          type: string
+  added: true
+  reason: Recorded guest users carry the channels they can access.
+  evidence: [scim/v2/Users]
+com.slack.api.audit.response.LogsResponse.Entry#details:
+  type: schema
+  schema:
+    $ref: '#/components/schemas/AuditLogsEntryDetails'
+  java_type: Details
+  reason: Keeps fields that the class does not declare, and the other events of a page when one field does not match.
+  note: Slack sends more fields than java-slack-sdk declares
+  evidence: [https://docs.slack.dev/reference/audit-logs-api/anomalous-events-reference/]
+com.slack.api.audit.response.LogsResponse.Details#action_timestamp:
+  type: schema
+  schema:
+    $ref: '#/components/schemas/AuditLogsDetailsActionTimestamp'
+  java_type: String
+  reason: Slack documents a JSON number, which Gson coerces into the String. The fixture only has a placeholder.
+  note: Slack documents a number for anomaly events
+  evidence: [https://docs.slack.dev/reference/audit-logs-api/anomalous-events-reference/]
+com.slack.api.audit.response.LogsResponse.Details#bot_scopes:
+  type: schema
+  schema:
+    $ref: '#/components/schemas/AuditLogsDetailsScopes'
+  java_type: List<String>
+  reason: The field has its own Gson adapter, which also accepts one comma-separated string.
+  note: java-slack-sdk also accepts a comma-separated string
+  evidence: [GsonAuditLogsDetailsScopesFactory]

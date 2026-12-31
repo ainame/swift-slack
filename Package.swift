@@ -47,6 +47,9 @@ var traits: [Trait] = webAPITraits.map { .trait(name: $0) }
 
 traits.append(.trait(name: "SocketMode", enabledTraits: ["WebAPI_Apps"]))
 traits.append(.trait(name: "Events"))
+// Slack APIs other than the Web API, defined in scripts/rest_apis.
+traits.append(.trait(name: "AuditLogsAPI"))
+traits.append(.trait(name: "SCIMAPI"))
 traits.append(.trait(name: "HummingbirdHTTPAdapter"))
 traits.append(.trait(name: "SwiftConfiguration"))
 

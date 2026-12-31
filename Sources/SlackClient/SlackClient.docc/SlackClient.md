@@ -33,6 +33,12 @@ Web API methods and request parameters come from the community-maintained [slack
 - <doc:StreamingMessages>
 - ``StreamingMessage``
 
+### Organization APIs
+
+- <doc:OrganizationAPIs>
+- ``SCIMClient``
+- ``AuditLogsClient``
+
 ### Code channels
 
 - <doc:CodeChannels>

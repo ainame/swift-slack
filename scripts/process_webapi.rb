@@ -11,6 +11,8 @@
 #     Components/Components+Base.swift, Components/Components+<Namespace>.swift  (<Method>Response types)
 #   where <Namespace> is a group such as Chat or a namespace below it such as AdminConversations.
 #     Models/<Name>.swift, Models/Typealiases.swift                   (shared models, also used by events)
+#     RESTAPIs/<Trait>.swift                                          (protocols of the APIs in scripts/rest_apis)
+#   The other code of those APIs also goes to files named after their trait, such as Client/Client+SCIMAPI.swift.
 #   Sources/SlackApp/Events/Generated/
 #     <Name>Event.swift, Event.swift                                  (events, behind the Events trait)
 #   Tests/SlackClientTests/Generated/ResponseFixtureDecoders.swift   (for scripts/check_fixtures.rb)
@@ -22,6 +24,7 @@
 require 'fileutils'
 require 'json'
 require 'set'
+require_relative 'lib/rest_apis'
 require_relative 'lib/swift_declarations'
 
 # Repository sources are UTF-8; do not depend on the caller's locale.
@@ -148,6 +151,8 @@ class WebAPIProcessor
     write_operations(declarations.find { |declaration| declaration.name == 'Operations' })
     groups = write_client
     PackageTraits.update(@package_file, groups)
+    check_rest_api_traits
+    write_rest_api_protocols(protocol, protocol_extension)
     write_response_decoders
 
     @client.remove_stale_files
@@ -176,6 +181,26 @@ class WebAPIProcessor
     @client.write(name, @header + declaration.text)
   end
 
+  # The APIs of scripts/rest_apis.
+  def rest_apis
+    @openapi.fetch('x-rest-apis', [])
+  end
+
+  def web_api_paths
+    @web_api_paths ||= RESTAPIDocument.web_api_paths(@openapi)
+  end
+
+  # The entry of `x-rest-apis` whose operation generates `name` (`scimUsersList` or `ScimUsersList`), or nil.
+  def rest_api(name)
+    @rest_apis_by_operation ||= rest_apis.flat_map { |api| api['operations'].map { |id| [id.downcase, api] } }.to_h
+    @rest_apis_by_operation[name.downcase]
+  end
+
+  # The package trait of a generated operation or response type name.
+  def trait(name)
+    rest_api(name)&.fetch('trait') || APIGroups.trait(APIGroups.group_for(name))
+  end
+
   def response_type(path_item)
     path_item.dig('post', 'responses', '200', 'content', 'application/json', 'schema', '$ref').split('/').last
   end
@@ -185,7 +210,10 @@ class WebAPIProcessor
   # one, such as `AdminConversations` for `admin.conversations.setTeams`. SwiftFormat's run time grows
   # faster than a file's length, so one file for all ~100 `admin.*` methods took most of `make generate`.
   def file_name(name)
-    @file_names ||= @openapi['paths'].each_with_object({}) do |(path, item), names|
+    api = rest_api(name)
+    return api['trait'] if api
+
+    @file_names ||= web_api_paths.each_with_object({}) do |(path, item), names|
       segments = path.delete_prefix('/').split('.')
       operation_id = item.dig('post', 'operationId')
       file = APIGroups.display_name(APIGroups.group_for(operation_id))
@@ -214,11 +242,11 @@ class WebAPIProcessor
   # The declaration with consecutive members of one API group wrapped in `#if <trait>`.
   def with_member_traits(declaration)
     _, members = SwiftDeclarations.split(SwiftDeclarations.body(declaration), indent: 4)
+    members = members.reject { |member| rest_api(member.name) }
     opening = declaration.lines.take_while { |line| SwiftDeclarations.comment?(line) }
     opening << declaration.lines[opening.size]
-    body = members.chunk_while { |a, b| APIGroups.group_for(a.name) == APIGroups.group_for(b.name) }.map do |chunk|
-      trait = APIGroups.trait(APIGroups.group_for(chunk.first.name))
-      "    #if #{trait}\n#{chunk.map(&:text).join}    #endif\n"
+    body = members.chunk_while { |a, b| trait(a.name) == trait(b.name) }.map do |chunk|
+      "    #if #{trait(chunk.first.name)}\n#{chunk.map(&:text).join}    #endif\n"
     end
     opening.join + body.join + "}\n"
   end
@@ -234,6 +262,7 @@ class WebAPIProcessor
     aliases_by_class = {}
     collect_java_decode_aliases(@openapi.fetch('components').fetch('schemas'), aliases_by_class)
     schemas.each { |schema| add_java_decode_aliases(schema.lines, aliases_by_class) }
+    schemas = write_rest_api_schemas(schemas)
     responses, events, models, aliases = classify(schemas)
     @client.write('Components/Components+Base.swift', components_base(aliases))
     write_responses(responses)
@@ -299,10 +328,28 @@ class WebAPIProcessor
     end
   end
 
+  # One file per API of scripts/rest_apis with its schemas and their top-level typealiases, behind the API's trait.
+  # Returns the other schemas.
+  def write_rest_api_schemas(schemas)
+    rest_apis.each do |api|
+      own, schemas = schemas.partition { |schema| api['schemas'].include?(schema.name) }
+      missing = api['schemas'] - own.map(&:name)
+      raise "No Swift type was generated for #{missing.join(', ')}" unless missing.empty?
+
+      names = own.map(&:name).sort
+      check_typealias_names(names)
+      @client.write("Components/Components+#{api['trait']}.swift",
+                    "#{@header}\n#if #{api['trait']}\nextension Components.Schemas {\n#{own.map(&:text).join}}\n" \
+                    "#{own.map { |schema| accessors(schema) + dictionary_subscripts(schema) }.join}\n" \
+                    "#{names.map { |name| "public typealias #{name} = Components.Schemas.#{name}\n" }.join}#endif\n")
+    end
+    schemas
+  end
+
   # Splits the schema declarations into responses, events, shared models and the typealiases that
   # typeOverrides emits for SlackBlockKit types.
   def classify(schemas)
-    response_names = @openapi['paths'].values.map { |path_item| response_type(path_item) }.to_set
+    response_names = web_api_paths.values.map { |path_item| response_type(path_item) }.to_set
     event_names = @openapi.fetch('x-slack-events').keys.to_set
     aliases, types = schemas.partition { |schema| schema.text.match?(/^ {8}public typealias /) }
     responses = types.select { |schema| response_names.include?(schema.name) }
@@ -343,17 +390,19 @@ class WebAPIProcessor
     @client.write('Models/Typealiases.swift', "#{GENERATED_HEADER}\n#{aliases.join}")
   end
 
-  # Read-only properties for the alternatives of a `oneOf` schema, named by its `x-swift-accessors`
+  # Read-only properties for the alternatives of a `oneOf` or `anyOf` schema, named by its `x-swift-accessors`
   # (scripts/handwritten_schemas.yml): `value.html` instead of `if case let .case1(html) = value`.
   def accessors(schema)
     names = @openapi.dig('components', 'schemas', schema.name, 'x-swift-accessors') or return ''
-    cases = schema.text.scan(/^ {12}case ([A-Za-z_][A-Za-z_0-9]*)\((.+)\)$/)
+    any_of = schema.text.scan(/^ {12}public var (value\d+): (.+)\?$/)
+    cases = schema.text.scan(/^ {12}case ([A-Za-z_][A-Za-z_0-9]*)\((.+)\)$/) + any_of
     raise "#{schema.name}: #{names.size} accessors for #{cases.size} cases" unless names.size == cases.size
 
     properties = names.zip(cases).filter_map do |name, (case_name, type)|
       next unless name
 
-      "    public var #{name}: #{type}? {\n        if case let .#{case_name}(value) = self { value } else { nil }\n    }\n"
+      value = any_of.empty? ? "if case let .#{case_name}(value) = self { value } else { nil }" : case_name
+      "    public var #{name}: #{type}? {\n        #{value}\n    }\n"
     end
     "\nextension Components.Schemas.#{schema.name} {\n#{properties.join("\n")}}\n"
   end
@@ -423,11 +472,71 @@ class WebAPIProcessor
     @events.write('Event.swift', EventEnum.new(@openapi.fetch('x-slack-events')).source)
   end
 
+  # ---------------------------------------------------------------- REST APIs
+
+  def check_rest_api_traits
+    manifest = File.read(@package_file)
+    missing = rest_apis.map { |api| api['trait'] }.reject { |trait| manifest.include?(".trait(name: \"#{trait}\"") }
+    raise "#{@package_file} does not declare the traits #{missing.join(', ')}" unless missing.empty?
+  end
+
+  # `scimUsersList` => "usersList"
+  def method_name(api, operation_id)
+    name = operation_id.delete_prefix(api['operation_prefix'])
+    name[0].downcase + name[1..]
+  end
+
+  # The declaration with the API's operations called without their prefix. Only method names have parentheses
+  # after them, and the types are upper camel case (`Operations.ScimUsersList`).
+  def without_operation_prefix(api, text)
+    api['operations'].reduce(text) { |result, id| result.gsub(/(?<![\w.(])#{id}\((?=\S|$)/, "#{method_name(api, id)}(") }
+  end
+
+  # `SCIMAPIProtocol`, its convenience overloads, and the conformances of the generated client and of the API's
+  # hand-written public client, which forwards to the generated one.
+  def write_rest_api_protocols(protocol, protocol_extension)
+    requirements, overloads = [protocol, protocol_extension].map do |declaration|
+      SwiftDeclarations.split(SwiftDeclarations.body(declaration), indent: 4).last
+    end
+    rest_apis.each do |api|
+      name = "#{api['trait']}Protocol"
+      own = [requirements, overloads].map do |members|
+        without_operation_prefix(api, members.select { |member| rest_api(member.name) == api }.map(&:text).join)
+      end
+      forwards = api['operations'].map do |id|
+        type = "Operations.#{id[0].upcase}#{id[1..]}"
+        "    public func #{method_name(api, id)}(_ input: #{type}.Input) async throws -> #{type}.Output {\n" \
+          "        try await client.#{method_name(api, id)}(input)\n    }\n"
+      end
+      @client.write("RESTAPIs/#{api['trait']}.swift", <<~SWIFT)
+        #{@header}
+        #if #{api['trait']}
+        /// The operations of ``#{api['client']}``.
+        public protocol #{name}: Sendable {
+        #{own[0]}}
+
+        extension #{name} {
+        #{own[1]}}
+
+        extension Client: #{name} {}
+
+        extension #{api['client']}: #{name} {
+        #{forwards.join("\n")}}
+
+        extension #{api['client']} {
+            /// The server URL that Slack documents.
+            public static let defaultServerURL = URL(string: "#{api['server']}")!
+        }
+        #endif
+      SWIFT
+    end
+  end
+
   # ---------------------------------------------------------------- Fixture decoders
 
   # Method name => decoder of its response type, for FixtureDecodingTests.
   def write_response_decoders
-    by_trait = @openapi['paths'].sort.group_by do |_, item|
+    by_trait = web_api_paths.sort.group_by do |_, item|
       APIGroups.trait(APIGroups.group_for(response_type(item)))
     end
     sections = by_trait.map do |trait, paths|
@@ -436,12 +545,19 @@ class WebAPIProcessor
       end
       "    #if #{trait}\n#{assignments.join}    #endif\n"
     end
+    sections += rest_apis.map do |api|
+      assignments = api['fixtures'].keys.map do |name|
+        "    decoders[\"#{name}\"] = { try JSONDecoder().decode(Components.Schemas.#{name}.self, from: $0) }\n"
+      end
+      "    #if #{api['trait']}\n#{assignments.join}    #endif\n"
+    end
     @tests.write('ResponseFixtureDecoders.swift', <<~SWIFT)
       // Generated by scripts/process_webapi.rb, do not modify.
       import Foundation
       import SlackClient
 
-      /// Decodes the response of each generated Web API method, by method name.
+      /// Decodes the response of each generated Web API method, by method name, and of the APIs in
+      /// scripts/rest_apis, by schema name.
       let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
           var decoders: [String: @Sendable (Data) throws -> Any] = [:]
       #{sections.join}    return decoders
@@ -455,9 +571,9 @@ class WebAPIProcessor
     opening = operations.lines.take_while { |line| SwiftDeclarations.comment?(line) }
     @client.write('Operations/Operations+Base.swift', "#{@header}#{opening.join}public enum Operations {}\n")
     _, members = SwiftDeclarations.split(SwiftDeclarations.body(operations), indent: 4)
-    members.group_by { |member| [APIGroups.group_for(member.name), file_name(member.name)] }.sort.each do |(group, file), group_members|
+    members.group_by { |member| [trait(member.name), file_name(member.name)] }.sort.each do |(trait, file), group_members|
       @client.write("Operations/Operations+#{file}.swift",
-                    "#{@header}\n#if #{APIGroups.trait(group)}\nextension Operations {\n" \
+                    "#{@header}\n#if #{trait}\nextension Operations {\n" \
                     "#{group_members.map(&:text).join}}\n#endif\n")
     end
   end
@@ -478,12 +594,14 @@ class WebAPIProcessor
     base_text = base.map { |member| member.text.gsub(/^    private (let|var) /, '    internal \1 ') }.join
     @client.write('Client/Client+Base.swift', header.join + opening.join + base_text + "}\n")
 
-    methods.group_by { |method| [APIGroups.group_for(method.name), file_name(method.name)] }.sort.map do |(group, file), file_methods|
+    methods.group_by { |method| [trait(method.name), file_name(method.name)] }.sort.each do |(trait, file), file_methods|
+      text = file_methods.map(&:text).join
+      api = rest_api(file_methods.first.name)
+      text = without_operation_prefix(api, text) if api
       @client.write("Client/Client+#{file}.swift",
-                    "#if #{APIGroups.trait(group)}\n#{header.join}\nextension Client {\n" \
-                    "#{file_methods.map(&:text).join}}\n#endif\n")
-      group
-    end.uniq
+                    "#if #{trait}\n#{header.join}\nextension Client {\n#{text}}\n#endif\n")
+    end
+    methods.reject { |method| rest_api(method.name) }.map { |method| APIGroups.group_for(method.name) }.uniq
   end
 end
 

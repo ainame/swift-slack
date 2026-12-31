@@ -43,7 +43,8 @@ class SchemaBuilder
 
   attr_reader :report
 
-  # `handwritten_schemas`: name => schema from scripts/handwritten_schemas.yml.
+  # `handwritten_schemas`: name => schema from scripts/handwritten_schemas.yml and scripts/rest_apis. A schema that
+  # is only an `x-java-class` names that class: every reference to the class, even a nested one, uses the name.
   # `block_kit_types`: public type names of downstream swift-slack's SlackBlockKit module.
   def initialize(index, type_overrides:, handwritten_schemas:, block_kit_types:)
     @index = index
@@ -53,6 +54,9 @@ class SchemaBuilder
     @components = {}     # schema name => schema
     @names_by_fqn = {}   # fqn of a named class => schema name
     @type_mappings = {}  # placeholder schema name => Swift type, for typeOverrides
+    @handwritten_schemas.each do |name, schema|
+      claim_name(name, java_class_named_by(schema, name)) if schema.keys == ['x-java-class']
+    end
     @report = { enums: Set.new, untyped_adapters: Set.new, declared_adapters: Set.new }
   end
 
@@ -111,7 +115,11 @@ def handwritten_ref(name)
   schema = @handwritten_schemas.fetch(name) { raise "scripts/handwritten_schemas.yml has no schema #{name}" }
   unless @components.key?(name)
     @components[name] = nil # reserve the name first so recursive references terminate
-    @components[name] = expand_handwritten(schema, "handwritten schema #{name}")
+    @components[name] = if schema.keys == ['x-java-class']
+                          object_schema(java_class_named_by(schema, name), [])
+                        else
+                          expand_handwritten(schema, "handwritten schema #{name}")
+                        end
   end
   ref(name)
 end
@@ -122,6 +130,11 @@ def unused_handwritten_schemas
 end
 
 private
+
+def java_class_named_by(schema, name)
+  fqn = schema.fetch('x-java-class')
+  @index.fully_qualified(fqn) or raise "handwritten schema #{name}: unknown x-java-class #{fqn}"
+end
 
 # Replaces `x-java-class` markers with the Java-derived schema and emits referenced hand-written schemas.
 def expand_handwritten(fragment, where)
@@ -234,6 +247,9 @@ def ref(name)
     return adapter_schema(fqn, decision, where) if decision && decision.kind != :declared
 
     @report[:declared_adapters] << fqn if decision
+    name = @names_by_fqn[fqn]
+    return handwritten_ref(name) if name && @handwritten_schemas.key?(name)
+
     if java_class.kind == :enum
       @report[:enums] << fqn
       { 'type' => 'string' }

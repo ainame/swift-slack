@@ -2,7 +2,8 @@
 import Foundation
 import SlackClient
 
-/// Decodes the response of each generated Web API method, by method name.
+/// Decodes the response of each generated Web API method, by method name, and of the APIs in
+/// scripts/rest_apis, by schema name.
 let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     var decoders: [String: @Sendable (Data) throws -> Any] = [:]
     #if WebAPI_Admin
@@ -439,6 +440,19 @@ let responseFixtureDecoders: [String: @Sendable (Data) throws -> Any] = {
     decoders["workflows.triggers.permissions.list"] = { try JSONDecoder().decode(Components.Schemas.WorkflowsTriggersPermissionsListResponse.self, from: $0) }
     decoders["workflows.triggers.permissions.remove"] = { try JSONDecoder().decode(Components.Schemas.WorkflowsTriggersPermissionsRemoveResponse.self, from: $0) }
     decoders["workflows.triggers.permissions.set"] = { try JSONDecoder().decode(Components.Schemas.WorkflowsTriggersPermissionsSetResponse.self, from: $0) }
+    #endif
+    #if AuditLogsAPI
+    decoders["AuditLogsResponse"] = { try JSONDecoder().decode(Components.Schemas.AuditLogsResponse.self, from: $0) }
+    decoders["AuditLogsSchemasResponse"] = { try JSONDecoder().decode(Components.Schemas.AuditLogsSchemasResponse.self, from: $0) }
+    decoders["AuditLogsActionsResponse"] = { try JSONDecoder().decode(Components.Schemas.AuditLogsActionsResponse.self, from: $0) }
+    #endif
+    #if SCIMAPI
+    decoders["SCIMServiceProviderConfig"] = { try JSONDecoder().decode(Components.Schemas.SCIMServiceProviderConfig.self, from: $0) }
+    decoders["SCIMResourceTypeList"] = { try JSONDecoder().decode(Components.Schemas.SCIMResourceTypeList.self, from: $0) }
+    decoders["SCIMUserList"] = { try JSONDecoder().decode(Components.Schemas.SCIMUserList.self, from: $0) }
+    decoders["SCIMUser"] = { try JSONDecoder().decode(Components.Schemas.SCIMUser.self, from: $0) }
+    decoders["SCIMGroupList"] = { try JSONDecoder().decode(Components.Schemas.SCIMGroupList.self, from: $0) }
+    decoders["SCIMGroup"] = { try JSONDecoder().decode(Components.Schemas.SCIMGroup.self, from: $0) }
     #endif
     return decoders
 }()

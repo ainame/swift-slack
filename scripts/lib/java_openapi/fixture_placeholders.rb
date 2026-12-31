@@ -88,6 +88,7 @@ module FixturePlaceholders
 
         schema = @schemas.fetch(name)
       end
+      return call(value, schema['anyOf'].first) if schema['anyOf'] # the typed view, then the untyped value
       return call(value, alternative_for(value, schema['oneOf'])) if schema['oneOf']
 
       case value
@@ -125,6 +126,7 @@ module FixturePlaceholders
 
       schema = resolve(schema)
       return schema['oneOf'].any? { |alternative| fits?(value, alternative) } if schema['oneOf']
+      return true if schema['anyOf']
       return true if value.nil?
       return false unless FixturePlaceholders.matches_type?(value, schema['type'] || 'object')
 

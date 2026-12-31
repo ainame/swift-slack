@@ -61,6 +61,12 @@ Keep exceptions explicit, one per field or type, and backed by upstream java-sla
 - A Web API method is generated only when java-slack-sdk has a response fixture for it (`vendor/java-slack-sdk/json-logs/samples/api/<method>.json`), and an event only when it has an event fixture (`json-logs/samples/events/<Name>Payload.json`). An event that java-slack-sdk models but has not recorded may instead use the payload an upstream unit test deserializes into it (a model test, or a Bolt app test that dispatches the event), copied verbatim into `scripts/event_fixtures/` with an entry in `scripts/event_fixtures.yml`; generation fails once upstream records it, so delete the copy then. If no upstream test has a payload either, the example event of its docs.slack.dev reference page may serve (`docs` in `event_fixtures.yml`), only when the java-slack-sdk class, that example and the node-slack-sdk type agree on every key: a class that differs from the example decodes without an error but loses fields. slack-api-ref supplies the method list and request arguments, not response types; do not generate response types from its documentation examples.
 - `UNSUPPORTED_METHODS` and `UNSUPPORTED_EVENTS` in `scripts/generate_webapi.rb` exclude legacy methods and events. Anchor every pattern to the start of the name and give each entry an inline reason.
 
+### APIs Other Than the Web API
+
+- `scripts/rest_apis/*.yml` holds a hand-written OpenAPI document for each Slack API that slack-api-ref does not define, such as SCIM. Write its paths, parameters and request bodies there from the docs.slack.dev reference, and take response schemas from java-slack-sdk classes with `x-java-class`. `scripts/lib/rest_apis.rb` documents the format. When java-slack-sdk's class for these APIs contradicts the docs.slack.dev reference and its fixture only has placeholders, an entry in `java_type_overrides.yml` may cite the reference page.
+- `generate_webapi.rb` merges these documents into `openapi.json`. `process_webapi.rb` then gives each API its own protocol, trait and files, and the hand-written client in `Sources/SlackClient/Client` conforms to that protocol. Do not add these operations to `APIProtocol`: they need another server and token than `Slack.client`.
+- A new API needs its document, a client type, a trait in `Package.swift`, and its java-slack-sdk packages in `JavaOpenAPI::REST_API_PACKAGES`.
+
 ## Serialization
 
 - Map snake_case keys with explicit `CodingKeys`, in generated and hand-written types alike. Do not switch to key encoding or decoding strategies.
