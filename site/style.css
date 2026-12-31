@@ -57,6 +57,8 @@ section.hero { padding: 3.5rem 0 5rem; }
 #new a:not(.video) { color: inherit; }
 #new .lead { color: inherit; }
 #new .video { border: 0; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.badges img { display: block; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.75rem; }
 .button { padding: 0.75rem 1.5rem; border: 2px solid var(--red); border-radius: 10px; background: var(--red); color: white; font-weight: 600; text-decoration: none; }
 .button:hover { border-color: #c11f33; background: #c11f33; }
