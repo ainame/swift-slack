@@ -41,16 +41,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Update apt package index
-        run: sudo apt-get update
-
-      - name: Setup Swiftly
-        uses: vapor/swiftly-action@v0.2.1
-        with:
-          toolchain: "6.2"
-
+      # Swift 6.2 has no toolchain for Ubuntu 26.04, so build in the official Ubuntu 24.04 image.
       - name: Build with all traits
-        run: swift build --enable-all-traits
+        run: |
+          docker run --rm --volume "$PWD:/workspace" --workdir /workspace swift:6.2-noble \
+            swift build --enable-all-traits
 
   test:
     runs-on: ubuntu-26.04
