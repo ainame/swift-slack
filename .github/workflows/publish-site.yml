@@ -1,0 +1,60 @@
+name: Publish Site
+
+# Publishes the landing page at the tip of main with the newest documentation that docc.yml has built.
+# It always publishes the latest of both, so it does not matter which run gets to publish last.
+
+on:
+  workflow_call:
+    inputs:
+      artifact-name:
+        description: Name for the Pages artifact, unique within the calling run
+        required: true
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-26.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      # Without documentation, publishing would remove it from the site, so wait for the build instead.
+      - name: Restore newest documentation
+        id: documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(./scripts/find-documentation.sh)
+          if [ -z "$newest" ]; then
+            echo "::notice::No documentation to publish yet"
+            exit 0
+          fi
+          read -r run_id name <<< "$newest"
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$name"
+          mkdir -p docs
+          tar -xf documentation.tar.zst -C docs
+          echo "restored=true" >> "$GITHUB_OUTPUT"
+
+      # The landing page replaces DocC's root page, which has no content of its own.
+      - name: Add landing page
+        if: steps.documentation.outputs.restored == 'true'
+        run: cp site/* docs/swift-slack/
+
+      - name: Upload artifact
+        if: steps.documentation.outputs.restored == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: docs/swift-slack
+
+      - name: Deploy to GitHub Pages
+        if: steps.documentation.outputs.restored == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ inputs.artifact-name }}
