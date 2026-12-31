@@ -9,6 +9,8 @@
 --guardelse same-line
 --elseposition same-line
 --ifdef no-indent
+# Keep imports where they are; swift-openapi-generator emits some after an `#if` block.
+--hoist-imports preserve
 --extensionacl on-declarations
 --enable isEmpty
 --enable redundantNilInit
