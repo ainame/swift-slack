@@ -18,7 +18,7 @@ struct EventTests {
     }
 
     @Test func `message metadata update keeps the free-form event payload readable`() throws {
-        // From java-slack-sdk MessageMetadataUpdatedEventTest, with a nested value and a number added.
+        // Shortened from java-slack-sdk MessageMetadataUpdatedEventTest, with a nested value and a number added.
         let data = Data(
             #"{"type":"message_metadata_updated","channel_id":"C111","message_ts":"1651474122.891839","previous_metadata":{"event_type":"java-sdk-test-example","event_payload":{"state":"initial"}},"metadata":{"event_type":"java-sdk-test-example","event_payload":{"state":"modified","count":2,"owner":{"id":"U111"}}}}"#
                 .utf8,
