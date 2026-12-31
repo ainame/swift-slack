@@ -20,6 +20,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -35,15 +36,45 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # The documentation takes minutes to build. Each build on main keeps it as an artifact named after the
+      # files it is made from, so that a change to the landing page alone is published without building it again.
+      # Run the workflow by hand to build it anyway, such as with a newer toolchain.
+      - name: Name documentation
+        id: documentation
+        run: echo "name=documentation-${{ hashFiles('Sources/**', 'Package.swift', 'scripts/build-docs.sh', '.github/workflows/docc.yml') }}" >> "$GITHUB_OUTPUT"
+
+      # Only artifacts from this repository's main branch are trusted: a pull request can upload any name.
+      - name: Restore documentation
+        id: restore-documentation
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.documentation.outputs.name }}
+        run: |
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$NAME&per_page=100" --jq '
+            [.artifacts[] | select(
+              (.expired | not) and .workflow_run.head_branch == "main"
+              and .workflow_run.head_repository_id == .workflow_run.repository_id
+            )] | first | .workflow_run.id // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$NAME"
+            mkdir -p docs
+            tar -xf documentation.tar.zst -C docs
+            echo "restored=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Update apt package index
+        if: steps.restore-documentation.outputs.restored != 'true'
         run: sudo apt-get update
 
       # Swift build caches are tied to the runner image as well as the toolchain.
       - name: Read runner image
+        if: steps.restore-documentation.outputs.restored != 'true'
         id: env-info
         run: echo "image=${ImageOS}" >> "$GITHUB_OUTPUT"
 
       - name: Install Swift
+        if: steps.restore-documentation.outputs.restored != 'true'
         uses: vapor/swiftly-action@v0.2.1
         with:
           toolchain: latest
@@ -51,6 +82,7 @@ jobs:
       # Package.resolved is not tracked, so the cache is keyed on the resolution
       # result. DocC builds with the latest toolchain, so it keeps its own prefix.
       - name: Restore Swift build cache
+        if: steps.restore-documentation.outputs.restored != 'true'
         id: restore-swift-cache
         uses: actions/cache/restore@v6
         with:
@@ -61,22 +93,43 @@ jobs:
             ${{ steps.env-info.outputs.image }}-swift-docc-
 
       - name: Resolve Swift package dependencies
+        if: steps.restore-documentation.outputs.restored != 'true'
         run: swift package resolve
 
       - name: Compute Swift build cache key
+        if: steps.restore-documentation.outputs.restored != 'true'
         id: swift-cache-key
         run: echo "key=${{ steps.env-info.outputs.image }}-swift-docc-${{ hashFiles('Package.swift') }}-${{ hashFiles('Package.resolved') }}" >> "$GITHUB_OUTPUT"
 
       - name: Build DocC Documentation
-        run: |
-          make doc
+        if: steps.restore-documentation.outputs.restored != 'true'
+        run: ./scripts/build-docs.sh
 
       - name: Save Swift build cache
-        if: steps.restore-swift-cache.outputs.cache-matched-key != steps.swift-cache-key.outputs.key
+        if: >-
+          steps.restore-documentation.outputs.restored != 'true'
+          && steps.restore-swift-cache.outputs.cache-matched-key != steps.swift-cache-key.outputs.key
         uses: actions/cache/save@v6
         with:
           path: .build
           key: ${{ steps.swift-cache-key.outputs.key }}
+
+      - name: Pack documentation
+        if: steps.restore-documentation.outputs.restored != 'true' && github.ref == 'refs/heads/main'
+        run: tar --zstd -cf documentation.tar.zst -C docs swift-slack
+
+      - name: Keep documentation
+        if: steps.restore-documentation.outputs.restored != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.documentation.outputs.name }}
+          path: documentation.tar.zst
+          compression-level: 0
+          retention-days: 90
+
+      # The landing page replaces DocC's root page, which has no content of its own.
+      - name: Add landing page
+        run: cp site/* docs/swift-slack/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
