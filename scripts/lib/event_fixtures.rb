@@ -82,12 +82,17 @@ module EventFixtures
   # The parsed JSON of each payload in a Java test source (JAVA_JSON_PAYLOAD).
   def java_json_payloads(source)
     source.scan(JAVA_JSON_PAYLOAD).filter_map do |(expression)|
-      parse_java_json(expression.scan(JAVA_STRING).map { |(literal)| JSON.parse("\"#{literal}\"") }.join)
+      # The first alternative consumes comments, so that quotes inside them are not read as literals.
+      literals = expression.scan(%r{//[^\n]*|#{JAVA_STRING.source}}).flatten.compact
+      parse_java_json(literals.map { |literal| JSON.parse("\"#{literal}\"") }.join)
+    rescue JSON::ParserError
+      nil # a Java escape that JSON lacks, such as \'
     end
   end
 
   # Gson also reads unquoted keys and single-quoted strings, and some upstream tests use them. YAML's flow
-  # syntax covers both, so it reads the text that is not strict JSON.
+  # syntax covers both, so it reads the text that is not strict JSON. Unlike Gson, YAML needs a space after a
+  # colon and converts unquoted values such as `yes` or `012`; a payload with those does not match its copy.
   def parse_java_json(text)
     JSON.parse(text)
   rescue JSON::ParserError
