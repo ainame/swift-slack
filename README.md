@@ -61,7 +61,7 @@ Use as much of the stack as you need:
 
 Highlights:
 
-- **In step with Slack's official SDKs.** The Web API client is updated from upstream every few weeks. Call `chat.postMessage`, `views.open`, `conversations.history`, and more with Swift request and response models.
+- **Keeps up with Slack's official SDKs.** The Web API client is updated from upstream every few weeks. Call `chat.postMessage`, `views.open`, `conversations.history`, and more with Swift request and response models.
 - **Typed Events API payloads.** Register `router.onEvent(AppMentionEvent.self)` and receive a decoded struct, not a JSON dictionary.
 - **Socket Mode or HTTP.** Connect over WebSocket without a public endpoint, or receive signed HTTP requests in production.
 - **SwiftUI-style Block Kit DSL.** Compose messages, modals, and App Home tabs from reusable Swift views.
