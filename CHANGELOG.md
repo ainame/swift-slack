@@ -10,6 +10,10 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+### Maintenance
+
+* Updated SwiftFormat to 0.64.8 and kept the import order and line wrapping of 0.63.1, which 0.64 changes by default - #300
+
 ## [2027.1.0] - 2027-01-01
 
 swift-slack 2027.1.0 generates its Web API responses and events from Slack's Java SDK, so they decode reliably and include fields that recorded samples lacked. It adds APIs for agents, message streaming, custom steps for Workflow Builder, and 97 Web API methods, and makes Socket Mode and HTTP mode more dependable. These notes cover the notable changes since 2026.10.2; the beta sections of the [changelog](https://github.com/ainame/swift-slack/blob/main/CHANGELOG.md) record how it got there.
