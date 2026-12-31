@@ -98,6 +98,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/ServiceProviderConfigs/GET/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/ServiceProviderConfigs/GET/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimServiceProviderConfig.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/ServiceProviderConfigs/GET/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/ServiceProviderConfigs/GET/responses/default/content/application\/json`.
@@ -121,8 +138,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimServiceProviderConfig.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimServiceProviderConfig.Output.Default.Headers = .init(),
+                    body: Operations.ScimServiceProviderConfig.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -266,6 +288,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/ResourceTypes/GET/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/ResourceTypes/GET/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimResourceTypes.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/ResourceTypes/GET/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/ResourceTypes/GET/responses/default/content/application\/json`.
@@ -289,8 +328,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimResourceTypes.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimResourceTypes.Output.Default.Headers = .init(),
+                    body: Operations.ScimResourceTypes.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -471,6 +515,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Users/GET/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Users/GET/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimUsersList.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Users/GET/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Users/GET/responses/default/content/application\/json`.
@@ -494,8 +555,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimUsersList.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimUsersList.Output.Default.Headers = .init(),
+                    body: Operations.ScimUsersList.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -556,7 +622,7 @@ extension Operations {
 
     /// Creates a user.
     ///
-    /// Requires `userName` and at least one of `emails`.
+    /// Requires `schemas`, `userName` and at least one of `emails`.
     ///
     /// - Remark: HTTP `POST /Users`.
     /// - Remark: Generated from `#/paths//Users/post(scimUsersCreate)`.
@@ -707,6 +773,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Users/POST/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Users/POST/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimUsersCreate.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Users/POST/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Users/POST/responses/default/content/application\/json`.
@@ -730,8 +813,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimUsersCreate.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimUsersCreate.Output.Default.Headers = .init(),
+                    body: Operations.ScimUsersCreate.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -896,6 +984,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Users/{id}/GET/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Users/{id}/GET/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimUsersGet.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Users/{id}/GET/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Users/{id}/GET/responses/default/content/application\/json`.
@@ -919,8 +1024,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimUsersGet.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimUsersGet.Output.Default.Headers = .init(),
+                    body: Operations.ScimUsersGet.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -1095,6 +1205,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Users/{id}/PATCH/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Users/{id}/PATCH/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimUsersPatch.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Users/{id}/PATCH/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Users/{id}/PATCH/responses/default/content/application\/json`.
@@ -1118,8 +1245,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimUsersPatch.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimUsersPatch.Output.Default.Headers = .init(),
+                    body: Operations.ScimUsersPatch.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -1179,6 +1311,8 @@ extension Operations {
     }
 
     /// Replaces all attributes of a user. Attributes left out are cleared.
+    ///
+    /// Requires `schemas`.
     ///
     /// - Remark: HTTP `PUT /Users/{id}`.
     /// - Remark: Generated from `#/paths//Users/{id}/put(scimUsersUpdate)`.
@@ -1294,6 +1428,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Users/{id}/PUT/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Users/{id}/PUT/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimUsersUpdate.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Users/{id}/PUT/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Users/{id}/PUT/responses/default/content/application\/json`.
@@ -1317,8 +1468,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimUsersUpdate.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimUsersUpdate.Output.Default.Headers = .init(),
+                    body: Operations.ScimUsersUpdate.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -1505,6 +1661,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Users/{id}/DELETE/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Users/{id}/DELETE/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimUsersDelete.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Users/{id}/DELETE/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Users/{id}/DELETE/responses/default/content/application\/json`.
@@ -1528,8 +1701,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimUsersDelete.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimUsersDelete.Output.Default.Headers = .init(),
+                    body: Operations.ScimUsersDelete.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -1710,6 +1888,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Groups/GET/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Groups/GET/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimGroupsList.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Groups/GET/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Groups/GET/responses/default/content/application\/json`.
@@ -1733,8 +1928,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimGroupsList.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimGroupsList.Output.Default.Headers = .init(),
+                    body: Operations.ScimGroupsList.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -1795,7 +1995,7 @@ extension Operations {
 
     /// Creates a group.
     ///
-    /// Requires `displayName`.
+    /// Requires `schemas` and `displayName`.
     ///
     /// - Remark: HTTP `POST /Groups`.
     /// - Remark: Generated from `#/paths//Groups/post(scimGroupsCreate)`.
@@ -1946,6 +2146,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Groups/POST/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Groups/POST/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimGroupsCreate.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Groups/POST/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Groups/POST/responses/default/content/application\/json`.
@@ -1969,8 +2186,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimGroupsCreate.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimGroupsCreate.Output.Default.Headers = .init(),
+                    body: Operations.ScimGroupsCreate.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -2135,6 +2357,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Groups/{id}/GET/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Groups/{id}/GET/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimGroupsGet.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Groups/{id}/GET/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Groups/{id}/GET/responses/default/content/application\/json`.
@@ -2158,8 +2397,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimGroupsGet.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimGroupsGet.Output.Default.Headers = .init(),
+                    body: Operations.ScimGroupsGet.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -2334,6 +2578,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Groups/{id}/PATCH/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Groups/{id}/PATCH/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimGroupsPatch.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Groups/{id}/PATCH/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Groups/{id}/PATCH/responses/default/content/application\/json`.
@@ -2357,8 +2618,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimGroupsPatch.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimGroupsPatch.Output.Default.Headers = .init(),
+                    body: Operations.ScimGroupsPatch.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -2418,6 +2684,8 @@ extension Operations {
     }
 
     /// Replaces all attributes of a group. Attributes left out are cleared.
+    ///
+    /// Requires `schemas`.
     ///
     /// - Remark: HTTP `PUT /Groups/{id}`.
     /// - Remark: Generated from `#/paths//Groups/{id}/put(scimGroupsUpdate)`.
@@ -2533,6 +2801,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Groups/{id}/PUT/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Groups/{id}/PUT/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimGroupsUpdate.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Groups/{id}/PUT/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Groups/{id}/PUT/responses/default/content/application\/json`.
@@ -2556,8 +2841,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimGroupsUpdate.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimGroupsUpdate.Output.Default.Headers = .init(),
+                    body: Operations.ScimGroupsUpdate.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }
@@ -2744,6 +3034,23 @@ extension Operations {
             }
 
             public struct Default: Sendable, Hashable {
+                /// - Remark: Generated from `#/paths/Groups/{id}/DELETE/responses/default/headers`.
+                public struct Headers: Sendable, Hashable {
+                    /// The seconds to wait before another request, when the status is 429.
+                    ///
+                    /// - Remark: Generated from `#/paths/Groups/{id}/DELETE/responses/default/headers/Retry-After`.
+                    public var retryAfter: Swift.Int?
+                    /// Creates a new `Headers`.
+                    ///
+                    /// - Parameters:
+                    ///   - retryAfter: The seconds to wait before another request, when the status is 429.
+                    public init(retryAfter: Swift.Int? = nil) {
+                        self.retryAfter = retryAfter
+                    }
+                }
+
+                /// Received HTTP response headers
+                public var headers: Operations.ScimGroupsDelete.Output.Default.Headers
                 /// - Remark: Generated from `#/paths/Groups/{id}/DELETE/responses/default/content`.
                 @frozen public enum Body: Sendable, Hashable {
                     /// - Remark: Generated from `#/paths/Groups/{id}/DELETE/responses/default/content/application\/json`.
@@ -2767,8 +3074,13 @@ extension Operations {
                 /// Creates a new `Default`.
                 ///
                 /// - Parameters:
+                ///   - headers: Received HTTP response headers
                 ///   - body: Received HTTP response body
-                public init(body: Operations.ScimGroupsDelete.Output.Default.Body) {
+                public init(
+                    headers: Operations.ScimGroupsDelete.Output.Default.Headers = .init(),
+                    body: Operations.ScimGroupsDelete.Output.Default.Body,
+                ) {
+                    self.headers = headers
                     self.body = body
                 }
             }

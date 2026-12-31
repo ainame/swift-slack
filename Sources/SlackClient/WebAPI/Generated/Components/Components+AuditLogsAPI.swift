@@ -249,6 +249,2463 @@ extension Components.Schemas {
         }
     }
 
+    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails`.
+    public struct AuditLogsDetails: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/type`.
+        public var _type: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/app_owner_id`.
+        public var appOwnerId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/scopes`.
+        public var scopes: [Swift.String]?
+        /// Type differs from java-slack-sdk: `LogsResponse.Details.botScopes` is declared `List<String>`, but java-slack-sdk also accepts a comma-separated string.
+        ///
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/bot_scopes`.
+        public var botScopes: Components.Schemas.AuditLogsDetailsScopes?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_scopes`.
+        public var newScopes: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_scopes`.
+        public var previousScopes: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter`.
+        public struct InviterPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/user`.
+            public struct UserPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/user/id`.
+                public var id: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/user/name`.
+                public var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/user/email`.
+                public var email: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/user/team`.
+                public var team: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/user/account_type`.
+                public var accountType: Swift.String?
+                /// Creates a new `UserPayload`.
+                ///
+                /// - Parameters:
+                ///   - id:
+                ///   - name:
+                ///   - email:
+                ///   - team:
+                ///   - accountType:
+                public init(
+                    id: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    email: Swift.String? = nil,
+                    team: Swift.String? = nil,
+                    accountType: Swift.String? = nil,
+                ) {
+                    self.id = id
+                    self.name = name
+                    self.email = email
+                    self.team = team
+                    self.accountType = accountType
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case id
+                    case name
+                    case email
+                    case team
+                    case accountType = "account_type"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/user`.
+            public var user: Components.Schemas.AuditLogsDetails.InviterPayload.UserPayload?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter/team`.
+            public var team: Swift.String?
+            /// Creates a new `InviterPayload`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - user:
+            ///   - id:
+            ///   - name:
+            ///   - email:
+            ///   - team:
+            public init(
+                _type: Swift.String? = nil,
+                user: Components.Schemas.AuditLogsDetails.InviterPayload.UserPayload? = nil,
+                id: Swift.String? = nil,
+                name: Swift.String? = nil,
+                email: Swift.String? = nil,
+                team: Swift.String? = nil,
+            ) {
+                self._type = _type
+                self.user = user
+                self.id = id
+                self.name = name
+                self.email = email
+                self.team = team
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case user
+                case id
+                case name
+                case email
+                case team
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/inviter`.
+        public var inviter: Components.Schemas.AuditLogsDetails.InviterPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_value`.
+        public var newValue: Components.Schemas.AuditLogsDetailsChangedValue?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_value`.
+        public var previousValue: Components.Schemas.AuditLogsDetailsChangedValue?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker`.
+        public struct KickerPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/user`.
+            public struct UserPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/user/id`.
+                public var id: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/user/name`.
+                public var name: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/user/email`.
+                public var email: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/user/team`.
+                public var team: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/user/account_type`.
+                public var accountType: Swift.String?
+                /// Creates a new `UserPayload`.
+                ///
+                /// - Parameters:
+                ///   - id:
+                ///   - name:
+                ///   - email:
+                ///   - team:
+                ///   - accountType:
+                public init(
+                    id: Swift.String? = nil,
+                    name: Swift.String? = nil,
+                    email: Swift.String? = nil,
+                    team: Swift.String? = nil,
+                    accountType: Swift.String? = nil,
+                ) {
+                    self.id = id
+                    self.name = name
+                    self.email = email
+                    self.team = team
+                    self.accountType = accountType
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case id
+                    case name
+                    case email
+                    case team
+                    case accountType = "account_type"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/user`.
+            public var user: Components.Schemas.AuditLogsDetails.KickerPayload.UserPayload?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/email`.
+            public var email: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker/team`.
+            public var team: Swift.String?
+            /// Creates a new `KickerPayload`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - user:
+            ///   - id:
+            ///   - name:
+            ///   - email:
+            ///   - team:
+            public init(
+                _type: Swift.String? = nil,
+                user: Components.Schemas.AuditLogsDetails.KickerPayload.UserPayload? = nil,
+                id: Swift.String? = nil,
+                name: Swift.String? = nil,
+                email: Swift.String? = nil,
+                team: Swift.String? = nil,
+            ) {
+                self._type = _type
+                self.user = user
+                self.id = id
+                self.name = name
+                self.email = email
+                self.team = team
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case user
+                case id
+                case name
+                case email
+                case team
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/kicker`.
+        public var kicker: Components.Schemas.AuditLogsDetails.KickerPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/installer_user_id`.
+        public var installerUserId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/approver_id`.
+        public var approverId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/approval_type`.
+        public var approvalType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/app_previously_approved`.
+        public var appPreviouslyApproved: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/old_scopes`.
+        public var oldScopes: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/name`.
+        public var name: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/bot_id`.
+        public var botId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/channels`.
+        public var channels: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/permissions`.
+        public var permissions: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/shared_to`.
+        public var sharedTo: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/reason`.
+        public var reason: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_internal_integration`.
+        public var isInternalIntegration: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/cleared_resolution`.
+        public var clearedResolution: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_workflow`.
+        public var isWorkflow: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/mobile_only`.
+        public var mobileOnly: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/web_only`.
+        public var webOnly: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/non_sso_only`.
+        public var nonSsoOnly: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/expires_on`.
+        public var expiresOn: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_version_id`.
+        public var newVersionId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/trigger`.
+        public var trigger: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/granular_bot_token`.
+        public var granularBotToken: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/origin_team`.
+        public var originTeam: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/target_team`.
+        public var targetTeam: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/resolution`.
+        public var resolution: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/app_previously_resolved`.
+        public var appPreviouslyResolved: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/admin_app_id`.
+        public var adminAppId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/export_type`.
+        public var exportType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/export_start_ts`.
+        public var exportStartTs: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/export_end_ts`.
+        public var exportEndTs: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/barrier_id`.
+        public var barrierId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/primary_usergroup_id`.
+        public var primaryUsergroupId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/barriered_from_usergroup_ids`.
+        public var barrieredFromUsergroupIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/restricted_subjects`.
+        public var restrictedSubjects: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/duration`.
+        public var duration: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/desktop_app_browser_quit`.
+        public var desktopAppBrowserQuit: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/invite_id`.
+        public var inviteId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/external_organization_id`.
+        public var externalOrganizationId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/external_organization_name`.
+        public var externalOrganizationName: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/external_user_id`.
+        public var externalUserId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/external_user_email`.
+        public var externalUserEmail: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/channel_id`.
+        public var channelId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/added_team_id`.
+        public var addedTeamId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_token_rotation_enabled_app`.
+        public var isTokenRotationEnabledApp: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/old_retention_policy`.
+        public struct OldRetentionPolicyPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/old_retention_policy/type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/old_retention_policy/duration_days`.
+            public var durationDays: Swift.Int?
+            /// Creates a new `OldRetentionPolicyPayload`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - durationDays:
+            public init(
+                _type: Swift.String? = nil,
+                durationDays: Swift.Int? = nil,
+            ) {
+                self._type = _type
+                self.durationDays = durationDays
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case durationDays = "duration_days"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/old_retention_policy`.
+        public var oldRetentionPolicy: Components.Schemas.AuditLogsDetails.OldRetentionPolicyPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_retention_policy`.
+        public struct NewRetentionPolicyPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_retention_policy/type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_retention_policy/duration_days`.
+            public var durationDays: Swift.Int?
+            /// Creates a new `NewRetentionPolicyPayload`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - durationDays:
+            public init(
+                _type: Swift.String? = nil,
+                durationDays: Swift.Int? = nil,
+            ) {
+                self._type = _type
+                self.durationDays = durationDays
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case durationDays = "duration_days"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_retention_policy`.
+        public var newRetentionPolicy: Components.Schemas.AuditLogsDetails.NewRetentionPolicyPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/who_can_post`.
+        public struct WhoCanPostPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/who_can_post/type`.
+            public var _type: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/who_can_post/user`.
+            public var user: [Swift.String]?
+            /// Creates a new `WhoCanPostPayload`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - user:
+            public init(
+                _type: [Swift.String]? = nil,
+                user: [Swift.String]? = nil,
+            ) {
+                self._type = _type
+                self.user = user
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case user
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/who_can_post`.
+        public var whoCanPost: Components.Schemas.AuditLogsDetails.WhoCanPostPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/can_thread`.
+        public struct CanThreadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/can_thread/type`.
+            public var _type: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/can_thread/user`.
+            public var user: [Swift.String]?
+            /// Creates a new `CanThreadPayload`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - user:
+            public init(
+                _type: [Swift.String]? = nil,
+                user: [Swift.String]? = nil,
+            ) {
+                self._type = _type
+                self.user = user
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case user
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/can_thread`.
+        public var canThread: Components.Schemas.AuditLogsDetails.CanThreadPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_external_limited`.
+        public var isExternalLimited: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/exporting_team_id`.
+        public var exportingTeamId: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/session_search_start`.
+        public var sessionSearchStart: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/deprecation_search_end`.
+        public var deprecationSearchEnd: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_error`.
+        public var isError: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/app_id`.
+        public var appId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/enable_at_here`.
+        public struct EnableAtHerePayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/enable_at_here/enabled`.
+            public var enabled: Swift.Bool?
+            /// Creates a new `EnableAtHerePayload`.
+            ///
+            /// - Parameters:
+            ///   - enabled:
+            public init(enabled: Swift.Bool? = nil) {
+                self.enabled = enabled
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case enabled
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/enable_at_here`.
+        public var enableAtHere: Components.Schemas.AuditLogsDetails.EnableAtHerePayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/enable_at_channel`.
+        public struct EnableAtChannelPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/enable_at_channel/enabled`.
+            public var enabled: Swift.Bool?
+            /// Creates a new `EnableAtChannelPayload`.
+            ///
+            /// - Parameters:
+            ///   - enabled:
+            public init(enabled: Swift.Bool? = nil) {
+                self.enabled = enabled
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case enabled
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/enable_at_channel`.
+        public var enableAtChannel: Components.Schemas.AuditLogsDetails.EnableAtChannelPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/can_huddle`.
+        public struct CanHuddlePayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/can_huddle/enabled`.
+            public var enabled: Swift.Bool?
+            /// Creates a new `CanHuddlePayload`.
+            ///
+            /// - Parameters:
+            ///   - enabled:
+            public init(enabled: Swift.Bool? = nil) {
+                self.enabled = enabled
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case enabled
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/can_huddle`.
+        public var canHuddle: Components.Schemas.AuditLogsDetails.CanHuddlePayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/url_private`.
+        public var urlPrivate: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/shared_with`.
+        public struct SharedWithPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/shared_with/channel_id`.
+            public var channelId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/shared_with/access_level`.
+            public var accessLevel: Swift.String?
+            /// Creates a new `SharedWithPayload`.
+            ///
+            /// - Parameters:
+            ///   - channelId:
+            ///   - accessLevel:
+            public init(
+                channelId: Swift.String? = nil,
+                accessLevel: Swift.String? = nil,
+            ) {
+                self.channelId = channelId
+                self.accessLevel = accessLevel
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case channelId = "channel_id"
+                case accessLevel = "access_level"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/shared_with`.
+        public var sharedWith: Components.Schemas.AuditLogsDetails.SharedWithPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/initiated_by`.
+        public var initiatedBy: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/source_team`.
+        public var sourceTeam: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/destination_team`.
+        public var destinationTeam: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/succeeded_users`.
+        public var succeededUsers: Components.Schemas.AuditLogsDetailsUserIDs?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/failed_users`.
+        public var failedUsers: Components.Schemas.AuditLogsDetailsUserIDs?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/enterprise`.
+        public var enterprise: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/team`.
+        public var team: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/subteam`.
+        public var subteam: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/action`.
+        public var action: Components.Schemas.AuditLogsDetailsAction?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/idp_group_member_count`.
+        public var idpGroupMemberCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/workspace_member_count`.
+        public var workspaceMemberCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/added_user_count`.
+        public var addedUserCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/added_user_error_count`.
+        public var addedUserErrorCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/reactivated_user_count`.
+        public var reactivatedUserCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/removed_user_count`.
+        public var removedUserCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/removed_user_error_count`.
+        public var removedUserErrorCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/total_removal_count`.
+        public var totalRemovalCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_flagged`.
+        public var isFlagged: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/target_user`.
+        public var targetUser: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/target_entity`.
+        public var targetEntity: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/idp_config_id`.
+        public var idpConfigId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/config_type`.
+        public var configType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/idp_entity_id`.
+        public var idpEntityId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/idp_entity_id_hash`.
+        public var idpEntityIdHash: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/label`.
+        public var label: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile`.
+        public struct PreviousProfilePayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/real_name`.
+            public var realName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/first_name`.
+            public var firstName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/last_name`.
+            public var lastName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/display_name`.
+            public var displayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/image_original`.
+            public var imageOriginal: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/image_24`.
+            public var image24: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/image_32`.
+            public var image32: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/image_48`.
+            public var image48: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/image_72`.
+            public var image72: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/image_192`.
+            public var image192: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/image_512`.
+            public var image512: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile/image_1024`.
+            public var image1024: Swift.String?
+            /// Creates a new `PreviousProfilePayload`.
+            ///
+            /// - Parameters:
+            ///   - realName:
+            ///   - firstName:
+            ///   - lastName:
+            ///   - displayName:
+            ///   - imageOriginal:
+            ///   - image24:
+            ///   - image32:
+            ///   - image48:
+            ///   - image72:
+            ///   - image192:
+            ///   - image512:
+            ///   - image1024:
+            public init(
+                realName: Swift.String? = nil,
+                firstName: Swift.String? = nil,
+                lastName: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                imageOriginal: Swift.String? = nil,
+                image24: Swift.String? = nil,
+                image32: Swift.String? = nil,
+                image48: Swift.String? = nil,
+                image72: Swift.String? = nil,
+                image192: Swift.String? = nil,
+                image512: Swift.String? = nil,
+                image1024: Swift.String? = nil,
+            ) {
+                self.realName = realName
+                self.firstName = firstName
+                self.lastName = lastName
+                self.displayName = displayName
+                self.imageOriginal = imageOriginal
+                self.image24 = image24
+                self.image32 = image32
+                self.image48 = image48
+                self.image72 = image72
+                self.image192 = image192
+                self.image512 = image512
+                self.image1024 = image1024
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case realName = "real_name"
+                case firstName = "first_name"
+                case lastName = "last_name"
+                case displayName = "display_name"
+                case imageOriginal = "image_original"
+                case image24 = "image_24"
+                case image32 = "image_32"
+                case image48 = "image_48"
+                case image72 = "image_72"
+                case image192 = "image_192"
+                case image512 = "image_512"
+                case image1024 = "image_1024"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_profile`.
+        public var previousProfile: Components.Schemas.AuditLogsDetails.PreviousProfilePayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile`.
+        public struct NewProfilePayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/real_name`.
+            public var realName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/first_name`.
+            public var firstName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/last_name`.
+            public var lastName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/display_name`.
+            public var displayName: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/image_original`.
+            public var imageOriginal: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/image_24`.
+            public var image24: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/image_32`.
+            public var image32: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/image_48`.
+            public var image48: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/image_72`.
+            public var image72: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/image_192`.
+            public var image192: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/image_512`.
+            public var image512: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile/image_1024`.
+            public var image1024: Swift.String?
+            /// Creates a new `NewProfilePayload`.
+            ///
+            /// - Parameters:
+            ///   - realName:
+            ///   - firstName:
+            ///   - lastName:
+            ///   - displayName:
+            ///   - imageOriginal:
+            ///   - image24:
+            ///   - image32:
+            ///   - image48:
+            ///   - image72:
+            ///   - image192:
+            ///   - image512:
+            ///   - image1024:
+            public init(
+                realName: Swift.String? = nil,
+                firstName: Swift.String? = nil,
+                lastName: Swift.String? = nil,
+                displayName: Swift.String? = nil,
+                imageOriginal: Swift.String? = nil,
+                image24: Swift.String? = nil,
+                image32: Swift.String? = nil,
+                image48: Swift.String? = nil,
+                image72: Swift.String? = nil,
+                image192: Swift.String? = nil,
+                image512: Swift.String? = nil,
+                image1024: Swift.String? = nil,
+            ) {
+                self.realName = realName
+                self.firstName = firstName
+                self.lastName = lastName
+                self.displayName = displayName
+                self.imageOriginal = imageOriginal
+                self.image24 = image24
+                self.image32 = image32
+                self.image48 = image48
+                self.image72 = image72
+                self.image192 = image192
+                self.image512 = image512
+                self.image1024 = image1024
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case realName = "real_name"
+                case firstName = "first_name"
+                case lastName = "last_name"
+                case displayName = "display_name"
+                case imageOriginal = "image_original"
+                case image24 = "image_24"
+                case image32 = "image_32"
+                case image48 = "image_48"
+                case image72 = "image_72"
+                case image192 = "image_192"
+                case image512 = "image_512"
+                case image1024 = "image_1024"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_profile`.
+        public var newProfile: Components.Schemas.AuditLogsDetails.NewProfilePayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/target_user_id`.
+        public var targetUserId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/space_file_id`.
+        public struct SpaceFileIdPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/space_file_id/payload`.
+            public var payload: Swift.String?
+            /// Creates a new `SpaceFileIdPayload`.
+            ///
+            /// - Parameters:
+            ///   - payload:
+            public init(payload: Swift.String? = nil) {
+                self.payload = payload
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case payload
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/space_file_id`.
+        public var spaceFileId: Components.Schemas.AuditLogsDetails.SpaceFileIdPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/target_entity_id`.
+        public var targetEntityId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/changed_permissions`.
+        public var changedPermissions: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/datastore_name`.
+        public var datastoreName: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/AttributesPayload`.
+        public struct AttributesPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/AttributesPayload/name`.
+            public var name: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/AttributesPayload/type`.
+            public var _type: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/AttributesPayload/items`.
+            public struct ItemsPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/AttributesPayload/items/type`.
+                public var _type: Swift.String?
+                /// Creates a new `ItemsPayload`.
+                ///
+                /// - Parameters:
+                ///   - _type:
+                public init(_type: Swift.String? = nil) {
+                    self._type = _type
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case _type = "type"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/AttributesPayload/items`.
+            public var items: Components.Schemas.AuditLogsDetails.AttributesPayloadPayload.ItemsPayload?
+            /// Creates a new `AttributesPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - name:
+            ///   - _type:
+            ///   - items:
+            public init(
+                name: Swift.String? = nil,
+                _type: Swift.String? = nil,
+                items: Components.Schemas.AuditLogsDetails.AttributesPayloadPayload.ItemsPayload? = nil,
+            ) {
+                self.name = name
+                self._type = _type
+                self.items = items
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case name
+                case _type = "type"
+                case items
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/attributes`.
+        public typealias AttributesPayload = [Components.Schemas.AuditLogsDetails.AttributesPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/attributes`.
+        public var attributes: Components.Schemas.AuditLogsDetails.AttributesPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/channel`.
+        public var channel: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/entity_type`.
+        public var entityType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/actor`.
+        public var actor: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/access_level`.
+        public var accessLevel: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/functions`.
+        public var functions: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/workflows`.
+        public var workflows: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/datastores`.
+        public var datastores: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/permissions_updated`.
+        public var permissionsUpdated: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule`.
+        public struct MatchedRulePayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/team_id`.
+            public var teamId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/title`.
+            public var title: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action`.
+            public struct ActionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action/resolution`.
+                public struct ResolutionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action/resolution/value`.
+                    public var value: Swift.String?
+                    /// Creates a new `ResolutionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value:
+                    public init(value: Swift.String? = nil) {
+                        self.value = value
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case value
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action/resolution`.
+                public var resolution: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ActionPayload.ResolutionPayload?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action/NotifyPayload`.
+                public struct NotifyPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action/NotifyPayload/entity_type`.
+                    public var entityType: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action/NotifyPayload/values`.
+                    public var values: [Swift.String]?
+                    /// Creates a new `NotifyPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - entityType:
+                    ///   - values:
+                    public init(
+                        entityType: Swift.String? = nil,
+                        values: [Swift.String]? = nil,
+                    ) {
+                        self.entityType = entityType
+                        self.values = values
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case entityType = "entity_type"
+                        case values
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action/notify`.
+                public typealias NotifyPayload = [Components.Schemas.AuditLogsDetails.MatchedRulePayload.ActionPayload.NotifyPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action/notify`.
+                public var notify: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ActionPayload.NotifyPayload?
+                /// Creates a new `ActionPayload`.
+                ///
+                /// - Parameters:
+                ///   - resolution:
+                ///   - notify:
+                public init(
+                    resolution: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ActionPayload.ResolutionPayload? = nil,
+                    notify: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ActionPayload.NotifyPayload? = nil,
+                ) {
+                    self.resolution = resolution
+                    self.notify = notify
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case resolution
+                    case notify
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/action`.
+            public var action: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ActionPayload?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition`.
+            public struct ConditionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/datatype`.
+                public var datatype: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/operator`.
+                public var _operator: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/ValuesPayload`.
+                public struct ValuesPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/ValuesPayload/field`.
+                    public var field: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/ValuesPayload/values`.
+                    public var values: [Swift.String]?
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/ValuesPayload/datatype`.
+                    public var datatype: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/ValuesPayload/operator`.
+                    public var _operator: Swift.String?
+                    /// Creates a new `ValuesPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - field:
+                    ///   - values:
+                    ///   - datatype:
+                    ///   - _operator:
+                    public init(
+                        field: Swift.String? = nil,
+                        values: [Swift.String]? = nil,
+                        datatype: Swift.String? = nil,
+                        _operator: Swift.String? = nil,
+                    ) {
+                        self.field = field
+                        self.values = values
+                        self.datatype = datatype
+                        self._operator = _operator
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case field
+                        case values
+                        case datatype
+                        case _operator = "operator"
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/values`.
+                public typealias ValuesPayload = [Components.Schemas.AuditLogsDetails.MatchedRulePayload.ConditionPayload.ValuesPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/values`.
+                public var values: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ConditionPayload.ValuesPayload?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition/entity_type`.
+                public var entityType: Swift.String?
+                /// Creates a new `ConditionPayload`.
+                ///
+                /// - Parameters:
+                ///   - datatype:
+                ///   - _operator:
+                ///   - values:
+                ///   - entityType:
+                public init(
+                    datatype: Swift.String? = nil,
+                    _operator: Swift.String? = nil,
+                    values: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ConditionPayload.ValuesPayload? = nil,
+                    entityType: Swift.String? = nil,
+                ) {
+                    self.datatype = datatype
+                    self._operator = _operator
+                    self.values = values
+                    self.entityType = entityType
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case datatype
+                    case _operator = "operator"
+                    case values
+                    case entityType = "entity_type"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule/condition`.
+            public var condition: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ConditionPayload?
+            /// Creates a new `MatchedRulePayload`.
+            ///
+            /// - Parameters:
+            ///   - id:
+            ///   - teamId:
+            ///   - title:
+            ///   - action:
+            ///   - condition:
+            public init(
+                id: Swift.String? = nil,
+                teamId: Swift.String? = nil,
+                title: Swift.String? = nil,
+                action: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ActionPayload? = nil,
+                condition: Components.Schemas.AuditLogsDetails.MatchedRulePayload.ConditionPayload? = nil,
+            ) {
+                self.id = id
+                self.teamId = teamId
+                self.title = title
+                self.action = action
+                self.condition = condition
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case id
+                case teamId = "team_id"
+                case title
+                case action
+                case condition
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/matched_rule`.
+        public var matchedRule: Components.Schemas.AuditLogsDetails.MatchedRulePayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/request`.
+        public struct RequestPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/request/id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/request/team_id`.
+            public var teamId: Swift.String?
+            /// Creates a new `RequestPayload`.
+            ///
+            /// - Parameters:
+            ///   - id:
+            ///   - teamId:
+            public init(
+                id: Swift.String? = nil,
+                teamId: Swift.String? = nil,
+            ) {
+                self.id = id
+                self.teamId = teamId
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case id
+                case teamId = "team_id"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/request`.
+        public var request: Components.Schemas.AuditLogsDetails.RequestPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload`.
+        public struct RulesCheckedPayloadPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/id`.
+            public var id: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/team_id`.
+            public var teamId: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/title`.
+            public var title: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action`.
+            public struct ActionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action/resolution`.
+                public struct ResolutionPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action/resolution/value`.
+                    public var value: Swift.String?
+                    /// Creates a new `ResolutionPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - value:
+                    public init(value: Swift.String? = nil) {
+                        self.value = value
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case value
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action/resolution`.
+                public var resolution: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ActionPayload.ResolutionPayload?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action/NotifyPayload`.
+                public struct NotifyPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action/NotifyPayload/entity_type`.
+                    public var entityType: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action/NotifyPayload/values`.
+                    public var values: [Swift.String]?
+                    /// Creates a new `NotifyPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - entityType:
+                    ///   - values:
+                    public init(
+                        entityType: Swift.String? = nil,
+                        values: [Swift.String]? = nil,
+                    ) {
+                        self.entityType = entityType
+                        self.values = values
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case entityType = "entity_type"
+                        case values
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action/notify`.
+                public typealias NotifyPayload = [Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ActionPayload.NotifyPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action/notify`.
+                public var notify: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ActionPayload.NotifyPayload?
+                /// Creates a new `ActionPayload`.
+                ///
+                /// - Parameters:
+                ///   - resolution:
+                ///   - notify:
+                public init(
+                    resolution: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ActionPayload.ResolutionPayload? = nil,
+                    notify: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ActionPayload.NotifyPayload? = nil,
+                ) {
+                    self.resolution = resolution
+                    self.notify = notify
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case resolution
+                    case notify
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/action`.
+            public var action: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ActionPayload?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition`.
+            public struct ConditionPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/datatype`.
+                public var datatype: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/operator`.
+                public var _operator: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/ValuesPayload`.
+                public struct ValuesPayloadPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/ValuesPayload/field`.
+                    public var field: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/ValuesPayload/values`.
+                    public var values: [Swift.String]?
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/ValuesPayload/datatype`.
+                    public var datatype: Swift.String?
+                    /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/ValuesPayload/operator`.
+                    public var _operator: Swift.String?
+                    /// Creates a new `ValuesPayloadPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - field:
+                    ///   - values:
+                    ///   - datatype:
+                    ///   - _operator:
+                    public init(
+                        field: Swift.String? = nil,
+                        values: [Swift.String]? = nil,
+                        datatype: Swift.String? = nil,
+                        _operator: Swift.String? = nil,
+                    ) {
+                        self.field = field
+                        self.values = values
+                        self.datatype = datatype
+                        self._operator = _operator
+                    }
+
+                    public enum CodingKeys: String, CodingKey {
+                        case field
+                        case values
+                        case datatype
+                        case _operator = "operator"
+                    }
+                }
+
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/values`.
+                public typealias ValuesPayload = [Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ConditionPayload.ValuesPayloadPayload]
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/values`.
+                public var values: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ConditionPayload.ValuesPayload?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition/entity_type`.
+                public var entityType: Swift.String?
+                /// Creates a new `ConditionPayload`.
+                ///
+                /// - Parameters:
+                ///   - datatype:
+                ///   - _operator:
+                ///   - values:
+                ///   - entityType:
+                public init(
+                    datatype: Swift.String? = nil,
+                    _operator: Swift.String? = nil,
+                    values: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ConditionPayload.ValuesPayload? = nil,
+                    entityType: Swift.String? = nil,
+                ) {
+                    self.datatype = datatype
+                    self._operator = _operator
+                    self.values = values
+                    self.entityType = entityType
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case datatype
+                    case _operator = "operator"
+                    case values
+                    case entityType = "entity_type"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/RulesCheckedPayload/condition`.
+            public var condition: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ConditionPayload?
+            /// Creates a new `RulesCheckedPayloadPayload`.
+            ///
+            /// - Parameters:
+            ///   - id:
+            ///   - teamId:
+            ///   - title:
+            ///   - action:
+            ///   - condition:
+            public init(
+                id: Swift.String? = nil,
+                teamId: Swift.String? = nil,
+                title: Swift.String? = nil,
+                action: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ActionPayload? = nil,
+                condition: Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload.ConditionPayload? = nil,
+            ) {
+                self.id = id
+                self.teamId = teamId
+                self.title = title
+                self.action = action
+                self.condition = condition
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case id
+                case teamId = "team_id"
+                case title
+                case action
+                case condition
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/rules_checked`.
+        public typealias RulesCheckedPayload = [Components.Schemas.AuditLogsDetails.RulesCheckedPayloadPayload]
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/rules_checked`.
+        public var rulesChecked: Components.Schemas.AuditLogsDetails.RulesCheckedPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition`.
+        public struct ConditionPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/datatype`.
+            public var datatype: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/operator`.
+            public var _operator: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/ValuesPayload`.
+            public struct ValuesPayloadPayload: Codable, Hashable, Sendable {
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/ValuesPayload/field`.
+                public var field: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/ValuesPayload/values`.
+                public var values: [Swift.String]?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/ValuesPayload/datatype`.
+                public var datatype: Swift.String?
+                /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/ValuesPayload/operator`.
+                public var _operator: Swift.String?
+                /// Creates a new `ValuesPayloadPayload`.
+                ///
+                /// - Parameters:
+                ///   - field:
+                ///   - values:
+                ///   - datatype:
+                ///   - _operator:
+                public init(
+                    field: Swift.String? = nil,
+                    values: [Swift.String]? = nil,
+                    datatype: Swift.String? = nil,
+                    _operator: Swift.String? = nil,
+                ) {
+                    self.field = field
+                    self.values = values
+                    self.datatype = datatype
+                    self._operator = _operator
+                }
+
+                public enum CodingKeys: String, CodingKey {
+                    case field
+                    case values
+                    case datatype
+                    case _operator = "operator"
+                }
+            }
+
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/values`.
+            public typealias ValuesPayload = [Components.Schemas.AuditLogsDetails.ConditionPayload.ValuesPayloadPayload]
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/values`.
+            public var values: Components.Schemas.AuditLogsDetails.ConditionPayload.ValuesPayload?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition/entity_type`.
+            public var entityType: Swift.String?
+            /// Creates a new `ConditionPayload`.
+            ///
+            /// - Parameters:
+            ///   - datatype:
+            ///   - _operator:
+            ///   - values:
+            ///   - entityType:
+            public init(
+                datatype: Swift.String? = nil,
+                _operator: Swift.String? = nil,
+                values: Components.Schemas.AuditLogsDetails.ConditionPayload.ValuesPayload? = nil,
+                entityType: Swift.String? = nil,
+            ) {
+                self.datatype = datatype
+                self._operator = _operator
+                self.values = values
+                self.entityType = entityType
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case datatype
+                case _operator = "operator"
+                case values
+                case entityType = "entity_type"
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/condition`.
+        public var condition: Components.Schemas.AuditLogsDetails.ConditionPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/disconnecting_team`.
+        public var disconnectingTeam: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_channel_canvas`.
+        public var isChannelCanvas: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/linked_channel_id`.
+        public var linkedChannelId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/column_id`.
+        public var columnId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/row_id`.
+        public var rowId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/cell_date_updated`.
+        public var cellDateUpdated: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/view_id`.
+        public var viewId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/user`.
+        public var user: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/file_id`.
+        public var fileId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/trigger_id`.
+        public var triggerId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/trigger_config`.
+        public var triggerConfig: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/permission_type`.
+        public var permissionType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/channel_ids`.
+        public var channelIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/user_ids`.
+        public var userIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_slack_provided_template`.
+        public var isSlackProvidedTemplate: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/template_title`.
+        public var templateTitle: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/cloned_file_id`.
+        public var clonedFileId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/thread_ts`.
+        public var threadTs: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/status`.
+        public var status: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/entity_team`.
+        public var entityTeam: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_external_user`.
+        public var isExternalUser: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/salesforce_org_id`.
+        public var salesforceOrgId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/salesforce_edition`.
+        public var salesforceEdition: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/salesforce_org_config`.
+        public var salesforceOrgConfig: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/salesforce_tenant_guid`.
+        public var salesforceTenantGuid: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/affected_users`.
+        public var affectedUsers: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/provider_key`.
+        public var providerKey: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/policy_name`.
+        public var policyName: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/authentication_mode`.
+        public var authenticationMode: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/authentication_method`.
+        public var authenticationMethod: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/secondary_authentication_method`.
+        public var secondaryAuthenticationMethod: Swift.String?
+        /// Type differs from java-slack-sdk: `LogsResponse.Details.actionTimestamp` is declared `String`, but Slack documents a number for anomaly events.
+        ///
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/action_timestamp`.
+        public var actionTimestamp: Components.Schemas.AuditLogsDetailsActionTimestamp?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/client_ja3_fingerprint`.
+        public var clientJa3Fingerprint: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_ip_address`.
+        public var previousIpAddress: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_ua`.
+        public var previousUa: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/user_agent_change_details`.
+        public var userAgentChangeDetails: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/location`.
+        public var location: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/entity_ids`.
+        public var entityIds: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/pref_name`.
+        public var prefName: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/email`.
+        public var email: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/md`.
+        public var md: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/md5_hash`.
+        public var md5Hash: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_ext_shared`.
+        public var isExtShared: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/teams_shared_with`.
+        public var teamsSharedWith: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/folder_bookmark_id`.
+        public var folderBookmarkId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_allowed`.
+        public var isAllowed: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/variable_names`.
+        public var variableNames: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/functions_added`.
+        public var functionsAdded: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/workflows_added`.
+        public var workflowsAdded: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/datastores_added`.
+        public var datastoresAdded: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/who_can_dm_anyone`.
+        public struct WhoCanDmAnyonePayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/who_can_dm_anyone/type`.
+            public var _type: [Swift.String]?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/who_can_dm_anyone/user`.
+            public var user: [Swift.String]?
+            /// Creates a new `WhoCanDmAnyonePayload`.
+            ///
+            /// - Parameters:
+            ///   - _type:
+            ///   - user:
+            public init(
+                _type: [Swift.String]? = nil,
+                user: [Swift.String]? = nil,
+            ) {
+                self._type = _type
+                self.user = user
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case _type = "type"
+                case user
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/who_can_dm_anyone`.
+        public var whoCanDmAnyone: Components.Schemas.AuditLogsDetails.WhoCanDmAnyonePayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/tool`.
+        public var tool: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/tool_name`.
+        public var toolName: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/arguments`.
+        public var arguments: OpenAPIRuntime.OpenAPIValueContainer?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/service_type`.
+        public var serviceType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/server_name`.
+        public var serverName: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/server_url`.
+        public var serverUrl: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/success`.
+        public var success: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/argument_keys`.
+        public var argumentKeys: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/read_only`.
+        public var readOnly: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/mcp_client_inferred_behavior`.
+        public var mcpClientInferredBehavior: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/destructive`.
+        public var destructive: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/source`.
+        public var source: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/decision`.
+        public var decision: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/permission_key`.
+        public var permissionKey: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/added_to_allow`.
+        public var addedToAllow: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/connectors_enabled`.
+        public var connectorsEnabled: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/connectors_disabled`.
+        public var connectorsDisabled: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/uri`.
+        public var uri: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/executor_id`.
+        public var executorId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/skill_id`.
+        public var skillId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/mcp_server_allowlist_domains`.
+        public var mcpServerAllowlistDomains: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/rule_id`.
+        public var ruleId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_enabled`.
+        public var isEnabled: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/title`.
+        public var title: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/changed_fields`.
+        public var changedFields: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_skill`.
+        public var isSkill: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/organization_id`.
+        public var organizationId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/usergroup_ids`.
+        public var usergroupIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/category_changed`.
+        public var categoryChanged: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/description_changed`.
+        public var descriptionChanged: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/example_prompt_changed`.
+        public var examplePromptChanged: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/mcp_servers_changed`.
+        public var mcpServersChanged: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/exclude_from_slack_ai`.
+        public var excludeFromSlackAi: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/installer_email_verification`.
+        public struct InstallerEmailVerificationPayload: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/installer_email_verification/method`.
+            public var method: Swift.String?
+            /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/installer_email_verification/email`.
+            public var email: Swift.String?
+            /// Creates a new `InstallerEmailVerificationPayload`.
+            ///
+            /// - Parameters:
+            ///   - method:
+            ///   - email:
+            public init(
+                method: Swift.String? = nil,
+                email: Swift.String? = nil,
+            ) {
+                self.method = method
+                self.email = email
+            }
+
+            public enum CodingKeys: String, CodingKey {
+                case method
+                case email
+            }
+        }
+
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/installer_email_verification`.
+        public var installerEmailVerification: Components.Schemas.AuditLogsDetails.InstallerEmailVerificationPayload?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/new_bot_scopes`.
+        public var newBotScopes: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/old_bot_scopes`.
+        public var oldBotScopes: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_permission_type`.
+        public var previousPermissionType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/server_id`.
+        public var serverId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/manager_app_id`.
+        public var managerAppId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/record_id`.
+        public var recordId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/credentials_returned`.
+        public var credentialsReturned: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/since`.
+        public var since: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/until`.
+        public var until: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/item_count`.
+        public var itemCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/span_count`.
+        public var spanCount: Swift.Int?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_first_page`.
+        public var isFirstPage: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/user_scopes_added`.
+        public var userScopesAdded: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/child_app_id`.
+        public var childAppId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/previous_manager_app_id`.
+        public var previousManagerAppId: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/denial_reason`.
+        public var denialReason: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/install_method`.
+        public var installMethod: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/is_reinstall`.
+        public var isReinstall: Swift.Bool?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/token_type`.
+        public var tokenType: Swift.String?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/org_ids`.
+        public var orgIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetails/team_ids`.
+        public var teamIds: [Swift.String]?
+        /// Creates a new `AuditLogsDetails`.
+        ///
+        /// - Parameters:
+        ///   - _type:
+        ///   - appOwnerId:
+        ///   - scopes:
+        ///   - botScopes: Type differs from java-slack-sdk: `LogsResponse.Details.botScopes` is declared `List<String>`, but java-slack-sdk also accepts a comma-separated string.
+        ///   - newScopes:
+        ///   - previousScopes:
+        ///   - inviter:
+        ///   - newValue:
+        ///   - previousValue:
+        ///   - kicker:
+        ///   - installerUserId:
+        ///   - approverId:
+        ///   - approvalType:
+        ///   - appPreviouslyApproved:
+        ///   - oldScopes:
+        ///   - name:
+        ///   - botId:
+        ///   - channels:
+        ///   - permissions:
+        ///   - sharedTo:
+        ///   - reason:
+        ///   - isInternalIntegration:
+        ///   - clearedResolution:
+        ///   - isWorkflow:
+        ///   - mobileOnly:
+        ///   - webOnly:
+        ///   - nonSsoOnly:
+        ///   - expiresOn:
+        ///   - newVersionId:
+        ///   - trigger:
+        ///   - granularBotToken:
+        ///   - originTeam:
+        ///   - targetTeam:
+        ///   - resolution:
+        ///   - appPreviouslyResolved:
+        ///   - adminAppId:
+        ///   - exportType:
+        ///   - exportStartTs:
+        ///   - exportEndTs:
+        ///   - barrierId:
+        ///   - primaryUsergroupId:
+        ///   - barrieredFromUsergroupIds:
+        ///   - restrictedSubjects:
+        ///   - duration:
+        ///   - desktopAppBrowserQuit:
+        ///   - inviteId:
+        ///   - externalOrganizationId:
+        ///   - externalOrganizationName:
+        ///   - externalUserId:
+        ///   - externalUserEmail:
+        ///   - channelId:
+        ///   - addedTeamId:
+        ///   - isTokenRotationEnabledApp:
+        ///   - oldRetentionPolicy:
+        ///   - newRetentionPolicy:
+        ///   - whoCanPost:
+        ///   - canThread:
+        ///   - isExternalLimited:
+        ///   - exportingTeamId:
+        ///   - sessionSearchStart:
+        ///   - deprecationSearchEnd:
+        ///   - isError:
+        ///   - appId:
+        ///   - enableAtHere:
+        ///   - enableAtChannel:
+        ///   - canHuddle:
+        ///   - urlPrivate:
+        ///   - sharedWith:
+        ///   - initiatedBy:
+        ///   - sourceTeam:
+        ///   - destinationTeam:
+        ///   - succeededUsers:
+        ///   - failedUsers:
+        ///   - enterprise:
+        ///   - team:
+        ///   - subteam:
+        ///   - action:
+        ///   - idpGroupMemberCount:
+        ///   - workspaceMemberCount:
+        ///   - addedUserCount:
+        ///   - addedUserErrorCount:
+        ///   - reactivatedUserCount:
+        ///   - removedUserCount:
+        ///   - removedUserErrorCount:
+        ///   - totalRemovalCount:
+        ///   - isFlagged:
+        ///   - targetUser:
+        ///   - targetEntity:
+        ///   - idpConfigId:
+        ///   - configType:
+        ///   - idpEntityId:
+        ///   - idpEntityIdHash:
+        ///   - label:
+        ///   - previousProfile:
+        ///   - newProfile:
+        ///   - targetUserId:
+        ///   - spaceFileId:
+        ///   - targetEntityId:
+        ///   - changedPermissions:
+        ///   - datastoreName:
+        ///   - attributes:
+        ///   - channel:
+        ///   - entityType:
+        ///   - actor:
+        ///   - accessLevel:
+        ///   - functions:
+        ///   - workflows:
+        ///   - datastores:
+        ///   - permissionsUpdated:
+        ///   - matchedRule:
+        ///   - request:
+        ///   - rulesChecked:
+        ///   - condition:
+        ///   - disconnectingTeam:
+        ///   - isChannelCanvas:
+        ///   - linkedChannelId:
+        ///   - columnId:
+        ///   - rowId:
+        ///   - cellDateUpdated:
+        ///   - viewId:
+        ///   - user:
+        ///   - fileId:
+        ///   - triggerId:
+        ///   - triggerConfig:
+        ///   - permissionType:
+        ///   - channelIds:
+        ///   - userIds:
+        ///   - isSlackProvidedTemplate:
+        ///   - templateTitle:
+        ///   - clonedFileId:
+        ///   - threadTs:
+        ///   - status:
+        ///   - entityTeam:
+        ///   - isExternalUser:
+        ///   - salesforceOrgId:
+        ///   - salesforceEdition:
+        ///   - salesforceOrgConfig:
+        ///   - salesforceTenantGuid:
+        ///   - affectedUsers:
+        ///   - providerKey:
+        ///   - policyName:
+        ///   - authenticationMode:
+        ///   - authenticationMethod:
+        ///   - secondaryAuthenticationMethod:
+        ///   - actionTimestamp: Type differs from java-slack-sdk: `LogsResponse.Details.actionTimestamp` is declared `String`, but Slack documents a number for anomaly events.
+        ///   - clientJa3Fingerprint:
+        ///   - previousIpAddress:
+        ///   - previousUa:
+        ///   - userAgentChangeDetails:
+        ///   - location:
+        ///   - entityIds:
+        ///   - prefName:
+        ///   - email:
+        ///   - md:
+        ///   - md5Hash:
+        ///   - isExtShared:
+        ///   - teamsSharedWith:
+        ///   - folderBookmarkId:
+        ///   - isAllowed:
+        ///   - variableNames:
+        ///   - functionsAdded:
+        ///   - workflowsAdded:
+        ///   - datastoresAdded:
+        ///   - whoCanDmAnyone:
+        ///   - tool:
+        ///   - toolName:
+        ///   - arguments:
+        ///   - serviceType:
+        ///   - serverName:
+        ///   - serverUrl:
+        ///   - success:
+        ///   - argumentKeys:
+        ///   - readOnly:
+        ///   - mcpClientInferredBehavior:
+        ///   - destructive:
+        ///   - source:
+        ///   - decision:
+        ///   - permissionKey:
+        ///   - addedToAllow:
+        ///   - connectorsEnabled:
+        ///   - connectorsDisabled:
+        ///   - uri:
+        ///   - executorId:
+        ///   - skillId:
+        ///   - mcpServerAllowlistDomains:
+        ///   - ruleId:
+        ///   - isEnabled:
+        ///   - title:
+        ///   - changedFields:
+        ///   - isSkill:
+        ///   - organizationId:
+        ///   - usergroupIds:
+        ///   - categoryChanged:
+        ///   - descriptionChanged:
+        ///   - examplePromptChanged:
+        ///   - mcpServersChanged:
+        ///   - excludeFromSlackAi:
+        ///   - installerEmailVerification:
+        ///   - newBotScopes:
+        ///   - oldBotScopes:
+        ///   - previousPermissionType:
+        ///   - serverId:
+        ///   - managerAppId:
+        ///   - recordId:
+        ///   - credentialsReturned:
+        ///   - since:
+        ///   - until:
+        ///   - itemCount:
+        ///   - spanCount:
+        ///   - isFirstPage:
+        ///   - userScopesAdded:
+        ///   - childAppId:
+        ///   - previousManagerAppId:
+        ///   - denialReason:
+        ///   - installMethod:
+        ///   - isReinstall:
+        ///   - tokenType:
+        ///   - orgIds:
+        ///   - teamIds:
+        public init(
+            _type: Swift.String? = nil,
+            appOwnerId: Swift.String? = nil,
+            scopes: [Swift.String]? = nil,
+            botScopes: Components.Schemas.AuditLogsDetailsScopes? = nil,
+            newScopes: [Swift.String]? = nil,
+            previousScopes: [Swift.String]? = nil,
+            inviter: Components.Schemas.AuditLogsDetails.InviterPayload? = nil,
+            newValue: Components.Schemas.AuditLogsDetailsChangedValue? = nil,
+            previousValue: Components.Schemas.AuditLogsDetailsChangedValue? = nil,
+            kicker: Components.Schemas.AuditLogsDetails.KickerPayload? = nil,
+            installerUserId: Swift.String? = nil,
+            approverId: Swift.String? = nil,
+            approvalType: Swift.String? = nil,
+            appPreviouslyApproved: Swift.Bool? = nil,
+            oldScopes: [Swift.String]? = nil,
+            name: Swift.String? = nil,
+            botId: Swift.String? = nil,
+            channels: [Swift.String]? = nil,
+            permissions: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            sharedTo: Swift.String? = nil,
+            reason: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            isInternalIntegration: Swift.Bool? = nil,
+            clearedResolution: Swift.String? = nil,
+            isWorkflow: Swift.Bool? = nil,
+            mobileOnly: Swift.Bool? = nil,
+            webOnly: Swift.Bool? = nil,
+            nonSsoOnly: Swift.Bool? = nil,
+            expiresOn: Swift.Int? = nil,
+            newVersionId: Swift.String? = nil,
+            trigger: Swift.String? = nil,
+            granularBotToken: Swift.Bool? = nil,
+            originTeam: Swift.String? = nil,
+            targetTeam: Swift.String? = nil,
+            resolution: Swift.String? = nil,
+            appPreviouslyResolved: Swift.Bool? = nil,
+            adminAppId: Swift.String? = nil,
+            exportType: Swift.String? = nil,
+            exportStartTs: Swift.String? = nil,
+            exportEndTs: Swift.String? = nil,
+            barrierId: Swift.String? = nil,
+            primaryUsergroupId: Swift.String? = nil,
+            barrieredFromUsergroupIds: [Swift.String]? = nil,
+            restrictedSubjects: [Swift.String]? = nil,
+            duration: Swift.Int? = nil,
+            desktopAppBrowserQuit: Swift.Bool? = nil,
+            inviteId: Swift.String? = nil,
+            externalOrganizationId: Swift.String? = nil,
+            externalOrganizationName: Swift.String? = nil,
+            externalUserId: Swift.String? = nil,
+            externalUserEmail: Swift.String? = nil,
+            channelId: Swift.String? = nil,
+            addedTeamId: Swift.String? = nil,
+            isTokenRotationEnabledApp: Swift.Bool? = nil,
+            oldRetentionPolicy: Components.Schemas.AuditLogsDetails.OldRetentionPolicyPayload? = nil,
+            newRetentionPolicy: Components.Schemas.AuditLogsDetails.NewRetentionPolicyPayload? = nil,
+            whoCanPost: Components.Schemas.AuditLogsDetails.WhoCanPostPayload? = nil,
+            canThread: Components.Schemas.AuditLogsDetails.CanThreadPayload? = nil,
+            isExternalLimited: Swift.Bool? = nil,
+            exportingTeamId: Swift.Int? = nil,
+            sessionSearchStart: Swift.Int? = nil,
+            deprecationSearchEnd: Swift.Int? = nil,
+            isError: Swift.Bool? = nil,
+            appId: Swift.String? = nil,
+            enableAtHere: Components.Schemas.AuditLogsDetails.EnableAtHerePayload? = nil,
+            enableAtChannel: Components.Schemas.AuditLogsDetails.EnableAtChannelPayload? = nil,
+            canHuddle: Components.Schemas.AuditLogsDetails.CanHuddlePayload? = nil,
+            urlPrivate: Swift.String? = nil,
+            sharedWith: Components.Schemas.AuditLogsDetails.SharedWithPayload? = nil,
+            initiatedBy: Swift.String? = nil,
+            sourceTeam: Swift.String? = nil,
+            destinationTeam: Swift.String? = nil,
+            succeededUsers: Components.Schemas.AuditLogsDetailsUserIDs? = nil,
+            failedUsers: Components.Schemas.AuditLogsDetailsUserIDs? = nil,
+            enterprise: Swift.String? = nil,
+            team: Swift.String? = nil,
+            subteam: Swift.String? = nil,
+            action: Components.Schemas.AuditLogsDetailsAction? = nil,
+            idpGroupMemberCount: Swift.Int? = nil,
+            workspaceMemberCount: Swift.Int? = nil,
+            addedUserCount: Swift.Int? = nil,
+            addedUserErrorCount: Swift.Int? = nil,
+            reactivatedUserCount: Swift.Int? = nil,
+            removedUserCount: Swift.Int? = nil,
+            removedUserErrorCount: Swift.Int? = nil,
+            totalRemovalCount: Swift.Int? = nil,
+            isFlagged: Swift.String? = nil,
+            targetUser: Swift.String? = nil,
+            targetEntity: Swift.String? = nil,
+            idpConfigId: Swift.String? = nil,
+            configType: Swift.String? = nil,
+            idpEntityId: Swift.String? = nil,
+            idpEntityIdHash: Swift.String? = nil,
+            label: Swift.String? = nil,
+            previousProfile: Components.Schemas.AuditLogsDetails.PreviousProfilePayload? = nil,
+            newProfile: Components.Schemas.AuditLogsDetails.NewProfilePayload? = nil,
+            targetUserId: Swift.String? = nil,
+            spaceFileId: Components.Schemas.AuditLogsDetails.SpaceFileIdPayload? = nil,
+            targetEntityId: Swift.String? = nil,
+            changedPermissions: [Swift.String]? = nil,
+            datastoreName: Swift.String? = nil,
+            attributes: Components.Schemas.AuditLogsDetails.AttributesPayload? = nil,
+            channel: Swift.String? = nil,
+            entityType: Swift.String? = nil,
+            actor: Swift.String? = nil,
+            accessLevel: Swift.String? = nil,
+            functions: [Swift.String]? = nil,
+            workflows: [Swift.String]? = nil,
+            datastores: [Swift.String]? = nil,
+            permissionsUpdated: Swift.Bool? = nil,
+            matchedRule: Components.Schemas.AuditLogsDetails.MatchedRulePayload? = nil,
+            request: Components.Schemas.AuditLogsDetails.RequestPayload? = nil,
+            rulesChecked: Components.Schemas.AuditLogsDetails.RulesCheckedPayload? = nil,
+            condition: Components.Schemas.AuditLogsDetails.ConditionPayload? = nil,
+            disconnectingTeam: Swift.String? = nil,
+            isChannelCanvas: Swift.Bool? = nil,
+            linkedChannelId: Swift.String? = nil,
+            columnId: Swift.String? = nil,
+            rowId: Swift.String? = nil,
+            cellDateUpdated: Swift.Int? = nil,
+            viewId: Swift.String? = nil,
+            user: Swift.String? = nil,
+            fileId: Swift.String? = nil,
+            triggerId: Swift.String? = nil,
+            triggerConfig: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            permissionType: Swift.String? = nil,
+            channelIds: [Swift.String]? = nil,
+            userIds: [Swift.String]? = nil,
+            isSlackProvidedTemplate: Swift.Bool? = nil,
+            templateTitle: Swift.String? = nil,
+            clonedFileId: Swift.String? = nil,
+            threadTs: Swift.String? = nil,
+            status: Swift.String? = nil,
+            entityTeam: Swift.String? = nil,
+            isExternalUser: Swift.Bool? = nil,
+            salesforceOrgId: Swift.String? = nil,
+            salesforceEdition: Swift.String? = nil,
+            salesforceOrgConfig: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            salesforceTenantGuid: Swift.String? = nil,
+            affectedUsers: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            providerKey: Swift.String? = nil,
+            policyName: Swift.String? = nil,
+            authenticationMode: Swift.String? = nil,
+            authenticationMethod: Swift.String? = nil,
+            secondaryAuthenticationMethod: Swift.String? = nil,
+            actionTimestamp: Components.Schemas.AuditLogsDetailsActionTimestamp? = nil,
+            clientJa3Fingerprint: Swift.String? = nil,
+            previousIpAddress: Swift.String? = nil,
+            previousUa: Swift.String? = nil,
+            userAgentChangeDetails: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            location: Swift.String? = nil,
+            entityIds: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            prefName: Swift.String? = nil,
+            email: Swift.String? = nil,
+            md: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            md5Hash: Swift.String? = nil,
+            isExtShared: Swift.Bool? = nil,
+            teamsSharedWith: [Swift.String]? = nil,
+            folderBookmarkId: Swift.String? = nil,
+            isAllowed: Swift.Bool? = nil,
+            variableNames: [Swift.String]? = nil,
+            functionsAdded: [Swift.String]? = nil,
+            workflowsAdded: [Swift.String]? = nil,
+            datastoresAdded: [Swift.String]? = nil,
+            whoCanDmAnyone: Components.Schemas.AuditLogsDetails.WhoCanDmAnyonePayload? = nil,
+            tool: Swift.String? = nil,
+            toolName: Swift.String? = nil,
+            arguments: OpenAPIRuntime.OpenAPIValueContainer? = nil,
+            serviceType: Swift.String? = nil,
+            serverName: Swift.String? = nil,
+            serverUrl: Swift.String? = nil,
+            success: Swift.Bool? = nil,
+            argumentKeys: [Swift.String]? = nil,
+            readOnly: Swift.Bool? = nil,
+            mcpClientInferredBehavior: Swift.String? = nil,
+            destructive: Swift.Bool? = nil,
+            source: Swift.String? = nil,
+            decision: Swift.String? = nil,
+            permissionKey: Swift.String? = nil,
+            addedToAllow: [Swift.String]? = nil,
+            connectorsEnabled: [Swift.String]? = nil,
+            connectorsDisabled: [Swift.String]? = nil,
+            uri: Swift.String? = nil,
+            executorId: Swift.String? = nil,
+            skillId: Swift.String? = nil,
+            mcpServerAllowlistDomains: [Swift.String]? = nil,
+            ruleId: Swift.String? = nil,
+            isEnabled: Swift.Bool? = nil,
+            title: Swift.String? = nil,
+            changedFields: [Swift.String]? = nil,
+            isSkill: Swift.Bool? = nil,
+            organizationId: Swift.String? = nil,
+            usergroupIds: [Swift.String]? = nil,
+            categoryChanged: Swift.Bool? = nil,
+            descriptionChanged: Swift.Bool? = nil,
+            examplePromptChanged: Swift.Bool? = nil,
+            mcpServersChanged: Swift.Bool? = nil,
+            excludeFromSlackAi: Swift.Bool? = nil,
+            installerEmailVerification: Components.Schemas.AuditLogsDetails.InstallerEmailVerificationPayload? = nil,
+            newBotScopes: [Swift.String]? = nil,
+            oldBotScopes: [Swift.String]? = nil,
+            previousPermissionType: Swift.String? = nil,
+            serverId: Swift.String? = nil,
+            managerAppId: Swift.String? = nil,
+            recordId: Swift.String? = nil,
+            credentialsReturned: Swift.Bool? = nil,
+            since: Swift.Int? = nil,
+            until: Swift.Int? = nil,
+            itemCount: Swift.Int? = nil,
+            spanCount: Swift.Int? = nil,
+            isFirstPage: Swift.Bool? = nil,
+            userScopesAdded: [Swift.String]? = nil,
+            childAppId: Swift.String? = nil,
+            previousManagerAppId: Swift.String? = nil,
+            denialReason: Swift.String? = nil,
+            installMethod: Swift.String? = nil,
+            isReinstall: Swift.Bool? = nil,
+            tokenType: Swift.String? = nil,
+            orgIds: [Swift.String]? = nil,
+            teamIds: [Swift.String]? = nil,
+        ) {
+            self._type = _type
+            self.appOwnerId = appOwnerId
+            self.scopes = scopes
+            self.botScopes = botScopes
+            self.newScopes = newScopes
+            self.previousScopes = previousScopes
+            self.inviter = inviter
+            self.newValue = newValue
+            self.previousValue = previousValue
+            self.kicker = kicker
+            self.installerUserId = installerUserId
+            self.approverId = approverId
+            self.approvalType = approvalType
+            self.appPreviouslyApproved = appPreviouslyApproved
+            self.oldScopes = oldScopes
+            self.name = name
+            self.botId = botId
+            self.channels = channels
+            self.permissions = permissions
+            self.sharedTo = sharedTo
+            self.reason = reason
+            self.isInternalIntegration = isInternalIntegration
+            self.clearedResolution = clearedResolution
+            self.isWorkflow = isWorkflow
+            self.mobileOnly = mobileOnly
+            self.webOnly = webOnly
+            self.nonSsoOnly = nonSsoOnly
+            self.expiresOn = expiresOn
+            self.newVersionId = newVersionId
+            self.trigger = trigger
+            self.granularBotToken = granularBotToken
+            self.originTeam = originTeam
+            self.targetTeam = targetTeam
+            self.resolution = resolution
+            self.appPreviouslyResolved = appPreviouslyResolved
+            self.adminAppId = adminAppId
+            self.exportType = exportType
+            self.exportStartTs = exportStartTs
+            self.exportEndTs = exportEndTs
+            self.barrierId = barrierId
+            self.primaryUsergroupId = primaryUsergroupId
+            self.barrieredFromUsergroupIds = barrieredFromUsergroupIds
+            self.restrictedSubjects = restrictedSubjects
+            self.duration = duration
+            self.desktopAppBrowserQuit = desktopAppBrowserQuit
+            self.inviteId = inviteId
+            self.externalOrganizationId = externalOrganizationId
+            self.externalOrganizationName = externalOrganizationName
+            self.externalUserId = externalUserId
+            self.externalUserEmail = externalUserEmail
+            self.channelId = channelId
+            self.addedTeamId = addedTeamId
+            self.isTokenRotationEnabledApp = isTokenRotationEnabledApp
+            self.oldRetentionPolicy = oldRetentionPolicy
+            self.newRetentionPolicy = newRetentionPolicy
+            self.whoCanPost = whoCanPost
+            self.canThread = canThread
+            self.isExternalLimited = isExternalLimited
+            self.exportingTeamId = exportingTeamId
+            self.sessionSearchStart = sessionSearchStart
+            self.deprecationSearchEnd = deprecationSearchEnd
+            self.isError = isError
+            self.appId = appId
+            self.enableAtHere = enableAtHere
+            self.enableAtChannel = enableAtChannel
+            self.canHuddle = canHuddle
+            self.urlPrivate = urlPrivate
+            self.sharedWith = sharedWith
+            self.initiatedBy = initiatedBy
+            self.sourceTeam = sourceTeam
+            self.destinationTeam = destinationTeam
+            self.succeededUsers = succeededUsers
+            self.failedUsers = failedUsers
+            self.enterprise = enterprise
+            self.team = team
+            self.subteam = subteam
+            self.action = action
+            self.idpGroupMemberCount = idpGroupMemberCount
+            self.workspaceMemberCount = workspaceMemberCount
+            self.addedUserCount = addedUserCount
+            self.addedUserErrorCount = addedUserErrorCount
+            self.reactivatedUserCount = reactivatedUserCount
+            self.removedUserCount = removedUserCount
+            self.removedUserErrorCount = removedUserErrorCount
+            self.totalRemovalCount = totalRemovalCount
+            self.isFlagged = isFlagged
+            self.targetUser = targetUser
+            self.targetEntity = targetEntity
+            self.idpConfigId = idpConfigId
+            self.configType = configType
+            self.idpEntityId = idpEntityId
+            self.idpEntityIdHash = idpEntityIdHash
+            self.label = label
+            self.previousProfile = previousProfile
+            self.newProfile = newProfile
+            self.targetUserId = targetUserId
+            self.spaceFileId = spaceFileId
+            self.targetEntityId = targetEntityId
+            self.changedPermissions = changedPermissions
+            self.datastoreName = datastoreName
+            self.attributes = attributes
+            self.channel = channel
+            self.entityType = entityType
+            self.actor = actor
+            self.accessLevel = accessLevel
+            self.functions = functions
+            self.workflows = workflows
+            self.datastores = datastores
+            self.permissionsUpdated = permissionsUpdated
+            self.matchedRule = matchedRule
+            self.request = request
+            self.rulesChecked = rulesChecked
+            self.condition = condition
+            self.disconnectingTeam = disconnectingTeam
+            self.isChannelCanvas = isChannelCanvas
+            self.linkedChannelId = linkedChannelId
+            self.columnId = columnId
+            self.rowId = rowId
+            self.cellDateUpdated = cellDateUpdated
+            self.viewId = viewId
+            self.user = user
+            self.fileId = fileId
+            self.triggerId = triggerId
+            self.triggerConfig = triggerConfig
+            self.permissionType = permissionType
+            self.channelIds = channelIds
+            self.userIds = userIds
+            self.isSlackProvidedTemplate = isSlackProvidedTemplate
+            self.templateTitle = templateTitle
+            self.clonedFileId = clonedFileId
+            self.threadTs = threadTs
+            self.status = status
+            self.entityTeam = entityTeam
+            self.isExternalUser = isExternalUser
+            self.salesforceOrgId = salesforceOrgId
+            self.salesforceEdition = salesforceEdition
+            self.salesforceOrgConfig = salesforceOrgConfig
+            self.salesforceTenantGuid = salesforceTenantGuid
+            self.affectedUsers = affectedUsers
+            self.providerKey = providerKey
+            self.policyName = policyName
+            self.authenticationMode = authenticationMode
+            self.authenticationMethod = authenticationMethod
+            self.secondaryAuthenticationMethod = secondaryAuthenticationMethod
+            self.actionTimestamp = actionTimestamp
+            self.clientJa3Fingerprint = clientJa3Fingerprint
+            self.previousIpAddress = previousIpAddress
+            self.previousUa = previousUa
+            self.userAgentChangeDetails = userAgentChangeDetails
+            self.location = location
+            self.entityIds = entityIds
+            self.prefName = prefName
+            self.email = email
+            self.md = md
+            self.md5Hash = md5Hash
+            self.isExtShared = isExtShared
+            self.teamsSharedWith = teamsSharedWith
+            self.folderBookmarkId = folderBookmarkId
+            self.isAllowed = isAllowed
+            self.variableNames = variableNames
+            self.functionsAdded = functionsAdded
+            self.workflowsAdded = workflowsAdded
+            self.datastoresAdded = datastoresAdded
+            self.whoCanDmAnyone = whoCanDmAnyone
+            self.tool = tool
+            self.toolName = toolName
+            self.arguments = arguments
+            self.serviceType = serviceType
+            self.serverName = serverName
+            self.serverUrl = serverUrl
+            self.success = success
+            self.argumentKeys = argumentKeys
+            self.readOnly = readOnly
+            self.mcpClientInferredBehavior = mcpClientInferredBehavior
+            self.destructive = destructive
+            self.source = source
+            self.decision = decision
+            self.permissionKey = permissionKey
+            self.addedToAllow = addedToAllow
+            self.connectorsEnabled = connectorsEnabled
+            self.connectorsDisabled = connectorsDisabled
+            self.uri = uri
+            self.executorId = executorId
+            self.skillId = skillId
+            self.mcpServerAllowlistDomains = mcpServerAllowlistDomains
+            self.ruleId = ruleId
+            self.isEnabled = isEnabled
+            self.title = title
+            self.changedFields = changedFields
+            self.isSkill = isSkill
+            self.organizationId = organizationId
+            self.usergroupIds = usergroupIds
+            self.categoryChanged = categoryChanged
+            self.descriptionChanged = descriptionChanged
+            self.examplePromptChanged = examplePromptChanged
+            self.mcpServersChanged = mcpServersChanged
+            self.excludeFromSlackAi = excludeFromSlackAi
+            self.installerEmailVerification = installerEmailVerification
+            self.newBotScopes = newBotScopes
+            self.oldBotScopes = oldBotScopes
+            self.previousPermissionType = previousPermissionType
+            self.serverId = serverId
+            self.managerAppId = managerAppId
+            self.recordId = recordId
+            self.credentialsReturned = credentialsReturned
+            self.since = since
+            self.until = until
+            self.itemCount = itemCount
+            self.spanCount = spanCount
+            self.isFirstPage = isFirstPage
+            self.userScopesAdded = userScopesAdded
+            self.childAppId = childAppId
+            self.previousManagerAppId = previousManagerAppId
+            self.denialReason = denialReason
+            self.installMethod = installMethod
+            self.isReinstall = isReinstall
+            self.tokenType = tokenType
+            self.orgIds = orgIds
+            self.teamIds = teamIds
+        }
+
+        public enum CodingKeys: String, CodingKey {
+            case _type = "type"
+            case appOwnerId = "app_owner_id"
+            case scopes
+            case botScopes = "bot_scopes"
+            case newScopes = "new_scopes"
+            case previousScopes = "previous_scopes"
+            case inviter
+            case newValue = "new_value"
+            case previousValue = "previous_value"
+            case kicker
+            case installerUserId = "installer_user_id"
+            case approverId = "approver_id"
+            case approvalType = "approval_type"
+            case appPreviouslyApproved = "app_previously_approved"
+            case oldScopes = "old_scopes"
+            case name
+            case botId = "bot_id"
+            case channels
+            case permissions
+            case sharedTo = "shared_to"
+            case reason
+            case isInternalIntegration = "is_internal_integration"
+            case clearedResolution = "cleared_resolution"
+            case isWorkflow = "is_workflow"
+            case mobileOnly = "mobile_only"
+            case webOnly = "web_only"
+            case nonSsoOnly = "non_sso_only"
+            case expiresOn = "expires_on"
+            case newVersionId = "new_version_id"
+            case trigger
+            case granularBotToken = "granular_bot_token"
+            case originTeam = "origin_team"
+            case targetTeam = "target_team"
+            case resolution
+            case appPreviouslyResolved = "app_previously_resolved"
+            case adminAppId = "admin_app_id"
+            case exportType = "export_type"
+            case exportStartTs = "export_start_ts"
+            case exportEndTs = "export_end_ts"
+            case barrierId = "barrier_id"
+            case primaryUsergroupId = "primary_usergroup_id"
+            case barrieredFromUsergroupIds = "barriered_from_usergroup_ids"
+            case restrictedSubjects = "restricted_subjects"
+            case duration
+            case desktopAppBrowserQuit = "desktop_app_browser_quit"
+            case inviteId = "invite_id"
+            case externalOrganizationId = "external_organization_id"
+            case externalOrganizationName = "external_organization_name"
+            case externalUserId = "external_user_id"
+            case externalUserEmail = "external_user_email"
+            case channelId = "channel_id"
+            case addedTeamId = "added_team_id"
+            case isTokenRotationEnabledApp = "is_token_rotation_enabled_app"
+            case oldRetentionPolicy = "old_retention_policy"
+            case newRetentionPolicy = "new_retention_policy"
+            case whoCanPost = "who_can_post"
+            case canThread = "can_thread"
+            case isExternalLimited = "is_external_limited"
+            case exportingTeamId = "exporting_team_id"
+            case sessionSearchStart = "session_search_start"
+            case deprecationSearchEnd = "deprecation_search_end"
+            case isError = "is_error"
+            case appId = "app_id"
+            case enableAtHere = "enable_at_here"
+            case enableAtChannel = "enable_at_channel"
+            case canHuddle = "can_huddle"
+            case urlPrivate = "url_private"
+            case sharedWith = "shared_with"
+            case initiatedBy = "initiated_by"
+            case sourceTeam = "source_team"
+            case destinationTeam = "destination_team"
+            case succeededUsers = "succeeded_users"
+            case failedUsers = "failed_users"
+            case enterprise
+            case team
+            case subteam
+            case action
+            case idpGroupMemberCount = "idp_group_member_count"
+            case workspaceMemberCount = "workspace_member_count"
+            case addedUserCount = "added_user_count"
+            case addedUserErrorCount = "added_user_error_count"
+            case reactivatedUserCount = "reactivated_user_count"
+            case removedUserCount = "removed_user_count"
+            case removedUserErrorCount = "removed_user_error_count"
+            case totalRemovalCount = "total_removal_count"
+            case isFlagged = "is_flagged"
+            case targetUser = "target_user"
+            case targetEntity = "target_entity"
+            case idpConfigId = "idp_config_id"
+            case configType = "config_type"
+            case idpEntityId = "idp_entity_id"
+            case idpEntityIdHash = "idp_entity_id_hash"
+            case label
+            case previousProfile = "previous_profile"
+            case newProfile = "new_profile"
+            case targetUserId = "target_user_id"
+            case spaceFileId = "space_file_id"
+            case targetEntityId = "target_entity_id"
+            case changedPermissions = "changed_permissions"
+            case datastoreName = "datastore_name"
+            case attributes
+            case channel
+            case entityType = "entity_type"
+            case actor
+            case accessLevel = "access_level"
+            case functions
+            case workflows
+            case datastores
+            case permissionsUpdated = "permissions_updated"
+            case matchedRule = "matched_rule"
+            case request
+            case rulesChecked = "rules_checked"
+            case condition
+            case disconnectingTeam = "disconnecting_team"
+            case isChannelCanvas = "is_channel_canvas"
+            case linkedChannelId = "linked_channel_id"
+            case columnId = "column_id"
+            case rowId = "row_id"
+            case cellDateUpdated = "cell_date_updated"
+            case viewId = "view_id"
+            case user
+            case fileId = "file_id"
+            case triggerId = "trigger_id"
+            case triggerConfig = "trigger_config"
+            case permissionType = "permission_type"
+            case channelIds = "channel_ids"
+            case userIds = "user_ids"
+            case isSlackProvidedTemplate = "is_slack_provided_template"
+            case templateTitle = "template_title"
+            case clonedFileId = "cloned_file_id"
+            case threadTs = "thread_ts"
+            case status
+            case entityTeam = "entity_team"
+            case isExternalUser = "is_external_user"
+            case salesforceOrgId = "salesforce_org_id"
+            case salesforceEdition = "salesforce_edition"
+            case salesforceOrgConfig = "salesforce_org_config"
+            case salesforceTenantGuid = "salesforce_tenant_guid"
+            case affectedUsers = "affected_users"
+            case providerKey = "provider_key"
+            case policyName = "policy_name"
+            case authenticationMode = "authentication_mode"
+            case authenticationMethod = "authentication_method"
+            case secondaryAuthenticationMethod = "secondary_authentication_method"
+            case actionTimestamp = "action_timestamp"
+            case clientJa3Fingerprint = "client_ja3_fingerprint"
+            case previousIpAddress = "previous_ip_address"
+            case previousUa = "previous_ua"
+            case userAgentChangeDetails = "user_agent_change_details"
+            case location
+            case entityIds = "entity_ids"
+            case prefName = "pref_name"
+            case email
+            case md
+            case md5Hash = "md5_hash"
+            case isExtShared = "is_ext_shared"
+            case teamsSharedWith = "teams_shared_with"
+            case folderBookmarkId = "folder_bookmark_id"
+            case isAllowed = "is_allowed"
+            case variableNames = "variable_names"
+            case functionsAdded = "functions_added"
+            case workflowsAdded = "workflows_added"
+            case datastoresAdded = "datastores_added"
+            case whoCanDmAnyone = "who_can_dm_anyone"
+            case tool
+            case toolName = "tool_name"
+            case arguments
+            case serviceType = "service_type"
+            case serverName = "server_name"
+            case serverUrl = "server_url"
+            case success
+            case argumentKeys = "argument_keys"
+            case readOnly = "read_only"
+            case mcpClientInferredBehavior = "mcp_client_inferred_behavior"
+            case destructive
+            case source
+            case decision
+            case permissionKey = "permission_key"
+            case addedToAllow = "added_to_allow"
+            case connectorsEnabled = "connectors_enabled"
+            case connectorsDisabled = "connectors_disabled"
+            case uri
+            case executorId = "executor_id"
+            case skillId = "skill_id"
+            case mcpServerAllowlistDomains = "mcp_server_allowlist_domains"
+            case ruleId = "rule_id"
+            case isEnabled = "is_enabled"
+            case title
+            case changedFields = "changed_fields"
+            case isSkill = "is_skill"
+            case organizationId = "organization_id"
+            case usergroupIds = "usergroup_ids"
+            case categoryChanged = "category_changed"
+            case descriptionChanged = "description_changed"
+            case examplePromptChanged = "example_prompt_changed"
+            case mcpServersChanged = "mcp_servers_changed"
+            case excludeFromSlackAi = "exclude_from_slack_ai"
+            case installerEmailVerification = "installer_email_verification"
+            case newBotScopes = "new_bot_scopes"
+            case oldBotScopes = "old_bot_scopes"
+            case previousPermissionType = "previous_permission_type"
+            case serverId = "server_id"
+            case managerAppId = "manager_app_id"
+            case recordId = "record_id"
+            case credentialsReturned = "credentials_returned"
+            case since
+            case until
+            case itemCount = "item_count"
+            case spanCount = "span_count"
+            case isFirstPage = "is_first_page"
+            case userScopesAdded = "user_scopes_added"
+            case childAppId = "child_app_id"
+            case previousManagerAppId = "previous_manager_app_id"
+            case denialReason = "denial_reason"
+            case installMethod = "install_method"
+            case isReinstall = "is_reinstall"
+            case tokenType = "token_type"
+            case orgIds = "org_ids"
+            case teamIds = "team_ids"
+        }
+    }
+
     /// The action of an audit event's details: a name, or the resolution and notifications of an app approval rule (java-slack-sdk GsonAuditLogsDetailsActionFactory).
     ///
     /// - Remark: Generated from `#/components/schemas/AuditLogsDetailsAction`.
@@ -363,6 +2820,45 @@ extension Components.Schemas {
                 try value.encode(to: encoder)
             case let .case3(value):
                 try value.encode(to: encoder)
+            }
+        }
+    }
+
+    /// When the action happened: a number of microseconds in the anomaly event of Slack's reference, or a string as java-slack-sdk declares it.
+    ///
+    /// - Remark: Generated from `#/components/schemas/AuditLogsDetailsActionTimestamp`.
+    @frozen public enum AuditLogsDetailsActionTimestamp: Codable, Hashable, Sendable {
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetailsActionTimestamp/case1`.
+        case case1(Swift.Int)
+        /// - Remark: Generated from `#/components/schemas/AuditLogsDetailsActionTimestamp/case2`.
+        case case2(Swift.String)
+        public init(from decoder: any Swift.Decoder) throws {
+            var errors: [any Swift.Error] = []
+            do {
+                self = try .case1(decoder.decodeFromSingleValueContainer())
+                return
+            } catch {
+                errors.append(error)
+            }
+            do {
+                self = try .case2(decoder.decodeFromSingleValueContainer())
+                return
+            } catch {
+                errors.append(error)
+            }
+            throw Swift.DecodingError.failedToDecodeOneOfSchema(
+                type: Self.self,
+                codingPath: decoder.codingPath,
+                errors: errors,
+            )
+        }
+
+        public func encode(to encoder: any Swift.Encoder) throws {
+            switch self {
+            case let .case1(value):
+                try encoder.encodeToSingleValueContainer(value)
+            case let .case2(value):
+                try encoder.encodeToSingleValueContainer(value)
             }
         }
     }
@@ -1616,6 +4112,8 @@ extension Components.Schemas {
 
         /// - Remark: Generated from `#/components/schemas/AuditLogsEntry/context`.
         public var context: Components.Schemas.AuditLogsEntry.ContextPayload?
+        /// Type differs from java-slack-sdk: `LogsResponse.Entry.details` is declared `Details`, but Slack sends more fields than java-slack-sdk declares.
+        ///
         /// - Remark: Generated from `#/components/schemas/AuditLogsEntry/details`.
         public var details: Components.Schemas.AuditLogsEntryDetails?
         /// Creates a new `AuditLogsEntry`.
@@ -1627,7 +4125,7 @@ extension Components.Schemas {
         ///   - actor:
         ///   - entity:
         ///   - context:
-        ///   - details:
+        ///   - details: Type differs from java-slack-sdk: `LogsResponse.Entry.details` is declared `Details`, but Slack sends more fields than java-slack-sdk declares.
         public init(
             id: Swift.String? = nil,
             dateCreate: Swift.Int? = nil,
@@ -1657,2458 +4155,54 @@ extension Components.Schemas {
         }
     }
 
+    /// The details of an audit event. `typed` is nil when a field has another type than java-slack-sdk declares. `json` always holds everything that Slack sent, including fields that java-slack-sdk
+    /// does not declare.
+    ///
     /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails`.
     public struct AuditLogsEntryDetails: Codable, Hashable, Sendable {
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/type`.
-        public var _type: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/app_owner_id`.
-        public var appOwnerId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/scopes`.
-        public var scopes: [Swift.String]?
-        /// Type differs from java-slack-sdk: `LogsResponse.Details.botScopes` is declared `List<String>`, but java-slack-sdk also accepts a comma-separated string.
-        ///
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/bot_scopes`.
-        public var botScopes: Components.Schemas.AuditLogsDetailsScopes?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_scopes`.
-        public var newScopes: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_scopes`.
-        public var previousScopes: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter`.
-        public struct InviterPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/type`.
-            public var _type: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/user`.
-            public struct UserPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/user/id`.
-                public var id: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/user/name`.
-                public var name: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/user/email`.
-                public var email: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/user/team`.
-                public var team: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/user/account_type`.
-                public var accountType: Swift.String?
-                /// Creates a new `UserPayload`.
-                ///
-                /// - Parameters:
-                ///   - id:
-                ///   - name:
-                ///   - email:
-                ///   - team:
-                ///   - accountType:
-                public init(
-                    id: Swift.String? = nil,
-                    name: Swift.String? = nil,
-                    email: Swift.String? = nil,
-                    team: Swift.String? = nil,
-                    accountType: Swift.String? = nil,
-                ) {
-                    self.id = id
-                    self.name = name
-                    self.email = email
-                    self.team = team
-                    self.accountType = accountType
-                }
-
-                public enum CodingKeys: String, CodingKey {
-                    case id
-                    case name
-                    case email
-                    case team
-                    case accountType = "account_type"
-                }
-            }
-
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/user`.
-            public var user: Components.Schemas.AuditLogsEntryDetails.InviterPayload.UserPayload?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/id`.
-            public var id: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/email`.
-            public var email: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter/team`.
-            public var team: Swift.String?
-            /// Creates a new `InviterPayload`.
-            ///
-            /// - Parameters:
-            ///   - _type:
-            ///   - user:
-            ///   - id:
-            ///   - name:
-            ///   - email:
-            ///   - team:
-            public init(
-                _type: Swift.String? = nil,
-                user: Components.Schemas.AuditLogsEntryDetails.InviterPayload.UserPayload? = nil,
-                id: Swift.String? = nil,
-                name: Swift.String? = nil,
-                email: Swift.String? = nil,
-                team: Swift.String? = nil,
-            ) {
-                self._type = _type
-                self.user = user
-                self.id = id
-                self.name = name
-                self.email = email
-                self.team = team
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case _type = "type"
-                case user
-                case id
-                case name
-                case email
-                case team
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/inviter`.
-        public var inviter: Components.Schemas.AuditLogsEntryDetails.InviterPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_value`.
-        public var newValue: Components.Schemas.AuditLogsDetailsChangedValue?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_value`.
-        public var previousValue: Components.Schemas.AuditLogsDetailsChangedValue?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker`.
-        public struct KickerPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/type`.
-            public var _type: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/user`.
-            public struct UserPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/user/id`.
-                public var id: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/user/name`.
-                public var name: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/user/email`.
-                public var email: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/user/team`.
-                public var team: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/user/account_type`.
-                public var accountType: Swift.String?
-                /// Creates a new `UserPayload`.
-                ///
-                /// - Parameters:
-                ///   - id:
-                ///   - name:
-                ///   - email:
-                ///   - team:
-                ///   - accountType:
-                public init(
-                    id: Swift.String? = nil,
-                    name: Swift.String? = nil,
-                    email: Swift.String? = nil,
-                    team: Swift.String? = nil,
-                    accountType: Swift.String? = nil,
-                ) {
-                    self.id = id
-                    self.name = name
-                    self.email = email
-                    self.team = team
-                    self.accountType = accountType
-                }
-
-                public enum CodingKeys: String, CodingKey {
-                    case id
-                    case name
-                    case email
-                    case team
-                    case accountType = "account_type"
-                }
-            }
-
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/user`.
-            public var user: Components.Schemas.AuditLogsEntryDetails.KickerPayload.UserPayload?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/id`.
-            public var id: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/email`.
-            public var email: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker/team`.
-            public var team: Swift.String?
-            /// Creates a new `KickerPayload`.
-            ///
-            /// - Parameters:
-            ///   - _type:
-            ///   - user:
-            ///   - id:
-            ///   - name:
-            ///   - email:
-            ///   - team:
-            public init(
-                _type: Swift.String? = nil,
-                user: Components.Schemas.AuditLogsEntryDetails.KickerPayload.UserPayload? = nil,
-                id: Swift.String? = nil,
-                name: Swift.String? = nil,
-                email: Swift.String? = nil,
-                team: Swift.String? = nil,
-            ) {
-                self._type = _type
-                self.user = user
-                self.id = id
-                self.name = name
-                self.email = email
-                self.team = team
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case _type = "type"
-                case user
-                case id
-                case name
-                case email
-                case team
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/kicker`.
-        public var kicker: Components.Schemas.AuditLogsEntryDetails.KickerPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/installer_user_id`.
-        public var installerUserId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/approver_id`.
-        public var approverId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/approval_type`.
-        public var approvalType: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/app_previously_approved`.
-        public var appPreviouslyApproved: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/old_scopes`.
-        public var oldScopes: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/name`.
-        public var name: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/bot_id`.
-        public var botId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/channels`.
-        public var channels: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/permissions`.
-        public var permissions: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/shared_to`.
-        public var sharedTo: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/reason`.
-        public var reason: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_internal_integration`.
-        public var isInternalIntegration: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/cleared_resolution`.
-        public var clearedResolution: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_workflow`.
-        public var isWorkflow: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/mobile_only`.
-        public var mobileOnly: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/web_only`.
-        public var webOnly: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/non_sso_only`.
-        public var nonSsoOnly: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/expires_on`.
-        public var expiresOn: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_version_id`.
-        public var newVersionId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/trigger`.
-        public var trigger: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/granular_bot_token`.
-        public var granularBotToken: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/origin_team`.
-        public var originTeam: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/target_team`.
-        public var targetTeam: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/resolution`.
-        public var resolution: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/app_previously_resolved`.
-        public var appPreviouslyResolved: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/admin_app_id`.
-        public var adminAppId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/export_type`.
-        public var exportType: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/export_start_ts`.
-        public var exportStartTs: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/export_end_ts`.
-        public var exportEndTs: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/barrier_id`.
-        public var barrierId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/primary_usergroup_id`.
-        public var primaryUsergroupId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/barriered_from_usergroup_ids`.
-        public var barrieredFromUsergroupIds: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/restricted_subjects`.
-        public var restrictedSubjects: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/duration`.
-        public var duration: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/desktop_app_browser_quit`.
-        public var desktopAppBrowserQuit: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/invite_id`.
-        public var inviteId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/external_organization_id`.
-        public var externalOrganizationId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/external_organization_name`.
-        public var externalOrganizationName: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/external_user_id`.
-        public var externalUserId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/external_user_email`.
-        public var externalUserEmail: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/channel_id`.
-        public var channelId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/added_team_id`.
-        public var addedTeamId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_token_rotation_enabled_app`.
-        public var isTokenRotationEnabledApp: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/old_retention_policy`.
-        public struct OldRetentionPolicyPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/old_retention_policy/type`.
-            public var _type: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/old_retention_policy/duration_days`.
-            public var durationDays: Swift.Int?
-            /// Creates a new `OldRetentionPolicyPayload`.
-            ///
-            /// - Parameters:
-            ///   - _type:
-            ///   - durationDays:
-            public init(
-                _type: Swift.String? = nil,
-                durationDays: Swift.Int? = nil,
-            ) {
-                self._type = _type
-                self.durationDays = durationDays
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case _type = "type"
-                case durationDays = "duration_days"
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/old_retention_policy`.
-        public var oldRetentionPolicy: Components.Schemas.AuditLogsEntryDetails.OldRetentionPolicyPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_retention_policy`.
-        public struct NewRetentionPolicyPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_retention_policy/type`.
-            public var _type: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_retention_policy/duration_days`.
-            public var durationDays: Swift.Int?
-            /// Creates a new `NewRetentionPolicyPayload`.
-            ///
-            /// - Parameters:
-            ///   - _type:
-            ///   - durationDays:
-            public init(
-                _type: Swift.String? = nil,
-                durationDays: Swift.Int? = nil,
-            ) {
-                self._type = _type
-                self.durationDays = durationDays
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case _type = "type"
-                case durationDays = "duration_days"
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_retention_policy`.
-        public var newRetentionPolicy: Components.Schemas.AuditLogsEntryDetails.NewRetentionPolicyPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/who_can_post`.
-        public struct WhoCanPostPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/who_can_post/type`.
-            public var _type: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/who_can_post/user`.
-            public var user: [Swift.String]?
-            /// Creates a new `WhoCanPostPayload`.
-            ///
-            /// - Parameters:
-            ///   - _type:
-            ///   - user:
-            public init(
-                _type: [Swift.String]? = nil,
-                user: [Swift.String]? = nil,
-            ) {
-                self._type = _type
-                self.user = user
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case _type = "type"
-                case user
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/who_can_post`.
-        public var whoCanPost: Components.Schemas.AuditLogsEntryDetails.WhoCanPostPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/can_thread`.
-        public struct CanThreadPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/can_thread/type`.
-            public var _type: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/can_thread/user`.
-            public var user: [Swift.String]?
-            /// Creates a new `CanThreadPayload`.
-            ///
-            /// - Parameters:
-            ///   - _type:
-            ///   - user:
-            public init(
-                _type: [Swift.String]? = nil,
-                user: [Swift.String]? = nil,
-            ) {
-                self._type = _type
-                self.user = user
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case _type = "type"
-                case user
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/can_thread`.
-        public var canThread: Components.Schemas.AuditLogsEntryDetails.CanThreadPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_external_limited`.
-        public var isExternalLimited: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/exporting_team_id`.
-        public var exportingTeamId: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/session_search_start`.
-        public var sessionSearchStart: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/deprecation_search_end`.
-        public var deprecationSearchEnd: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_error`.
-        public var isError: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/app_id`.
-        public var appId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/enable_at_here`.
-        public struct EnableAtHerePayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/enable_at_here/enabled`.
-            public var enabled: Swift.Bool?
-            /// Creates a new `EnableAtHerePayload`.
-            ///
-            /// - Parameters:
-            ///   - enabled:
-            public init(enabled: Swift.Bool? = nil) {
-                self.enabled = enabled
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case enabled
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/enable_at_here`.
-        public var enableAtHere: Components.Schemas.AuditLogsEntryDetails.EnableAtHerePayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/enable_at_channel`.
-        public struct EnableAtChannelPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/enable_at_channel/enabled`.
-            public var enabled: Swift.Bool?
-            /// Creates a new `EnableAtChannelPayload`.
-            ///
-            /// - Parameters:
-            ///   - enabled:
-            public init(enabled: Swift.Bool? = nil) {
-                self.enabled = enabled
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case enabled
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/enable_at_channel`.
-        public var enableAtChannel: Components.Schemas.AuditLogsEntryDetails.EnableAtChannelPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/can_huddle`.
-        public struct CanHuddlePayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/can_huddle/enabled`.
-            public var enabled: Swift.Bool?
-            /// Creates a new `CanHuddlePayload`.
-            ///
-            /// - Parameters:
-            ///   - enabled:
-            public init(enabled: Swift.Bool? = nil) {
-                self.enabled = enabled
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case enabled
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/can_huddle`.
-        public var canHuddle: Components.Schemas.AuditLogsEntryDetails.CanHuddlePayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/url_private`.
-        public var urlPrivate: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/shared_with`.
-        public struct SharedWithPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/shared_with/channel_id`.
-            public var channelId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/shared_with/access_level`.
-            public var accessLevel: Swift.String?
-            /// Creates a new `SharedWithPayload`.
-            ///
-            /// - Parameters:
-            ///   - channelId:
-            ///   - accessLevel:
-            public init(
-                channelId: Swift.String? = nil,
-                accessLevel: Swift.String? = nil,
-            ) {
-                self.channelId = channelId
-                self.accessLevel = accessLevel
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case channelId = "channel_id"
-                case accessLevel = "access_level"
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/shared_with`.
-        public var sharedWith: Components.Schemas.AuditLogsEntryDetails.SharedWithPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/initiated_by`.
-        public var initiatedBy: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/source_team`.
-        public var sourceTeam: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/destination_team`.
-        public var destinationTeam: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/succeeded_users`.
-        public var succeededUsers: Components.Schemas.AuditLogsDetailsUserIDs?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/failed_users`.
-        public var failedUsers: Components.Schemas.AuditLogsDetailsUserIDs?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/enterprise`.
-        public var enterprise: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/team`.
-        public var team: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/subteam`.
-        public var subteam: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/action`.
-        public var action: Components.Schemas.AuditLogsDetailsAction?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/idp_group_member_count`.
-        public var idpGroupMemberCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/workspace_member_count`.
-        public var workspaceMemberCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/added_user_count`.
-        public var addedUserCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/added_user_error_count`.
-        public var addedUserErrorCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/reactivated_user_count`.
-        public var reactivatedUserCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/removed_user_count`.
-        public var removedUserCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/removed_user_error_count`.
-        public var removedUserErrorCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/total_removal_count`.
-        public var totalRemovalCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_flagged`.
-        public var isFlagged: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/target_user`.
-        public var targetUser: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/target_entity`.
-        public var targetEntity: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/idp_config_id`.
-        public var idpConfigId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/config_type`.
-        public var configType: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/idp_entity_id`.
-        public var idpEntityId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/idp_entity_id_hash`.
-        public var idpEntityIdHash: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/label`.
-        public var label: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile`.
-        public struct PreviousProfilePayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/real_name`.
-            public var realName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/first_name`.
-            public var firstName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/last_name`.
-            public var lastName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/display_name`.
-            public var displayName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/image_original`.
-            public var imageOriginal: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/image_24`.
-            public var image24: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/image_32`.
-            public var image32: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/image_48`.
-            public var image48: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/image_72`.
-            public var image72: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/image_192`.
-            public var image192: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/image_512`.
-            public var image512: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile/image_1024`.
-            public var image1024: Swift.String?
-            /// Creates a new `PreviousProfilePayload`.
-            ///
-            /// - Parameters:
-            ///   - realName:
-            ///   - firstName:
-            ///   - lastName:
-            ///   - displayName:
-            ///   - imageOriginal:
-            ///   - image24:
-            ///   - image32:
-            ///   - image48:
-            ///   - image72:
-            ///   - image192:
-            ///   - image512:
-            ///   - image1024:
-            public init(
-                realName: Swift.String? = nil,
-                firstName: Swift.String? = nil,
-                lastName: Swift.String? = nil,
-                displayName: Swift.String? = nil,
-                imageOriginal: Swift.String? = nil,
-                image24: Swift.String? = nil,
-                image32: Swift.String? = nil,
-                image48: Swift.String? = nil,
-                image72: Swift.String? = nil,
-                image192: Swift.String? = nil,
-                image512: Swift.String? = nil,
-                image1024: Swift.String? = nil,
-            ) {
-                self.realName = realName
-                self.firstName = firstName
-                self.lastName = lastName
-                self.displayName = displayName
-                self.imageOriginal = imageOriginal
-                self.image24 = image24
-                self.image32 = image32
-                self.image48 = image48
-                self.image72 = image72
-                self.image192 = image192
-                self.image512 = image512
-                self.image1024 = image1024
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case realName = "real_name"
-                case firstName = "first_name"
-                case lastName = "last_name"
-                case displayName = "display_name"
-                case imageOriginal = "image_original"
-                case image24 = "image_24"
-                case image32 = "image_32"
-                case image48 = "image_48"
-                case image72 = "image_72"
-                case image192 = "image_192"
-                case image512 = "image_512"
-                case image1024 = "image_1024"
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_profile`.
-        public var previousProfile: Components.Schemas.AuditLogsEntryDetails.PreviousProfilePayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile`.
-        public struct NewProfilePayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/real_name`.
-            public var realName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/first_name`.
-            public var firstName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/last_name`.
-            public var lastName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/display_name`.
-            public var displayName: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/image_original`.
-            public var imageOriginal: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/image_24`.
-            public var image24: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/image_32`.
-            public var image32: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/image_48`.
-            public var image48: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/image_72`.
-            public var image72: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/image_192`.
-            public var image192: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/image_512`.
-            public var image512: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile/image_1024`.
-            public var image1024: Swift.String?
-            /// Creates a new `NewProfilePayload`.
-            ///
-            /// - Parameters:
-            ///   - realName:
-            ///   - firstName:
-            ///   - lastName:
-            ///   - displayName:
-            ///   - imageOriginal:
-            ///   - image24:
-            ///   - image32:
-            ///   - image48:
-            ///   - image72:
-            ///   - image192:
-            ///   - image512:
-            ///   - image1024:
-            public init(
-                realName: Swift.String? = nil,
-                firstName: Swift.String? = nil,
-                lastName: Swift.String? = nil,
-                displayName: Swift.String? = nil,
-                imageOriginal: Swift.String? = nil,
-                image24: Swift.String? = nil,
-                image32: Swift.String? = nil,
-                image48: Swift.String? = nil,
-                image72: Swift.String? = nil,
-                image192: Swift.String? = nil,
-                image512: Swift.String? = nil,
-                image1024: Swift.String? = nil,
-            ) {
-                self.realName = realName
-                self.firstName = firstName
-                self.lastName = lastName
-                self.displayName = displayName
-                self.imageOriginal = imageOriginal
-                self.image24 = image24
-                self.image32 = image32
-                self.image48 = image48
-                self.image72 = image72
-                self.image192 = image192
-                self.image512 = image512
-                self.image1024 = image1024
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case realName = "real_name"
-                case firstName = "first_name"
-                case lastName = "last_name"
-                case displayName = "display_name"
-                case imageOriginal = "image_original"
-                case image24 = "image_24"
-                case image32 = "image_32"
-                case image48 = "image_48"
-                case image72 = "image_72"
-                case image192 = "image_192"
-                case image512 = "image_512"
-                case image1024 = "image_1024"
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_profile`.
-        public var newProfile: Components.Schemas.AuditLogsEntryDetails.NewProfilePayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/target_user_id`.
-        public var targetUserId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/space_file_id`.
-        public struct SpaceFileIdPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/space_file_id/payload`.
-            public var payload: Swift.String?
-            /// Creates a new `SpaceFileIdPayload`.
-            ///
-            /// - Parameters:
-            ///   - payload:
-            public init(payload: Swift.String? = nil) {
-                self.payload = payload
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case payload
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/space_file_id`.
-        public var spaceFileId: Components.Schemas.AuditLogsEntryDetails.SpaceFileIdPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/target_entity_id`.
-        public var targetEntityId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/changed_permissions`.
-        public var changedPermissions: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/datastore_name`.
-        public var datastoreName: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/AttributesPayload`.
-        public struct AttributesPayloadPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/AttributesPayload/name`.
-            public var name: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/AttributesPayload/type`.
-            public var _type: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/AttributesPayload/items`.
-            public struct ItemsPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/AttributesPayload/items/type`.
-                public var _type: Swift.String?
-                /// Creates a new `ItemsPayload`.
-                ///
-                /// - Parameters:
-                ///   - _type:
-                public init(_type: Swift.String? = nil) {
-                    self._type = _type
-                }
-
-                public enum CodingKeys: String, CodingKey {
-                    case _type = "type"
-                }
-            }
-
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/AttributesPayload/items`.
-            public var items: Components.Schemas.AuditLogsEntryDetails.AttributesPayloadPayload.ItemsPayload?
-            /// Creates a new `AttributesPayloadPayload`.
-            ///
-            /// - Parameters:
-            ///   - name:
-            ///   - _type:
-            ///   - items:
-            public init(
-                name: Swift.String? = nil,
-                _type: Swift.String? = nil,
-                items: Components.Schemas.AuditLogsEntryDetails.AttributesPayloadPayload.ItemsPayload? = nil,
-            ) {
-                self.name = name
-                self._type = _type
-                self.items = items
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case name
-                case _type = "type"
-                case items
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/attributes`.
-        public typealias AttributesPayload = [Components.Schemas.AuditLogsEntryDetails.AttributesPayloadPayload]
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/attributes`.
-        public var attributes: Components.Schemas.AuditLogsEntryDetails.AttributesPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/channel`.
-        public var channel: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/entity_type`.
-        public var entityType: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/actor`.
-        public var actor: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/access_level`.
-        public var accessLevel: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/functions`.
-        public var functions: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/workflows`.
-        public var workflows: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/datastores`.
-        public var datastores: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/permissions_updated`.
-        public var permissionsUpdated: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule`.
-        public struct MatchedRulePayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/id`.
-            public var id: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/team_id`.
-            public var teamId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/title`.
-            public var title: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action`.
-            public struct ActionPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action/resolution`.
-                public struct ResolutionPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action/resolution/value`.
-                    public var value: Swift.String?
-                    /// Creates a new `ResolutionPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - value:
-                    public init(value: Swift.String? = nil) {
-                        self.value = value
-                    }
-
-                    public enum CodingKeys: String, CodingKey {
-                        case value
-                    }
-                }
-
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action/resolution`.
-                public var resolution: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ActionPayload.ResolutionPayload?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action/NotifyPayload`.
-                public struct NotifyPayloadPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action/NotifyPayload/entity_type`.
-                    public var entityType: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action/NotifyPayload/values`.
-                    public var values: [Swift.String]?
-                    /// Creates a new `NotifyPayloadPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - entityType:
-                    ///   - values:
-                    public init(
-                        entityType: Swift.String? = nil,
-                        values: [Swift.String]? = nil,
-                    ) {
-                        self.entityType = entityType
-                        self.values = values
-                    }
-
-                    public enum CodingKeys: String, CodingKey {
-                        case entityType = "entity_type"
-                        case values
-                    }
-                }
-
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action/notify`.
-                public typealias NotifyPayload = [Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ActionPayload.NotifyPayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action/notify`.
-                public var notify: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ActionPayload.NotifyPayload?
-                /// Creates a new `ActionPayload`.
-                ///
-                /// - Parameters:
-                ///   - resolution:
-                ///   - notify:
-                public init(
-                    resolution: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ActionPayload.ResolutionPayload? = nil,
-                    notify: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ActionPayload.NotifyPayload? = nil,
-                ) {
-                    self.resolution = resolution
-                    self.notify = notify
-                }
-
-                public enum CodingKeys: String, CodingKey {
-                    case resolution
-                    case notify
-                }
-            }
-
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/action`.
-            public var action: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ActionPayload?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition`.
-            public struct ConditionPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/datatype`.
-                public var datatype: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/operator`.
-                public var _operator: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/ValuesPayload`.
-                public struct ValuesPayloadPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/ValuesPayload/field`.
-                    public var field: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/ValuesPayload/values`.
-                    public var values: [Swift.String]?
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/ValuesPayload/datatype`.
-                    public var datatype: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/ValuesPayload/operator`.
-                    public var _operator: Swift.String?
-                    /// Creates a new `ValuesPayloadPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - field:
-                    ///   - values:
-                    ///   - datatype:
-                    ///   - _operator:
-                    public init(
-                        field: Swift.String? = nil,
-                        values: [Swift.String]? = nil,
-                        datatype: Swift.String? = nil,
-                        _operator: Swift.String? = nil,
-                    ) {
-                        self.field = field
-                        self.values = values
-                        self.datatype = datatype
-                        self._operator = _operator
-                    }
-
-                    public enum CodingKeys: String, CodingKey {
-                        case field
-                        case values
-                        case datatype
-                        case _operator = "operator"
-                    }
-                }
-
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/values`.
-                public typealias ValuesPayload = [Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ConditionPayload.ValuesPayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/values`.
-                public var values: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ConditionPayload.ValuesPayload?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition/entity_type`.
-                public var entityType: Swift.String?
-                /// Creates a new `ConditionPayload`.
-                ///
-                /// - Parameters:
-                ///   - datatype:
-                ///   - _operator:
-                ///   - values:
-                ///   - entityType:
-                public init(
-                    datatype: Swift.String? = nil,
-                    _operator: Swift.String? = nil,
-                    values: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ConditionPayload.ValuesPayload? = nil,
-                    entityType: Swift.String? = nil,
-                ) {
-                    self.datatype = datatype
-                    self._operator = _operator
-                    self.values = values
-                    self.entityType = entityType
-                }
-
-                public enum CodingKeys: String, CodingKey {
-                    case datatype
-                    case _operator = "operator"
-                    case values
-                    case entityType = "entity_type"
-                }
-            }
-
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule/condition`.
-            public var condition: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ConditionPayload?
-            /// Creates a new `MatchedRulePayload`.
-            ///
-            /// - Parameters:
-            ///   - id:
-            ///   - teamId:
-            ///   - title:
-            ///   - action:
-            ///   - condition:
-            public init(
-                id: Swift.String? = nil,
-                teamId: Swift.String? = nil,
-                title: Swift.String? = nil,
-                action: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ActionPayload? = nil,
-                condition: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload.ConditionPayload? = nil,
-            ) {
-                self.id = id
-                self.teamId = teamId
-                self.title = title
-                self.action = action
-                self.condition = condition
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case id
-                case teamId = "team_id"
-                case title
-                case action
-                case condition
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/matched_rule`.
-        public var matchedRule: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/request`.
-        public struct RequestPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/request/id`.
-            public var id: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/request/team_id`.
-            public var teamId: Swift.String?
-            /// Creates a new `RequestPayload`.
-            ///
-            /// - Parameters:
-            ///   - id:
-            ///   - teamId:
-            public init(
-                id: Swift.String? = nil,
-                teamId: Swift.String? = nil,
-            ) {
-                self.id = id
-                self.teamId = teamId
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case id
-                case teamId = "team_id"
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/request`.
-        public var request: Components.Schemas.AuditLogsEntryDetails.RequestPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload`.
-        public struct RulesCheckedPayloadPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/id`.
-            public var id: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/team_id`.
-            public var teamId: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/title`.
-            public var title: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action`.
-            public struct ActionPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action/resolution`.
-                public struct ResolutionPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action/resolution/value`.
-                    public var value: Swift.String?
-                    /// Creates a new `ResolutionPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - value:
-                    public init(value: Swift.String? = nil) {
-                        self.value = value
-                    }
-
-                    public enum CodingKeys: String, CodingKey {
-                        case value
-                    }
-                }
-
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action/resolution`.
-                public var resolution: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ActionPayload.ResolutionPayload?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action/NotifyPayload`.
-                public struct NotifyPayloadPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action/NotifyPayload/entity_type`.
-                    public var entityType: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action/NotifyPayload/values`.
-                    public var values: [Swift.String]?
-                    /// Creates a new `NotifyPayloadPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - entityType:
-                    ///   - values:
-                    public init(
-                        entityType: Swift.String? = nil,
-                        values: [Swift.String]? = nil,
-                    ) {
-                        self.entityType = entityType
-                        self.values = values
-                    }
-
-                    public enum CodingKeys: String, CodingKey {
-                        case entityType = "entity_type"
-                        case values
-                    }
-                }
-
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action/notify`.
-                public typealias NotifyPayload = [Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ActionPayload.NotifyPayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action/notify`.
-                public var notify: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ActionPayload.NotifyPayload?
-                /// Creates a new `ActionPayload`.
-                ///
-                /// - Parameters:
-                ///   - resolution:
-                ///   - notify:
-                public init(
-                    resolution: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ActionPayload.ResolutionPayload? = nil,
-                    notify: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ActionPayload.NotifyPayload? = nil,
-                ) {
-                    self.resolution = resolution
-                    self.notify = notify
-                }
-
-                public enum CodingKeys: String, CodingKey {
-                    case resolution
-                    case notify
-                }
-            }
-
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/action`.
-            public var action: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ActionPayload?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition`.
-            public struct ConditionPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/datatype`.
-                public var datatype: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/operator`.
-                public var _operator: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/ValuesPayload`.
-                public struct ValuesPayloadPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/ValuesPayload/field`.
-                    public var field: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/ValuesPayload/values`.
-                    public var values: [Swift.String]?
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/ValuesPayload/datatype`.
-                    public var datatype: Swift.String?
-                    /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/ValuesPayload/operator`.
-                    public var _operator: Swift.String?
-                    /// Creates a new `ValuesPayloadPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - field:
-                    ///   - values:
-                    ///   - datatype:
-                    ///   - _operator:
-                    public init(
-                        field: Swift.String? = nil,
-                        values: [Swift.String]? = nil,
-                        datatype: Swift.String? = nil,
-                        _operator: Swift.String? = nil,
-                    ) {
-                        self.field = field
-                        self.values = values
-                        self.datatype = datatype
-                        self._operator = _operator
-                    }
-
-                    public enum CodingKeys: String, CodingKey {
-                        case field
-                        case values
-                        case datatype
-                        case _operator = "operator"
-                    }
-                }
-
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/values`.
-                public typealias ValuesPayload = [Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ConditionPayload.ValuesPayloadPayload]
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/values`.
-                public var values: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ConditionPayload.ValuesPayload?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition/entity_type`.
-                public var entityType: Swift.String?
-                /// Creates a new `ConditionPayload`.
-                ///
-                /// - Parameters:
-                ///   - datatype:
-                ///   - _operator:
-                ///   - values:
-                ///   - entityType:
-                public init(
-                    datatype: Swift.String? = nil,
-                    _operator: Swift.String? = nil,
-                    values: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ConditionPayload.ValuesPayload? = nil,
-                    entityType: Swift.String? = nil,
-                ) {
-                    self.datatype = datatype
-                    self._operator = _operator
-                    self.values = values
-                    self.entityType = entityType
-                }
-
-                public enum CodingKeys: String, CodingKey {
-                    case datatype
-                    case _operator = "operator"
-                    case values
-                    case entityType = "entity_type"
-                }
-            }
-
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/RulesCheckedPayload/condition`.
-            public var condition: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ConditionPayload?
-            /// Creates a new `RulesCheckedPayloadPayload`.
-            ///
-            /// - Parameters:
-            ///   - id:
-            ///   - teamId:
-            ///   - title:
-            ///   - action:
-            ///   - condition:
-            public init(
-                id: Swift.String? = nil,
-                teamId: Swift.String? = nil,
-                title: Swift.String? = nil,
-                action: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ActionPayload? = nil,
-                condition: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload.ConditionPayload? = nil,
-            ) {
-                self.id = id
-                self.teamId = teamId
-                self.title = title
-                self.action = action
-                self.condition = condition
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case id
-                case teamId = "team_id"
-                case title
-                case action
-                case condition
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/rules_checked`.
-        public typealias RulesCheckedPayload = [Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayloadPayload]
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/rules_checked`.
-        public var rulesChecked: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition`.
-        public struct ConditionPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/datatype`.
-            public var datatype: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/operator`.
-            public var _operator: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/ValuesPayload`.
-            public struct ValuesPayloadPayload: Codable, Hashable, Sendable {
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/ValuesPayload/field`.
-                public var field: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/ValuesPayload/values`.
-                public var values: [Swift.String]?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/ValuesPayload/datatype`.
-                public var datatype: Swift.String?
-                /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/ValuesPayload/operator`.
-                public var _operator: Swift.String?
-                /// Creates a new `ValuesPayloadPayload`.
-                ///
-                /// - Parameters:
-                ///   - field:
-                ///   - values:
-                ///   - datatype:
-                ///   - _operator:
-                public init(
-                    field: Swift.String? = nil,
-                    values: [Swift.String]? = nil,
-                    datatype: Swift.String? = nil,
-                    _operator: Swift.String? = nil,
-                ) {
-                    self.field = field
-                    self.values = values
-                    self.datatype = datatype
-                    self._operator = _operator
-                }
-
-                public enum CodingKeys: String, CodingKey {
-                    case field
-                    case values
-                    case datatype
-                    case _operator = "operator"
-                }
-            }
-
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/values`.
-            public typealias ValuesPayload = [Components.Schemas.AuditLogsEntryDetails.ConditionPayload.ValuesPayloadPayload]
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/values`.
-            public var values: Components.Schemas.AuditLogsEntryDetails.ConditionPayload.ValuesPayload?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition/entity_type`.
-            public var entityType: Swift.String?
-            /// Creates a new `ConditionPayload`.
-            ///
-            /// - Parameters:
-            ///   - datatype:
-            ///   - _operator:
-            ///   - values:
-            ///   - entityType:
-            public init(
-                datatype: Swift.String? = nil,
-                _operator: Swift.String? = nil,
-                values: Components.Schemas.AuditLogsEntryDetails.ConditionPayload.ValuesPayload? = nil,
-                entityType: Swift.String? = nil,
-            ) {
-                self.datatype = datatype
-                self._operator = _operator
-                self.values = values
-                self.entityType = entityType
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case datatype
-                case _operator = "operator"
-                case values
-                case entityType = "entity_type"
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/condition`.
-        public var condition: Components.Schemas.AuditLogsEntryDetails.ConditionPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/disconnecting_team`.
-        public var disconnectingTeam: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_channel_canvas`.
-        public var isChannelCanvas: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/linked_channel_id`.
-        public var linkedChannelId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/column_id`.
-        public var columnId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/row_id`.
-        public var rowId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/cell_date_updated`.
-        public var cellDateUpdated: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/view_id`.
-        public var viewId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/user`.
-        public var user: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/file_id`.
-        public var fileId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/trigger_id`.
-        public var triggerId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/trigger_config`.
-        public var triggerConfig: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/permission_type`.
-        public var permissionType: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/channel_ids`.
-        public var channelIds: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/user_ids`.
-        public var userIds: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_slack_provided_template`.
-        public var isSlackProvidedTemplate: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/template_title`.
-        public var templateTitle: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/cloned_file_id`.
-        public var clonedFileId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/thread_ts`.
-        public var threadTs: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/status`.
-        public var status: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/entity_team`.
-        public var entityTeam: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_external_user`.
-        public var isExternalUser: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/salesforce_org_id`.
-        public var salesforceOrgId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/salesforce_edition`.
-        public var salesforceEdition: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/salesforce_org_config`.
-        public var salesforceOrgConfig: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/salesforce_tenant_guid`.
-        public var salesforceTenantGuid: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/affected_users`.
-        public var affectedUsers: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/provider_key`.
-        public var providerKey: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/policy_name`.
-        public var policyName: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/authentication_mode`.
-        public var authenticationMode: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/authentication_method`.
-        public var authenticationMethod: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/secondary_authentication_method`.
-        public var secondaryAuthenticationMethod: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/action_timestamp`.
-        public var actionTimestamp: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/client_ja3_fingerprint`.
-        public var clientJa3Fingerprint: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_ip_address`.
-        public var previousIpAddress: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_ua`.
-        public var previousUa: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/user_agent_change_details`.
-        public var userAgentChangeDetails: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/location`.
-        public var location: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/entity_ids`.
-        public var entityIds: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/pref_name`.
-        public var prefName: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/email`.
-        public var email: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/md`.
-        public var md: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/md5_hash`.
-        public var md5Hash: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_ext_shared`.
-        public var isExtShared: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/teams_shared_with`.
-        public var teamsSharedWith: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/folder_bookmark_id`.
-        public var folderBookmarkId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_allowed`.
-        public var isAllowed: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/variable_names`.
-        public var variableNames: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/functions_added`.
-        public var functionsAdded: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/workflows_added`.
-        public var workflowsAdded: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/datastores_added`.
-        public var datastoresAdded: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/who_can_dm_anyone`.
-        public struct WhoCanDmAnyonePayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/who_can_dm_anyone/type`.
-            public var _type: [Swift.String]?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/who_can_dm_anyone/user`.
-            public var user: [Swift.String]?
-            /// Creates a new `WhoCanDmAnyonePayload`.
-            ///
-            /// - Parameters:
-            ///   - _type:
-            ///   - user:
-            public init(
-                _type: [Swift.String]? = nil,
-                user: [Swift.String]? = nil,
-            ) {
-                self._type = _type
-                self.user = user
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case _type = "type"
-                case user
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/who_can_dm_anyone`.
-        public var whoCanDmAnyone: Components.Schemas.AuditLogsEntryDetails.WhoCanDmAnyonePayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/tool`.
-        public var tool: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/tool_name`.
-        public var toolName: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/arguments`.
-        public var arguments: OpenAPIRuntime.OpenAPIValueContainer?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/service_type`.
-        public var serviceType: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/server_name`.
-        public var serverName: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/server_url`.
-        public var serverUrl: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/success`.
-        public var success: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/argument_keys`.
-        public var argumentKeys: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/read_only`.
-        public var readOnly: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/mcp_client_inferred_behavior`.
-        public var mcpClientInferredBehavior: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/destructive`.
-        public var destructive: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/source`.
-        public var source: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/decision`.
-        public var decision: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/permission_key`.
-        public var permissionKey: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/added_to_allow`.
-        public var addedToAllow: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/connectors_enabled`.
-        public var connectorsEnabled: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/connectors_disabled`.
-        public var connectorsDisabled: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/uri`.
-        public var uri: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/executor_id`.
-        public var executorId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/skill_id`.
-        public var skillId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/mcp_server_allowlist_domains`.
-        public var mcpServerAllowlistDomains: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/rule_id`.
-        public var ruleId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_enabled`.
-        public var isEnabled: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/title`.
-        public var title: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/changed_fields`.
-        public var changedFields: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_skill`.
-        public var isSkill: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/organization_id`.
-        public var organizationId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/usergroup_ids`.
-        public var usergroupIds: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/category_changed`.
-        public var categoryChanged: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/description_changed`.
-        public var descriptionChanged: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/example_prompt_changed`.
-        public var examplePromptChanged: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/mcp_servers_changed`.
-        public var mcpServersChanged: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/exclude_from_slack_ai`.
-        public var excludeFromSlackAi: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/installer_email_verification`.
-        public struct InstallerEmailVerificationPayload: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/installer_email_verification/method`.
-            public var method: Swift.String?
-            /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/installer_email_verification/email`.
-            public var email: Swift.String?
-            /// Creates a new `InstallerEmailVerificationPayload`.
-            ///
-            /// - Parameters:
-            ///   - method:
-            ///   - email:
-            public init(
-                method: Swift.String? = nil,
-                email: Swift.String? = nil,
-            ) {
-                self.method = method
-                self.email = email
-            }
-
-            public enum CodingKeys: String, CodingKey {
-                case method
-                case email
-            }
-        }
-
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/installer_email_verification`.
-        public var installerEmailVerification: Components.Schemas.AuditLogsEntryDetails.InstallerEmailVerificationPayload?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/new_bot_scopes`.
-        public var newBotScopes: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/old_bot_scopes`.
-        public var oldBotScopes: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_permission_type`.
-        public var previousPermissionType: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/server_id`.
-        public var serverId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/manager_app_id`.
-        public var managerAppId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/record_id`.
-        public var recordId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/credentials_returned`.
-        public var credentialsReturned: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/since`.
-        public var since: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/until`.
-        public var until: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/item_count`.
-        public var itemCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/span_count`.
-        public var spanCount: Swift.Int?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_first_page`.
-        public var isFirstPage: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/user_scopes_added`.
-        public var userScopesAdded: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/child_app_id`.
-        public var childAppId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/previous_manager_app_id`.
-        public var previousManagerAppId: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/denial_reason`.
-        public var denialReason: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/install_method`.
-        public var installMethod: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/is_reinstall`.
-        public var isReinstall: Swift.Bool?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/token_type`.
-        public var tokenType: Swift.String?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/org_ids`.
-        public var orgIds: [Swift.String]?
-        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/team_ids`.
-        public var teamIds: [Swift.String]?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/value1`.
+        public var value1: Components.Schemas.AuditLogsDetails?
+        /// - Remark: Generated from `#/components/schemas/AuditLogsEntryDetails/value2`.
+        public var value2: OpenAPIRuntime.OpenAPIValueContainer?
         /// Creates a new `AuditLogsEntryDetails`.
         ///
         /// - Parameters:
-        ///   - _type:
-        ///   - appOwnerId:
-        ///   - scopes:
-        ///   - botScopes: Type differs from java-slack-sdk: `LogsResponse.Details.botScopes` is declared `List<String>`, but java-slack-sdk also accepts a comma-separated string.
-        ///   - newScopes:
-        ///   - previousScopes:
-        ///   - inviter:
-        ///   - newValue:
-        ///   - previousValue:
-        ///   - kicker:
-        ///   - installerUserId:
-        ///   - approverId:
-        ///   - approvalType:
-        ///   - appPreviouslyApproved:
-        ///   - oldScopes:
-        ///   - name:
-        ///   - botId:
-        ///   - channels:
-        ///   - permissions:
-        ///   - sharedTo:
-        ///   - reason:
-        ///   - isInternalIntegration:
-        ///   - clearedResolution:
-        ///   - isWorkflow:
-        ///   - mobileOnly:
-        ///   - webOnly:
-        ///   - nonSsoOnly:
-        ///   - expiresOn:
-        ///   - newVersionId:
-        ///   - trigger:
-        ///   - granularBotToken:
-        ///   - originTeam:
-        ///   - targetTeam:
-        ///   - resolution:
-        ///   - appPreviouslyResolved:
-        ///   - adminAppId:
-        ///   - exportType:
-        ///   - exportStartTs:
-        ///   - exportEndTs:
-        ///   - barrierId:
-        ///   - primaryUsergroupId:
-        ///   - barrieredFromUsergroupIds:
-        ///   - restrictedSubjects:
-        ///   - duration:
-        ///   - desktopAppBrowserQuit:
-        ///   - inviteId:
-        ///   - externalOrganizationId:
-        ///   - externalOrganizationName:
-        ///   - externalUserId:
-        ///   - externalUserEmail:
-        ///   - channelId:
-        ///   - addedTeamId:
-        ///   - isTokenRotationEnabledApp:
-        ///   - oldRetentionPolicy:
-        ///   - newRetentionPolicy:
-        ///   - whoCanPost:
-        ///   - canThread:
-        ///   - isExternalLimited:
-        ///   - exportingTeamId:
-        ///   - sessionSearchStart:
-        ///   - deprecationSearchEnd:
-        ///   - isError:
-        ///   - appId:
-        ///   - enableAtHere:
-        ///   - enableAtChannel:
-        ///   - canHuddle:
-        ///   - urlPrivate:
-        ///   - sharedWith:
-        ///   - initiatedBy:
-        ///   - sourceTeam:
-        ///   - destinationTeam:
-        ///   - succeededUsers:
-        ///   - failedUsers:
-        ///   - enterprise:
-        ///   - team:
-        ///   - subteam:
-        ///   - action:
-        ///   - idpGroupMemberCount:
-        ///   - workspaceMemberCount:
-        ///   - addedUserCount:
-        ///   - addedUserErrorCount:
-        ///   - reactivatedUserCount:
-        ///   - removedUserCount:
-        ///   - removedUserErrorCount:
-        ///   - totalRemovalCount:
-        ///   - isFlagged:
-        ///   - targetUser:
-        ///   - targetEntity:
-        ///   - idpConfigId:
-        ///   - configType:
-        ///   - idpEntityId:
-        ///   - idpEntityIdHash:
-        ///   - label:
-        ///   - previousProfile:
-        ///   - newProfile:
-        ///   - targetUserId:
-        ///   - spaceFileId:
-        ///   - targetEntityId:
-        ///   - changedPermissions:
-        ///   - datastoreName:
-        ///   - attributes:
-        ///   - channel:
-        ///   - entityType:
-        ///   - actor:
-        ///   - accessLevel:
-        ///   - functions:
-        ///   - workflows:
-        ///   - datastores:
-        ///   - permissionsUpdated:
-        ///   - matchedRule:
-        ///   - request:
-        ///   - rulesChecked:
-        ///   - condition:
-        ///   - disconnectingTeam:
-        ///   - isChannelCanvas:
-        ///   - linkedChannelId:
-        ///   - columnId:
-        ///   - rowId:
-        ///   - cellDateUpdated:
-        ///   - viewId:
-        ///   - user:
-        ///   - fileId:
-        ///   - triggerId:
-        ///   - triggerConfig:
-        ///   - permissionType:
-        ///   - channelIds:
-        ///   - userIds:
-        ///   - isSlackProvidedTemplate:
-        ///   - templateTitle:
-        ///   - clonedFileId:
-        ///   - threadTs:
-        ///   - status:
-        ///   - entityTeam:
-        ///   - isExternalUser:
-        ///   - salesforceOrgId:
-        ///   - salesforceEdition:
-        ///   - salesforceOrgConfig:
-        ///   - salesforceTenantGuid:
-        ///   - affectedUsers:
-        ///   - providerKey:
-        ///   - policyName:
-        ///   - authenticationMode:
-        ///   - authenticationMethod:
-        ///   - secondaryAuthenticationMethod:
-        ///   - actionTimestamp:
-        ///   - clientJa3Fingerprint:
-        ///   - previousIpAddress:
-        ///   - previousUa:
-        ///   - userAgentChangeDetails:
-        ///   - location:
-        ///   - entityIds:
-        ///   - prefName:
-        ///   - email:
-        ///   - md:
-        ///   - md5Hash:
-        ///   - isExtShared:
-        ///   - teamsSharedWith:
-        ///   - folderBookmarkId:
-        ///   - isAllowed:
-        ///   - variableNames:
-        ///   - functionsAdded:
-        ///   - workflowsAdded:
-        ///   - datastoresAdded:
-        ///   - whoCanDmAnyone:
-        ///   - tool:
-        ///   - toolName:
-        ///   - arguments:
-        ///   - serviceType:
-        ///   - serverName:
-        ///   - serverUrl:
-        ///   - success:
-        ///   - argumentKeys:
-        ///   - readOnly:
-        ///   - mcpClientInferredBehavior:
-        ///   - destructive:
-        ///   - source:
-        ///   - decision:
-        ///   - permissionKey:
-        ///   - addedToAllow:
-        ///   - connectorsEnabled:
-        ///   - connectorsDisabled:
-        ///   - uri:
-        ///   - executorId:
-        ///   - skillId:
-        ///   - mcpServerAllowlistDomains:
-        ///   - ruleId:
-        ///   - isEnabled:
-        ///   - title:
-        ///   - changedFields:
-        ///   - isSkill:
-        ///   - organizationId:
-        ///   - usergroupIds:
-        ///   - categoryChanged:
-        ///   - descriptionChanged:
-        ///   - examplePromptChanged:
-        ///   - mcpServersChanged:
-        ///   - excludeFromSlackAi:
-        ///   - installerEmailVerification:
-        ///   - newBotScopes:
-        ///   - oldBotScopes:
-        ///   - previousPermissionType:
-        ///   - serverId:
-        ///   - managerAppId:
-        ///   - recordId:
-        ///   - credentialsReturned:
-        ///   - since:
-        ///   - until:
-        ///   - itemCount:
-        ///   - spanCount:
-        ///   - isFirstPage:
-        ///   - userScopesAdded:
-        ///   - childAppId:
-        ///   - previousManagerAppId:
-        ///   - denialReason:
-        ///   - installMethod:
-        ///   - isReinstall:
-        ///   - tokenType:
-        ///   - orgIds:
-        ///   - teamIds:
+        ///   - value1:
+        ///   - value2:
         public init(
-            _type: Swift.String? = nil,
-            appOwnerId: Swift.String? = nil,
-            scopes: [Swift.String]? = nil,
-            botScopes: Components.Schemas.AuditLogsDetailsScopes? = nil,
-            newScopes: [Swift.String]? = nil,
-            previousScopes: [Swift.String]? = nil,
-            inviter: Components.Schemas.AuditLogsEntryDetails.InviterPayload? = nil,
-            newValue: Components.Schemas.AuditLogsDetailsChangedValue? = nil,
-            previousValue: Components.Schemas.AuditLogsDetailsChangedValue? = nil,
-            kicker: Components.Schemas.AuditLogsEntryDetails.KickerPayload? = nil,
-            installerUserId: Swift.String? = nil,
-            approverId: Swift.String? = nil,
-            approvalType: Swift.String? = nil,
-            appPreviouslyApproved: Swift.Bool? = nil,
-            oldScopes: [Swift.String]? = nil,
-            name: Swift.String? = nil,
-            botId: Swift.String? = nil,
-            channels: [Swift.String]? = nil,
-            permissions: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            sharedTo: Swift.String? = nil,
-            reason: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            isInternalIntegration: Swift.Bool? = nil,
-            clearedResolution: Swift.String? = nil,
-            isWorkflow: Swift.Bool? = nil,
-            mobileOnly: Swift.Bool? = nil,
-            webOnly: Swift.Bool? = nil,
-            nonSsoOnly: Swift.Bool? = nil,
-            expiresOn: Swift.Int? = nil,
-            newVersionId: Swift.String? = nil,
-            trigger: Swift.String? = nil,
-            granularBotToken: Swift.Bool? = nil,
-            originTeam: Swift.String? = nil,
-            targetTeam: Swift.String? = nil,
-            resolution: Swift.String? = nil,
-            appPreviouslyResolved: Swift.Bool? = nil,
-            adminAppId: Swift.String? = nil,
-            exportType: Swift.String? = nil,
-            exportStartTs: Swift.String? = nil,
-            exportEndTs: Swift.String? = nil,
-            barrierId: Swift.String? = nil,
-            primaryUsergroupId: Swift.String? = nil,
-            barrieredFromUsergroupIds: [Swift.String]? = nil,
-            restrictedSubjects: [Swift.String]? = nil,
-            duration: Swift.Int? = nil,
-            desktopAppBrowserQuit: Swift.Bool? = nil,
-            inviteId: Swift.String? = nil,
-            externalOrganizationId: Swift.String? = nil,
-            externalOrganizationName: Swift.String? = nil,
-            externalUserId: Swift.String? = nil,
-            externalUserEmail: Swift.String? = nil,
-            channelId: Swift.String? = nil,
-            addedTeamId: Swift.String? = nil,
-            isTokenRotationEnabledApp: Swift.Bool? = nil,
-            oldRetentionPolicy: Components.Schemas.AuditLogsEntryDetails.OldRetentionPolicyPayload? = nil,
-            newRetentionPolicy: Components.Schemas.AuditLogsEntryDetails.NewRetentionPolicyPayload? = nil,
-            whoCanPost: Components.Schemas.AuditLogsEntryDetails.WhoCanPostPayload? = nil,
-            canThread: Components.Schemas.AuditLogsEntryDetails.CanThreadPayload? = nil,
-            isExternalLimited: Swift.Bool? = nil,
-            exportingTeamId: Swift.Int? = nil,
-            sessionSearchStart: Swift.Int? = nil,
-            deprecationSearchEnd: Swift.Int? = nil,
-            isError: Swift.Bool? = nil,
-            appId: Swift.String? = nil,
-            enableAtHere: Components.Schemas.AuditLogsEntryDetails.EnableAtHerePayload? = nil,
-            enableAtChannel: Components.Schemas.AuditLogsEntryDetails.EnableAtChannelPayload? = nil,
-            canHuddle: Components.Schemas.AuditLogsEntryDetails.CanHuddlePayload? = nil,
-            urlPrivate: Swift.String? = nil,
-            sharedWith: Components.Schemas.AuditLogsEntryDetails.SharedWithPayload? = nil,
-            initiatedBy: Swift.String? = nil,
-            sourceTeam: Swift.String? = nil,
-            destinationTeam: Swift.String? = nil,
-            succeededUsers: Components.Schemas.AuditLogsDetailsUserIDs? = nil,
-            failedUsers: Components.Schemas.AuditLogsDetailsUserIDs? = nil,
-            enterprise: Swift.String? = nil,
-            team: Swift.String? = nil,
-            subteam: Swift.String? = nil,
-            action: Components.Schemas.AuditLogsDetailsAction? = nil,
-            idpGroupMemberCount: Swift.Int? = nil,
-            workspaceMemberCount: Swift.Int? = nil,
-            addedUserCount: Swift.Int? = nil,
-            addedUserErrorCount: Swift.Int? = nil,
-            reactivatedUserCount: Swift.Int? = nil,
-            removedUserCount: Swift.Int? = nil,
-            removedUserErrorCount: Swift.Int? = nil,
-            totalRemovalCount: Swift.Int? = nil,
-            isFlagged: Swift.String? = nil,
-            targetUser: Swift.String? = nil,
-            targetEntity: Swift.String? = nil,
-            idpConfigId: Swift.String? = nil,
-            configType: Swift.String? = nil,
-            idpEntityId: Swift.String? = nil,
-            idpEntityIdHash: Swift.String? = nil,
-            label: Swift.String? = nil,
-            previousProfile: Components.Schemas.AuditLogsEntryDetails.PreviousProfilePayload? = nil,
-            newProfile: Components.Schemas.AuditLogsEntryDetails.NewProfilePayload? = nil,
-            targetUserId: Swift.String? = nil,
-            spaceFileId: Components.Schemas.AuditLogsEntryDetails.SpaceFileIdPayload? = nil,
-            targetEntityId: Swift.String? = nil,
-            changedPermissions: [Swift.String]? = nil,
-            datastoreName: Swift.String? = nil,
-            attributes: Components.Schemas.AuditLogsEntryDetails.AttributesPayload? = nil,
-            channel: Swift.String? = nil,
-            entityType: Swift.String? = nil,
-            actor: Swift.String? = nil,
-            accessLevel: Swift.String? = nil,
-            functions: [Swift.String]? = nil,
-            workflows: [Swift.String]? = nil,
-            datastores: [Swift.String]? = nil,
-            permissionsUpdated: Swift.Bool? = nil,
-            matchedRule: Components.Schemas.AuditLogsEntryDetails.MatchedRulePayload? = nil,
-            request: Components.Schemas.AuditLogsEntryDetails.RequestPayload? = nil,
-            rulesChecked: Components.Schemas.AuditLogsEntryDetails.RulesCheckedPayload? = nil,
-            condition: Components.Schemas.AuditLogsEntryDetails.ConditionPayload? = nil,
-            disconnectingTeam: Swift.String? = nil,
-            isChannelCanvas: Swift.Bool? = nil,
-            linkedChannelId: Swift.String? = nil,
-            columnId: Swift.String? = nil,
-            rowId: Swift.String? = nil,
-            cellDateUpdated: Swift.Int? = nil,
-            viewId: Swift.String? = nil,
-            user: Swift.String? = nil,
-            fileId: Swift.String? = nil,
-            triggerId: Swift.String? = nil,
-            triggerConfig: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            permissionType: Swift.String? = nil,
-            channelIds: [Swift.String]? = nil,
-            userIds: [Swift.String]? = nil,
-            isSlackProvidedTemplate: Swift.Bool? = nil,
-            templateTitle: Swift.String? = nil,
-            clonedFileId: Swift.String? = nil,
-            threadTs: Swift.String? = nil,
-            status: Swift.String? = nil,
-            entityTeam: Swift.String? = nil,
-            isExternalUser: Swift.Bool? = nil,
-            salesforceOrgId: Swift.String? = nil,
-            salesforceEdition: Swift.String? = nil,
-            salesforceOrgConfig: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            salesforceTenantGuid: Swift.String? = nil,
-            affectedUsers: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            providerKey: Swift.String? = nil,
-            policyName: Swift.String? = nil,
-            authenticationMode: Swift.String? = nil,
-            authenticationMethod: Swift.String? = nil,
-            secondaryAuthenticationMethod: Swift.String? = nil,
-            actionTimestamp: Swift.String? = nil,
-            clientJa3Fingerprint: Swift.String? = nil,
-            previousIpAddress: Swift.String? = nil,
-            previousUa: Swift.String? = nil,
-            userAgentChangeDetails: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            location: Swift.String? = nil,
-            entityIds: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            prefName: Swift.String? = nil,
-            email: Swift.String? = nil,
-            md: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            md5Hash: Swift.String? = nil,
-            isExtShared: Swift.Bool? = nil,
-            teamsSharedWith: [Swift.String]? = nil,
-            folderBookmarkId: Swift.String? = nil,
-            isAllowed: Swift.Bool? = nil,
-            variableNames: [Swift.String]? = nil,
-            functionsAdded: [Swift.String]? = nil,
-            workflowsAdded: [Swift.String]? = nil,
-            datastoresAdded: [Swift.String]? = nil,
-            whoCanDmAnyone: Components.Schemas.AuditLogsEntryDetails.WhoCanDmAnyonePayload? = nil,
-            tool: Swift.String? = nil,
-            toolName: Swift.String? = nil,
-            arguments: OpenAPIRuntime.OpenAPIValueContainer? = nil,
-            serviceType: Swift.String? = nil,
-            serverName: Swift.String? = nil,
-            serverUrl: Swift.String? = nil,
-            success: Swift.Bool? = nil,
-            argumentKeys: [Swift.String]? = nil,
-            readOnly: Swift.Bool? = nil,
-            mcpClientInferredBehavior: Swift.String? = nil,
-            destructive: Swift.Bool? = nil,
-            source: Swift.String? = nil,
-            decision: Swift.String? = nil,
-            permissionKey: Swift.String? = nil,
-            addedToAllow: [Swift.String]? = nil,
-            connectorsEnabled: [Swift.String]? = nil,
-            connectorsDisabled: [Swift.String]? = nil,
-            uri: Swift.String? = nil,
-            executorId: Swift.String? = nil,
-            skillId: Swift.String? = nil,
-            mcpServerAllowlistDomains: [Swift.String]? = nil,
-            ruleId: Swift.String? = nil,
-            isEnabled: Swift.Bool? = nil,
-            title: Swift.String? = nil,
-            changedFields: [Swift.String]? = nil,
-            isSkill: Swift.Bool? = nil,
-            organizationId: Swift.String? = nil,
-            usergroupIds: [Swift.String]? = nil,
-            categoryChanged: Swift.Bool? = nil,
-            descriptionChanged: Swift.Bool? = nil,
-            examplePromptChanged: Swift.Bool? = nil,
-            mcpServersChanged: Swift.Bool? = nil,
-            excludeFromSlackAi: Swift.Bool? = nil,
-            installerEmailVerification: Components.Schemas.AuditLogsEntryDetails.InstallerEmailVerificationPayload? = nil,
-            newBotScopes: [Swift.String]? = nil,
-            oldBotScopes: [Swift.String]? = nil,
-            previousPermissionType: Swift.String? = nil,
-            serverId: Swift.String? = nil,
-            managerAppId: Swift.String? = nil,
-            recordId: Swift.String? = nil,
-            credentialsReturned: Swift.Bool? = nil,
-            since: Swift.Int? = nil,
-            until: Swift.Int? = nil,
-            itemCount: Swift.Int? = nil,
-            spanCount: Swift.Int? = nil,
-            isFirstPage: Swift.Bool? = nil,
-            userScopesAdded: [Swift.String]? = nil,
-            childAppId: Swift.String? = nil,
-            previousManagerAppId: Swift.String? = nil,
-            denialReason: Swift.String? = nil,
-            installMethod: Swift.String? = nil,
-            isReinstall: Swift.Bool? = nil,
-            tokenType: Swift.String? = nil,
-            orgIds: [Swift.String]? = nil,
-            teamIds: [Swift.String]? = nil,
+            value1: Components.Schemas.AuditLogsDetails? = nil,
+            value2: OpenAPIRuntime.OpenAPIValueContainer? = nil,
         ) {
-            self._type = _type
-            self.appOwnerId = appOwnerId
-            self.scopes = scopes
-            self.botScopes = botScopes
-            self.newScopes = newScopes
-            self.previousScopes = previousScopes
-            self.inviter = inviter
-            self.newValue = newValue
-            self.previousValue = previousValue
-            self.kicker = kicker
-            self.installerUserId = installerUserId
-            self.approverId = approverId
-            self.approvalType = approvalType
-            self.appPreviouslyApproved = appPreviouslyApproved
-            self.oldScopes = oldScopes
-            self.name = name
-            self.botId = botId
-            self.channels = channels
-            self.permissions = permissions
-            self.sharedTo = sharedTo
-            self.reason = reason
-            self.isInternalIntegration = isInternalIntegration
-            self.clearedResolution = clearedResolution
-            self.isWorkflow = isWorkflow
-            self.mobileOnly = mobileOnly
-            self.webOnly = webOnly
-            self.nonSsoOnly = nonSsoOnly
-            self.expiresOn = expiresOn
-            self.newVersionId = newVersionId
-            self.trigger = trigger
-            self.granularBotToken = granularBotToken
-            self.originTeam = originTeam
-            self.targetTeam = targetTeam
-            self.resolution = resolution
-            self.appPreviouslyResolved = appPreviouslyResolved
-            self.adminAppId = adminAppId
-            self.exportType = exportType
-            self.exportStartTs = exportStartTs
-            self.exportEndTs = exportEndTs
-            self.barrierId = barrierId
-            self.primaryUsergroupId = primaryUsergroupId
-            self.barrieredFromUsergroupIds = barrieredFromUsergroupIds
-            self.restrictedSubjects = restrictedSubjects
-            self.duration = duration
-            self.desktopAppBrowserQuit = desktopAppBrowserQuit
-            self.inviteId = inviteId
-            self.externalOrganizationId = externalOrganizationId
-            self.externalOrganizationName = externalOrganizationName
-            self.externalUserId = externalUserId
-            self.externalUserEmail = externalUserEmail
-            self.channelId = channelId
-            self.addedTeamId = addedTeamId
-            self.isTokenRotationEnabledApp = isTokenRotationEnabledApp
-            self.oldRetentionPolicy = oldRetentionPolicy
-            self.newRetentionPolicy = newRetentionPolicy
-            self.whoCanPost = whoCanPost
-            self.canThread = canThread
-            self.isExternalLimited = isExternalLimited
-            self.exportingTeamId = exportingTeamId
-            self.sessionSearchStart = sessionSearchStart
-            self.deprecationSearchEnd = deprecationSearchEnd
-            self.isError = isError
-            self.appId = appId
-            self.enableAtHere = enableAtHere
-            self.enableAtChannel = enableAtChannel
-            self.canHuddle = canHuddle
-            self.urlPrivate = urlPrivate
-            self.sharedWith = sharedWith
-            self.initiatedBy = initiatedBy
-            self.sourceTeam = sourceTeam
-            self.destinationTeam = destinationTeam
-            self.succeededUsers = succeededUsers
-            self.failedUsers = failedUsers
-            self.enterprise = enterprise
-            self.team = team
-            self.subteam = subteam
-            self.action = action
-            self.idpGroupMemberCount = idpGroupMemberCount
-            self.workspaceMemberCount = workspaceMemberCount
-            self.addedUserCount = addedUserCount
-            self.addedUserErrorCount = addedUserErrorCount
-            self.reactivatedUserCount = reactivatedUserCount
-            self.removedUserCount = removedUserCount
-            self.removedUserErrorCount = removedUserErrorCount
-            self.totalRemovalCount = totalRemovalCount
-            self.isFlagged = isFlagged
-            self.targetUser = targetUser
-            self.targetEntity = targetEntity
-            self.idpConfigId = idpConfigId
-            self.configType = configType
-            self.idpEntityId = idpEntityId
-            self.idpEntityIdHash = idpEntityIdHash
-            self.label = label
-            self.previousProfile = previousProfile
-            self.newProfile = newProfile
-            self.targetUserId = targetUserId
-            self.spaceFileId = spaceFileId
-            self.targetEntityId = targetEntityId
-            self.changedPermissions = changedPermissions
-            self.datastoreName = datastoreName
-            self.attributes = attributes
-            self.channel = channel
-            self.entityType = entityType
-            self.actor = actor
-            self.accessLevel = accessLevel
-            self.functions = functions
-            self.workflows = workflows
-            self.datastores = datastores
-            self.permissionsUpdated = permissionsUpdated
-            self.matchedRule = matchedRule
-            self.request = request
-            self.rulesChecked = rulesChecked
-            self.condition = condition
-            self.disconnectingTeam = disconnectingTeam
-            self.isChannelCanvas = isChannelCanvas
-            self.linkedChannelId = linkedChannelId
-            self.columnId = columnId
-            self.rowId = rowId
-            self.cellDateUpdated = cellDateUpdated
-            self.viewId = viewId
-            self.user = user
-            self.fileId = fileId
-            self.triggerId = triggerId
-            self.triggerConfig = triggerConfig
-            self.permissionType = permissionType
-            self.channelIds = channelIds
-            self.userIds = userIds
-            self.isSlackProvidedTemplate = isSlackProvidedTemplate
-            self.templateTitle = templateTitle
-            self.clonedFileId = clonedFileId
-            self.threadTs = threadTs
-            self.status = status
-            self.entityTeam = entityTeam
-            self.isExternalUser = isExternalUser
-            self.salesforceOrgId = salesforceOrgId
-            self.salesforceEdition = salesforceEdition
-            self.salesforceOrgConfig = salesforceOrgConfig
-            self.salesforceTenantGuid = salesforceTenantGuid
-            self.affectedUsers = affectedUsers
-            self.providerKey = providerKey
-            self.policyName = policyName
-            self.authenticationMode = authenticationMode
-            self.authenticationMethod = authenticationMethod
-            self.secondaryAuthenticationMethod = secondaryAuthenticationMethod
-            self.actionTimestamp = actionTimestamp
-            self.clientJa3Fingerprint = clientJa3Fingerprint
-            self.previousIpAddress = previousIpAddress
-            self.previousUa = previousUa
-            self.userAgentChangeDetails = userAgentChangeDetails
-            self.location = location
-            self.entityIds = entityIds
-            self.prefName = prefName
-            self.email = email
-            self.md = md
-            self.md5Hash = md5Hash
-            self.isExtShared = isExtShared
-            self.teamsSharedWith = teamsSharedWith
-            self.folderBookmarkId = folderBookmarkId
-            self.isAllowed = isAllowed
-            self.variableNames = variableNames
-            self.functionsAdded = functionsAdded
-            self.workflowsAdded = workflowsAdded
-            self.datastoresAdded = datastoresAdded
-            self.whoCanDmAnyone = whoCanDmAnyone
-            self.tool = tool
-            self.toolName = toolName
-            self.arguments = arguments
-            self.serviceType = serviceType
-            self.serverName = serverName
-            self.serverUrl = serverUrl
-            self.success = success
-            self.argumentKeys = argumentKeys
-            self.readOnly = readOnly
-            self.mcpClientInferredBehavior = mcpClientInferredBehavior
-            self.destructive = destructive
-            self.source = source
-            self.decision = decision
-            self.permissionKey = permissionKey
-            self.addedToAllow = addedToAllow
-            self.connectorsEnabled = connectorsEnabled
-            self.connectorsDisabled = connectorsDisabled
-            self.uri = uri
-            self.executorId = executorId
-            self.skillId = skillId
-            self.mcpServerAllowlistDomains = mcpServerAllowlistDomains
-            self.ruleId = ruleId
-            self.isEnabled = isEnabled
-            self.title = title
-            self.changedFields = changedFields
-            self.isSkill = isSkill
-            self.organizationId = organizationId
-            self.usergroupIds = usergroupIds
-            self.categoryChanged = categoryChanged
-            self.descriptionChanged = descriptionChanged
-            self.examplePromptChanged = examplePromptChanged
-            self.mcpServersChanged = mcpServersChanged
-            self.excludeFromSlackAi = excludeFromSlackAi
-            self.installerEmailVerification = installerEmailVerification
-            self.newBotScopes = newBotScopes
-            self.oldBotScopes = oldBotScopes
-            self.previousPermissionType = previousPermissionType
-            self.serverId = serverId
-            self.managerAppId = managerAppId
-            self.recordId = recordId
-            self.credentialsReturned = credentialsReturned
-            self.since = since
-            self.until = until
-            self.itemCount = itemCount
-            self.spanCount = spanCount
-            self.isFirstPage = isFirstPage
-            self.userScopesAdded = userScopesAdded
-            self.childAppId = childAppId
-            self.previousManagerAppId = previousManagerAppId
-            self.denialReason = denialReason
-            self.installMethod = installMethod
-            self.isReinstall = isReinstall
-            self.tokenType = tokenType
-            self.orgIds = orgIds
-            self.teamIds = teamIds
+            self.value1 = value1
+            self.value2 = value2
         }
 
-        public enum CodingKeys: String, CodingKey {
-            case _type = "type"
-            case appOwnerId = "app_owner_id"
-            case scopes
-            case botScopes = "bot_scopes"
-            case newScopes = "new_scopes"
-            case previousScopes = "previous_scopes"
-            case inviter
-            case newValue = "new_value"
-            case previousValue = "previous_value"
-            case kicker
-            case installerUserId = "installer_user_id"
-            case approverId = "approver_id"
-            case approvalType = "approval_type"
-            case appPreviouslyApproved = "app_previously_approved"
-            case oldScopes = "old_scopes"
-            case name
-            case botId = "bot_id"
-            case channels
-            case permissions
-            case sharedTo = "shared_to"
-            case reason
-            case isInternalIntegration = "is_internal_integration"
-            case clearedResolution = "cleared_resolution"
-            case isWorkflow = "is_workflow"
-            case mobileOnly = "mobile_only"
-            case webOnly = "web_only"
-            case nonSsoOnly = "non_sso_only"
-            case expiresOn = "expires_on"
-            case newVersionId = "new_version_id"
-            case trigger
-            case granularBotToken = "granular_bot_token"
-            case originTeam = "origin_team"
-            case targetTeam = "target_team"
-            case resolution
-            case appPreviouslyResolved = "app_previously_resolved"
-            case adminAppId = "admin_app_id"
-            case exportType = "export_type"
-            case exportStartTs = "export_start_ts"
-            case exportEndTs = "export_end_ts"
-            case barrierId = "barrier_id"
-            case primaryUsergroupId = "primary_usergroup_id"
-            case barrieredFromUsergroupIds = "barriered_from_usergroup_ids"
-            case restrictedSubjects = "restricted_subjects"
-            case duration
-            case desktopAppBrowserQuit = "desktop_app_browser_quit"
-            case inviteId = "invite_id"
-            case externalOrganizationId = "external_organization_id"
-            case externalOrganizationName = "external_organization_name"
-            case externalUserId = "external_user_id"
-            case externalUserEmail = "external_user_email"
-            case channelId = "channel_id"
-            case addedTeamId = "added_team_id"
-            case isTokenRotationEnabledApp = "is_token_rotation_enabled_app"
-            case oldRetentionPolicy = "old_retention_policy"
-            case newRetentionPolicy = "new_retention_policy"
-            case whoCanPost = "who_can_post"
-            case canThread = "can_thread"
-            case isExternalLimited = "is_external_limited"
-            case exportingTeamId = "exporting_team_id"
-            case sessionSearchStart = "session_search_start"
-            case deprecationSearchEnd = "deprecation_search_end"
-            case isError = "is_error"
-            case appId = "app_id"
-            case enableAtHere = "enable_at_here"
-            case enableAtChannel = "enable_at_channel"
-            case canHuddle = "can_huddle"
-            case urlPrivate = "url_private"
-            case sharedWith = "shared_with"
-            case initiatedBy = "initiated_by"
-            case sourceTeam = "source_team"
-            case destinationTeam = "destination_team"
-            case succeededUsers = "succeeded_users"
-            case failedUsers = "failed_users"
-            case enterprise
-            case team
-            case subteam
-            case action
-            case idpGroupMemberCount = "idp_group_member_count"
-            case workspaceMemberCount = "workspace_member_count"
-            case addedUserCount = "added_user_count"
-            case addedUserErrorCount = "added_user_error_count"
-            case reactivatedUserCount = "reactivated_user_count"
-            case removedUserCount = "removed_user_count"
-            case removedUserErrorCount = "removed_user_error_count"
-            case totalRemovalCount = "total_removal_count"
-            case isFlagged = "is_flagged"
-            case targetUser = "target_user"
-            case targetEntity = "target_entity"
-            case idpConfigId = "idp_config_id"
-            case configType = "config_type"
-            case idpEntityId = "idp_entity_id"
-            case idpEntityIdHash = "idp_entity_id_hash"
-            case label
-            case previousProfile = "previous_profile"
-            case newProfile = "new_profile"
-            case targetUserId = "target_user_id"
-            case spaceFileId = "space_file_id"
-            case targetEntityId = "target_entity_id"
-            case changedPermissions = "changed_permissions"
-            case datastoreName = "datastore_name"
-            case attributes
-            case channel
-            case entityType = "entity_type"
-            case actor
-            case accessLevel = "access_level"
-            case functions
-            case workflows
-            case datastores
-            case permissionsUpdated = "permissions_updated"
-            case matchedRule = "matched_rule"
-            case request
-            case rulesChecked = "rules_checked"
-            case condition
-            case disconnectingTeam = "disconnecting_team"
-            case isChannelCanvas = "is_channel_canvas"
-            case linkedChannelId = "linked_channel_id"
-            case columnId = "column_id"
-            case rowId = "row_id"
-            case cellDateUpdated = "cell_date_updated"
-            case viewId = "view_id"
-            case user
-            case fileId = "file_id"
-            case triggerId = "trigger_id"
-            case triggerConfig = "trigger_config"
-            case permissionType = "permission_type"
-            case channelIds = "channel_ids"
-            case userIds = "user_ids"
-            case isSlackProvidedTemplate = "is_slack_provided_template"
-            case templateTitle = "template_title"
-            case clonedFileId = "cloned_file_id"
-            case threadTs = "thread_ts"
-            case status
-            case entityTeam = "entity_team"
-            case isExternalUser = "is_external_user"
-            case salesforceOrgId = "salesforce_org_id"
-            case salesforceEdition = "salesforce_edition"
-            case salesforceOrgConfig = "salesforce_org_config"
-            case salesforceTenantGuid = "salesforce_tenant_guid"
-            case affectedUsers = "affected_users"
-            case providerKey = "provider_key"
-            case policyName = "policy_name"
-            case authenticationMode = "authentication_mode"
-            case authenticationMethod = "authentication_method"
-            case secondaryAuthenticationMethod = "secondary_authentication_method"
-            case actionTimestamp = "action_timestamp"
-            case clientJa3Fingerprint = "client_ja3_fingerprint"
-            case previousIpAddress = "previous_ip_address"
-            case previousUa = "previous_ua"
-            case userAgentChangeDetails = "user_agent_change_details"
-            case location
-            case entityIds = "entity_ids"
-            case prefName = "pref_name"
-            case email
-            case md
-            case md5Hash = "md5_hash"
-            case isExtShared = "is_ext_shared"
-            case teamsSharedWith = "teams_shared_with"
-            case folderBookmarkId = "folder_bookmark_id"
-            case isAllowed = "is_allowed"
-            case variableNames = "variable_names"
-            case functionsAdded = "functions_added"
-            case workflowsAdded = "workflows_added"
-            case datastoresAdded = "datastores_added"
-            case whoCanDmAnyone = "who_can_dm_anyone"
-            case tool
-            case toolName = "tool_name"
-            case arguments
-            case serviceType = "service_type"
-            case serverName = "server_name"
-            case serverUrl = "server_url"
-            case success
-            case argumentKeys = "argument_keys"
-            case readOnly = "read_only"
-            case mcpClientInferredBehavior = "mcp_client_inferred_behavior"
-            case destructive
-            case source
-            case decision
-            case permissionKey = "permission_key"
-            case addedToAllow = "added_to_allow"
-            case connectorsEnabled = "connectors_enabled"
-            case connectorsDisabled = "connectors_disabled"
-            case uri
-            case executorId = "executor_id"
-            case skillId = "skill_id"
-            case mcpServerAllowlistDomains = "mcp_server_allowlist_domains"
-            case ruleId = "rule_id"
-            case isEnabled = "is_enabled"
-            case title
-            case changedFields = "changed_fields"
-            case isSkill = "is_skill"
-            case organizationId = "organization_id"
-            case usergroupIds = "usergroup_ids"
-            case categoryChanged = "category_changed"
-            case descriptionChanged = "description_changed"
-            case examplePromptChanged = "example_prompt_changed"
-            case mcpServersChanged = "mcp_servers_changed"
-            case excludeFromSlackAi = "exclude_from_slack_ai"
-            case installerEmailVerification = "installer_email_verification"
-            case newBotScopes = "new_bot_scopes"
-            case oldBotScopes = "old_bot_scopes"
-            case previousPermissionType = "previous_permission_type"
-            case serverId = "server_id"
-            case managerAppId = "manager_app_id"
-            case recordId = "record_id"
-            case credentialsReturned = "credentials_returned"
-            case since
-            case until
-            case itemCount = "item_count"
-            case spanCount = "span_count"
-            case isFirstPage = "is_first_page"
-            case userScopesAdded = "user_scopes_added"
-            case childAppId = "child_app_id"
-            case previousManagerAppId = "previous_manager_app_id"
-            case denialReason = "denial_reason"
-            case installMethod = "install_method"
-            case isReinstall = "is_reinstall"
-            case tokenType = "token_type"
-            case orgIds = "org_ids"
-            case teamIds = "team_ids"
+        public init(from decoder: any Swift.Decoder) throws {
+            var errors: [any Swift.Error] = []
+            do {
+                value1 = try .init(from: decoder)
+            } catch {
+                errors.append(error)
+            }
+            do {
+                value2 = try .init(from: decoder)
+            } catch {
+                errors.append(error)
+            }
+            try Swift.DecodingError.verifyAtLeastOneSchemaIsNotNil(
+                [
+                    value1,
+                    value2,
+                ],
+                type: Self.self,
+                codingPath: decoder.codingPath,
+                errors: errors,
+            )
+        }
+
+        public func encode(to encoder: any Swift.Encoder) throws {
+            try value1?.encode(to: encoder)
+            try value2?.encode(to: encoder)
         }
     }
 
@@ -5001,6 +5095,24 @@ extension Components.Schemas.AuditLogsDetailsAction {
     }
 }
 
+extension Components.Schemas.AuditLogsDetailsActionTimestamp {
+    public var microseconds: Swift.Int? {
+        if case let .case1(value) = self {
+            value
+        } else {
+            nil
+        }
+    }
+
+    public var stringValue: Swift.String? {
+        if case let .case2(value) = self {
+            value
+        } else {
+            nil
+        }
+    }
+}
+
 extension Components.Schemas.AuditLogsDetailsChangedValue {
     public var stringValue: Swift.String? {
         if case let .case1(value) = self {
@@ -5093,8 +5205,20 @@ extension Components.Schemas.AuditLogsDetailsUserIDs {
     }
 }
 
+extension Components.Schemas.AuditLogsEntryDetails {
+    public var typed: Components.Schemas.AuditLogsDetails? {
+        value1
+    }
+
+    public var json: OpenAPIRuntime.OpenAPIValueContainer? {
+        value2
+    }
+}
+
 public typealias AuditLogsActionsResponse = Components.Schemas.AuditLogsActionsResponse
+public typealias AuditLogsDetails = Components.Schemas.AuditLogsDetails
 public typealias AuditLogsDetailsAction = Components.Schemas.AuditLogsDetailsAction
+public typealias AuditLogsDetailsActionTimestamp = Components.Schemas.AuditLogsDetailsActionTimestamp
 public typealias AuditLogsDetailsChangedValue = Components.Schemas.AuditLogsDetailsChangedValue
 public typealias AuditLogsDetailsScopes = Components.Schemas.AuditLogsDetailsScopes
 public typealias AuditLogsDetailsUserIDs = Components.Schemas.AuditLogsDetailsUserIDs

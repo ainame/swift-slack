@@ -18,10 +18,12 @@ private actor RecordingTransport: ClientTransport {
 
     private(set) var sent: [Sent] = []
     private let status: HTTPResponse.Status
+    private let headers: HTTPFields
     private let response: String?
 
-    init(status: HTTPResponse.Status = .ok, response: String?) {
+    init(status: HTTPResponse.Status = .ok, headers: HTTPFields = [:], response: String?) {
         self.status = status
+        self.headers = headers
         self.response = response
     }
 
@@ -33,7 +35,9 @@ private actor RecordingTransport: ClientTransport {
             data = try await Data(collecting: body, upTo: .max)
         }
         sent.append(Sent(request: request, body: data, baseURL: baseURL))
-        return (HTTPResponse(status: status, headerFields: [.contentType: "application/json"]), response.map { HTTPBody($0) })
+        var fields = headers
+        fields[.contentType] = "application/json"
+        return (HTTPResponse(status: status, headerFields: fields), response.map { HTTPBody($0) })
     }
 }
 
@@ -54,14 +58,45 @@ struct RESTAPITests {
         #expect(page.responseMetadata?.nextCursor == "next")
         let entry = try #require(page.entries?.first)
         #expect(entry.action == "brand_new_action")
-        #expect(entry.details?.newValue?.otherValue != nil)
-        #expect(entry.details?.previousValue?.stringValues == ["a"])
-        #expect(entry.details?.succeededUsers?.encodedUsers == #"["U1"]"#)
-        #expect(entry.details?.botScopes?.commaSeparatedScopes == "chat:write,users:read")
-        #expect(entry.details?.action?.stringValue == "update")
+        let details = try #require(entry.details?.typed)
+        #expect(details.newValue?.otherValue != nil)
+        #expect(details.previousValue?.stringValues == ["a"])
+        #expect(details.succeededUsers?.encodedUsers == #"["U1"]"#)
+        #expect(details.botScopes?.commaSeparatedScopes == "chat:write,users:read")
+        #expect(details.action?.stringValue == "update")
         let sent = try #require(await transport.sent.first)
         #expect(sent.url == "https://api.slack.com/audit/v1/logs?limit=10&action=user_login,file_uploaded&cursor=abc")
         #expect(sent.request.headerFields[.authorization] == "Bearer xoxp-test")
+    }
+
+    /// The anomaly event of https://docs.slack.dev/reference/audit-logs-api/anomalous-events-reference/, shortened.
+    @Test func `anomaly events keep their details`() async throws {
+        let transport = RecordingTransport(response: """
+        {"entries":[{"action":"anomaly","details":{
+            "action_timestamp":1644428253989994,"previous_ip_address":"9.87.65.432","reason":["ip_address"],
+            "ip_address_details":["cloud-asn"]}}]}
+        """)
+        let page = try await AuditLogsClient(token: "xoxp-test", transport: transport).getLogs().ok.body.json
+
+        let details = try #require(page.entries?.first?.details)
+        #expect(details.typed?.actionTimestamp?.microseconds == 1_644_428_253_989_994)
+        #expect(details.typed?.previousIpAddress == "9.87.65.432")
+        let json = try #require(details.json?.value as? [String: (any Sendable)?])
+        #expect(json["ip_address_details"] as? [String] == ["cloud-asn"])
+    }
+
+    @Test func `details of another type do not fail the page`() async throws {
+        let transport = RecordingTransport(response: """
+        {"entries":[{"id":"1","details":{"duration":"3600"}},{"id":"2","details":[]},{"id":"3","details":{"duration":5}}],
+         "response_metadata":{"next_cursor":"next"}}
+        """)
+        let page = try await AuditLogsClient(token: "xoxp-test", transport: transport).getLogs().ok.body.json
+
+        #expect(page.responseMetadata?.nextCursor == "next")
+        let entries = try #require(page.entries)
+        #expect(entries.map(\.id) == ["1", "2", "3"])
+        #expect(entries.map { $0.details?.typed?.duration } == [nil, nil, 5])
+        #expect(entries.allSatisfy { $0.details?.json != nil })
     }
 
     @Test func `an audit logs error without a body keeps its status`() async throws {
@@ -115,7 +150,10 @@ struct RESTAPITests {
             schemas: ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
             operations: [.init(op: .replace, path: "active", value: false)],
         )))
-        _ = try await client.groupsUpdate(path: .init(id: "S1"), body: .json(.init(displayName: "Team")))
+        _ = try await client.groupsUpdate(path: .init(id: "S1"), body: .json(.init(
+            schemas: ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+            displayName: "Team",
+        )))
         _ = try await client.groupsDelete(path: .init(id: "S1"))
 
         let sent = await transport.sent
@@ -129,7 +167,38 @@ struct RESTAPITests {
         let body = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
         let operation = try #require((body["Operations"] as? [[String: Any]])?.first)
         #expect(operation["op"] as? String == "replace")
-        #expect(operation["value"] as? Bool == false)
+        // A number bridges to Bool too, so compare the text.
+        #expect(String(decoding: data, as: UTF8.self).replacing(/\s/, with: "").contains(#""value":false"#))
+    }
+
+    @Test func `SCIM patches change the members of a group`() async throws {
+        let transport = RecordingTransport(response: "{}")
+        _ = try await SCIMClient(token: "xoxp-test", transport: transport).groupsPatch(
+            path: .init(id: "S1"),
+            body: .json(.init(
+                schemas: ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+                operations: [.init(op: .add, path: "members", value: .init(unvalidatedValue: [["value": "U1"]]))],
+            )),
+        ).ok
+
+        let data = try #require(await transport.sent.first?.body)
+        let body = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let operation = try #require((body["Operations"] as? [[String: Any]])?.first)
+        #expect(operation["value"] as? [[String: String]] == [["value": "U1"]])
+    }
+
+    @Test func `a rate-limited SCIM request says how long to wait`() async throws {
+        let transport = RecordingTransport(
+            status: .tooManyRequests, headers: [.retryAfter: "30"], response: #"{"detail":"ratelimited","status":429}"#,
+        )
+        let output = try await SCIMClient(token: "xoxp-test", transport: transport).groupsList()
+
+        guard case let .default(statusCode, failure) = output else {
+            Issue.record("Unexpected output \(output)")
+            return
+        }
+        #expect(statusCode == 429)
+        #expect(failure.headers.retryAfter == 30)
     }
 
     @Test(arguments: [

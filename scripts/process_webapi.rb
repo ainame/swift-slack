@@ -390,17 +390,19 @@ class WebAPIProcessor
     @client.write('Models/Typealiases.swift', "#{GENERATED_HEADER}\n#{aliases.join}")
   end
 
-  # Read-only properties for the alternatives of a `oneOf` schema, named by its `x-swift-accessors`
+  # Read-only properties for the alternatives of a `oneOf` or `anyOf` schema, named by its `x-swift-accessors`
   # (scripts/handwritten_schemas.yml): `value.html` instead of `if case let .case1(html) = value`.
   def accessors(schema)
     names = @openapi.dig('components', 'schemas', schema.name, 'x-swift-accessors') or return ''
-    cases = schema.text.scan(/^ {12}case ([A-Za-z_][A-Za-z_0-9]*)\((.+)\)$/)
+    any_of = schema.text.scan(/^ {12}public var (value\d+): (.+)\?$/)
+    cases = schema.text.scan(/^ {12}case ([A-Za-z_][A-Za-z_0-9]*)\((.+)\)$/) + any_of
     raise "#{schema.name}: #{names.size} accessors for #{cases.size} cases" unless names.size == cases.size
 
     properties = names.zip(cases).filter_map do |name, (case_name, type)|
       next unless name
 
-      "    public var #{name}: #{type}? {\n        if case let .#{case_name}(value) = self { value } else { nil }\n    }\n"
+      value = any_of.empty? ? "if case let .#{case_name}(value) = self { value } else { nil }" : case_name
+      "    public var #{name}: #{type}? {\n        #{value}\n    }\n"
     end
     "\nextension Components.Schemas.#{schema.name} {\n#{properties.join("\n")}}\n"
   end

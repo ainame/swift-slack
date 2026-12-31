@@ -6,6 +6,7 @@ require_relative '../generate_webapi'
 require_relative '../process_webapi'
 
 class RESTAPIDocumentTest < Minitest::Test
+  OK = { 'content' => { 'application/json' => { 'schema' => { '$ref' => '#/components/schemas/Thing' } } } }.freeze
   DOCUMENT = {
     'servers' => [{ 'url' => 'https://api.example.com/v1' }],
     'x-swift-trait' => 'ThingAPI',
@@ -15,7 +16,7 @@ class RESTAPIDocumentTest < Minitest::Test
     'paths' => {
       '/things/{id}' => {
         'parameters' => [{ '$ref' => '#/components/parameters/id' }],
-        'get' => { 'operationId' => 'thingGet', 'responses' => { 'default' => { '$ref' => '#/components/responses/Error' } } },
+        'get' => { 'operationId' => 'thingGet', 'responses' => { '200' => OK, 'default' => { '$ref' => '#/components/responses/Error' } } },
         'delete' => { 'operationId' => 'thingDelete', 'responses' => {} },
       },
     },
@@ -39,6 +40,12 @@ class RESTAPIDocumentTest < Minitest::Test
     assert_equal({ 'description' => 'Failed' }, path.dig('get', 'responses', 'default'))
     assert_equal %w[thingGet thingDelete], openapi['x-rest-apis'][0]['operations']
     assert_equal ['api.test'], RESTAPIDocument.web_api_paths(openapi).keys
+  end
+
+  def test_fixtures_are_checked_against_the_response_of_their_operation
+    assert_equal({ 'Thing' => 'thing/one' }, document('x-java-fixtures' => { 'thingGet' => 'thing/one' }).summary['fixtures'])
+    error = assert_raises(RuntimeError) { document('x-java-fixtures' => { 'thingList' => 'x' }).summary }
+    assert_match(/unknown operation thingList/, error.message)
   end
 
   def test_rejects_clashing_paths_and_unprefixed_schemas

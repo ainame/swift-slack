@@ -16,7 +16,7 @@ import SlackBlockKit
 public protocol AuditLogsAPIProtocol: Sendable {
     /// Lists audit events of an Enterprise organization, most recent first.
     ///
-    /// Requires a user token with the `auditlogs:read` scope.
+    /// Requires the user token of an Enterprise organization owner with the `auditlogs:read` scope.
     ///
     /// - Remark: HTTP `GET /logs`.
     /// - Remark: Generated from `#/paths//logs/get(auditLogsGetLogs)`.
@@ -36,7 +36,7 @@ public protocol AuditLogsAPIProtocol: Sendable {
 extension AuditLogsAPIProtocol {
     /// Lists audit events of an Enterprise organization, most recent first.
     ///
-    /// Requires a user token with the `auditlogs:read` scope.
+    /// Requires the user token of an Enterprise organization owner with the `auditlogs:read` scope.
     ///
     /// - Remark: HTTP `GET /logs`.
     /// - Remark: Generated from `#/paths//logs/get(auditLogsGetLogs)`.

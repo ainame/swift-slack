@@ -63,6 +63,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimServiceProviderConfig.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimServiceProviderConfig.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -85,7 +90,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -141,6 +149,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimResourceTypes.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimResourceTypes.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -163,7 +176,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -240,6 +256,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimUsersList.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimUsersList.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -262,7 +283,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -271,7 +295,7 @@ extension Client {
 
     /// Creates a user.
     ///
-    /// Requires `userName` and at least one of `emails`.
+    /// Requires `schemas`, `userName` and at least one of `emails`.
     ///
     /// - Remark: HTTP `POST /Users`.
     /// - Remark: Generated from `#/paths//Users/post(scimUsersCreate)`.
@@ -350,6 +374,11 @@ extension Client {
                     }
                     return .created(.init(body: body))
                 default:
+                    let headers: Operations.ScimUsersCreate.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimUsersCreate.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -372,7 +401,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -430,6 +462,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimUsersGet.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimUsersGet.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -452,7 +489,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -518,6 +558,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimUsersPatch.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimUsersPatch.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -540,7 +585,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -548,6 +596,8 @@ extension Client {
     }
 
     /// Replaces all attributes of a user. Attributes left out are cleared.
+    ///
+    /// Requires `schemas`.
     ///
     /// - Remark: HTTP `PUT /Users/{id}`.
     /// - Remark: Generated from `#/paths//Users/{id}/put(scimUsersUpdate)`.
@@ -606,6 +656,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimUsersUpdate.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimUsersUpdate.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -628,7 +683,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -668,6 +726,11 @@ extension Client {
                 case 204:
                     return .noContent(.init())
                 default:
+                    let headers: Operations.ScimUsersDelete.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimUsersDelete.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -690,7 +753,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -767,6 +833,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimGroupsList.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimGroupsList.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -789,7 +860,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -798,7 +872,7 @@ extension Client {
 
     /// Creates a group.
     ///
-    /// Requires `displayName`.
+    /// Requires `schemas` and `displayName`.
     ///
     /// - Remark: HTTP `POST /Groups`.
     /// - Remark: Generated from `#/paths//Groups/post(scimGroupsCreate)`.
@@ -877,6 +951,11 @@ extension Client {
                     }
                     return .created(.init(body: body))
                 default:
+                    let headers: Operations.ScimGroupsCreate.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimGroupsCreate.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -899,7 +978,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -957,6 +1039,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimGroupsGet.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimGroupsGet.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -979,7 +1066,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -1045,6 +1135,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimGroupsPatch.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimGroupsPatch.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -1067,7 +1162,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -1075,6 +1173,8 @@ extension Client {
     }
 
     /// Replaces all attributes of a group. Attributes left out are cleared.
+    ///
+    /// Requires `schemas`.
     ///
     /// - Remark: HTTP `PUT /Groups/{id}`.
     /// - Remark: Generated from `#/paths//Groups/{id}/put(scimGroupsUpdate)`.
@@ -1133,6 +1233,11 @@ extension Client {
                     }
                     return .ok(.init(body: body))
                 default:
+                    let headers: Operations.ScimGroupsUpdate.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimGroupsUpdate.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -1155,7 +1260,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },
@@ -1195,6 +1303,11 @@ extension Client {
                 case 204:
                     return .noContent(.init())
                 default:
+                    let headers: Operations.ScimGroupsDelete.Output.Default.Headers = try .init(retryAfter: converter.getOptionalHeaderFieldAsURI(
+                        in: response.headerFields,
+                        name: "Retry-After",
+                        as: Swift.Int.self,
+                    ))
                     let contentType = converter.extractContentTypeIfPresent(in: response.headerFields)
                     let body: Operations.ScimGroupsDelete.Output.Default.Body
                     let chosenContentType = try converter.bestContentType(
@@ -1217,7 +1330,10 @@ extension Client {
                     }
                     return .default(
                         statusCode: response.status.code,
-                        .init(body: body),
+                        .init(
+                            headers: headers,
+                            body: body,
+                        ),
                     )
                 }
             },

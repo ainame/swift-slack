@@ -2,7 +2,7 @@
 # See scripts/lib/rest_apis.rb for the format.
 #
 # Slack documents the status code of only some successful requests, so creation declares both 200 and 201 and
-# deletion both 200 and 204.
+# deletion both 200 and 204. `GET /Schemas` is left out, because java-slack-sdk has no class for its response.
 openapi: 3.1.0
 info:
   title: SCIM API
@@ -14,16 +14,17 @@ x-swift-client: SCIMClient
 x-operation-prefix: scim
 x-schema-prefix: SCIM
 x-java-fixtures:
-  SCIMServiceProviderConfig: scim/v2/ServiceProviderConfigs
-  SCIMResourceTypeList: scim/v2/ResourceTypes
-  SCIMUserList: scim/v2/Users
-  SCIMUser: scim/v2/Users/00000000000
-  SCIMGroupList: scim/v2/Groups
-  SCIMGroup: scim/v2/Groups/00000000000
+  scimServiceProviderConfig: scim/v2/ServiceProviderConfigs
+  scimResourceTypes: scim/v2/ResourceTypes
+  scimUsersList: scim/v2/Users
+  scimUsersGet: scim/v2/Users/00000000000
+  scimGroupsList: scim/v2/Groups
+  scimGroupsGet: scim/v2/Groups/00000000000
 # The recorder merged the body of an error response into the fixtures of successful ones.
 x-java-fixture-ignored-keys: [Errors]
 # Swift names of attributes that are keyed by a schema URN.
 x-swift-names:
+  Retry-After: retryAfter
   'urn:ietf:params:scim:schemas:extension:enterprise:2.0:User': enterpriseUser
   'urn:ietf:params:scim:schemas:extension:slack:guest:2.0:User': slackGuest
   'urn:ietf:params:scim:schemas:extension:slack:profile:2.0:User': slackProfile
@@ -75,7 +76,7 @@ paths:
     post:
       operationId: scimUsersCreate
       summary: Creates a user.
-      description: Requires `userName` and at least one of `emails`.
+      description: Requires `schemas`, `userName` and at least one of `emails`.
       requestBody:
         required: true
         content:
@@ -133,6 +134,7 @@ paths:
     put:
       operationId: scimUsersUpdate
       summary: Replaces all attributes of a user. Attributes left out are cleared.
+      description: Requires `schemas`.
       requestBody:
         required: true
         content:
@@ -178,7 +180,7 @@ paths:
     post:
       operationId: scimGroupsCreate
       summary: Creates a group.
-      description: Requires `displayName`.
+      description: Requires `schemas` and `displayName`.
       requestBody:
         required: true
         content:
@@ -236,6 +238,7 @@ paths:
     put:
       operationId: scimGroupsUpdate
       summary: Replaces all attributes of a group. Attributes left out are cleared.
+      description: Requires `schemas`.
       requestBody:
         required: true
         content:
@@ -292,6 +295,11 @@ components:
   responses:
     SCIMError:
       description: The request failed.
+      headers:
+        Retry-After:
+          description: The seconds to wait before another request, when the status is 429.
+          schema:
+            type: integer
       content:
         application/json:
           schema:

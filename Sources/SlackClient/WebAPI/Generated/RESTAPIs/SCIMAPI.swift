@@ -31,7 +31,7 @@ public protocol SCIMAPIProtocol: Sendable {
     func usersList(_ input: Operations.ScimUsersList.Input) async throws -> Operations.ScimUsersList.Output
     /// Creates a user.
     ///
-    /// Requires `userName` and at least one of `emails`.
+    /// Requires `schemas`, `userName` and at least one of `emails`.
     ///
     /// - Remark: HTTP `POST /Users`.
     /// - Remark: Generated from `#/paths//Users/post(scimUsersCreate)`.
@@ -48,6 +48,8 @@ public protocol SCIMAPIProtocol: Sendable {
     func usersPatch(_ input: Operations.ScimUsersPatch.Input) async throws -> Operations.ScimUsersPatch.Output
     /// Replaces all attributes of a user. Attributes left out are cleared.
     ///
+    /// Requires `schemas`.
+    ///
     /// - Remark: HTTP `PUT /Users/{id}`.
     /// - Remark: Generated from `#/paths//Users/{id}/put(scimUsersUpdate)`.
     func usersUpdate(_ input: Operations.ScimUsersUpdate.Input) async throws -> Operations.ScimUsersUpdate.Output
@@ -63,7 +65,7 @@ public protocol SCIMAPIProtocol: Sendable {
     func groupsList(_ input: Operations.ScimGroupsList.Input) async throws -> Operations.ScimGroupsList.Output
     /// Creates a group.
     ///
-    /// Requires `displayName`.
+    /// Requires `schemas` and `displayName`.
     ///
     /// - Remark: HTTP `POST /Groups`.
     /// - Remark: Generated from `#/paths//Groups/post(scimGroupsCreate)`.
@@ -79,6 +81,8 @@ public protocol SCIMAPIProtocol: Sendable {
     /// - Remark: Generated from `#/paths//Groups/{id}/patch(scimGroupsPatch)`.
     func groupsPatch(_ input: Operations.ScimGroupsPatch.Input) async throws -> Operations.ScimGroupsPatch.Output
     /// Replaces all attributes of a group. Attributes left out are cleared.
+    ///
+    /// Requires `schemas`.
     ///
     /// - Remark: HTTP `PUT /Groups/{id}`.
     /// - Remark: Generated from `#/paths//Groups/{id}/put(scimGroupsUpdate)`.
@@ -123,7 +127,7 @@ extension SCIMAPIProtocol {
 
     /// Creates a user.
     ///
-    /// Requires `userName` and at least one of `emails`.
+    /// Requires `schemas`, `userName` and at least one of `emails`.
     ///
     /// - Remark: HTTP `POST /Users`.
     /// - Remark: Generated from `#/paths//Users/post(scimUsersCreate)`.
@@ -169,6 +173,8 @@ extension SCIMAPIProtocol {
 
     /// Replaces all attributes of a user. Attributes left out are cleared.
     ///
+    /// Requires `schemas`.
+    ///
     /// - Remark: HTTP `PUT /Users/{id}`.
     /// - Remark: Generated from `#/paths//Users/{id}/put(scimUsersUpdate)`.
     public func usersUpdate(
@@ -213,7 +219,7 @@ extension SCIMAPIProtocol {
 
     /// Creates a group.
     ///
-    /// Requires `displayName`.
+    /// Requires `schemas` and `displayName`.
     ///
     /// - Remark: HTTP `POST /Groups`.
     /// - Remark: Generated from `#/paths//Groups/post(scimGroupsCreate)`.
@@ -258,6 +264,8 @@ extension SCIMAPIProtocol {
     }
 
     /// Replaces all attributes of a group. Attributes left out are cleared.
+    ///
+    /// Requires `schemas`.
     ///
     /// - Remark: HTTP `PUT /Groups/{id}`.
     /// - Remark: Generated from `#/paths//Groups/{id}/put(scimGroupsUpdate)`.

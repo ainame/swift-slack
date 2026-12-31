@@ -14,16 +14,16 @@ x-swift-client: AuditLogsClient
 x-operation-prefix: auditLogs
 x-schema-prefix: AuditLogs
 x-java-fixtures:
-  AuditLogsResponse: audit/v1/logs
-  AuditLogsSchemasResponse: audit/v1/schemas
-  AuditLogsActionsResponse: audit/v1/actions
+  auditLogsGetLogs: audit/v1/logs
+  auditLogsGetSchemas: audit/v1/schemas
+  auditLogsGetActions: audit/v1/actions
 
 paths:
   /logs:
     get:
       operationId: auditLogsGetLogs
       summary: Lists audit events of an Enterprise organization, most recent first.
-      description: Requires a user token with the `auditlogs:read` scope.
+      description: Requires the user token of an Enterprise organization owner with the `auditlogs:read` scope.
       parameters:
         - name: latest
           in: query
@@ -100,14 +100,32 @@ components:
       x-java-class: com.slack.api.audit.response.LogsResponse
     AuditLogsEntry:
       x-java-class: com.slack.api.audit.response.LogsResponse.Entry
+    # `details` has over a hundred fields, whose shapes and names java-slack-sdk does not always match. A field of
+    # another type must not fail the whole page of events, nor an undeclared one disappear.
     AuditLogsEntryDetails:
+      description: >-
+        The details of an audit event. `typed` is nil when a field has another type than java-slack-sdk declares.
+        `json` always holds everything that Slack sent, including fields that java-slack-sdk does not declare.
+      anyOf:
+        - $ref: '#/components/schemas/AuditLogsDetails'
+        - {}
+      x-swift-accessors: [typed, json]
+    AuditLogsDetails:
       x-java-class: com.slack.api.audit.response.LogsResponse.Details
+    AuditLogsDetailsActionTimestamp:
+      description: >-
+        When the action happened: a number of microseconds in the anomaly event of Slack's reference, or a string as
+        java-slack-sdk declares it.
+      oneOf:
+        - type: integer
+        - type: string
+      x-swift-accessors: [microseconds, stringValue]
     AuditLogsSchemasResponse:
       x-java-class: com.slack.api.audit.response.SchemasResponse
     AuditLogsActionsResponse:
       x-java-class: com.slack.api.audit.response.ActionsResponse
-    # Each of these ends with an untyped alternative, because one value of an unknown shape must not fail the
-    # whole page of events. java-slack-sdk's adapters ignore such values too.
+    # Each of these ends with an untyped alternative, so that a value of an unknown shape leaves the other fields
+    # typed. java-slack-sdk's adapters ignore such values too.
     AuditLogsDetailsChangedValue:
       description: >-
         A value before or after a change: a string, an array of strings, or arrays of strings by name

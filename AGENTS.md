@@ -63,7 +63,7 @@ Keep exceptions explicit, one per field or type, and backed by upstream java-sla
 
 ### APIs Other Than the Web API
 
-- `scripts/rest_apis/*.yml` holds a hand-written OpenAPI document for each Slack API that slack-api-ref does not define, such as SCIM. Write its paths, parameters and request bodies there from the docs.slack.dev reference, and take response schemas from java-slack-sdk classes with `x-java-class`. `scripts/lib/rest_apis.rb` documents the format.
+- `scripts/rest_apis/*.yml` holds a hand-written OpenAPI document for each Slack API that slack-api-ref does not define, such as SCIM. Write its paths, parameters and request bodies there from the docs.slack.dev reference, and take response schemas from java-slack-sdk classes with `x-java-class`. `scripts/lib/rest_apis.rb` documents the format. When java-slack-sdk's class for these APIs contradicts the docs.slack.dev reference and its fixture only has placeholders, an entry in `java_type_overrides.yml` may cite the reference page.
 - `generate_webapi.rb` merges these documents into `openapi.json`. `process_webapi.rb` then gives each API its own protocol, trait and files, and the hand-written client in `Sources/SlackClient/Client` conforms to that protocol. Do not add these operations to `APIProtocol`: they need another server and token than `Slack.client`.
 - A new API needs its document, a client type, a trait in `Package.swift`, and its java-slack-sdk packages in `JavaOpenAPI::REST_API_PACKAGES`.
 

@@ -19,7 +19,8 @@ require_relative 'java_openapi/fixture_placeholders'
 #                          methods leave it out: `scimUsersList` becomes `SCIMClient.usersList`.
 #   x-schema-prefix        what the names of the component schemas start with, so they cannot clash
 #   x-swift-names          Swift names for OpenAPI names that would translate to unreadable identifiers
-#   x-java-fixtures        schema name => java-slack-sdk fixture under json-logs/samples, for `make check-fixtures`
+#   x-java-fixtures        operation ID => java-slack-sdk fixture under json-logs/samples, for `make check-fixtures`,
+#                          which checks it against the schema of the operation's 200 response
 #   x-java-fixture-ignored-keys  top-level keys of those fixtures that the successful response does not have
 class RESTAPIDocument
   DIRECTORY = File.expand_path('../rest_apis', __dir__)
@@ -67,7 +68,7 @@ class RESTAPIDocument
       'operation_prefix' => @document.fetch('x-operation-prefix'),
       'operations' => operation_ids,
       'schemas' => schemas.keys,
-      'fixtures' => @document.fetch('x-java-fixtures', {}),
+      'fixtures' => fixtures_by_schema,
       'ignored_fixture_keys' => @document.fetch('x-java-fixture-ignored-keys', []),
     }
   end
@@ -83,8 +84,24 @@ class RESTAPIDocument
 
   private
 
+  def operations
+    paths.values.flat_map { |item| item.except('parameters').values }
+  end
+
   def operation_ids
-    paths.values.flat_map { |item| item.except('parameters').values.map { |operation| operation.fetch('operationId') } }
+    operations.map { |operation| operation.fetch('operationId') }
+  end
+
+  def fixtures_by_schema
+    pairs = @document.fetch('x-java-fixtures', {}).map do |id, fixture|
+      operation = operations.find { |candidate| candidate['operationId'] == id } or
+        raise "#{@source}: x-java-fixtures names unknown operation #{id}"
+      [operation.dig('responses', '200', 'content', 'application/json', 'schema', '$ref').split('/').last, fixture]
+    end
+    duplicates = pairs.map(&:first).tally.select { |_, count| count > 1 }.keys
+    raise "#{@source}: several x-java-fixtures operations return #{duplicates.join(', ')}" unless duplicates.empty?
+
+    pairs.to_h
   end
 
   # `fragment` with references to the document's own parameters and responses replaced by what they refer to, so
@@ -111,8 +128,5 @@ class RESTAPIDocument
     prefix = @document.fetch('x-schema-prefix')
     unprefixed = schemas.keys.reject { |name| name.start_with?(prefix) }
     raise "#{@source}: schema names must start with #{prefix}: #{unprefixed.join(', ')}" unless unprefixed.empty?
-
-    unknown = @document.fetch('x-java-fixtures', {}).keys - schemas.keys
-    raise "#{@source}: x-java-fixtures names unknown schemas: #{unknown.join(', ')}" unless unknown.empty?
   end
 end

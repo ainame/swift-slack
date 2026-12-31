@@ -80,6 +80,9 @@ class Scanner
     schema = resolve(schema)
     return if value.nil? || schema.empty? # untyped, or a SlackBlockKit type
 
+    # A mismatch in the typed view of an `anyOf` decodes, but only as an untyped value.
+    return check(value, schema['anyOf'].first, path, source, findings) if schema['anyOf']
+
     if (alternatives = schema['oneOf'])
       matching = alternatives.find { |alternative| fits?(value, alternative, source) }
       return record(findings.mismatches, source, path, 'oneOf', value) unless matching

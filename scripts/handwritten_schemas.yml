@@ -12,6 +12,8 @@
 #   x-swift-accessors: [...]  for a `oneOf`, one name per alternative (or null). scripts/process_webapi.rb
 #                             generates a read-only property per name that returns that alternative or nil,
 #                             because Apple's swift-openapi-generator names the enum cases case1, case2, ...
+#                             For an `anyOf` of a schema and an untyped value ({}), which decodes both, the names
+#                             replace value1 and value2.
 #
 # Generation fails when a schema here is not referenced.
 

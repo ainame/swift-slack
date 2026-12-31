@@ -334,6 +334,22 @@ com.slack.api.scim2.model.User.SlackGuest#channels:
   added: true
   reason: Recorded guest users carry the channels they can access.
   evidence: [scim/v2/Users]
+com.slack.api.audit.response.LogsResponse.Entry#details:
+  type: schema
+  schema:
+    $ref: '#/components/schemas/AuditLogsEntryDetails'
+  java_type: Details
+  reason: Keeps fields that the class does not declare, and the other events of a page when one field does not match.
+  note: Slack sends more fields than java-slack-sdk declares
+  evidence: [https://docs.slack.dev/reference/audit-logs-api/anomalous-events-reference/]
+com.slack.api.audit.response.LogsResponse.Details#action_timestamp:
+  type: schema
+  schema:
+    $ref: '#/components/schemas/AuditLogsDetailsActionTimestamp'
+  java_type: String
+  reason: Slack documents a JSON number, which Gson coerces into the String. The fixture only has a placeholder.
+  note: Slack documents a number for anomaly events
+  evidence: [https://docs.slack.dev/reference/audit-logs-api/anomalous-events-reference/]
 com.slack.api.audit.response.LogsResponse.Details#bot_scopes:
   type: schema
   schema:

@@ -17,6 +17,7 @@ class FixturePlaceholdersTest < Minitest::Test
             'blocks' => { 'type' => 'array', 'items' => { '$ref' => '#/components/schemas/Block' } },
             'files' => { 'type' => 'array', 'items' => { '$ref' => '#/components/schemas/File' } },
             'by_id' => { 'type' => 'object', 'additionalProperties' => { '$ref' => '#/components/schemas/File' } },
+            'typed' => { 'anyOf' => [{ '$ref' => '#/components/schemas/File' }, {}] },
             'either' => { 'oneOf' => [{ 'type' => 'string' }, { '$ref' => '#/components/schemas/File' }] },
           },
         },
@@ -41,6 +42,13 @@ class FixturePlaceholdersTest < Minitest::Test
     result, counts = preprocess({ 'width' => '', 'name' => '' })
 
     assert_equal({ 'name' => '' }, result)
+    assert_equal 1, counts.removed
+  end
+
+  def test_checks_the_typed_view_of_an_any_of
+    result, counts = preprocess({ 'typed' => { 'original_w' => '', 'other' => 1 } })
+
+    assert_equal({ 'typed' => { 'other' => 1 } }, result)
     assert_equal 1, counts.removed
   end
 
