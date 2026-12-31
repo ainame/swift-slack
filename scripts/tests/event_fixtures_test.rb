@@ -89,6 +89,22 @@ class EventFixturesTest < Minitest::Test
                  EventFixtures.java_json_payloads(source)
   end
 
+  def test_java_json_payloads_ignores_quotes_in_comments
+    source = <<~'JAVA'
+      String json = "{" + // the "type" key
+              "\"type\": \"foo\"}";
+    JAVA
+    assert_equal [{ 'type' => 'foo' }], EventFixtures.java_json_payloads(source)
+  end
+
+  def test_java_json_payloads_skips_escapes_that_json_lacks
+    source = <<~'JAVA'
+      String json = "it\'s";
+      String json = "{\"type\": \"foo\"}";
+    JAVA
+    assert_equal [{ 'type' => 'foo' }], EventFixtures.java_json_payloads(source)
+  end
+
   def test_java_json_payloads_skips_text_that_is_not_json
     assert_empty EventFixtures.java_json_payloads('String json = "{\"type\": ";')
   end
