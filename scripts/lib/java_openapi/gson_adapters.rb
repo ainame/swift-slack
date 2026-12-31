@@ -23,7 +23,8 @@ module GsonAdapters
       kind: :untyped, reason: 'The adapter accepts arbitrary JSON, including credential objects and mixed arrays.'
     ),
     'com.slack.api.audit.response.LogsResponse.DetailsAction' => Decision.new(
-      kind: :unsupported, reason: 'The Audit Logs API is not part of the generated Web API.'
+      kind: :schema, schema: 'AuditLogsDetailsAction',
+      reason: 'A string, or an object with `resolution` and `notify`.'
     ),
     'com.slack.api.model.list.ListRecord.Field' => Decision.new(
       kind: :declared, properties: { 'message' => 'ListRecordFieldMessage' },
@@ -80,10 +81,12 @@ module GsonAdapters
       reason: 'A string or an array of strings.'
     ),
     'com.slack.api.audit.response.LogsResponse.DetailsChangedValue' => Decision.new(
-      kind: :unsupported, reason: 'The Audit Logs API is not part of the generated Web API.'
+      kind: :schema, schema: 'AuditLogsDetailsChangedValue',
+      reason: 'A string, an array of strings, or arrays of strings by name.'
     ),
     'com.slack.api.audit.response.LogsResponse.UserIDs' => Decision.new(
-      kind: :unsupported, reason: 'The Audit Logs API is not part of the generated Web API.'
+      kind: :schema, schema: 'AuditLogsDetailsUserIDs',
+      reason: 'An array of strings, or a string holding an encoded JSON array.'
     ),
     'com.slack.api.model.list.ListView.Grouping' => Decision.new(
       kind: :schema, schema: 'ListViewGrouping',

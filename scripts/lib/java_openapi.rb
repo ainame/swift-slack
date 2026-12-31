@@ -35,11 +35,26 @@ module JavaOpenAPI
 
   module_function
 
+  # Packages of the APIs in scripts/rest_apis that hold response and model classes.
+  REST_API_PACKAGES = %w[
+    com.slack.api.audit.response
+    com.slack.api.scim2.model
+    com.slack.api.scim2.response
+  ].freeze
+  REST_API_FILES = %w[com/slack/api/scim2/SCIM2ApiErrorResponse.java].freeze
+  # java-slack-sdk reads these packages with GsonFactory.createCamelCase.
+  CAMEL_CASE_PACKAGES = %w[com.slack.api.scim2].freeze
+
   # Parses the model, event and response classes of the java-slack-sdk checkout at `sdk_dir`.
   def load_index(sdk_dir)
-    ClassIndex.new
-              .add_tree(File.join(sdk_dir, MODEL_ROOT, 'com/slack/api/model'))
-              .add_tree(File.join(sdk_dir, CLIENT_ROOT, 'com/slack/api/methods/response'))
+    index = ClassIndex.new
+                      .add_tree(File.join(sdk_dir, MODEL_ROOT, 'com/slack/api/model'))
+                      .add_tree(File.join(sdk_dir, CLIENT_ROOT, 'com/slack/api/methods/response'))
+    REST_API_PACKAGES.each { |package| index.add_tree(File.join(sdk_dir, CLIENT_ROOT, package.tr('.', '/'))) }
+    REST_API_FILES.each { |file| index.add_file(File.join(sdk_dir, CLIENT_ROOT, file)) }
+    index.resolve_key_constants
+    CAMEL_CASE_PACKAGES.each { |package| index.keep_field_names(package) }
+    index
   end
 
   # `chat.postMessage` => "ChatPostMessage"

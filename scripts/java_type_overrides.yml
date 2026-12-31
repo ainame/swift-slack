@@ -318,3 +318,27 @@ com.slack.api.model.event.FunctionExecutedEvent.FunctionParameter#maximum:
     AppManifest.WorkflowParameterProperty declares it BigDecimal. An Integer would drop the whole event.
   note: the app manifest accepts decimal bounds
   evidence: [slack-api-model/src/test/java/test_locally/api/model/AppManifestTest.java]
+
+# ---- SCIM and Audit Logs
+com.slack.api.scim2.model.User.SlackGuest#channels:
+  type: schema
+  schema:
+    type: array
+    items:
+      type: object
+      properties:
+        value:
+          type: string
+        display:
+          type: string
+  added: true
+  reason: Recorded guest users carry the channels they can access.
+  evidence: [scim/v2/Users]
+com.slack.api.audit.response.LogsResponse.Details#bot_scopes:
+  type: schema
+  schema:
+    $ref: '#/components/schemas/AuditLogsDetailsScopes'
+  java_type: List<String>
+  reason: The field has its own Gson adapter, which also accepts one comma-separated string.
+  note: java-slack-sdk also accepts a comma-separated string
+  evidence: [GsonAuditLogsDetailsScopesFactory]

@@ -22,6 +22,45 @@ class ClassIndex
     self
   end
 
+  # Parses one .java file and adds its top-level classes.
+  def add_file(path)
+    JavaSource::FileParser.new(path).parse.classes.each_value { |java_class| add(java_class) }
+    self
+  end
+
+  # Replaces every @SerializedName that names a constant with the constant's value.
+  def resolve_key_constants
+    each_class do |java_class|
+      java_class.fields.each do |field|
+        name = field.serialized_name
+        next unless name.is_a?(JavaSource::ConstantName)
+
+        field.serialized_name = resolve(java_class, name.type_name)&.constants&.[](name.constant) or
+          raise "#{java_class.file.path}: cannot resolve @SerializedName(#{name.type_name}.#{name.constant})"
+      end
+    end
+    self
+  end
+
+  # Uses the Java field names as JSON keys in `package` and its subpackages, for classes that java-slack-sdk
+  # reads without the snake_case naming policy.
+  def keep_field_names(package)
+    each_class do |java_class|
+      next unless "#{java_class.fqn}.".start_with?("#{package}.")
+
+      java_class.fields.each { |field| field.serialized_name ||= field.name }
+    end
+    self
+  end
+
+  # Every class, nested ones included.
+  def each_class(classes = @by_fqn.values, &block)
+    classes.each do |java_class|
+      block.call(java_class)
+      each_class(java_class.inner.values, &block)
+    end
+  end
+
   def add(java_class)
     @by_fqn[java_class.fqn] = java_class
     (@by_package[java_class.file.package] ||= {})[java_class.name] = java_class

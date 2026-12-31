@@ -1,0 +1,344 @@
+# The SCIM API 2.0: https://docs.slack.dev/reference/scim-api/
+# See scripts/lib/rest_apis.rb for the format.
+#
+# Slack documents the status code of only some successful requests, so creation declares both 200 and 201 and
+# deletion both 200 and 204.
+openapi: 3.1.0
+info:
+  title: SCIM API
+  version: 2.0.0
+servers:
+  - url: https://api.slack.com/scim/v2
+x-swift-trait: SCIMAPI
+x-swift-client: SCIMClient
+x-operation-prefix: scim
+x-schema-prefix: SCIM
+x-java-fixtures:
+  SCIMServiceProviderConfig: scim/v2/ServiceProviderConfigs
+  SCIMResourceTypeList: scim/v2/ResourceTypes
+  SCIMUserList: scim/v2/Users
+  SCIMUser: scim/v2/Users/00000000000
+  SCIMGroupList: scim/v2/Groups
+  SCIMGroup: scim/v2/Groups/00000000000
+# The recorder merged the body of an error response into the fixtures of successful ones.
+x-java-fixture-ignored-keys: [Errors]
+# Swift names of attributes that are keyed by a schema URN.
+x-swift-names:
+  'urn:ietf:params:scim:schemas:extension:enterprise:2.0:User': enterpriseUser
+  'urn:ietf:params:scim:schemas:extension:slack:guest:2.0:User': slackGuest
+  'urn:ietf:params:scim:schemas:extension:slack:profile:2.0:User': slackProfile
+
+paths:
+  /ServiceProviderConfigs:
+    get:
+      operationId: scimServiceProviderConfig
+      summary: Gets the SCIM features that Slack supports.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMServiceProviderConfig'
+        default:
+          $ref: '#/components/responses/SCIMError'
+  /ResourceTypes:
+    get:
+      operationId: scimResourceTypes
+      summary: Lists the resource types that the SCIM API manages.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMResourceTypeList'
+        default:
+          $ref: '#/components/responses/SCIMError'
+  /Users:
+    get:
+      operationId: scimUsersList
+      summary: Lists users.
+      parameters:
+        - $ref: '#/components/parameters/startIndex'
+        - $ref: '#/components/parameters/count'
+        - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMUserList'
+        default:
+          $ref: '#/components/responses/SCIMError'
+    post:
+      operationId: scimUsersCreate
+      summary: Creates a user.
+      description: Requires `userName` and at least one of `emails`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SCIMUser'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMUser'
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMUser'
+        default:
+          $ref: '#/components/responses/SCIMError'
+  /Users/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      operationId: scimUsersGet
+      summary: Gets a user.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMUser'
+        default:
+          $ref: '#/components/responses/SCIMError'
+    patch:
+      operationId: scimUsersPatch
+      summary: Changes individual attributes of a user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SCIMPatchRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMUser'
+        default:
+          $ref: '#/components/responses/SCIMError'
+    put:
+      operationId: scimUsersUpdate
+      summary: Replaces all attributes of a user. Attributes left out are cleared.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SCIMUser'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMUser'
+        default:
+          $ref: '#/components/responses/SCIMError'
+    delete:
+      operationId: scimUsersDelete
+      summary: Deactivates a user.
+      responses:
+        '200':
+          description: OK
+        '204':
+          description: No Content
+        default:
+          $ref: '#/components/responses/SCIMError'
+  /Groups:
+    get:
+      operationId: scimGroupsList
+      summary: Lists groups.
+      parameters:
+        - $ref: '#/components/parameters/startIndex'
+        - $ref: '#/components/parameters/count'
+        - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMGroupList'
+        default:
+          $ref: '#/components/responses/SCIMError'
+    post:
+      operationId: scimGroupsCreate
+      summary: Creates a group.
+      description: Requires `displayName`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SCIMGroup'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMGroup'
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMGroup'
+        default:
+          $ref: '#/components/responses/SCIMError'
+  /Groups/{id}:
+    parameters:
+      - $ref: '#/components/parameters/id'
+    get:
+      operationId: scimGroupsGet
+      summary: Gets a group.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMGroup'
+        default:
+          $ref: '#/components/responses/SCIMError'
+    patch:
+      operationId: scimGroupsPatch
+      summary: Changes individual attributes of a group.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SCIMPatchRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMGroup'
+        default:
+          $ref: '#/components/responses/SCIMError'
+    put:
+      operationId: scimGroupsUpdate
+      summary: Replaces all attributes of a group. Attributes left out are cleared.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SCIMGroup'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SCIMGroup'
+        default:
+          $ref: '#/components/responses/SCIMError'
+    delete:
+      operationId: scimGroupsDelete
+      summary: Deletes a group. Its members are not deleted.
+      responses:
+        '200':
+          description: OK
+        '204':
+          description: No Content
+        default:
+          $ref: '#/components/responses/SCIMError'
+
+components:
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      description: The ID that Slack assigned to the user or group.
+      schema:
+        type: string
+    startIndex:
+      name: startIndex
+      in: query
+      description: The 1-based index of the first result.
+      schema:
+        type: integer
+    count:
+      name: count
+      in: query
+      description: The maximum number of results. Slack recommends 1000 or less.
+      schema:
+        type: integer
+    filter:
+      name: filter
+      in: query
+      description: A SCIM filter expression. Slack documents it for SCIM 1.1 only.
+      schema:
+        type: string
+  responses:
+    SCIMError:
+      description: The request failed.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SCIMError'
+  schemas:
+    SCIMUser:
+      x-java-class: com.slack.api.scim2.model.User
+    SCIMEnterpriseUser:
+      x-java-class: com.slack.api.scim2.model.User.Extension
+    SCIMSlackGuest:
+      x-java-class: com.slack.api.scim2.model.User.SlackGuest
+    SCIMSlackProfile:
+      x-java-class: com.slack.api.scim2.model.User.SlackProfile
+    SCIMUserList:
+      x-java-class: com.slack.api.scim2.response.UsersSearchResponse
+    SCIMGroup:
+      x-java-class: com.slack.api.scim2.model.Group
+    SCIMGroupList:
+      x-java-class: com.slack.api.scim2.response.GroupsSearchResponse
+    SCIMServiceProviderConfig:
+      x-java-class: com.slack.api.scim2.response.ServiceProviderConfigsGetResponse
+    SCIMResourceTypeList:
+      x-java-class: com.slack.api.scim2.response.ResourceTypesGetResponse
+    SCIMError:
+      x-java-class: com.slack.api.scim2.SCIM2ApiErrorResponse
+    SCIMPatchRequest:
+      type: object
+      required: [schemas, Operations]
+      properties:
+        schemas:
+          type: array
+          description: 'Must contain `urn:ietf:params:scim:api:messages:2.0:PatchOp`.'
+          items:
+            type: string
+        Operations:
+          type: array
+          items:
+            $ref: '#/components/schemas/SCIMPatchOperation'
+    SCIMPatchOperation:
+      type: object
+      required: [op]
+      properties:
+        op:
+          type: string
+          enum: [add, replace, remove]
+        path:
+          type: string
+          description: 'The attribute to change, such as `active` or `emails[primary eq false]`.'
+        value:
+          description: The new value. Its type depends on the attribute.

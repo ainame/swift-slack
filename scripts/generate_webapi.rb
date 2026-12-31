@@ -5,6 +5,7 @@
 #   * Paths and request bodies come from the upstream slack-api-ref method docs.
 #   * Response schemas and event schemas come from the upstream java-slack-sdk Java classes
 #     (scripts/lib/java_openapi.rb), with the explicit exceptions in scripts/java_type_overrides.yml.
+#   * Slack APIs other than the Web API, such as SCIM, come from the hand-written documents in scripts/rest_apis.
 #   * Only methods and events with an upstream java-slack-sdk fixture are generated, so every generated type
 #     is checked against a recorded payload (scripts/check_fixtures.rb). Events that java-slack-sdk models
 #     but has not recorded use the payload of an upstream unit test, or of Slack's event reference, instead
@@ -16,6 +17,7 @@ require 'yaml'
 require_relative './lib/helpers'
 require_relative './lib/event_fixtures'
 require_relative './lib/java_openapi'
+require_relative './lib/rest_apis'
 
 # Repository sources are UTF-8; do not depend on the caller's locale.
 Encoding.default_external = Encoding::UTF_8
@@ -126,18 +128,27 @@ end
 # Builds the OpenAPI document. `methods_with_fixtures` and `event_fixture_paths` select what is generated.
 # `check_unused` fails on entries of java_type_overrides.yml and handwritten_schemas.yml that nothing used,
 # which is only meaningful for a full generation.
-def build_openapi(api_ref_paths, methods_with_fixtures, event_fixture_paths, sdk_dir: SDK_DIR, check_unused: false)
+def build_openapi(api_ref_paths, methods_with_fixtures, event_fixture_paths, sdk_dir: SDK_DIR, rest_apis: [],
+                  check_unused: false)
   index = JavaOpenAPI.load_index(sdk_dir)
   GsonAdapters.validate!(sdk_dir)
   type_overrides = TypeOverrides.load(TYPE_OVERRIDES_PATH)
   type_overrides.validate!(index)
+  handwritten_schemas = rest_apis.map(&:schemas).reduce(YAML.safe_load_file(HANDWRITTEN_SCHEMAS_PATH)) do |all, schemas|
+    all.merge(schemas) { |name| raise "handwritten schema #{name} is defined twice" }
+  end
   builder = SchemaBuilder.new(index, type_overrides: type_overrides,
-                                     handwritten_schemas: YAML.safe_load_file(HANDWRITTEN_SCHEMAS_PATH),
+                                     handwritten_schemas: handwritten_schemas,
                                      block_kit_types: JavaOpenAPI.swift_public_types(BLOCK_KIT_DIR))
 
   openapi = JSON.parse(File.read(File.join(__dir__, 'lib/base_openapi.json')))
   openapi['paths'] = build_paths(api_ref_paths, methods_with_fixtures, index, builder)
   add_events(openapi, event_fixture_paths, index, builder)
+  openapi['x-rest-apis'] = []
+  rest_apis.each do |api|
+    api.merge_into(openapi)
+    api.schemas.each_key { |name| builder.handwritten_ref(name) }
+  end
   check_unused_entries(type_overrides, builder) if check_unused
 
   openapi['components']['schemas'] = builder.components
@@ -199,7 +210,7 @@ def add_events(openapi, event_fixture_paths, index, builder)
 end
 
 # swift-openapi-generator config: typeOverrides point placeholder schemas at hand-written Swift types.
-def generator_config(builder, mode:, access_modifier:)
+def generator_config(builder, mode:, access_modifier:, name_overrides: {})
   config = {
     'generate' => [mode],
     'accessModifier' => access_modifier,
@@ -207,20 +218,24 @@ def generator_config(builder, mode:, access_modifier:)
   }
   imports = builder.mapped_modules.to_a.sort & %w[SlackBlockKit]
   config['additionalImports'] = imports unless imports.empty?
+  config['nameOverrides'] = name_overrides unless name_overrides.empty?
   config['typeOverrides'] = { 'schemas' => builder.type_mappings } unless builder.type_mappings.empty?
   config
 end
 
 def main(api_ref_paths, sample_json_paths, event_fixture_paths, output_dir)
   methods_with_fixtures = sample_json_paths.map { File.basename(_1, '.json') }.to_set
-  openapi, builder = build_openapi(api_ref_paths, methods_with_fixtures, event_fixture_paths, check_unused: true)
+  rest_apis = RESTAPIDocument.load_all
+  name_overrides = rest_apis.map(&:swift_names).reduce({}, :merge)
+  openapi, builder = build_openapi(api_ref_paths, methods_with_fixtures, event_fixture_paths, rest_apis: rest_apis,
+                                                                                              check_unused: true)
 
   FileUtils.mkdir_p(output_dir)
   File.write(File.join(output_dir, 'openapi.json'), JSON.pretty_generate(openapi))
   File.write(File.join(output_dir, 'types-config.yaml'),
-             generator_config(builder, mode: 'types', access_modifier: 'public').to_yaml)
+             generator_config(builder, mode: 'types', access_modifier: 'public', name_overrides: name_overrides).to_yaml)
   File.write(File.join(output_dir, 'client-config.yaml'),
-             generator_config(builder, mode: 'client', access_modifier: 'internal').to_yaml)
+             generator_config(builder, mode: 'client', access_modifier: 'internal', name_overrides: name_overrides).to_yaml)
   File.write(File.join(output_dir, 'generation-report.json'),
              JSON.pretty_generate(builder.report.transform_values { _1.to_a.sort }))
 end

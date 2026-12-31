@@ -20,6 +20,7 @@ require 'json'
 require 'set'
 require_relative 'lib/event_fixtures'
 require_relative 'lib/java_openapi/fixture_placeholders'
+require_relative 'lib/rest_apis'
 
 Encoding.default_external = Encoding::UTF_8
 
@@ -164,12 +165,15 @@ end
 abort "#{OPENAPI_PATH} is missing: run `make generate` first" unless File.exist?(OPENAPI_PATH)
 document = JSON.parse(File.read(OPENAPI_PATH))
 scanner = Scanner.new(document)
-response_schemas = document['paths'].to_h do |path, item|
+response_schemas = RESTAPIDocument.web_api_paths(document).to_h do |path, item|
   [path.delete_prefix('/'), item.dig('post', 'responses', '200', 'content', 'application/json', 'schema')]
 end
 
 fixtures = response_schemas.map do |method, schema|
   [method, read_json(File.join(SAMPLES_DIR, "api/#{method}.json")), schema]
+end
+fixtures += document.fetch('x-rest-apis').flat_map do |api|
+  RESTAPIDocument.fixtures(api, SAMPLES_DIR).map { |name, json| [name, json, ref(name)] }
 end
 event_files = EventFixtures.paths.to_h { |path| [File.basename(path).downcase, path] }
 fixtures += document.fetch('x-slack-events').keys.map do |name|
