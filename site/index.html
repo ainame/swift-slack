@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>swift-slack: Build Slack apps in Swift</title>
+  <meta name="description" content="The actively maintained Swift SDK for interactive Slack apps, from the Web API to events and modals.">
+  <meta property="og:title" content="swift-slack: Build Slack apps in Swift">
+  <meta property="og:description" content="The actively maintained Swift SDK for interactive Slack apps, from the Web API to events and modals.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ainame.github.io/swift-slack/">
+  <meta property="og:image" content="https://ainame.github.io/swift-slack/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ainame.github.io/swift-slack/">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar wrap">
+    <a class="brand" href="./"><img src="logo.svg" width="45" height="36" alt="">swift-slack</a>
+    <nav>
+      <a href="documentation/">Documentation</a>
+      <a href="https://github.com/ainame/swift-slack">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <h1>Build Slack apps in&nbsp;Swift.</h1>
+        <p class="lead">The actively maintained Swift SDK for interactive Slack apps, from the Web API to events and modals.</p>
+        <p class="actions">
+          <a class="button" href="https://github.com/ainame/swift-slack#get-started">Build your first bot</a>
+          <a class="button quiet" href="https://github.com/ainame/swift-slack">View on GitHub</a>
+        </p>
+        <p class="small">Unofficial and open source, under the MIT License. For macOS and Linux.</p>
+      </div>
+      <div>
+        <a class="video" href="https://youtu.be/wZ9lhLfJLpk" data-video="wZ9lhLfJLpk" data-title="swift-slack intro">
+          <img src="intro-video.png" width="1280" height="720" alt="Watch the introduction to swift-slack">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="code">
+        <h2>A Slack bot in one Swift file</h2>
+        <p>Works like Bolt, with Socket Mode built in.</p>
+        <pre role="region" tabindex="0" aria-label="A bot that answers a mention"><code><span class="k">import</span> <span class="t">SlackKit</span>
+
+<span class="k">let</span> router <span class="p">=</span> <span class="f">Router</span><span class="p">()</span>
+
+router.<span class="f">onEvent</span><span class="p">(</span>AppMentionEvent.<span class="k">self</span><span class="p">)</span> <span class="p">{</span>
+    context, _, event <span class="k">in</span>
+    <span class="k">guard</span> <span class="k">let</span> channel <span class="p">=</span> event.channel,
+          <span class="k">let</span> user <span class="p">=</span> event.user <span class="k">else</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>
+    <span class="k">try</span> <span class="k">await</span> context.<span class="f">say</span><span class="p">(</span>
+        <span class="f">text</span><span class="p">:</span> <span class="s">"Hi &lt;@</span><span class="p">\(</span>user<span class="p">)</span><span class="s">&gt;! 👋"</span>,
+        <span class="f">channel</span><span class="p">:</span> channel
+    <span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">let</span> app <span class="p">=</span> <span class="f">SlackApp</span><span class="p">(</span>
+    <span class="f">configuration</span><span class="p">:</span> .<span class="k">init</span><span class="p">(</span>
+        <span class="f">appToken</span><span class="p">:</span> appToken,
+        <span class="f">token</span><span class="p">:</span> token
+<span class="p">    ),</span>
+    <span class="f">router</span><span class="p">:</span> router,
+    <span class="f">mode</span><span class="p">:</span> .<span class="f">socketMode</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="k">try</span> <span class="k">await</span> app.<span class="f">run</span><span class="p">()</span></code></pre>
+      </div>
+      <div class="result green">
+        <figure>
+          <div class="card">
+            <p class="card-title"># general</p>
+            <div class="message"><span class="avatar alex" aria-hidden="true">A</span><p><b>Alex</b><br><span class="at">@SwiftBot</span> hello</p></div>
+            <div class="message"><span class="avatar"><img src="logo.svg" width="34" height="27" alt=""></span><p><b>SwiftBot</b><br>Hi <span class="at">@Alex</span>! 👋</p></div>
+          </div>
+          <figcaption>Simulated screen</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="split flipped">
+      <div class="code">
+        <h2>Block Kit, written like SwiftUI</h2>
+        <p>Reusable views for messages, modals and App Home.</p>
+        <pre role="region" tabindex="0" aria-label="A modal in the Block Kit DSL"><code><span class="k">struct</span> <span class="t">WelcomeModal</span><span class="p">:</span> <span class="t">SlackModalView </span><span class="p">{</span>
+    <span class="k">var</span> title: TextObject <span class="p">{</span> <span class="s">"Welcome"</span> <span class="p">}</span>
+    <span class="k">var</span> submit: TextObject<span class="p">?</span> <span class="p">{</span> <span class="s">"Continue"</span> <span class="p">}</span>
+
+    <span class="k">var</span> blocks: <span class="p">[</span>Block<span class="p">]</span> <span class="p">{</span>
+        <span class="f">Header</span> <span class="p">{</span> <span class="f">Text</span><span class="p">(</span><span class="s">"Getting Started"</span><span class="p">)</span> <span class="p">}</span>
+        <span class="f">Section</span> <span class="p">{</span> <span class="f">Text</span><span class="p">(</span><span class="s">"Welcome to our app!"</span><span class="p">)</span> <span class="p">}</span>
+        <span class="f">Input</span> <span class="p">{</span>
+            <span class="f">PlainTextInput</span><span class="p">()</span>
+                .<span class="f">actionId</span><span class="p">(</span><span class="s">"name_field"</span><span class="p">)</span>
+                .<span class="f">placeholder</span><span class="p">(</span><span class="s">"Enter your name"</span><span class="p">)</span>
+        <span class="p">}</span> <span class="f">label</span><span class="p">:</span> <span class="p">{</span>
+            <span class="f">Text</span><span class="p">(</span><span class="s">"Your Name"</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre>
+      </div>
+      <div class="result blue">
+        <figure>
+          <div class="card">
+            <p class="card-title">Welcome</p>
+            <div class="modal">
+              <p class="modal-header">Getting Started</p>
+              <p>Welcome to our app!</p>
+              <p><b>Your Name</b></p>
+              <p class="field">Enter your name</p>
+              <p class="submit"><span>Continue</span></p>
+            </div>
+          </div>
+          <figcaption>Simulated screen</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="keeps-up">
+      <h2>Keeps up with Slack’s official SDKs</h2>
+      <p class="lead">Slack has no official SDK for Swift, so swift-slack follows the ones Slack maintains.</p>
+      <div class="pipeline">
+        <div class="stage yellow"><h3>Slack’s official&nbsp;SDKs</h3></div>
+        <svg class="across" viewBox="0 0 120 344" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M12 172H56M100 80H68Q56 80 56 92V252Q56 264 68 264H100"/><path fill="currentColor" d="M96 67L118 80L96 93Z"/><path fill="currentColor" d="M96 251L118 264L96 277Z"/></svg>
+        <svg class="down" viewBox="0 0 342 72" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M171 8V32M82 54V44Q82 32 94 32H248Q260 32 260 44V54"/><path fill="currentColor" d="M69 50L82 70L95 50Z"/><path fill="currentColor" d="M247 50L260 70L273 50Z"/></svg>
+        <div class="stage blue"><h3>Generator</h3><p>Generates Web&nbsp;API and event types.</p></div>
+        <div class="stage green"><h3>AI agent</h3><p>Handles Block&nbsp;Kit and runtime changes.</p></div>
+        <svg class="across" viewBox="0 0 120 344" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M12 80H44Q56 80 56 92V252Q56 264 44 264H12M56 172H100"/><path fill="currentColor" d="M96 159L118 172L96 185Z"/></svg>
+        <svg class="down" viewBox="0 0 342 72" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M82 8V20Q82 32 94 32H248Q260 32 260 20V8M171 32V54"/><path fill="currentColor" d="M158 50L171 70L184 50Z"/></svg>
+        <div class="stage white"><img src="logo.svg" width="90" height="72" alt=""><h3>swift-slack</h3></div>
+      </div>
+      <p>Every few weeks, an <a href="https://github.com/ainame/swift-slack/blob/main/.agents/skills/slack-upstream-sync/SKILL.md">agent skill</a> runs both and opens a pull request for a person to merge. See the <a href="https://github.com/ainame/swift-slack/blob/main/UPSTREAM.md">sync history</a>.</p>
+      <details>
+        <summary>What isn’t covered</summary>
+        <ul>
+          <li>Two administrator methods that send or return files: <code>admin.analytics.getFile</code> and <code>admin.usergroups.uploadUsers</code>.</li>
+          <li>One event, <a href="https://github.com/ainame/swift-slack/issues/335">tracked in an issue</a>: <code>shared_channel_invite_requested</code></li>
+          <li>Legacy APIs that Slack has replaced, such as <code>channels.*</code> and RTM.</li>
+          <li>Installing one app in many workspaces with OAuth. An app runs with one bot token.</li>
+          <li>The SCIM, Audit Logs and Status APIs, and sending to incoming webhooks.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="new">
+      <div class="wrap">
+      <div class="news">
+        <div>
+          <h2>New in 2027.1.0</h2>
+          <p class="lead">More for agents and workflows.</p>
+          <p><a href="https://github.com/ainame/swift-slack/releases">Release notes</a></p>
+        </div>
+        <a class="video" href="https://youtu.be/SNW95PH3sEA" data-video="SNW95PH3sEA" data-title="What’s new in swift-slack 2027.1.0">
+          <img src="news-video.png" width="1280" height="720" alt="Watch what’s new in swift-slack 2027.1.0, 59 seconds">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="features">
+        <article>
+          <h3><a href="documentation/slackclient/streamingmessages">Streaming messages</a></h3>
+          <p>Send an agent’s answer as it is written.</p>
+        </article>
+        <article>
+          <h3><a href="documentation/slackclient/codechannels">Slack Code channels</a></h3>
+          <p>Show the diff next to the conversation.</p>
+        </article>
+        <article>
+          <h3><a href="documentation/slackapp/customsteps">Workflow Builder steps</a></h3>
+          <p>Run your Swift code in a workflow.</p>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <section class="install" id="install">
+      <div class="wrap">
+        <h2>Add it to your package</h2>
+        <pre role="region" tabindex="0" aria-label="Lines to add to Package.swift"><code>.package(
+    url: <span class="s">"https://github.com/ainame/swift-slack.git"</span>,
+    from: <span class="s">"2027.1.0"</span>
+)
+
+.product(
+    name: <span class="s">"SlackKit"</span>,
+    package: <span class="s">"swift-slack"</span>
+)</code></pre>
+        <p>Requires Swift 6.2 or later, and macOS 15 or later or Linux.</p>
+        <p class="actions">
+          <a class="button" href="https://github.com/ainame/swift-slack#get-started">Build your first bot</a>
+          <a class="button quiet" href="documentation/">Read the documentation</a>
+        </p>
+        <p>Upgrading from 2026.x? Follow the <a href="documentation/slackkit/migratingto2027">migration guide</a>, or hand its <a href="documentation/slackkit/migratingto2027prompt">prompt</a> to your coding agent.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>swift-slack is an unofficial, community-maintained project. It is not affiliated with or endorsed by Slack.</p>
+  </footer>
+
+  <script>
+    // Load YouTube only when someone plays a video. Without JavaScript the link opens it there.
+    for (const link of document.querySelectorAll("[data-video]")) {
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        const player = document.createElement("iframe");
+        player.className = "video";
+        player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+        player.title = link.dataset.title;
+        player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+        player.allowFullscreen = true;
+        link.replaceWith(player);
+        player.focus();
+      });
+    }
+  </script>
+</body>
+</html>
