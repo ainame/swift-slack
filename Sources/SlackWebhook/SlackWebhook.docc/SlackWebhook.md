@@ -29,7 +29,7 @@ To compose blocks with result builders, also add the `SlackBlockKitDSL` product 
 
 ### Handle a rejected message
 
-When Slack rejects a message, `send` throws an ``IncomingWebhookError`` with the HTTP status and the error text from Slack:
+When Slack doesn't confirm a message, `send` throws an ``IncomingWebhookError`` with the HTTP status and the error text from Slack:
 
 ```swift
 do {
@@ -39,6 +39,8 @@ do {
     print(error.statusCode, error.message)
 }
 ```
+
+When the request itself fails, `send` throws the transport's error. Keep that error out of CI logs, because it can contain the webhook URL, which is a secret. For example, printing a connection error from `URLSessionTransport` shows the URL. Print its `localizedDescription` instead.
 
 The client does not retry. When Slack rate limits the webhook, ``IncomingWebhookError/retryAfter`` tells how long to wait.
 
@@ -54,7 +56,7 @@ let webhook = IncomingWebhookClient(url: webhookURL, transport: URLSessionTransp
 
 ### What a webhook can't do
 
-Slack fixes the channel, name and icon when it issues the webhook, and doesn't return the timestamp of the message. To choose the channel, or to update or delete a message, use `chat.postMessage` in `SlackClient`.
+A message always goes to the channel chosen when the app was installed, with the name and icon from the app's configuration. A webhook doesn't return the timestamp of the message, and can't update or delete it. To choose the channel, or to update or delete a message later, post with `chat.postMessage` in `SlackClient`.
 
 Webhook triggers of Workflow Builder take a different payload, which this client doesn't send.
 
