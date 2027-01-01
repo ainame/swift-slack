@@ -250,6 +250,31 @@ try await slack.client.chatPostMessage(
 
 See the [Web API example](DemoApps/Examples/Sources/chatPostMessage/Command.swift) for token configuration and a complete entry point.
 
+## Send to an incoming webhook
+
+To post to one channel from a script or CI job, use `SlackWebhook`. It needs only an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) URL, with no bot token, and includes the Block Kit models. Add it to your target alongside a transport, such as `OpenAPIAsyncHTTPClient` from the previous section:
+
+```swift
+.product(name: "SlackWebhook", package: "swift-slack")
+```
+
+```swift
+import Foundation
+import OpenAPIAsyncHTTPClient
+import SlackWebhook
+
+let webhook = IncomingWebhookClient(url: webhookURL, transport: AsyncHTTPClientTransport())
+
+try await webhook.send(
+    text: "Deploy finished",
+    blocks: [
+        .section(SectionBlock(text: TextObject(type: .mrkdwn, text: "*Deploy* finished"))),
+    ]
+)
+```
+
+See the [SlackWebhook guide](Sources/SlackWebhook/SlackWebhook.docc/SlackWebhook.md) for error handling and other transports.
+
 ## Configure your app
 
 The default package traits include the Web API, events, and Socket Mode. For smaller builds, select only the traits you need:

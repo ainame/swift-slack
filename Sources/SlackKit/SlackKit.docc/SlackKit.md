@@ -31,13 +31,14 @@ try await app.run()
 
 To compose Block Kit with a SwiftUI-style syntax, also add the `SlackBlockKitDSL` product and `import SlackBlockKitDSL`.
 
-Depend on `SlackClient` alone when you only call the Web API, such as from a script or CI job.
+Depend on `SlackClient` alone when you only call the Web API, such as from a script or CI job. To post to one channel without a bot token, depend on `SlackWebhook` and use an incoming webhook.
 
 ### Next Steps
 
 - ``/SlackApp`` documentation: Getting Started, configuration with environment variables, swift-configuration and the Slack CLI, examples, and the migration guide from 0.5.x
 - ``/SlackClient`` documentation: <doc:/SlackClient/GettingStarted> and <doc:/SlackClient/Traits>
 - `SlackBlockKitDSL` documentation: the Block Kit DSL guide and examples
+- `SlackWebhook` documentation: sending to incoming webhooks
 
 ## Topics
 

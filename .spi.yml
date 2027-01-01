@@ -7,3 +7,4 @@ builder:
         - SlackApp
         - SlackBlockKit
         - SlackBlockKitDSL
+        - SlackWebhook
