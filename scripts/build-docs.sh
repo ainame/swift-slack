@@ -21,6 +21,7 @@ swift package --enable-all-traits --allow-writing-to-directory "${OUTPUT_DIR}" \
     --product SlackClient \
     --product SlackBlockKit \
     --product SlackBlockKitDSL \
+    --product SlackWebhook \
     --disable-indexing \
     --transform-for-static-hosting \
     --source-service github \
