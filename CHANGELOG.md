@@ -10,6 +10,12 @@ Each release groups its entries under `Library updates`, for swift-slack's own r
 
 ## [Unreleased]
 
+### Library updates
+
+#### Added
+
+* Added the `SlackWebhook` product, whose `IncomingWebhookClient` posts text and Block Kit messages to an incoming webhook without a bot token. It does not depend on `SlackClient` or SwiftNIO, and sends with `URLSession` unless you pass another transport - #353
+
 ### Maintenance
 
 * Updated SwiftFormat to 0.64.8 and kept the import order and line wrapping of 0.63.1, which 0.64 changes by default - #300
