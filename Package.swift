@@ -65,6 +65,7 @@ let package = Package(
         .library(name: "SlackKit", targets: ["SlackKit"]),
         .library(name: "SlackBlockKit", targets: ["SlackBlockKit"]),
         .library(name: "SlackBlockKitDSL", targets: ["SlackBlockKitDSL"]),
+        .library(name: "SlackWebhook", targets: ["SlackWebhook"]),
     ],
     traits: Set(traits),
     dependencies: [
@@ -188,6 +189,20 @@ let package = Package(
         .testTarget(
             name: "SlackBlockKitDSLTests",
             dependencies: ["SlackBlockKitDSL"],
+        ),
+        .target(
+            name: "SlackWebhook",
+            dependencies: [
+                .target(name: "SlackBlockKit"),
+                .product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
+            ],
+        ),
+        .testTarget(
+            name: "SlackWebhookTests",
+            dependencies: [
+                "SlackWebhook",
+                .product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
+            ],
         ),
     ],
 )
