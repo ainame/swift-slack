@@ -11,18 +11,11 @@ public struct IncomingWebhookClient: Sendable {
     private let url: URL
     private let transport: any ClientTransport
 
-    /// Creates a client that sends requests with `URLSession`.
-    ///
-    /// - Parameter url: The webhook URL that Slack issued, such as `https://hooks.slack.com/services/...`.
-    public init(url: URL) {
-        self.init(url: url, transport: URLSessionTransport())
-    }
-
-    /// Creates a client that sends requests with the given transport.
+    /// Creates a client for one webhook.
     ///
     /// - Parameters:
     ///   - url: The webhook URL that Slack issued, such as `https://hooks.slack.com/services/...`.
-    ///   - transport: The transport to use, such as `AsyncHTTPClientTransport` on a server or a fake in tests.
+    ///   - transport: The transport to use, such as `AsyncHTTPClientTransport`, or a fake in tests.
     public init(url: URL, transport: any ClientTransport) {
         self.url = url
         self.transport = transport
@@ -70,7 +63,7 @@ public struct IncomingWebhookClient: Sendable {
                 scheme: nil,
                 authority: nil,
                 path: path,
-                headerFields: [.contentType: "application/json"],
+                headerFields: [.contentType: "application/json", .contentLength: String(body.count)],
             ),
             body: HTTPBody(body),
             baseURL: baseURL,

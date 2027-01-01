@@ -6,15 +6,16 @@ Post messages to a Slack channel with only a webhook URL.
 
 An [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) is a URL that posts messages to one channel. It needs no bot token, which suits scripts, CI jobs and alerts.
 
-`SlackWebhook` depends on neither `SlackClient` nor SwiftNIO, so it builds faster than the full SDK. It re-exports `SlackBlockKit`, so one import covers both sending and Block Kit.
+`SlackWebhook` doesn't depend on `SlackClient`. It re-exports `SlackBlockKit`, so you don't import the Block Kit models separately.
 
-This example reports a finished deploy. It returns when Slack accepts the message:
+You choose the HTTP client by passing a Swift OpenAPI `ClientTransport`. This example uses [AsyncHTTPClient](https://github.com/swift-server/swift-openapi-async-http-client), so add that package's `OpenAPIAsyncHTTPClient` product to your target too. It reports a finished deploy. It returns when Slack accepts the message:
 
 ```swift
 import Foundation
+import OpenAPIAsyncHTTPClient
 import SlackWebhook
 
-let webhook = IncomingWebhookClient(url: webhookURL)
+let webhook = IncomingWebhookClient(url: webhookURL, transport: AsyncHTTPClientTransport())
 
 try await webhook.send(
     text: "Deploy finished",
@@ -41,14 +42,14 @@ do {
 
 The client does not retry. When Slack rate limits the webhook, ``IncomingWebhookError/retryAfter`` tells how long to wait.
 
-### Choose a transport
+### Use URLSession
 
-The client sends requests with `URLSession` by default. Pass any Swift OpenAPI `ClientTransport` to use another HTTP client, such as [AsyncHTTPClient](https://github.com/swift-server/swift-openapi-async-http-client) on a server:
+To build without SwiftNIO, pass the transport from [swift-openapi-urlsession](https://github.com/apple/swift-openapi-urlsession) instead:
 
 ```swift
-import OpenAPIAsyncHTTPClient
+import OpenAPIURLSession
 
-let webhook = IncomingWebhookClient(url: webhookURL, transport: AsyncHTTPClientTransport())
+let webhook = IncomingWebhookClient(url: webhookURL, transport: URLSessionTransport())
 ```
 
 ### What a webhook can't do

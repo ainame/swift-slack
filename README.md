@@ -252,7 +252,7 @@ See the [Web API example](DemoApps/Examples/Sources/chatPostMessage/Command.swif
 
 ## Send to an incoming webhook
 
-To post to one channel from a script or CI job, use `SlackWebhook`. It needs only an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) URL, with no bot token, and includes the Block Kit models:
+To post to one channel from a script or CI job, use `SlackWebhook`. It needs only an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) URL, with no bot token, and includes the Block Kit models. Add it to your target alongside a transport, such as `OpenAPIAsyncHTTPClient` from the previous section:
 
 ```swift
 .product(name: "SlackWebhook", package: "swift-slack")
@@ -260,9 +260,10 @@ To post to one channel from a script or CI job, use `SlackWebhook`. It needs onl
 
 ```swift
 import Foundation
+import OpenAPIAsyncHTTPClient
 import SlackWebhook
 
-let webhook = IncomingWebhookClient(url: webhookURL)
+let webhook = IncomingWebhookClient(url: webhookURL, transport: AsyncHTTPClientTransport())
 
 try await webhook.send(
     text: "Deploy finished",

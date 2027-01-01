@@ -24,6 +24,7 @@ struct IncomingWebhookClientTests {
         #expect(await transport.requests.count == 1)
         #expect(sent.request.method == .post)
         #expect(sent.request.headerFields[.contentType] == "application/json")
+        #expect(sent.request.headerFields[.contentLength] == String(sent.body.count))
         #expect(sent.baseURL.absoluteString == "https://hooks.slack.com")
         #expect(sent.request.path == "/services/T0/B0/secret")
         try expectJSON(sent.body, equals: """
